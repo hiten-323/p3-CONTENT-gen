@@ -300,10 +300,17 @@ def is_mandatory(target: str) -> bool:
 def labels_to_regen(todo: list[str], approved: dict | None, records: list[dict] | None) -> list[str]:
     """Mandatory unapproved labels, plus prepublish_gate SKIPPED or FAILED rows."""
     approved, queued = approved or {}, []
+    live_assets = set()
+    for r in (records or []):
+        if r.get("status") in ("VERIFIED_LIVE", "POSTED_LIVE") and r.get("asset"):
+            live_assets.add(r.get("asset"))
+
     for name, (slot, platforms, labs, _hour) in TARGETS.items():
         if name not in todo:
             continue
-        labels = labs[:1]
+        labels = [l for l in labs[:1] if l not in live_assets and PIECE_ASSET.get(name) not in live_assets]
+        if not labels:
+            continue
         mandatory = is_mandatory(name) and not any(label in approved for label in labs)
         gate = any(
             r.get("slot") == slot and str(r.get("platform") or "").lower() in platforms
@@ -566,6 +573,20 @@ def ensure_yt_video(content: dict) -> bool:
     return bool(find_native_short(content) or path)
 
 
+def _preserve_live_assets_from_disk(content: dict, date: str) -> None:
+    """Ensure any asset already verified live in the ledger or prior content is not overwritten."""
+    if not isinstance(content, dict):
+        return
+    from content_generator.publisher.publishing_ledger import is_asset_verified_live
+    on_disk, _ = _load_content(date)
+    if not isinstance(on_disk, dict):
+        return
+    for k, v in on_disk.items():
+        if k in ("linkedin_post", "instagram_post", "threads_post", "facebook_post", "blog_post"):
+            if is_asset_verified_live(date, k):
+                content[k] = v
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     try:
@@ -635,6 +656,7 @@ def main() -> int:
         log.warning("Gate regen (from scratch, 8.0 editorial / 9.0 viral unchanged): %s", regen_need)
         mark_fresh(content, regen_need)
         _do_editorial(content, only=set(regen_need))
+        _preserve_live_assets_from_disk(content, date)
         save_content(content)
         approved = _approved(content)
         regen_need = [
