@@ -3,7 +3,7 @@
 # Git is authoritative persistent state. Actions cache is intentionally not used for output state.
 # Schedule re-registration touch: 2026-11-15 (re-register crons after the 15 Nov re-enable)
 
-name: P3 daily content
+name: P3 DAILY CONTENT ENGINE
 
 on:
   schedule:
@@ -50,7 +50,7 @@ concurrency:
 
 jobs:
   run-pipeline:
-    name: P3 daily content
+    name: P3 DAILY CONTENT ENGINE
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
