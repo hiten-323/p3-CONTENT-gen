@@ -12,6 +12,26 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 SITE = "https://p3online.in"
 DEFAULT_MEDIUM = "post"
 DEFAULT_CAMPAIGN = "202610"
+
+def default_campaign(source_or_label: str = "social", date: str | None = None, angle: str | None = None) -> str:
+    """Generate dynamic dated campaign format (e.g. li_20261129_office_pantry)."""
+    if not date:
+        try:
+            from content_generator.core.ist_dates import today_ist
+            date = today_ist().strftime("%Y%m%d")
+        except Exception:
+            import datetime
+            date = datetime.date.today().strftime("%Y%m%d")
+    else:
+        date = re.sub(r"[^0-9]", "", str(date))[:8]
+
+    source = _SOURCE.get(str(source_or_label or "").lower(), source_or_label or "social")
+    prefix = "li" if source == "linkedin" else source[:3]
+    if angle:
+        slug = re.sub(r"[^a-z0-9]+", "_", str(angle).lower()).strip("_")[:20]
+        return f"{prefix}_{date}_{slug}" if slug else f"{prefix}_{date}"
+    return f"{prefix}_{date}"
+
 UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign")
 
 # Piece label -> utm_source.
@@ -39,6 +59,8 @@ def tag_url(url: str, source: str, medium: str = DEFAULT_MEDIUM,
     url = str(url or "").strip()
     if not url:
         return url
+    if not campaign or campaign == "202610":
+        campaign = default_campaign(source)
     parts = urlsplit(url)
     query = parse_qsl(parts.query, keep_blank_values=True)
     present = {key for key, value in query if value}

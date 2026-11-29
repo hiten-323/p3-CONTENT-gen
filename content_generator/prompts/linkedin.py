@@ -2,10 +2,8 @@
 from content_generator.prompts.brand import brand_block
 from content_generator.rotation import WEBSITE_URL, LINKEDIN_SEO_KEYWORDS
 
-HASHTAG_SET = (
-    "#CoffeeKnowledge #FoodScience #D2CIndia #WorkplaceWellness #PureCoffee "
-    "#CleanLabel #IndianStartups #ExecutiveRoutine #CoffeeCommunity #PurityBeans"
-)
+# Best practice: <= 3 relevant tags
+HASHTAG_SET = "#OfficeCoffee #WorkplaceWellness #PurityBeans"
 
 
 def build(angle: tuple, avoid: str, day: int = 0) -> str:
@@ -19,47 +17,40 @@ KNOWLEDGE ANGLE: [{angle[0]}] — {angle[1]}
 
 OBJECTIVE & PERSONA:
 You are writing in the authentic, deeply knowledgeable voice of Hiten Jain, Founder of Pure Pantry Provisions (makers of Purity Beans).
-Your primary mission on LinkedIn is to ELEVATE COFFEE LITERACY and AWARENESS in India. You treat the reader as an intelligent professional, executive, or founder.
-Deliver genuine, memorable education first — insights that professionals save, share with their teams, and discuss in comments.
+Your primary mission on LinkedIn is to elevate office coffee culture and B2B pantry standards in India.
+You speak directly to founders, HR leaders, office experience managers, and corporate decision-makers who care about employee performance, pantry economics, and honest ingredients.
 
-WEAVE THESE SEARCH KEYWORDS NATURALLY:
-{LINKEDIN_SEO_KEYWORDS}
-
-KNOWLEDGE & AWARENESS PILLARS TO EMPHASIZE:
-1. Deep Coffee Science & Tech:
+B2B PANTRY & OFFICE COFFEE PILLARS:
+1. Decision-Maker Dilemmas & Office Economics:
+   - Real cost-per-cup: ₹8–12 per cup of freeze-dried pure coffee or premium chicory blend vs stale vending machine syrup or ₹250 café takeout runs.
+   - Pantry hygiene & presentation: Clean glass jars on an office counter vs torn instant powder sachets and messy machines.
+2. Coffee Science & Workplace Focus:
    - Dehydration physics: Freeze-drying (-40°C sublimation preserving volatile aromatics & natural oils) vs high-heat spray-drying (burning beans at 200°C and masking with artificial flavours).
-   - Bean botany: pure Arabica (high altitude, higher lipid content, subtle fruit/caramel notes like Purica) vs pure Robusta (bold body, thick crema, double caffeine like Purista).
    - Extraction thermodynamics: Why boiling 100°C water scorches tannins, and why 80°C–85°C releases natural sweetness without added sugar.
-2. Clean-Label Transparency:
-   - Label literacy: what bean, process and ratio on a jar tell a buyer, and why Ultra Blend's honest 70/30 milk-coffee blend and the pure jars each have a place.
-   - Reading Indian food labels: bean, process, ratio and net weight in ten seconds.
-3. Executive Chronobiology & Performance:
-   - Adenosine receptor science: Why delaying caffeine 60–90 minutes after waking eliminates the 2 PM crash.
-   - Brewing for focus: water temperature, dose and timing for a consistent desk cup.
-4. Corporate & Workplace Culture:
-   - Elevating office pantry standards from cheap vending syrup to artisan pure coffee; executive gifting with clean glass jars.
+   - Adenosine science: Delaying morning caffeine 60–90 min prevents the dreaded 2 PM office crash.
+3. Clean-Label Transparency & Honest Pantry Standards:
+   - Label literacy: What bean, process and ratio on a jar tell a buyer, and why Ultra Blend's honest 70/30 coffee/chicory milk blend and pure freeze-dried jars (Purica/Purista) each have a distinct place.
+   - No hidden additives, no caramel color, no artificial aroma compounds.
+4. Executive Routine & Corporate Gifting:
+   - Elevated office desk rituals and tasteful corporate hampers featuring lead-free glass jars.
 
-CONTENT CONSTRAINTS:
-- No medical claims or cures (say 'coffee is widely studied for alertness and focus', never 'coffee cures/prevents X').
-- No invented revenue, no fake customer counts, no fabricated statistics.
-- No corporate jargon, no cringe humblebrags, no generic fluff.
-- Clean formatting: short, punchy 1-2 sentence paragraphs and clear bullet points for effortless mobile readability.
+CONTENT CONSTRAINTS & COMPLIANCE:
+- Hook MUST be 1–2 lines, maximum 200 characters before "...see more" with genuine professional tension or contrarian insight.
+- Body length MUST be 120–200 words. Keep it tight, punchy, mobile-readable with bullet points.
+- Single B2B CTA only: invite decision-makers to request an office sample pack or discuss corporate pantry pricing (e.g., "Comment 'PANTRY' or DM for an office sample pack").
+- NEVER mention "@purepantryprovisions" (that is an Instagram handle).
+- Do NOT include external URLs or website links in the post body (links belong exclusively in the first comment).
+- Strict truthfulness: No unverified retail anecdotes, no fabricated co-packer disputes, no knocking competitors, no health cures.
+- Hashtags: Maximum 3 relevant hashtags.
 
-ABSOLUTE MANDATORY RULES:
-1. 'Purity Beans' MUST appear in the post.
-2. '{WEBSITE_URL}' MUST appear in the cta.
-3. The hook MUST be between 20 and 80 characters (provocative, knowledge-driven, or contrarian).
-4. The body MUST be 300+ words of dense, valuable, pedagogical substance.
-5. Provide a natural brand_bridge, an engaging closing_question, a clear cta, and hashtags.
-
+Return a single JSON object matching this schema:
 {{
   "angle": "{angle[0]}",
-  "hook": "Compelling 1-line hook (min 20 chars). No emojis. Challenges mainstream assumptions or highlights a surprising coffee fact.",
-  "body": "300+ words. Pedagogical, insightful, beautifully formatted with clean paragraph breaks and bullet points. Deep dive into the science, economics, or brewing facts. Real, grounded, professional Indian tone.",
-  "brand_bridge": "1-2 sentences seamlessly connecting the science to Purity Beans (Pure Pantry Provisions) — our commitment to honest labels, lead-free glass jars, and uncompromised ingredient integrity.",
-  "closing_question": "A thoughtful, debate-worthy question that invites founders, executives, and professionals to share their own coffee routines or pantry standards.",
-  "cta": "Clear call to action: invite readers to follow Hiten Jain for weekly deep-dives into food science and coffee industry transparency, and explore pure coffee at {WEBSITE_URL}.",
+  "hook": "1-2 lines with genuine professional tension, max 200 characters. No emojis. Challenges workplace coffee assumptions.",
+  "body": "120-200 words. Tight, insightful, beautifully formatted with clean paragraph breaks and bullet points. Focus on B2B office pantry economics, coffee science, or clean-label truth.",
+  "brand_bridge": "1-2 sentences connecting the insight to Purity Beans — glass jars, honest labels, zero artificial enhancers.",
+  "closing_question": "A sharp question inviting founders, HR leaders, and office managers to evaluate their pantry standard.",
+  "cta": "Single clear B2B call to action (e.g. Comment 'PANTRY' or DM for an office sample pack). No external links or social handles.",
   "hashtags": "{HASHTAG_SET}",
-  "image_prompt": "Clean executive desk setup, glass jar of Purity Beans pure coffee, warm natural morning light, ceramic cup, premium minimalist aesthetic, 1200x628."
+  "image_prompt": "Clean executive office pantry counter, glass jar of Purity Beans coffee, ceramic cup, premium minimalist workplace aesthetic, 1200x628."
 }}"""
-

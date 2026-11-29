@@ -105,6 +105,62 @@ def is_configured() -> bool:
 
 
 
+def strip_external_links(text: str) -> str:
+    """Strip external URLs from post text to optimize LinkedIn algorithmic reach."""
+    if not text:
+        return ""
+    import re
+    cleaned = re.sub(r'\[([^\]]+)\]\(https?://[^\)]+\)', r'\1', text)
+    cleaned = re.sub(r'https?://\S+', '', cleaned)
+    cleaned = re.sub(r' +', ' ', cleaned)
+    return cleaned.strip()
+
+
+def _post_first_comment(post_urn: str, comment_text: str) -> dict:
+    """Post first comment with dated UTM link via REST socialActions API."""
+    try:
+        import requests
+    except ImportError:
+        return {"success": False, "error": "requests_not_installed"}
+
+    token = get_access_token()
+    author_urn = os.getenv("LI_AUTHOR_URN", "")
+    if not token or not author_urn or not post_urn:
+        return {"success": False, "error": "not_configured"}
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "LinkedIn-Version": _API_VERSION,
+        "Content-Type": "application/json",
+        "X-Restli-Protocol-Version": "2.0.0",
+    }
+    payload = {
+        "actor": author_urn,
+        "message": {
+            "text": comment_text,
+        },
+    }
+    import urllib.parse
+    encoded_urn = urllib.parse.quote(post_urn, safe="")
+    url = f"{_API_BASE}/socialActions/{encoded_urn}/comments"
+    try:
+        resp = requests.post(url, headers=headers, json=payload, timeout=15)
+        if resp.status_code == 401 and os.getenv("LI_REFRESH_TOKEN"):
+            token = get_access_token(force_refresh=True)
+            headers["Authorization"] = f"Bearer {token}"
+            resp = requests.post(url, headers=headers, json=payload, timeout=15)
+        if resp.status_code in (200, 201):
+            comment_id = resp.headers.get("x-restli-id", "") or resp.json().get("id", "")
+            logger.info("[linkedin] First-comment posted on %s | comment_id=%s", post_urn, comment_id)
+            return {"success": True, "comment_id": comment_id, "error": None}
+        else:
+            logger.warning("[linkedin] First-comment skipped or failed %d: %s", resp.status_code, resp.text[:200])
+            return {"success": False, "error": f"HTTP {resp.status_code}"}
+    except Exception as e:
+        logger.warning("[linkedin] First-comment exception: %s", e)
+        return {"success": False, "error": str(e)}
+
+
 def post_content(content: dict, day: int = 0) -> dict:
     """
     Post today's LinkedIn content.
@@ -133,11 +189,7 @@ def post_content(content: dict, day: int = 0) -> dict:
             if isinstance(piece.get(field), str):
                 piece[field] = separate_ultra_from_pure(piece[field])
     post_text = _extract_post_text(content)
-    try:
-        from content_generator.publisher.product_links import with_product_link
-        post_text = with_product_link(post_text, content, "linkedin", day=day, limit=3000)
-    except Exception as e:
-        logger.debug("[linkedin] product link skipped: %s", e)
+    post_text = strip_external_links(post_text)
     post_text = separate_ultra_from_pure(post_text)
     if not post_text:
         logger.warning("[linkedin] No linkedin_post in content — skipping")
@@ -167,6 +219,21 @@ def post_content(content: dict, day: int = 0) -> dict:
 
     if result["success"]:
         logger.info("[linkedin] Day %d posted | id=%s", day, result["post_id"])
+        # Post first comment with dated UTM link
+        try:
+            from content_generator.core.utm import site_link, default_campaign
+            from content_generator.core.ist_dates import asset_date
+            today = asset_date(content)
+            li_piece = content.get("linkedin_post") or {}
+            angle_name = li_piece.get("angle") or ""
+            camp = default_campaign("linkedin", date=today, angle=angle_name)
+            utm_link = site_link("linkedin", medium="first_comment", campaign=camp)
+            c_text = f"Explore the pure coffee line and office pantry jar options: {utm_link}"
+            c_res = _post_first_comment(result["post_id"], c_text)
+            if c_res.get("comment_id"):
+                result["comment_id"] = c_res["comment_id"]
+        except Exception as e:
+            logger.warning("[linkedin] Could not attach first comment link: %s", e)
     else:
         logger.error("[linkedin] Day %d post failed: %s", day, result["error"])
 
@@ -251,6 +318,25 @@ def _find_image(content: dict) -> str | None:
         files = sorted(_glob.glob(pat), reverse=True)
         if files:
             return files[0]
+
+    # Fallback to recent creative images
+    recent = sorted(_glob.glob(os.path.join(creative_dir, "*.jpg")), reverse=True)
+    if recent:
+        return recent[0]
+
+    # Fallback to real product photography in brand_assets
+    brand_patterns = [
+        os.path.join("brand_assets", "approved_photos", "*.jpg"),
+        os.path.join("brand_assets", "approved_photos", "*.png"),
+        os.path.join("brand_assets", "*_lifestyle.png"),
+        os.path.join("brand_assets", "*_front.png"),
+        os.path.join("assets", "*.jpg"),
+        os.path.join("assets", "*.png"),
+    ]
+    for bpat in brand_patterns:
+        bfiles = sorted(_glob.glob(bpat))
+        if bfiles:
+            return bfiles[0]
     return None
 
 

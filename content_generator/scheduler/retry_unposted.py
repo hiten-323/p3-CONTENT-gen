@@ -172,13 +172,28 @@ def _target_rows(records: list[dict], target: str) -> list[dict]:
             and _asset_matches(r, target)]
 
 
-def unposted_targets(records: list[dict], now_hour: int) -> list[str]:
+def linkedin_window_open(now_ist: dt.datetime | None = None) -> bool:
+    """LinkedIn optimal B2B window: weekdays (Mon-Fri) 08:00 - 10:30 IST (best Tue-Thu)."""
+    if now_ist is None:
+        now = dt.datetime.now(dt.timezone.utc)
+        now_ist = now + dt.timedelta(hours=5, minutes=30)
+    # Weekday check: Monday is 0, Sunday is 6. Weekdays are 0..4.
+    if now_ist.weekday() >= 5:
+        return False
+    t = now_ist.time()
+    return dt.time(8, 0) <= t <= dt.time(10, 30)
+
+
+def unposted_targets(records: list[dict], now_hour: int, now_ist: dt.datetime | None = None) -> list[str]:
     out = []
     for name, (slot, platforms, _labels, hour) in active_targets().items():
         if now_hour < hour:
             continue
         if name in REEL_SLOT and not reel_window_open(name, now_hour):
             # growth_reel is not chased past its morning window (never next to reel_1).
+            continue
+        if name == "linkedin" and not linkedin_window_open(now_ist):
+            # Restrict LinkedIn retries to optimal weekday B2B window (08:00-10:30 IST)
             continue
         if not any(_row_covers(r, name, slot, platforms) for r in records):
             out.append(name)
@@ -622,7 +637,7 @@ def main() -> int:
         return 0
 
     records = records_for_date(date)
-    missing = [t for t in unposted_targets(records, ist_hour) if not target_refuses_retry(records, t)]
+    missing = [t for t in unposted_targets(records, ist_hour, now_ist) if not target_refuses_retry(records, t)]
     if only is not None:
         missing = [t for t in missing if t in only]
     # Reel targets stay in `missing` after the evening slot time, including
