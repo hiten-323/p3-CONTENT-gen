@@ -1,77 +1,5 @@
 [
   {
-    "date": "2026-10-11",
-    "day_number": 283,
-    "results": {
-      "linkedin": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "urn:li:share:7514986670207823872",
-        "media_id": "urn:li:share:7514986670207823872",
-        "video_id": "urn:li:share:7514986670207823872",
-        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7514986670207823872/",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7514986670207823872/",
-        "duration_ms": 0
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "readback_unavailable_no_duplicate",
-        "ledger_status": "PUBLISHED_UNVERIFIED",
-        "post_id": "dlf2G2rQ160",
-        "media_id": "dlf2G2rQ160",
-        "video_id": "dlf2G2rQ160",
-        "permalink": "https://www.youtube.com/shorts/dlf2G2rQ160",
-        "url": "https://www.youtube.com/shorts/dlf2G2rQ160",
-        "duration_ms": 644
-      },
-      "threads": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "17901169176377692",
-        "media_id": "17901169176377692",
-        "video_id": "17901169176377692",
-        "permalink": "https://www.threads.net/post/17901169176377692",
-        "url": "https://www.threads.net/post/17901169176377692",
-        "duration_ms": 0
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "blog_post",
-        "gate": "rejected",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "summary": "Published: Linkedin, Threads | Held for slot: Instagram, Facebook | Skipped: Youtube, Blog",
-      "published_platforms": [
-        "linkedin",
-        "threads"
-      ],
-      "timestamp": "2026-10-11T15:44:13"
-    }
-  },
-  {
     "date": "2026-10-12",
     "day_number": 283,
     "results": {
@@ -5940,6 +5868,72 @@
       "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-11-29T00:37:32"
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "day_number": 331,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "yt_short",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 4,
+        "duration_ms": 3145
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-11-29T08:45:00"
     }
   }
 ]
