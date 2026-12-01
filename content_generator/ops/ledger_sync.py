@@ -223,7 +223,14 @@ def merge_lessons(base: dict, other: dict) -> dict:
         if first:
             merged["first_seen"] = min(first)
         by_id[lid] = merged
-    return {"version": 1, "lessons": [by_id[key] for key in order]}
+    merged_doc = {"version": 1, "lessons": [by_id[key] for key in order]}
+    # Compact after every merge so the engine-state copy cannot re-grow the
+    # file with legacy rows (14,435 rows / 17 MB on 1 Dec 2026).
+    try:
+        from content_generator.core.obstacle_lessons import compact_lessons
+        return compact_lessons(merged_doc)
+    except Exception:
+        return merged_doc
 
 
 def save() -> None:

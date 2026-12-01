@@ -44,9 +44,9 @@ def test_daily_feedback_with_measured_metrics(monkeypatch, tmp_path):
     tracker_file.write_text(json.dumps(sample_posts), encoding="utf-8")
 
     block = daily_feedback.build_feedback_block("linkedin", today="2026-11-28")
-    assert "TOP PERFORMER: \"Hook A: The hidden chicory scandal" in block
-    assert "BOTTOM PERFORMER: \"Hook B: Why coffee cups matter\"" in block
-    assert "'likes': 35" in block or "35" in block
+    assert "TOP PERFORMER (copy its mechanism, not its words): \"Hook A: The hidden chicory scandal" in block
+    assert "BOTTOM PERFORMER (avoid this pattern): \"Hook B: Why coffee cups matter\"" in block
+    assert "likes=35" in block
     assert len(block) <= 900
 
 
@@ -92,17 +92,20 @@ def test_daily_feedback_digest_and_do_not_repeat(monkeypatch, tmp_path):
                 "platform": "linkedin",
                 "code": "generic_hook",
                 "count": 9,
+                "last_seen": "2026-11-27",
                 "fix": "Open with specific office pantry dilemma",
             },
             {
                 "platform": "linkedin",
                 "code": "relatability",
                 "count": 6,
+                "last_seen": "2026-11-26",
             },
             {
                 "platform": "linkedin",
                 "code": "follow_cta",
                 "count": 4,
+                "last_seen": "2026-11-20",
             },
         ],
     }
@@ -110,6 +113,11 @@ def test_daily_feedback_digest_and_do_not_repeat(monkeypatch, tmp_path):
     lessons_file.write_text(json.dumps(lessons_data), encoding="utf-8")
 
     block = daily_feedback.build_feedback_block("linkedin", today="2026-11-28")
-    assert "GATE FEEDBACK DIGEST: top recurring weaknesses: generic_hook 9x, relatability 6x, follow_cta 4x" in block
+    # Recent holds only (last 3 days), newest first, no raw counts.
+    assert "GATE HOLDS IN THE LAST 3 DAYS" in block
+    assert "- generic_hook: Open with specific office pantry dilemma" in block
+    assert "relatability" in block
+    assert "follow_cta" not in block  # last seen 8 days ago
+    assert "9x" not in block
     assert "Open with specific office pantry dilemma" in block
     assert len(block) <= 900

@@ -18,6 +18,7 @@ from typing import Any
 _MAX_PROMPT = 900
 _MAX_LINES = 8
 _MAX_LESSONS_FILE_ROWS = 500
+_MAX_COUNT = 9999
 _SECRET = re.compile(
     r"(bearer\s+\S+|EAA[A-Za-z0-9]+|sk-[A-Za-z0-9]+|ghp_[A-Za-z0-9]+|api[_-]?key\s*[:=]\s*\S+)",
     re.I,
@@ -274,75 +275,111 @@ def mark_fixed(label: str, fix: str, gate: str = "") -> None:
     _save(path, data)
 
 
+def _clamp_count(value: object) -> int:
+    try:
+        count = int(value or 1)
+    except (TypeError, ValueError):
+        count = 1
+    return max(1, min(count, _MAX_COUNT))
+
+
 def compact_lessons(data: dict) -> dict:
     """Merge rows with the same (platform, gate, normalized_reason_code) into one row.
-    
-    Capped at 500 rows (LRU by last_seen).
+
+    Idempotent: compacting an already-compacted file returns the same counts.
+    Canonical rows (id already equals the canonical key) are copies of one
+    history, so duplicates keep the MAX count. Legacy free-text rows are folded
+    (summed) only while no canonical row exists for their key; once it exists
+    they were already counted and are dropped. The old version summed legacy
+    rows into the canonical row on every save, and the engine-state merge
+    brought the legacy rows back each run, so counts grew to millions
+    ("generic_hook 2865642x") and the file never shrank (14,435 rows, 17 MB).
+
+    Capped at 500 rows, newest first.
     """
     lessons = [row for row in data.get("lessons") or [] if isinstance(row, dict)]
     by_key: dict[str, dict] = {}
+    legacy: dict[str, list[dict]] = {}
 
-    for row in lessons:
+    def _key_for(row: dict) -> tuple[str, str, str, str]:
         platform = str(row.get("platform") or platform_for(row.get("label", "")))
         gate = str(row.get("gate") or classify(row.get("reason", "")))
-        raw_reason = str(row.get("reason") or "")
-        raw_feedback = str(row.get("feedback") or "")
-        code = row.get("code") or normalized_reason_code(raw_reason, gate, raw_feedback)
-        key = _lesson_id(platform, gate, code)
+        code = row.get("code") or normalized_reason_code(
+            str(row.get("reason") or ""), gate, str(row.get("feedback") or ""))
+        return _lesson_id(platform, gate, str(code)), platform, gate, str(code)
 
-        count = int(row.get("count") or 1)
-        first_seen = str(row.get("first_seen") or "")
+    def _absorb(cur: dict, row: dict, *, add: bool) -> None:
+        count = _clamp_count(row.get("count"))
+        cur_count = _clamp_count(cur.get("count"))
+        cur["count"] = _clamp_count(cur_count + count) if add else max(cur_count, count)
         last_seen = str(row.get("last_seen") or "")
-        sample = scrub(raw_feedback or raw_reason)[:300]
-
-        if key not in by_key:
-            merged = dict(row)
-            merged["id"] = key
-            merged["platform"] = platform
-            merged["gate"] = gate
-            merged["code"] = code
-            merged["reason"] = raw_reason
-            merged["feedback"] = raw_feedback
-            merged["count"] = count
-            merged["first_seen"] = first_seen
-            merged["last_seen"] = last_seen
-            existing_samples = list(row.get("recent_samples") or [])
-            if sample and sample not in existing_samples:
-                existing_samples.append(sample)
-            merged["recent_samples"] = existing_samples[-3:] if existing_samples else ([sample] if sample else [])
-            by_key[key] = merged
-        else:
-            cur = by_key[key]
-            cur["count"] = int(cur.get("count") or 1) + count
-            if last_seen and (not cur.get("last_seen") or last_seen > str(cur.get("last_seen"))):
-                cur["last_seen"] = last_seen
-            if first_seen and (not cur.get("first_seen") or first_seen < str(cur.get("first_seen"))):
-                cur["first_seen"] = first_seen
-            if not cur.get("fix") and row.get("fix"):
-                cur["fix"] = row["fix"]
-            if raw_reason:
-                cur["reason"] = raw_reason
-            if raw_feedback:
-                cur["feedback"] = raw_feedback
-            samples = list(cur.get("recent_samples") or [])
+        first_seen = str(row.get("first_seen") or "")
+        if last_seen and last_seen > str(cur.get("last_seen") or ""):
+            cur["last_seen"] = last_seen
+            for field in ("reason", "feedback", "status", "label", "stage"):
+                if row.get(field):
+                    cur[field] = row[field]
+        if first_seen and (not cur.get("first_seen") or first_seen < str(cur.get("first_seen"))):
+            cur["first_seen"] = first_seen
+        if not cur.get("fix") and row.get("fix"):
+            cur["fix"] = row["fix"]
+        samples = list(cur.get("recent_samples") or [])
+        for sample in list(row.get("recent_samples") or []):
             if sample and sample not in samples:
                 samples.append(sample)
-            cur["recent_samples"] = samples[-3:]
+        cur["recent_samples"] = samples[-3:]
 
-    # Sort: pinned banned claims stay on top, then order by count desc, last_seen desc
+    def _fresh(row: dict, key: str, platform: str, gate: str, code: str) -> dict:
+        merged = dict(row)
+        merged.update({"id": key, "platform": platform, "gate": gate, "code": code,
+                       "count": _clamp_count(row.get("count")),
+                       "reason": str(row.get("reason") or ""),
+                       "feedback": str(row.get("feedback") or "")})
+        sample = scrub(str(row.get("feedback") or row.get("reason") or ""))[:300]
+        samples = list(row.get("recent_samples") or [])
+        if sample and sample not in samples:
+            samples.append(sample)
+        merged["recent_samples"] = samples[-3:]
+        return merged
+
+    for row in lessons:
+        if row.get("id") and not any(row.get(f) for f in ("platform", "label", "gate", "reason", "feedback")):
+            # Nothing to classify: keep the row under its own id (never fold it).
+            rid = str(row["id"])
+            if rid in by_key:
+                _absorb(by_key[rid], row, add=False)
+            else:
+                by_key[rid] = dict(row, count=_clamp_count(row.get("count")))
+            continue
+        key, platform, gate, code = _key_for(row)
+        if str(row.get("id") or "") != key:
+            legacy.setdefault(key, []).append(row)
+            continue
+        if key in by_key:
+            _absorb(by_key[key], row, add=False)
+        else:
+            by_key[key] = _fresh(row, key, platform, gate, code)
+
+    for key, rows in legacy.items():
+        if key in by_key:
+            continue  # already folded into the canonical row on an earlier save
+        _, platform, gate, code = _key_for(rows[0])
+        cur = _fresh(rows[0], key, platform, gate, code)
+        for row in rows[1:]:
+            _absorb(cur, row, add=True)
+        by_key[key] = cur
+
+    # Pinned banned claims stay on top, then newest, then most frequent.
     sorted_lessons = sorted(
         by_key.values(),
         key=lambda r: (
             1 if r.get("gate") == "banned_claim" else 0,
-            int(r.get("count") or 0),
             str(r.get("last_seen") or ""),
+            int(r.get("count") or 0),
         ),
         reverse=True,
     )
-    
-    # Cap at 500 rows
-    capped = sorted_lessons[:_MAX_LESSONS_FILE_ROWS]
-    return {"version": 1, "lessons": capped}
+    return {"version": 1, "lessons": sorted_lessons[:_MAX_LESSONS_FILE_ROWS]}
 
 
 def prompt_block(label: str) -> str:
@@ -362,7 +399,8 @@ def prompt_block(label: str) -> str:
     pinned = [row for row in rows if row.get("gate") == "banned_claim"]
     # Top lessons sorted by occurrence count and recency (e.g. generic_hook, llm_viral, ladder_exhausted)
     rest = [row for row in rows if row.get("gate") != "banned_claim"]
-    rest.sort(key=lambda row: (int(row.get("count") or 0), str(row.get("last_seen") or "")), reverse=True)
+    # Newest first: a lesson last seen weeks ago must not outrank today's hold.
+    rest.sort(key=lambda row: (str(row.get("last_seen") or ""), int(row.get("count") or 0)), reverse=True)
 
     if len(pinned) >= _MAX_LINES:
         chosen = pinned[:_MAX_LINES]

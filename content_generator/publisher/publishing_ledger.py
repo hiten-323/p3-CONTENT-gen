@@ -406,6 +406,10 @@ def finish_attempt(ticket: dict, result: dict) -> dict:
             else:
                 record.update({"status": "PUBLISHED_UNVERIFIED", "next_retry_at": _iso(_now() + dt.timedelta(hours=1)), "error": verification.get("detail", "read-back verification unavailable")})
         record["published"] = record.get("status") == "VERIFIED_LIVE"
+        if success and isinstance(result.get("creative"), dict) and result["creative"]:
+            # Hook/format/CTA of what went live, so measured results can be
+            # tied back to a pattern in tomorrow's prompt.
+            record["creative"] = result["creative"]
         history = list(record.get("history") or [])
         history.append({
             "event": "attempt_finished",
@@ -470,6 +474,12 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
         result = {"success": False, "error": f"{type(exc).__name__}: {exc}"}
     if not result.get("success") and not result.get("uncertain"):
         publish_claim.release(claim_ref)
+    if result.get("success") and "creative" not in result:
+        try:
+            from content_generator.analytics.creative_meta import creative_summary
+            result["creative"] = creative_summary(content, platform, named)
+        except Exception:
+            result["creative"] = {}
     saved = finish_attempt(ticket, result)
     result["ledger_status"] = saved.get("status", "")
     result["ledger_attempt_count"] = saved.get("attempt_count", 0)
