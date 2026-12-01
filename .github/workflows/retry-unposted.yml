@@ -40,6 +40,19 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --no-cache-dir -r requirements.txt
 
+      - name: Contract preflight (blocking, fail-closed)
+        # Fast deterministic contracts that MUST hold before anything publishes:
+        # brand claims + the blanket FSSAI "100%" ban, the 8.0 editorial/visual
+        # and 9.0 viral gates, duplicate-post protection and publishing
+        # contracts (UTM, reel slots). No network, keys or wall clock. If any
+        # fails this run stops. The full suite (daily.yml) stays non-blocking.
+        # Runs before the engine state loads; repo output/ is restored after.
+        id: contract_preflight
+        run: |
+          pytest -q -p no:cacheprovider $(grep -v '^#' tests/contract_preflight.txt | grep .)
+          git checkout -- output/ && git clean -fdqx output/
+          mkdir -p output
+
       - name: Load engine state branch
         # main is protected (PR + status checks only), so the engine keeps its
         # run state on the engine-state branch. Code comes from main; content,
@@ -147,7 +160,8 @@ jobs:
         run: python -m content_generator.scheduler.retry_unposted
 
       - name: Persist publishing ledger and logs
-        if: always()
+        # Never persist when the contract preflight failed: the engine state was not loaded.
+        if: always() && steps.contract_preflight.outcome == 'success'
         run: |
           set -euo pipefail
           git config user.name "Purity Beans Engine"
