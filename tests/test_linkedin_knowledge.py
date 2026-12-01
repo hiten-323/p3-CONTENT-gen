@@ -14,17 +14,26 @@ def test_linkedin_angles_cover_coffee_science_and_knowledge():
     assert "CORPORATE PANTRY ROI" in labels
 
 
-def test_linkedin_prompt_builds_knowledge_structure():
+def test_linkedin_prompt_builds_b2b_structure():
     angle = ("BREWING THERMODYNAMICS", "80C vs 100C water")
-    avoid = "AVOID REPETITION"
-    prompt = linkedin.build(angle, avoid, day=10)
-    assert "KNOWLEDGE & AWARENESS PILLARS" in prompt
+    prompt = linkedin.build(angle, "AVOID REPETITION", day=10)
+    assert "B2B PANTRY & OFFICE COFFEE PILLARS" in prompt
     assert "Hiten Jain, Founder of Pure Pantry Provisions" in prompt
-    assert "Freeze-drying" in prompt
-    assert "Arabica" in prompt
-    assert "Robusta" in prompt
     assert "Purity Beans" in prompt
-    assert WEBSITE_URL in prompt
+    assert "Purica and Purista are freeze-dried; Bold and Prima are agglomerated" in prompt
+    # Links live only in the first comment.
+    assert "Do NOT include external URLs" in prompt
+    # Verified per-cup fact only; no invented ranges.
+    assert "₹309" in prompt and "66 cups" in prompt
+    import re
+    assert not re.search(r"₹\s*\d+\s*[–-]\s*\d+", prompt)  # no ₹ ranges
+    assert "8–12" not in prompt and "8-12" not in prompt
+    # Founder rule 30 Nov 2026: B2B 1kg is 80/20, retail 70/30, never pure.
+    assert "80% Arabica and 20% chicory" in prompt and "70% coffee and 30% chicory" in prompt
+    assert "Never call Ultra Blend pure" in prompt
+    lowered = prompt.lower()
+    for banned in ("burning beans", "what bean", "adenosine", "2 pm office crash", "wellness"):
+        assert banned not in lowered
 
 
 def test_extract_post_text_includes_all_structured_elements():

@@ -78,6 +78,10 @@ CONCEPTS = {
     "ritual_routine": ("ritual", "routine", "7 am", "desk", "office", "commute"),
     "gifting": ("gift", "diwali", "hamper"),
     "quantity_weight": ("weigh", "gram", "scale", "spoon"),
+    "founder_narrative": ("pilot batch", "walked away", "co-packer refused", "copacker refused",
+                          "rejected an aroma-enhancer", "rejected an aroma enhancer",
+                          "label is the only contract", "signed contract", "contract was on the table",
+                          "retailer in mumbai", "retail buyer flips"),
 }
 
 
@@ -176,13 +180,19 @@ def find_collisions(content: dict, history: list[dict] | None = None) -> list[di
                 continue
             sim = text_similarity(fp["hook"], past.get("hook", ""))
             same_open = bool(fp["opener"] and fp["opener"] == past.get("opener") and sim >= 0.35)
-            if sim >= HISTORY_HOOK_SIM or same_open:
-                if best is None or sim > best[0]:
-                    best = (sim, past, bool(same_open))
+            same_premise = bool(fp.get("concept") and fp.get("concept") == "founder_narrative" and past.get("concept") == "founder_narrative")
+            if sim >= HISTORY_HOOK_SIM or same_open or same_premise:
+                if best is None or sim > best[0] or same_premise:
+                    best = (sim, past, bool(same_open), bool(same_premise))
         if best:
-            sim, past, same_open = best
+            sim, past, same_open, same_premise = best
             flagged.add(fp["label"])
-            why = "same opening words" if same_open and sim < HISTORY_HOOK_SIM else f"hook {sim:.2f} similar"
+            if same_premise:
+                why = "repeated founder narrative premise (7-day semantic lock)"
+            elif same_open and sim < HISTORY_HOOK_SIM:
+                why = "same opening words"
+            else:
+                why = f"hook {sim:.2f} similar"
             collisions.append({"label": fp["label"], "kind": "recent_repeat", "with": f"{past['label']}@{past['date']}",
                                "similarity": sim, "reason": f"{why} to {past['label']} on {past['date']}",
                                "colliding_hook": str(past.get("hook", ""))[:160]})
