@@ -135,3 +135,45 @@ def test_founder_narrative_premise_distinctness():
     ]
     collisions = distinctness.find_collisions(content, history)
     assert any(c["label"] == "linkedin_post" and "founder narrative premise" in c["reason"] for c in collisions)
+
+
+def test_first_comment_link_satisfies_brand_validator():
+    """Moving the UTM link into the first comment must not fail the website check."""
+    from content_generator.core.brand_validator import validate_asset
+    piece = {
+        "angle": "OFFICE_PANTRY",
+        "hook": "Six jars in the office pantry. One honest label each.",
+        "body": "Purity Beans keeps one ingredient line per jar: pure coffee in Bold, Purica, Purista and Prima. " * 4,
+        "brand_bridge": "Purity Beans: glass jars, honest labels, no fillers.",
+        "cta": "Comment 'PANTRY' or DM us for a B2B office sample pack.",
+    }
+    ok, issues = validate_asset("linkedin_post", piece, None)
+    assert "Missing website reference" not in issues
+    text = linkedin_pub.first_comment_text({"date": "2026-12-01", "linkedin_post": piece})
+    assert "utm_source=linkedin" in text and "utm_medium=" in text and "utm_campaign=li_20261201" in text
+
+
+def test_b2b_8020_and_factory_rules():
+    from content_generator.core.product_truth import product_truth_findings as findings
+    assert findings("Our B2B Ultra Blend 1kg catalogue pack is 80% Arabica and 20% chicory.", featured="Ultra Blend") == []
+    assert findings("Ultra Blend is 80% coffee and 20% chicory.", featured="Ultra Blend")
+    assert findings("Retail Ultra Blend is 70% coffee and 30% chicory.", featured="Ultra Blend") == []
+    assert findings("Bulk office supply at factory rates.") == []
+    assert findings("Shipped from our factory in Punjab.")
+    assert findings("100% pure Arabica for your office.")
+
+
+def test_no_unverified_per_cup_ranges_in_prompt():
+    prompt = linkedin_prompt.build(angle=("OFFICE_PANTRY", "pantry economics"), avoid="", day=1)
+    assert "₹8–12" not in prompt and "8–12 per cup" not in prompt
+    assert "Ultra Blend 100g at ₹309" in prompt
+
+
+def test_linkedin_retry_window_only_when_time_given():
+    import datetime as dt
+    from content_generator.scheduler import retry_unposted as RU
+    assert "linkedin" in RU.unposted_targets([], 8)
+    saturday = dt.datetime(2026, 12, 5, 9, 0)
+    assert "linkedin" not in RU.unposted_targets([], 9, saturday)
+    tuesday = dt.datetime(2026, 12, 1, 9, 0)
+    assert "linkedin" in RU.unposted_targets([], 9, tuesday)

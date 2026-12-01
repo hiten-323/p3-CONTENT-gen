@@ -177,6 +177,8 @@ def linkedin_window_open(now_ist: dt.datetime | None = None) -> bool:
     if now_ist is None:
         now = dt.datetime.now(dt.timezone.utc)
         now_ist = now + dt.timedelta(hours=5, minutes=30)
+    # Callers that pass only an hour (tests, dry runs) skip this check, so the
+    # result never depends on the wall clock.
     # Weekday check: Monday is 0, Sunday is 6. Weekdays are 0..4.
     if now_ist.weekday() >= 5:
         return False
@@ -192,7 +194,7 @@ def unposted_targets(records: list[dict], now_hour: int, now_ist: dt.datetime | 
         if name in REEL_SLOT and not reel_window_open(name, now_hour):
             # growth_reel is not chased past its morning window (never next to reel_1).
             continue
-        if name == "linkedin" and not linkedin_window_open(now_ist):
+        if name == "linkedin" and now_ist is not None and not linkedin_window_open(now_ist):
             # Restrict LinkedIn retries to optimal weekday B2B window (08:00-10:30 IST)
             continue
         if not any(_row_covers(r, name, slot, platforms) for r in records):

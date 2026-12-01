@@ -116,6 +116,25 @@ def strip_external_links(text: str) -> str:
     return cleaned.strip()
 
 
+def first_comment_text(content: dict | None = None) -> str:
+    """The first comment that carries the post's only link (UTM-tagged).
+
+    The brand validator reads this same text, so moving the link out of the
+    body into the first comment cannot fail the website check.
+    """
+    from content_generator.core.utm import default_campaign, site_link
+    content = content if isinstance(content, dict) else {}
+    try:
+        from content_generator.core.ist_dates import asset_date
+        today = asset_date(content) if content.get("date") else None
+    except Exception:
+        today = None
+    li_piece = content.get("linkedin_post") if isinstance(content.get("linkedin_post"), dict) else {}
+    camp = default_campaign("linkedin", date=today, angle=str(li_piece.get("angle") or ""))
+    utm_link = site_link("linkedin", medium="first_comment", campaign=camp)
+    return f"Purity Beans office pantry jars and B2B pricing: {utm_link}"
+
+
 def _post_first_comment(post_urn: str, comment_text: str) -> dict:
     """Post first comment with dated UTM link via REST socialActions API."""
     try:
@@ -221,14 +240,7 @@ def post_content(content: dict, day: int = 0) -> dict:
         logger.info("[linkedin] Day %d posted | id=%s", day, result["post_id"])
         # Post first comment with dated UTM link
         try:
-            from content_generator.core.utm import site_link, default_campaign
-            from content_generator.core.ist_dates import asset_date
-            today = asset_date(content)
-            li_piece = content.get("linkedin_post") or {}
-            angle_name = li_piece.get("angle") or ""
-            camp = default_campaign("linkedin", date=today, angle=angle_name)
-            utm_link = site_link("linkedin", medium="first_comment", campaign=camp)
-            c_text = f"Explore the pure coffee line and office pantry jar options: {utm_link}"
+            c_text = first_comment_text(content)
             c_res = _post_first_comment(result["post_id"], c_text)
             if c_res.get("comment_id"):
                 result["comment_id"] = c_res["comment_id"]
@@ -319,11 +331,8 @@ def _find_image(content: dict) -> str | None:
         if files:
             return files[0]
 
-    # Fallback to recent creative images
-    recent = sorted(_glob.glob(os.path.join(creative_dir, "*.jpg")), reverse=True)
-    if recent:
-        return recent[0]
-
+    # No "newest *.jpg in creative/" fallback: that could pick a generated
+    # card or another platform's image. Real product photography only.
     # Fallback to real product photography in brand_assets
     brand_patterns = [
         os.path.join("brand_assets", "approved_photos", "*.jpg"),
