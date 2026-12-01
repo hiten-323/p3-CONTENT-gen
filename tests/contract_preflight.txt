@@ -1,0 +1,26 @@
+# Fast, deterministic publishing contracts. daily.yml and retry-unposted.yml
+# run these BEFORE anything publishes and stop the run if any fails (fail-closed).
+# Rules: no network, no LLM/API keys, no ffmpeg/fonts, no wall-clock dependence.
+# The full suite (tests/) still runs afterwards as a non-blocking warning.
+# Brand claims, FSSAI blanket "100%" ban, banned wording
+tests/test_banned_claim_wording.py
+tests/test_product_truth.py
+tests/test_product_truth_forbidden_claims.py
+tests/test_format_claims.py
+# 8.0 editorial / visual and 9.0 viral gates
+tests/test_viral_gate.py
+tests/test_viral_gate_coverage.py
+tests/test_publish_bar_and_lessons.py
+tests/test_editorial_publish_gate.py
+tests/test_publish_gate.py
+tests/test_universal_pre_publish_gate.py
+# Duplicate-post protection and the publishing ledger
+tests/test_publishing_ledger.py
+tests/test_publishing_ledger_retry.py
+tests/test_publish_claims_and_ledger_sync.py
+tests/test_two_reels_a_day.py
+tests/test_distinctness_gate.py
+# Publishing contracts: UTM on every link, slot/reel policy
+tests/test_publish_contract.py
+tests/test_utm_links.py
+tests/test_reel_policy_drift.py
