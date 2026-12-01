@@ -59,7 +59,9 @@ def tag_url(url: str, source: str, medium: str = DEFAULT_MEDIUM,
     url = str(url or "").strip()
     if not url:
         return url
-    if not campaign or campaign == "202610":
+    if source == "linkedin" and (not campaign or campaign == DEFAULT_CAMPAIGN):
+        # LinkedIn links get a dated campaign; other platforms keep their
+        # existing campaign so their attribution history stays comparable.
         campaign = default_campaign(source)
     parts = urlsplit(url)
     query = parse_qsl(parts.query, keep_blank_values=True)
