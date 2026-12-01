@@ -197,10 +197,13 @@ def reconcile_verified_publications() -> dict[str, int]:
                 "failed_windows": [],
                 "measurement_status": "pending",
             }
+            _apply_creative(post, rec)
             posts.append(post)
             by_id[media_id] = post
             added += 1
         else:
+            if _apply_creative(post, rec):
+                enriched += 1
             changed = False
             for field, value in (
                 ("platform", platform),
@@ -222,6 +225,24 @@ def reconcile_verified_publications() -> dict[str, int]:
     if added or enriched or migrated:
         _write_json(POSTS_PATH, posts)
     return {"added": added, "enriched": enriched, "migrated_legacy": migrated, "skipped_unverified": skipped, "total": len(posts)}
+
+
+def _apply_creative(post: dict, rec: dict) -> bool:
+    """Copy hook/topic/format from the ledger's creative summary into empty fields."""
+    creative = rec.get("creative") if isinstance(rec, dict) else None
+    if not isinstance(creative, dict) or not creative:
+        return False
+    changed = False
+    for field in ("hook", "topic", "hook_strategy", "cta", "product", "hashtag_count", "char_count"):
+        value = creative.get(field)
+        if value not in (None, "") and not post.get(field):
+            post[field] = value
+            changed = True
+    fmt = creative.get("format")
+    if fmt and post.get("format") in (None, "", "post", "generate", "morning", "evening"):
+        post["format"] = fmt
+        changed = True
+    return changed
 
 
 def _request_json(url: str, *, headers: dict[str, str] | None = None) -> dict | None:
@@ -344,8 +365,10 @@ def _fetch_facebook(media_id: str) -> dict | None:
     # Query valid post metrics; skip unknown/unsupported metrics (e.g. video_views on photos)
     # instead of letting one bad metric return OAuthException (#100) and drop all metrics.
     insights_data = []
-    for m in ("post_impressions", "post_engaged_users", "post_video_views"):
-        query = urllib.parse.urlencode({"metric": m})
+    # post_impressions / post_engaged_users were retired by Meta (15 Nov 2025) and
+    # now return "(#100) The value must be a valid insights metric".
+    for m in FB_POST_METRICS:
+        query = urllib.parse.urlencode({"metric": m, "period": "lifetime"})
         res = _request_json(
             f"{_meta_base()}/{urllib.parse.quote(media_id, safe='_')}/insights?{query}",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
@@ -369,16 +392,22 @@ def _fetch_facebook(media_id: str) -> dict | None:
         name = item.get("name")
         if value is None:
             continue
-        if name == "post_impressions":
-            out["impressions"] = value
-        elif name == "post_video_views":
-            out["views"] = value
-        elif name == "post_engaged_users":
-            out["engaged_users"] = value
+        if isinstance(value, dict):
+            value = sum(v for v in value.values() if isinstance(v, (int, float)))
+        key = FB_METRIC_NAMES.get(str(name or ""))
+        if key and isinstance(value, (int, float)):
+            out[key] = value
     return out or None
 
 
 _FB_SCOPE_MISSING = {"missing": False}
+FB_POST_METRICS = ("post_media_view", "post_total_media_view_unique", "post_clicks", "post_video_views")
+FB_METRIC_NAMES = {
+    "post_media_view": "views",
+    "post_total_media_view_unique": "reach",
+    "post_clicks": "clicks",
+    "post_video_views": "video_views",
+}
 _YT_SCOPE_MISSING = {"missing": False}
 
 

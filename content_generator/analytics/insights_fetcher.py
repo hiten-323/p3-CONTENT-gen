@@ -513,26 +513,39 @@ def _note_public_only() -> None:
         logger.debug("[insights] lesson record skipped: %s", exc)
 
 
+ACCOUNT_METRICS = ("reach", "views", "accounts_engaged", "total_interactions", "profile_views", "website_clicks")
+
+
+def _release_breaker_after_account_metrics() -> None:
+    """Account-level metric failures must not stop per-post like/comment reads.
+
+    The 1 Dec 2026 run tripped the 8-failure breaker on account metrics alone, so
+    the media loop that reads like_count/comments_count never ran (0 records).
+    The known missing-scope flag is kept so /insights is still skipped.
+    """
+    global _consecutive_failures, _circuit_open
+    _consecutive_failures = 0
+    _circuit_open = False
+
+
 def _fetch_account_insights() -> dict:
     account_id = os.getenv("INSTAGRAM_ACCOUNT_ID")
     if not account_id:
         return {}
     out = {}
-    candidate_metrics = (
-        "reach", "impressions", "accounts_engaged", "total_interactions",
-        "profile_views", "website_clicks"
-    )
+    # "impressions" was retired for IG users (v22); it only returns
+    # "(#100) The value must be a valid insights metric".
+    candidate_metrics = ACCOUNT_METRICS
     for m in candidate_metrics:
+        if _insights_missing_scope:
+            # Every account metric needs instagram_manage_insights; do not spend
+            # calls (or the breaker) once the scope is known to be missing.
+            break
         try:
             data = _graph_get(
                 f"{account_id}/insights",
                 {"metric": m, "period": "day", "metric_type": "total_value"},
             )
-            if not data:
-                data = _graph_get(
-                    f"{account_id}/insights",
-                    {"metric": m, "period": "day"},
-                )
             for item in ((data or {}).get("data") or []):
                 values = item.get("values") or [{}]
                 val = values[0].get("value")
@@ -650,6 +663,7 @@ def fetch_pending_insights() -> dict:
 
     follower_count = _fetch_follower_count()
     acct = _fetch_account_insights()
+    _release_breaker_after_account_metrics()
     _append_account_snapshot(now, follower_count, acct)
     _append_follower_snapshot(now, follower_count)
 
