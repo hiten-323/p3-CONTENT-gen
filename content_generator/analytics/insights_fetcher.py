@@ -607,9 +607,13 @@ def _next_due_window(post: dict, now: datetime.datetime) -> tuple[str, int] | No
         low = _WINDOW_MIN_AGE_HOURS.get(name, hours)
         if name not in resolved and low <= age <= _WINDOW_MAX_AGE_HOURS[name]:
             return name, hours
-    missed_scheduled = {"24h", "72h", "7d"} <= resolved or age > _WINDOW_MAX_AGE_HOURS["7d"]
+    # Late backfill is only for posts that missed a scheduled window after
+    # the 7d window has closed. A post that already has 24h/72h/7d snapshots
+    # must not be fetched again as "late".
+    if {"24h", "72h", "7d"} <= completed:
+        return None
     if (
-        missed_scheduled
+        age > _WINDOW_MAX_AGE_HOURS["7d"]
         and LATE_WINDOW not in resolved
         and age <= LATE_BACKFILL_MAX_HOURS
         and not post.get("insights_recorded")

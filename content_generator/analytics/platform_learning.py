@@ -682,9 +682,12 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
             and age <= (STORY_WINDOW_MAX_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name])
         ), None)
         if due is None and platform != "instagram_story":
-            missed_scheduled = {"24h", "72h", "7d"} <= (completed | abandoned) or age > WINDOW_MAX_AGE_HOURS["7d"]
-            if (
-                missed_scheduled
+            # Skip late backfill when 24h/72h/7d already landed; only catch posts
+            # that missed a scheduled window after the 7d window has closed.
+            if {"24h", "72h", "7d"} <= completed:
+                pass
+            elif (
+                age > WINDOW_MAX_AGE_HOURS["7d"]
                 and LATE_WINDOW not in completed
                 and LATE_WINDOW not in abandoned
                 and not post.get("insights_recorded")
