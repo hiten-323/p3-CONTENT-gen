@@ -1227,22 +1227,20 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
     from content_generator.core.blog_flags import blog_enabled
     review_targets = [
         ("reel_1",         "reels",         0),
-                ("carousel",       "carousel",      None),
+        ("growth_reel",    "growth_reel",    None),
+        # Score the evening Short before Stories so a passing Short is not
+        # left unscored after the global editorial deadline.
+        ("evening_yt_short", "evening_yt_short", None),
+        # Stories used to be scored last and often hit the editorial time
+        # budget (editorial_below_8 / unscored). Score them immediately after
+        # the day's reels so a passing Story is not dropped for the clock.
+        ("stories",        "stories",        "story_1"),
+        ("carousel",       "carousel",      None),
         ("instagram_post", "instagram_post", None),
         ("linkedin_post",  "linkedin_post",  None),
         ("facebook_post",  "facebook_post",  None),
         ("threads_post",   "threads_post",   None),
-        ("growth_reel",    "growth_reel",    None),
         ("yt_short",       "yt_short",       None),
-        # Score the evening Short before Stories so a passing Short is not
-        # left unscored after the global editorial deadline.
-        ("evening_yt_short", "evening_yt_short", None),
-        # The generated Story used to be excluded from this loop, so
-        # instagram.post_story published it only when some other path had
-        # already stamped a score. A nested string index targets
-        # content["stories"]["story_1"] and makes the Story take the same
-        # editorial + viral gate as every other asset.
-        ("stories",        "stories",        "story_1"),
         ("growth_reel_fb", "growth_reel_fb", None),
     ]
     # Blog regen only when explicitly enabled; Blogs bot owns Shopify blog.

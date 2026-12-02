@@ -145,9 +145,17 @@ def with_product_link(text: str, content: dict | None, platform: str,
     return f"{text}{sep}{block}"
 
 
-def story_link_line(sub: str) -> str:
-    """On-image Story CTA (no API link sticker exists)."""
-    sub = str(sub or "").strip()
-    if not _enabled() or re.search(r"link in bio", sub, re.I):
+def story_link_sticker_url(date: str | None = None) -> str:
+    """Single Story destination with a dated UTM campaign."""
+    from content_generator.core.utm import default_campaign, site_link
+    return site_link("instagram", medium="story", campaign=default_campaign("instagram", date=date))
+
+
+def story_link_line(sub: str, date: str | None = None) -> str:
+    """One on-image Story link (Graph API has no sticker endpoint). Dated UTM, no comment CTA."""
+    from content_generator.publisher.story_copy import sanitize_story_line
+    url = story_link_sticker_url(date)
+    sub = sanitize_story_line(sub, max_words=8)
+    if url.lower() in sub.lower():
         return sub
-    return f"{sub} · Link in bio" if sub else "Link in bio"
+    return f"{sub} · {url}" if sub else url
