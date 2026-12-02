@@ -100,7 +100,11 @@ def sanitize_threads(piece: dict, date: str | None = None) -> dict:
     text = str(out.get("text") or out.get("body") or out.get("content") or "")
     hook = str(out.get("hook") or "")
     out["text"] = sanitize_text(text, date=date, hook=hook)
-    out["hook"] = hook_from_text(out["text"]) or out.get("hook") or ""
+    # Keep a non-weak hook already on the piece; only fill from text when the hook is empty or weak.
+    if hook_is_weak(hook):
+        out["hook"] = hook_from_text(out["text"]) or hook or ""
+    else:
+        out["hook"] = hook
     if "body" in out:
         out["body"] = out["text"]
     return out
