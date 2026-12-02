@@ -41,7 +41,10 @@ def _extract_thread_text(content: dict) -> str:
         return tp.strip()[:_THREADS_CHAR_LIMIT]
 
     if isinstance(tp, dict):
-        text = str(tp.get("text") or tp.get("body") or tp.get("content") or "").strip()
+        from content_generator.publisher.threads_format import sanitize_threads
+        from content_generator.core.ist_dates import today_ist
+        cleaned = sanitize_threads(tp, date=today_ist().isoformat())
+        text = str(cleaned.get("text") or "").strip()
         if text:
             return text[:_THREADS_CHAR_LIMIT]
 
