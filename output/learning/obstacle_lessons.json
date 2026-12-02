@@ -188,6 +188,78 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 9999,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "instagram|metrics_gap|metrics_gap",
+      "label": "instagram_measurement",
+      "last_seen": "2026-12-02",
+      "platform": "instagram",
+      "reason": "Instagram reach, views, saves, shares and watch time need instagram_manage_insights on the Instagram token; likes and comments are measured without it.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 9999,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "instagram_story|metrics_gap|metrics_gap",
+      "label": "instagram_story_measurement",
+      "last_seen": "2026-12-02",
+      "platform": "instagram_story",
+      "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 9999,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-02",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 47,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-29",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "facebook|metrics_gap|metrics_gap",
+      "label": "facebook_measurement",
+      "last_seen": "2026-12-02",
+      "platform": "facebook",
+      "reason": "Facebook post likes, comments and impressions need pages_read_engagement (and read_insights) on the Page token.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 9999,
       "feedback": "viral: score 8.57 < 9.0 (weakest: relatability, comment_trigger). Relatability is slightly high-level. Ground it in the specific Indian morning struggle (e.g., 'Your office chai-wala or mom's filter coffee'). The comment trigger is a binary choice but feels generic; make it tied directly to the 70/30 revelation ('Milk coffee lover or Black coffee person?'). Suggested hook: Your office milk coffee",
@@ -1240,60 +1312,6 @@
         "The script educates about roast temperature, which is interesting, but it never ties back to Purity Beans as the solution, breaking the brand clarity requirement for a growth reel. The hook, while specific, could apply to any coffee brand, reducing its scroll\u2011stop power. To improve: 1) Insert a subt"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 9999,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "instagram|metrics_gap|metrics_gap",
-      "label": "instagram_measurement",
-      "last_seen": "2026-12-01",
-      "platform": "instagram",
-      "reason": "Instagram reach, views, saves, shares and watch time need instagram_manage_insights on the Instagram token; likes and comments are measured without it.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 9999,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "instagram_story|metrics_gap|metrics_gap",
-      "label": "instagram_story_measurement",
-      "last_seen": "2026-12-01",
-      "platform": "instagram_story",
-      "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 9999,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-01",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -2751,24 +2769,6 @@
         "REJECTED AS SALES-LED (CRITICAL FAILURES: 1) TRACK VIOLATION \u2014 This is labeled 'growth' track but features the exact Purity Beans Purista jar, a direct 'Shop now' CTA with UTM link, and product close-ups. Growth track assets must NEVER show product, labels, or promotional CTAs. This is a brand-track"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 46,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-29",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "facebook|metrics_gap|metrics_gap",
-      "label": "facebook_measurement",
-      "last_seen": "2026-12-01",
-      "platform": "facebook",
-      "reason": "Facebook post likes, comments and impressions need pages_read_engagement (and read_insights) on the Page token.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
