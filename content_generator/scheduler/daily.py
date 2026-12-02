@@ -1336,6 +1336,12 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                 # The measured score belonged to the non-compliant draft.
                 piece.pop("editorial_score", None)
                 piece.pop("viral_potential", None)
+            if label == "threads_post":
+                # Fill an empty hook from the first line and cap leftover
+                # hashtags before the piece is judged unscoreable.
+                from content_generator.publisher.threads_format import sanitize_threads
+                from content_generator.core.ist_dates import today_ist
+                piece.update(sanitize_threads(piece, date=today_ist().isoformat()))
             if label == "yt_short":
                 # Fill missing scene fields from copy already on the scene, or
                 # ask the model to repair only those fields, before this
