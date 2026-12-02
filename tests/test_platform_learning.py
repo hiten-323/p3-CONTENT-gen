@@ -365,19 +365,20 @@ def test_facebook_skips_invalid_metric_and_preserves_valid_metrics(monkeypatch):
         "likes": {"summary": {"total_count": 50}},
         "comments": {"summary": {"total_count": 10}},
     })
+    seen = []
     def mock_request(url, headers=None):
-        if "post_impressions" in url:
-            return {"data": [{"name": "post_impressions", "values": [{"value": 150}]}]}
-        if "post_engaged_users" in url:
-            return {"data": [{"name": "post_engaged_users", "values": [{"value": 45}]}]}
-        if "post_video_views" in url:
-            return None
-        return None
+        seen.append(url)
+        # post_impressions / post_engaged_users were retired by Meta on 15 Nov 2025.
+        if "post_media_view" in url:
+            return {"data": [{"name": "post_media_view", "values": [{"value": 150}]}]}
+        if "post_total_media_view_unique" in url:
+            return {"data": [{"name": "post_total_media_view_unique", "values": [{"value": 45}]}]}
+        return None  # e.g. post_video_views on a photo: skipped, others kept
     monkeypatch.setattr(platform_learning, "_request_json", mock_request)
 
     res = platform_learning._fetch_facebook("page_post_photo_1")
     assert res == {
         "shares": 5, "likes": 50, "comments": 10,
-        "impressions": 150, "engaged_users": 45,
+        "views": 150, "reach": 45,
     }
-
+    assert not any("post_impressions" in u or "post_engaged_users" in u for u in seen)

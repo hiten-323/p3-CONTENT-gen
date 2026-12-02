@@ -31,6 +31,8 @@ _ARABICA_JARS = re.compile(r"\b(?:purica|prima|premium agglomerate)\b", re.I)
 _ROBUSTA_JARS = re.compile(r"\bpurista\b", re.I)
 _RS18 = re.compile(r"(?:\brs\.?|₹|\binr)\s*18(?![\d,.]?\d)|\beighteen\s+rupees", re.I)  # wrong per-cup price, hard fail
 _PER_CUP_FIGURE = re.compile(r"(?:\brs\.?|₹|\binr)\s*\d+(?:[–-]\d+)?\s*(?:/|a|per)\s*cup|\b\d+\s+cups\s+(?:per|from|in)\b", re.I)
+_FACTORY_PUNJAB = re.compile(r"\bfactor(?:y|ies)\b[^.!?\n]{0,40}\bpunjab\b|\bpunjab\b[^.!?\n]{0,20}\bfactor(?:y|ies)\b", re.I)
+_B2B_CONTEXT = re.compile(r"\b(?:b2b|1\s*kg|1kg|catalog(?:ue)?|wholesale|bulk|corporate|office\s+pantry\s+pack)\b", re.I)
 _HUNDRED_PERCENT = re.compile(r"\b100\s*(?:%|percent|per\s*cent)", re.I)  # FSSAI hard fail
 _OTHER_SKU = re.compile(r"\b(?:purica|purista|prima|premium agglomerate|ultra[\s-]?blend|gourmet duo|variety)\b", re.I)
 _BEAN_VARIETY = re.compile(r"\b(?:robusta|arabica)\b", re.I)
@@ -618,6 +620,9 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
         if not _RS18.search(s):
             for issue in _price_findings(s):
                 findings.append(_finding(s, "Shopify price truth: " + issue))
+        if _FACTORY_PUNJAB.search(s):
+            findings.append(_finding(
+                s, "Never write 'factory in Punjab'; 'factory rates' is allowed"))
         if _HUNDRED_PERCENT.search(s):
             findings.append(_finding(
                 s, "FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'"))
@@ -677,11 +682,20 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                         "Gourmet Duo is Purista (pure Robusta) and Purica (pure Arabica); "
                         "do not call the bundle only " + duo_bean.group(1),
                     ))
+                b2b_8020 = bool(_B2B_CONTEXT.search(segment))
                 for match in _PERCENT.finditer(segment):
                     if _locally_negated(segment, match.start()):
                         continue
                     number = int(match.group(1))
                     kind = match.group(2).lower()
+                    # Founder rule (30 Nov 2026): the B2B Ultra Blend 1kg /
+                    # catalogue pack is 80% Arabica / 20% chicory. Retail
+                    # p3online.in Ultra Blend stays 70/30. Only a sentence that
+                    # names the B2B/1kg/catalogue pack may use 80/20.
+                    if b2b_8020 and _ULTRA.search(segment) and (
+                            (kind in {"coffee", "arabica"} and number == 80)
+                            or (kind == "chicory" and number == 20)):
+                        continue
                     if _ULTRA.search(segment) and kind == "coffee" and number != 70:
                         findings.append(_finding(
                             segment,
