@@ -572,6 +572,9 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
     reel_block = quality_block(reel, chosen)
     if reel_block:
         return {"contract": _held(slot, day, content, reason_code(reel_block) + " — " + reel_block)}
+    from content_generator.publisher.reels_format import sanitize_reel
+    from content_generator.core.ist_dates import today_ist as _today_ist
+    reel = sanitize_reel(reel, date=_today_ist().isoformat())
     body = str(reel.get("caption") or reel.get("hook_text") or reel.get("chosen_hook") or reel.get("hook") or "").strip()
     cta  = str(reel.get("cta") or "").strip()
     if cta and cta.lower() not in body.lower():

@@ -16,7 +16,7 @@ EVENING_ANGLES = [
     "The 8 PM coffee craving: why your brain actually wants warmth, not caffeine",
     "What cafes do with unsold brewed coffee vs what's in your freeze-dried jar",
     "Why some instant coffee dissolves instantly while premium coffee takes 5 seconds",
-    "The truth about coffee bitterness: bean variety vs roasting burn",
+    "The truth about coffee bitterness: roast level vs brew heat",
     "Why you should never use boiling water on pure coffee grounds",
     "The secret ratio baristas use to balance coffee and milk at home",
     "Why reading the ingredients on your instant coffee pack changes everything",
@@ -45,7 +45,7 @@ HARD PRODUCTION RULES:
 2. Structure for high save & share value: deliver an actionable brew secret, label truth, or visual sensory delight.
 3. Audio sync: describe exact sound beats (crystal clink, kettle pour, steam hiss).
 4. Strictly NO commercial puffery or spammy buy language.
-5. End with a follow trigger: "Follow @purepantryprovisions for the daily unfiltered coffee truth."
+5. End with a single save CTA. Never use an Instagram handle.
 
 Return ONLY a single valid JSON object with these keys:
 {{
@@ -60,8 +60,8 @@ Return ONLY a single valid JSON object with these keys:
   ],
   "title": "Short aesthetic title for Instagram Reels tab",
   "caption": "120-180 words. Spoken, personal coffee lover voice with line breaks. Ends with follow reason & save prompt.",
-  "cta": "Follow @purepantryprovisions for daily coffee truths. Save this reel for tomorrow's brew.",
-  "hashtags": "#PurityBeans #CoffeeCulture #CoffeeReels #BaristaLife #IndianCoffee #AestheticCoffee",
+  "cta": "Save this reel for tomorrow's brew.",
+  "hashtags": "#PurityBeans #CoffeeCulture #IndianCoffee",
   "audio": {{
     "mood": "Lo-fi vinyl warm beats or acoustic rhythm",
     "sound_design": "Detailed foley cues (pour at 3s, spoon clink at 7s)"
