@@ -16,13 +16,15 @@ retry would be needed". Three parts, none of which changes a gate:
    get_current_pass_score(), floor 8.0; viral 9.0) and the claim rules are read
    from the gates, never redefined or lowered here.
 
-The self-critique loop costs about three LLM calls per round, so by default it
-runs only when a paid primary key is present (FIRST_PASS_SELF_CRITIQUE=auto):
-XAI_API_KEY first, then DEEPSEEK_API_KEY (deepseek-flash), then a paid
-OPENROUTER_API_KEY with an explicit OPENROUTER_MODELS list. Gemini / NVIDIA /
-Groq are used only when FIRST_PASS_CLOUD_FALLBACKS=1, so free quotas are not
-burned by accident. brief() still runs because it is free. Nothing here raises:
-any failure returns the best draft so far.
+The self-critique loop costs about three LLM calls per round. By default
+(FIRST_PASS_SELF_CRITIQUE=auto) it runs when a paid primary key is present
+(XAI_API_KEY, then DEEPSEEK_API_KEY / deepseek-flash, then a paid
+OPENROUTER_API_KEY with an explicit OPENROUTER_MODELS list) for up to 6
+rounds, or when only the free stack is configured (Groq, Gemini, SambaNova,
+or OpenRouter) for at most 3 rounds so TPM/RPD are not blown in one generate
+slot. NVIDIA is still opt-in via FIRST_PASS_CLOUD_FALLBACKS=1. brief() always
+runs because it is free. Nothing here raises: any failure returns the best
+draft so far.
 """
 from __future__ import annotations
 
@@ -51,6 +53,7 @@ TARGETS = {
 
 DEFAULT_ROUNDS = 3
 MAX_ROUNDS = 6
+FREE_MAX_ROUNDS = 3
 _DEADLINE: dict = {"at": None}
 _META_KEYS = ("editorial_score", "viral_potential", "editorial_error", "gate_rejection",
               "ladder_exhausted", "publish_blocked", "needs_regen", "held", "hold_reason",
@@ -60,11 +63,13 @@ _META_KEYS = ("editorial_score", "viral_potential", "editorial_error", "gate_rej
 # ── settings ─────────────────────────────────────────────────────────────────
 
 def rounds() -> int:
+    cap = MAX_ROUNDS if paid_primary_provider() else FREE_MAX_ROUNDS
+    default = DEFAULT_ROUNDS if paid_primary_provider() else FREE_MAX_ROUNDS
     try:
-        n = int(os.getenv("FIRST_PASS_ROUNDS", str(DEFAULT_ROUNDS)))
+        n = int(os.getenv("FIRST_PASS_ROUNDS", str(default)))
     except ValueError:
-        n = DEFAULT_ROUNDS
-    return max(1, min(MAX_ROUNDS, n))
+        n = default
+    return max(1, min(cap, n))
 
 
 def paid_primary_provider() -> str | None:
@@ -84,6 +89,15 @@ def paid_primary_provider() -> str | None:
     return None
 
 
+def free_stack_provider() -> str | None:
+    """First configured free-stack writer. No live calls. NVIDIA stays opt-in."""
+    from content_generator.providers import groq, gemini, sambanova, openrouter
+    for name, mod in (("groq", groq), ("gemini", gemini), ("sambanova", sambanova), ("openrouter", openrouter)):
+        if mod.get_key():
+            return name
+    return None
+
+
 def deepseek_self_critique_models() -> str:
     """Prefer deepseek-flash for the self-critique loop when the founder has not pinned models."""
     return os.getenv("DEEPSEEK_MODELS", "deepseek-flash,deepseek-chat")
@@ -95,7 +109,7 @@ def self_critique_enabled() -> bool:
         return True
     if mode in ("0", "false", "off", "no"):
         return False
-    return paid_primary_provider() is not None
+    return paid_primary_provider() is not None or free_stack_provider() is not None
 
 
 def start_budget(seconds: int | None = None) -> None:
@@ -357,7 +371,7 @@ def generate(label: str, prompt: str, tokens: int, *, call=None, evaluator=None,
         from content_generator.providers.llm_router import call as _router_call
 
         def call(prompt, label, tokens, _router=_router_call):
-            prefer = paid_primary_provider()
+            prefer = paid_primary_provider() or free_stack_provider()
             if prefer == "deepseek" and not os.getenv("DEEPSEEK_MODELS"):
                 os.environ["DEEPSEEK_MODELS"] = deepseek_self_critique_models()
             try:

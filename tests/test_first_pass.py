@@ -14,7 +14,8 @@ from content_generator.agents import editorial
 def _env(monkeypatch):
     for k in ("XAI_API_KEY", "GROK_API_KEY", "DEEPSEEK_API_KEY", "OPENROUTER_API_KEY",
                "OPENROUTER_MODELS", "FIRST_PASS_SELF_CRITIQUE", "FIRST_PASS_ROUNDS",
-               "FIRST_PASS_CLOUD_FALLBACKS", "GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY"):
+               "FIRST_PASS_CLOUD_FALLBACKS", "GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
+               "SAMBANOVA_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     first_pass._DEADLINE["at"] = None
     yield
@@ -161,6 +162,8 @@ def test_budget_stops_extra_rounds(monkeypatch):
 
 def test_rounds_are_capped(monkeypatch):
     monkeypatch.setenv("FIRST_PASS_ROUNDS", "99")
+    assert first_pass.rounds() == first_pass.FREE_MAX_ROUNDS
+    monkeypatch.setenv("XAI_API_KEY", "k")
     assert first_pass.rounds() == first_pass.MAX_ROUNDS
     monkeypatch.setenv("FIRST_PASS_ROUNDS", "0")
     assert first_pass.rounds() == 1
@@ -243,13 +246,17 @@ def test_provider_priority_xai_then_deepseek_then_paid_openrouter(monkeypatch):
     assert first_pass.paid_primary_provider() == "openrouter"
     monkeypatch.delenv("OPENROUTER_MODELS")
     assert first_pass.paid_primary_provider() is None
-    assert not first_pass.self_critique_enabled()
+    assert first_pass.free_stack_provider() == "openrouter"
+    assert first_pass.self_critique_enabled()
+    assert first_pass.rounds() <= first_pass.FREE_MAX_ROUNDS
 
 
-def test_openrouter_without_explicit_models_does_not_enable_self_critique(monkeypatch):
+def test_openrouter_without_explicit_models_is_free_stack_not_paid_primary(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
     assert first_pass.paid_primary_provider() is None
-    assert not first_pass.self_critique_enabled()
+    assert first_pass.free_stack_provider() == "openrouter"
+    assert first_pass.self_critique_enabled()
+    assert first_pass.rounds() == first_pass.FREE_MAX_ROUNDS
 
 
 def test_deepseek_key_enables_self_critique_and_prefers_flash(monkeypatch):
@@ -263,6 +270,10 @@ def test_cloud_fallbacks_stay_off_unless_explicitly_enabled(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "gk")
     monkeypatch.setenv("GROQ_API_KEY", "qk")
     assert first_pass.paid_primary_provider() is None
+    # Free-stack keys now turn self-critique on at the free round cap.
+    assert first_pass.free_stack_provider() == "groq"
+    assert first_pass.self_critique_enabled()
+    assert first_pass.rounds() == first_pass.FREE_MAX_ROUNDS
     monkeypatch.setenv("FIRST_PASS_CLOUD_FALLBACKS", "1")
     assert first_pass.paid_primary_provider() == "gemini"
     assert first_pass.self_critique_enabled()

@@ -2,7 +2,7 @@
 LLM router — circuit breaker, rate limiter, retry, cost tracking.
 
 Call order: xAI (Grok, main writer and scorer since 17 Nov 2026) → Gemini → Groq →
-Cerebras → OpenRouter(:free) → Mistral → Cloudflare Workers AI → Hugging Face →
+SambaNova → Cerebras → OpenRouter(:free) → Mistral → Cloudflare Workers AI → Hugging Face →
 DeepSeek → NVIDIA (last). GitHub Models was retired on 30 Jul 2026 and is not in
 the chain (only reachable by naming it in LLM_PROVIDER_ORDER).
 LLM_PROVIDER_ORDER overrides. Missing keys are skipped; failover is quick.
@@ -18,7 +18,7 @@ from threading import Semaphore, Lock
 from dataclasses import dataclass, field
 
 from content_generator.providers import gemini, groq, openrouter, deepseek, cerebras, nvidia, ollama
-from content_generator.providers import github_models, mistral, cloudflare, huggingface, xai
+from content_generator.providers import github_models, mistral, cloudflare, huggingface, xai, sambanova
 from content_generator.parsers.json_parser import extract
 
 logger = logging.getLogger(__name__)
@@ -92,6 +92,7 @@ _STATES = {
     "huggingface": _ProviderState("huggingface"),
     "cerebras": _ProviderState("cerebras"),
     "groq": _ProviderState("groq"),
+    "sambanova": _ProviderState("sambanova"),
     "openrouter": _ProviderState("openrouter"),
 }
 
@@ -159,6 +160,7 @@ _ALL_PROVIDERS = {
     "gemini": gemini.call,
     "nvidia": nvidia.call,
     "groq": groq.call,
+    "sambanova": sambanova.call,
     "cerebras": cerebras.call,
     "deepseek": deepseek.call,
     "github_models": github_models.call,
@@ -175,7 +177,7 @@ _ALL_PROVIDERS = {
 # scorer; on 429/5xx the router falls through to the free chain below.
 # GitHub Models is left out: it was retired on 30 Jul 2026 (HTTP 200 "OK").
 _DEFAULT_ORDER = (
-    "xai", "gemini", "groq", "cerebras", "openrouter",
+    "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
     "mistral", "cloudflare", "huggingface", "deepseek", "nvidia",
 )
 
@@ -197,6 +199,7 @@ _KEY_GETTERS = (
     ("ollama", ollama.get_key),
     ("nvidia", nvidia.get_key),
     ("groq", groq.get_key),
+    ("sambanova", sambanova.get_key),
     ("gemini", gemini.get_key),
     ("cerebras", cerebras.get_key),
     ("deepseek", deepseek.get_key),
@@ -380,7 +383,7 @@ def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = N
     _log_cascade_verdict(label)
     raise RuntimeError(
         f"All LLM providers failed for '{label}'. "
-        "Set NVIDIA_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY in GitHub Secrets."
+        "Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
     )
 
 
@@ -391,7 +394,7 @@ def _run_cascade(active_providers, full_prompt: str, max_tokens: int, label: str
             retries = 1
         elif name == "gemini":
             retries = 2
-        elif name in ("groq", "deepseek", "cerebras", "openrouter"):
+        elif name in ("groq", "sambanova", "deepseek", "cerebras", "openrouter"):
             retries = 2
         else:
             retries = 1  # free-tier OpenAI-compatible providers: fail over fast
