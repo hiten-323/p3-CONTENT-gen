@@ -338,7 +338,7 @@ def _try_provider(
     return None
 
 
-def call(prompt: str, label: str, max_tokens: int = 3000) -> dict:
+def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = None) -> dict:
     """
     Route a prompt through providers in order, parse the response, return a dict.
     A provider that answers with malformed/empty JSON is treated as an unusable
@@ -354,6 +354,8 @@ def call(prompt: str, label: str, max_tokens: int = 3000) -> dict:
     from content_generator.providers import provider_budget
     base = [n for n, _ in _PROVIDERS]
     routed = provider_budget.order_for(label, base)
+    if prefer and prefer in routed:
+        routed = [prefer] + [n for n in routed if n != prefer]
     fns = dict(_PROVIDERS)
     active_providers = [(n, fns[n]) for n in routed]
     logger.info("[llm-route] %s start=%s order=%s", label, routed[0] if routed else "-", ",".join(routed))

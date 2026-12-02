@@ -12,7 +12,9 @@ from content_generator.agents import editorial
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
-    for k in ("XAI_API_KEY", "GROK_API_KEY", "FIRST_PASS_SELF_CRITIQUE", "FIRST_PASS_ROUNDS"):
+    for k in ("XAI_API_KEY", "GROK_API_KEY", "DEEPSEEK_API_KEY", "OPENROUTER_API_KEY",
+               "OPENROUTER_MODELS", "FIRST_PASS_SELF_CRITIQUE", "FIRST_PASS_ROUNDS",
+               "FIRST_PASS_CLOUD_FALLBACKS", "GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     first_pass._DEADLINE["at"] = None
     yield
@@ -225,3 +227,42 @@ def test_inject_brand_covers_yt_short_and_reel_1_brand_facts():
     _inject_brand_into_piece("yt_short", yt)
     assert "Purity Beans" in yt["scenes"][-1]["spoken"] or "Purity Beans" in yt.get("tagline", "")
 
+
+
+def test_provider_priority_xai_then_deepseek_then_paid_openrouter(monkeypatch):
+    """No live keys are needed: presence is enough to choose the primary."""
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "dk")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    monkeypatch.setenv("OPENROUTER_MODELS", "some-paid-model")
+    assert first_pass.paid_primary_provider() == "deepseek"
+    assert first_pass.self_critique_enabled()
+    monkeypatch.setenv("XAI_API_KEY", "xk")
+    assert first_pass.paid_primary_provider() == "xai"
+    monkeypatch.delenv("XAI_API_KEY")
+    monkeypatch.delenv("DEEPSEEK_API_KEY")
+    assert first_pass.paid_primary_provider() == "openrouter"
+    monkeypatch.delenv("OPENROUTER_MODELS")
+    assert first_pass.paid_primary_provider() is None
+    assert not first_pass.self_critique_enabled()
+
+
+def test_openrouter_without_explicit_models_does_not_enable_self_critique(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
+    assert first_pass.paid_primary_provider() is None
+    assert not first_pass.self_critique_enabled()
+
+
+def test_deepseek_key_enables_self_critique_and_prefers_flash(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "dk")
+    assert first_pass.self_critique_enabled()
+    assert first_pass.paid_primary_provider() == "deepseek"
+    assert first_pass.deepseek_self_critique_models().startswith("deepseek-flash")
+
+
+def test_cloud_fallbacks_stay_off_unless_explicitly_enabled(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "gk")
+    monkeypatch.setenv("GROQ_API_KEY", "qk")
+    assert first_pass.paid_primary_provider() is None
+    monkeypatch.setenv("FIRST_PASS_CLOUD_FALLBACKS", "1")
+    assert first_pass.paid_primary_provider() == "gemini"
+    assert first_pass.self_critique_enabled()
