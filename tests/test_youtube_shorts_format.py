@@ -120,7 +120,7 @@ def test_prompts_ban_placeholder_copy_and_ig_handle():
         assert "hook must land" in lowered or "0-1.5 seconds" in lowered or "first 1-2 seconds" in lowered
         assert "purity beans" in lowered
         assert "cinematic" in lowered or "real jar" in lowered
-        assert "never write 100%" in lowered or "never write 100%, fresh" in lowered
+        assert "hundred-percent" in lowered or "followed by a percent sign" in lowered
     assert "never write follow @purepantryprovisions" in day_prompt.lower()
     assert "subscribe for the next coffee truth" in night_prompt.lower()
     assert "what's really in your food" not in night_prompt.lower()

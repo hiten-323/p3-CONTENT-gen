@@ -108,7 +108,7 @@ ABSOLUTE RULES:
 
 - NEVER invent prices, stock, reviews, urgency, or metrics
 
-- NEVER write 100%, fresh, lab tested, single-origin, or any bean/beans wording except the brand name Purity Beans
+- NEVER write a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, single-origin, or any bean/beans wording except the brand name Purity Beans
 
 - Hook must land in the first 1-2 seconds: scene 1 duration_s is 1 or 2; on_screen and spoken both carry the hook. Name a concrete jar, clock time, or label contradiction. Never open with Most people / Did you know / What if I told you / In this video
 
