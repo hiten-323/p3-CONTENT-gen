@@ -104,6 +104,19 @@ jobs:
       - name: Ensure output directory
         run: mkdir -p output
 
+      - name: Contract preflight (blocking, fail-closed)
+        # Fast deterministic contracts that MUST hold before anything publishes:
+        # brand claims + the blanket FSSAI "100%" ban, the 8.0 editorial/visual
+        # and 9.0 viral gates, duplicate-post protection and publishing
+        # contracts (UTM, reel slots). No network, keys or wall clock. If any
+        # fails this run stops. The full suite below stays non-blocking.
+        # Runs before the engine state loads; repo output/ is restored after.
+        id: contract_preflight
+        run: |
+          pytest -q -p no:cacheprovider $(grep -v '^#' tests/contract_preflight.txt | grep .)
+          git checkout -- output/ && git clean -fdqx output/
+          mkdir -p output
+
       - name: Load engine state branch
         # main is protected (PR + status checks only), so the engine keeps its
         # run state on the engine-state branch. Code comes from main; content,
@@ -425,7 +438,8 @@ jobs:
           compression-level: 6
 
       - name: Persist validated state to Git
-        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
+        # Never persist when the contract preflight failed: the engine state was not loaded.
+        if: ${{ always() && github.event.inputs.dry_run != 'true' && steps.contract_preflight.outcome == 'success' }}
         run: |
           set -euo pipefail
           git config user.name "Purity Beans Engine"
@@ -481,7 +495,7 @@ jobs:
         # 09:53 morning cron never fired, retry-unposted's :07/:37 cron fired
         # once). Kick the self-resuming retry after every generate/morning run so
         # anything not yet live (incl. a dropped morning slot) is picked up.
-        if: ${{ always() && github.event.inputs.dry_run != 'true' && (env.FORCE_SLOT == 'generate' || env.FORCE_SLOT == 'morning') }}
+        if: ${{ always() && github.event.inputs.dry_run != 'true' && steps.contract_preflight.outcome == 'success' && (env.FORCE_SLOT == 'generate' || env.FORCE_SLOT == 'morning') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

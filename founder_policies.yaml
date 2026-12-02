@@ -10,8 +10,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 version:
-  number: "1.2"
-  effective_date: "2026-08-13"
+  number: "1.3"
+  effective_date: "2026-12-01"
   author: "Founder"
   changes:
     - "Initial domain-structured policy"
@@ -19,6 +19,7 @@ version:
     - "Auto-publish enabled across all platforms"
     - "Editorial minimum aligned to the constitutional 8.0 threshold"
     - "enable_extended_content is a founder policy decision (not a workflow override)"
+    - "Two reels a day (owner, 2 Nov 2026): growth_reel 09:53 IST, reel_1 21:53 IST; reel_2 retired"
 
 business:
   objective: growth            # growth | revenue | balance
@@ -26,10 +27,17 @@ business:
 
 content:
   auto_publish: true           # false = generate + save only (dry run)
-  reels_per_day: 1
+  # Two reels a day, spread across the day (owner, 2 Nov 2026). Must match
+  # content_generator/core/reel_schedule.py and the daily.yml crons;
+  # tests/test_reel_policy_drift.py fails if they drift apart.
+  reels_per_day: 2
+  reel_slots:
+    growth_reel: "09:53"       # morning slot, IST
+    reel_1: "21:53"            # evening slot, IST
+  retired_reels: [reel_2]      # never published
   blogs_per_week: 7
   require_real_jar: true       # product images use real jar photos, never AI-invented
-  # Extended assets (reel_2, blog, stories, yt_short). Increases free-tier TPM load.
+  # Extended assets (blog, stories, yt_short). Increases free-tier TPM load.
   # Change here — do not hardcode in the workflow. Env ENABLE_EXTENDED_CONTENT is
   # an emergency override only.
   enable_extended_content: true
