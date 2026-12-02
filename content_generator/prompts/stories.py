@@ -16,7 +16,7 @@ STORY FORMAT (STRICT):
 - Real product photo of today's jar only. Never an AI-invented or generic jar.
 - Single link (link sticker / on-frame URL) with a dated UTM campaign. No second link.
 - No prices on any frame, no hashtags, no "comment" or "reply" CTAs.
-- Never write bean/beans (except the brand name Purity Beans), 100%, fresh, lab tested, or single-origin.
+- Never write bean/beans (except the brand name Purity Beans), a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, or single-origin.
 
 
 Generate ONE 4-story Instagram Story sequence for Purity Beans. Return a single JSON object.

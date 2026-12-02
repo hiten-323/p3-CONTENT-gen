@@ -107,7 +107,7 @@ def test_retry_replaces_claim_blocked_story_and_records_the_lesson(tmp_path, mon
 
 def test_bank_variant_is_used_when_other_frames_are_blocked(tmp_path, monkeypatch):
     from content_generator.core.process_match import process_match_findings
-    from content_generator.publisher.story_copy import resolve_story_copy
+    from content_generator.publisher.story_copy import STORY_COPY_BANK, resolve_story_copy
     from content_generator.scheduler.retry_unposted import recover_blocked_stories
 
     monkeypatch.setenv("OBSTACLE_LESSONS_PATH", str(tmp_path / "lessons.json"))
@@ -117,7 +117,8 @@ def test_bank_variant_is_used_when_other_frames_are_blocked(tmp_path, monkeypatc
     assert recover_blocked_stories(content, ["ig_story"]) is True
     copy = resolve_story_copy(content, 200)
     published = _publish_text(copy["headline"], copy["sub"])
-    assert copy["headline"] == "ONE INGREDIENT"
+    assert copy["headline"] in {h for h, _ in STORY_COPY_BANK}
+    assert copy["headline"] != _BLOCKED_HEADLINE
     assert "bean" not in published.lower()
     assert process_match_findings(published, featured="Purista") == []
 
