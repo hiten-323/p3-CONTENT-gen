@@ -188,10 +188,11 @@ def linkedin_window_open(now_ist: dt.datetime | None = None) -> bool:
 
 def unposted_targets(records: list[dict], now_hour: int, now_ist: dt.datetime | None = None) -> list[str]:
     out = []
+    now_minute = now_ist.minute if now_ist is not None and now_ist.hour == now_hour else 0
     for name, (slot, platforms, _labels, hour) in active_targets().items():
         if now_hour < hour:
             continue
-        if name in REEL_SLOT and not reel_window_open(name, now_hour):
+        if name in REEL_SLOT and not reel_window_open(name, now_hour, now_minute):
             # growth_reel is not chased past its morning window (never next to reel_1).
             continue
         if name == "linkedin" and now_ist is not None and not linkedin_window_open(now_ist):
@@ -298,7 +299,7 @@ def pending_targets(now_ist: dt.datetime | None = None, records: list[dict] | No
         return [NO_PACK]
     if records is None:
         records = records_for_date(date)
-    due = [t for t in unposted_targets(records, now_ist.hour) if not target_refuses_retry(records, t)]
+    due = [t for t in unposted_targets(records, now_ist.hour, now_ist) if not target_refuses_retry(records, t)]
     # reel_1 regenerates from 10:00 but cannot publish before 21:53. Counting it
     # as still due made the chain re-dispatch every few minutes all afternoon
     # (6 Nov: "Still due today: reel_1", then a GitHub 500 on that dispatch

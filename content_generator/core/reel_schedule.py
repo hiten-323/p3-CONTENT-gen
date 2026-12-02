@@ -35,9 +35,11 @@ ALL_REEL_LABELS: frozenset[str] = frozenset(PUBLISHED_REELS) | RETIRED_REELS
 EVENING_GROWTH_ASSETS: tuple[str, ...] = ("reel_1", "growth_reel_fb", "evening_yt_short")
 MAX_REELS_PER_DAY = 2
 MIN_REEL_GAP_HOURS = 3
-# The morning reel is due from the morning slot until this IST time.
-MORNING_REEL_CUTOFF_IST = (18, 0)
-GROWTH_REEL_CUTOFF_IST = (18, 0)
+# The morning reel may publish until the evening slot starts. 18:00 IST used
+# to close the window early, so a delayed morning cron (GitHub cron drift) or
+# a morning-slot failure left a passing growth_reel unpublished for the day.
+MORNING_REEL_CUTOFF_IST = (21, 53)
+GROWTH_REEL_CUTOFF_IST = (21, 53)
 REEL_PLATFORMS: tuple[str, ...] = ("instagram_reel", "instagram_video", "instagram")
 
 
