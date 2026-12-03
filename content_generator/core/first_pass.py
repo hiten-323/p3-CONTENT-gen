@@ -50,18 +50,20 @@ TARGETS = {
     "facebook_post": ("facebook_post", None),
     "threads_post": ("threads_post", None),
     "growth_reel": ("growth_reel", None),
+    "growth_reel_fb": ("growth_reel_fb", None),
     "yt_short": ("yt_short", None),
     "evening_yt_short": ("evening_yt_short", None),
-    "growth_reel_fb": ("growth_reel_fb", None),
     "stories": ("stories", "story_1"),
 }
 
 DEFAULT_ROUNDS = 3
 MAX_ROUNDS = 6
 FREE_MAX_ROUNDS = 3
-# Extra free-stack rewrites only. Not a blanket cap: viral PASS_MARK stays 9.0.
+# Extra free-stack rounds only after editorial >= 8.0 and viral >= 8.0. PASS_MARK stays 9.0.
 FREE_CLOSE_MAX_ROUNDS = 5
-CLOSE_VIRAL_FLOOR = 8.0
+CLOSE_EDITORIAL = 8.0
+CLOSE_VIRAL = 8.0
+CLOSE_VIRAL_FLOOR = CLOSE_VIRAL
 _DEADLINE: dict = {"at": None}
 _META_KEYS = ("editorial_score", "viral_potential", "editorial_error", "gate_rejection",
               "ladder_exhausted", "publish_blocked", "needs_regen", "held", "hold_reason",
@@ -78,6 +80,30 @@ def rounds() -> int:
     except ValueError:
         n = default
     return max(1, min(cap, n))
+
+
+def is_close_viral_draft(ev: dict | None) -> bool:
+    """True when editorial already passed 8.0 and viral is close (>= 8.0) but not yet 9.0."""
+    if not isinstance(ev, dict):
+        return False
+    try:
+        editorial = float(ev.get("editorial"))
+        viral = float(ev.get("viral"))
+    except (TypeError, ValueError):
+        return False
+    return editorial >= CLOSE_EDITORIAL and viral >= CLOSE_VIRAL
+
+
+def cap_for(ev: dict | None = None, *, max_rounds: int | None = None) -> int:
+    """Loop cap for this draft. Explicit max_rounds wins; otherwise weak free drafts stay at 3."""
+    if max_rounds is not None:
+        return max(1, int(max_rounds))
+    base = rounds()
+    if paid_primary_provider():
+        return base
+    if is_close_viral_draft(ev):
+        return max(base, FREE_CLOSE_MAX_ROUNDS)
+    return base
 
 
 def paid_primary_provider() -> str | None:
@@ -132,35 +158,6 @@ def _budget_left() -> bool:
     return at is None or time.monotonic() < at
 
 
-def _close_on_viral(ev: dict | None) -> bool:
-    """Editorial has cleared and viral is close, so one or two more rewrites can land.
-
-    Viral under CLOSE_VIRAL_FLOOR stays on the free cap. PASS_MARK is not involved
-    and is never lowered.
-    """
-    if not isinstance(ev, dict) or ev.get("passed"):
-        return False
-    try:
-        editorial = float(ev.get("editorial"))
-        viral = float(ev.get("viral"))
-    except (TypeError, ValueError):
-        return False
-    return editorial >= _editorial_threshold() and viral >= CLOSE_VIRAL_FLOOR
-
-
-def close_round_extension(scheduled: int, *, explicit_cap: bool) -> bool:
-    """Free stack may extend only from its own 3-round cap. Paid primaries and explicit caps stay put."""
-    if explicit_cap or paid_primary_provider():
-        return False
-    return int(scheduled) == FREE_MAX_ROUNDS
-
-
-def draft_round_cap(ev: dict | None, scheduled: int, *, extend: bool) -> int:
-    if extend and _close_on_viral(ev):
-        return max(int(scheduled), FREE_CLOSE_MAX_ROUNDS)
-    return int(scheduled)
-
-
 # ── the gates' own rubric ────────────────────────────────────────────────────
 
 def _editorial_threshold() -> float:
@@ -207,6 +204,7 @@ def rubric_block(label: str) -> str:
         + ("\nOn-canvas word cap: keep each frame's on-screen text concise (<= 12 words per frame) to avoid visual clutter." if label == "stories" else "")
         + ("\nReel 1 brand facts: MUST include at least one verifiable brand fact (e.g. Bold is pure agglomerated coffee, Purista/Purica is pure freeze-dried coffee, Ultra Blend is 70% coffee / 30% chicory) in the caption or cta." if label == "reel_1" else "")
         + ("\nThreads anti-hedging: Forbid competitor-knocking ('might be', 'other brands cut', 'secretly'). State only Purity Beans' own verifiable processes." if label == "threads_post" else "")
+        + _story_price_block(label)
     )
 
 
@@ -321,6 +319,18 @@ def feedback_block(label: str, output_dir: str = "output", days: int = 3, k: int
     return "\n\n".join(parts)
 
 
+def _story_price_block(label: str) -> str:
+    if str(label or "") not in {"stories", "story", "instagram_story"}:
+        return ""
+    try:
+        from content_generator.core.price_truth import prompt_block
+        block = prompt_block()
+    except Exception as exc:
+        logger.debug("[first-pass] story price block unavailable: %s", exc)
+        return ""
+    return ("\n" + block) if block else ""
+
+
 def brief(label: str, output_dir: str = "output") -> str:
     """Everything the writer needs to pass first time. Never raises."""
     parts = []
@@ -344,6 +354,17 @@ def _target_piece(label: str, result):
     return result if isinstance(result, dict) else None
 
 
+def _write_back_piece(label: str, result, piece: dict) -> None:
+    """Put a repaired piece back into the draft the loop will keep."""
+    if not isinstance(result, dict) or not isinstance(piece, dict):
+        return
+    if label == "stories" and isinstance(result.get("story_1"), dict):
+        result["story_1"] = piece
+        return
+    result.clear()
+    result.update(piece)
+
+
 def evaluate(label: str, result) -> dict:
     """Score a draft with the same gates the editorial loop uses, on a copy."""
     piece = _target_piece(label, result)
@@ -357,6 +378,15 @@ def evaluate(label: str, result) -> dict:
     daily._inject_brand_into_piece(label, piece)
     schema = daily._schema_issues(label, piece)
     ok, copy_issues = daily._validate_piece_copy(label, piece)
+    if (not ok) and not schema:
+        from content_generator.core import price_truth as _pt
+        if _pt.only_unverified_price_issues(copy_issues):
+            repaired = _pt.repair_unverified_prices(piece)
+            ok2, issues2 = daily._validate_piece_copy(label, repaired)
+            if ok2:
+                _write_back_piece(label, result, repaired)
+                piece = repaired
+                ok, copy_issues = ok2, issues2
     if schema or not ok:
         fb = " | ".join(p for p in (("schema: " + "; ".join(schema)) if schema else "",
                                     f"brand/claims: {copy_issues}" if not ok else "") if p)
@@ -392,32 +422,27 @@ def rewrite_prompt(base_prompt: str, label: str, draft, ev: dict, round_no: int)
     body = json.dumps(draft, ensure_ascii=False)[:5000]
     breakdown = viral_gate.dimension_breakdown(ev if isinstance(ev, dict) else {})
     if breakdown:
-        dim_line = (
+        score_line = (
             "PER-DIMENSION VIRAL SCORES — leave every [KEEP] dimension intact and "
-            f"lift every [LIFT TO 9+] dimension to {viral_gate.PASS_MARK:.0f}+: {breakdown}\n"
+            f"lift every [LIFT TO 9+] dimension to {viral_gate.PASS_MARK:.0f}+: {breakdown}. "
+            "Keep every [KEEP] dimension intact.\n"
         )
-        rewrite_rule = (
-            "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
-            "Fix every point above, keep every [KEEP] dimension intact, lift every [LIFT TO 9+] "
-            "dimension to 9+, and use a sharper, specific, honest hook. Keep every brand and claim "
-            "rule. Return ONLY the JSON object."
-        )
+        fix = "keep every [KEEP] dimension intact, lift every [LIFT TO 9+] dimension to 9+, "
     else:
-        dim_line = ""
-        rewrite_rule = (
-            "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
-            "Fix every point above, lift the weakest dimensions to 9+, and use a sharper, specific, "
-            "honest hook. Keep every brand and claim rule. Return ONLY the JSON object."
-        )
+        score_line, fix = "", "lift the weakest dimensions to 9+, "
+    price_line = _story_price_block(label)
+    price_line = (price_line + "\n") if price_line else ""
     return (
         f"{base_prompt}\n\n"
         f"SELF-CRITIQUE ROUND {round_no}: your previous draft of {label} did NOT clear the gates "
         f"(failed at: {ev.get('stage')}; editorial {ev.get('editorial')} vs {_editorial_threshold():.1f}; "
         f"viral {ev.get('viral')} vs {viral_gate.PASS_MARK:.1f}).\n"
+        f"{score_line}{price_line}"
         f"JUDGE FEEDBACK: {str(ev.get('feedback') or '')[:1500]}\n"
-        f"{dim_line}"
         f"PREVIOUS DRAFT JSON:\n{body}\n\n"
-        f"{rewrite_rule}"
+        "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
+        f"Fix every point above, {fix}and use a sharper, specific, honest hook. "
+        "Keep every brand and claim rule. Return ONLY the JSON object."
     )
 
 
@@ -440,22 +465,21 @@ def generate(label: str, prompt: str, tokens: int, *, call=None, evaluator=None,
     if label not in TARGETS or not self_critique_enabled():
         return draft, record
     evaluator = evaluator or evaluate
-    explicit = max_rounds is not None and bool(max_rounds)
-    scheduled = max(1, int(max_rounds)) if explicit else rounds()
-    extend = close_round_extension(scheduled, explicit_cap=explicit)
-    ceiling = FREE_CLOSE_MAX_ROUNDS if extend else scheduled
     record["enabled"] = True
     best, best_ev = draft, None
     current = draft
-    for i in range(ceiling):
+    hard_cap = cap_for(None, max_rounds=max_rounds)
+    if max_rounds is None and not paid_primary_provider():
+        hard_cap = max(hard_cap, FREE_CLOSE_MAX_ROUNDS)
+    for i in range(hard_cap):
         try:
             ev = evaluator(label, current)
         except Exception as e:  # a scorer outage is not a verdict; keep the best draft
             logger.warning("[first-pass] %s scoring failed in round %d: %s", label, i + 1, e)
             break
-        cap = draft_round_cap(ev, scheduled, extend=extend)
         record["rounds"] = i + 1
         record["history"].append({k: ev.get(k) for k in ("stage", "editorial", "viral", "passed")})
+        cap = cap_for(ev, max_rounds=max_rounds)
         logger.info("[first-pass] %s round %d/%d: stage=%s editorial=%s viral=%s passed=%s",
                     label, i + 1, cap, ev.get("stage"), ev.get("editorial"), ev.get("viral"), ev.get("passed"))
         if best_ev is None or _rank(ev) > _rank(best_ev):

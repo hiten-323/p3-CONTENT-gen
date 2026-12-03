@@ -9,13 +9,17 @@ def build(day: int = 0) -> str:
     # for both). Offset keeps it DISTINCT from today's reels.
     companion = get_todays_viral_idea(day + 15)
 
+    prices = _PT.prompt_block()
     return f"""{brand_block()}
+
+{prices}
 
 STORY FORMAT (STRICT):
 - Minimal on-screen text: headline 2-4 words, subtext max 8 words. No dense paragraphs on the frame.
 - Real product photo of today's jar only. Never an AI-invented or generic jar.
 - Single link (link sticker / on-frame URL) with a dated UTM campaign. No second link.
-- No prices on any frame, no hashtags, no "comment" or "reply" CTAs.
+- No prices on any frame unless they are an exact live Shopify figure from the list above. Never invent a ₹ amount (including monthly spend). Prefer omitting prices.
+- No hashtags, no "comment" or "reply" CTAs.
 - Never write bean/beans (except the brand name Purity Beans), a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, or single-origin.
 
 

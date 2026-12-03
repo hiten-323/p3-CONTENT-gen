@@ -47,12 +47,11 @@ FORMAT_RULES = {
 }
 
 LABEL_FORMAT = {
-    "reel_1": "reel", "reel_2": "reel", "growth_reel": "reel", "yt_short": "yt_short",
-    "evening_yt_short": "yt_short",
+    "reel_1": "reel", "reel_2": "reel", "growth_reel": "reel", "growth_reel_fb": "reel",
+    "yt_short": "yt_short", "evening_yt_short": "yt_short",
     "carousel": "carousel", "instagram_post": "instagram_post", "story": "story",
     "instagram_story": "story", "stories": "story", "threads_post": "threads_post",
-    "linkedin_post": "linkedin_post", "facebook_post": "facebook_post",
-    "growth_reel_fb": "facebook_post", "blog_post": "blog_post",
+    "linkedin_post": "linkedin_post", "facebook_post": "facebook_post", "blog_post": "blog_post",
 }
 
 # Proven hook templates per format. Filled only with verified facts; never with invented numbers.
@@ -144,17 +143,16 @@ def platform_for(label: str) -> str:
 
 
 def _format_score(score: float) -> str:
-    return str(int(score)) if score == int(score) else f"{score:g}"
+    rendered = f"{score:.1f}" if abs(score - round(score, 1)) < 1e-9 else f"{score:.2f}"
+    if rendered.endswith(".0") and score == int(score):
+        return str(int(score))
+    return rendered
 
 
 def dimension_breakdown(result: dict) -> str:
-    """Per-dimension KEEP / LIFT line for the rewriter.
-
-    Example: ``hook: 9 [KEEP], shareability: 7 [LIFT TO 9+]``.
-    Empty when the judge did not return dimension scores.
-    """
+    """Per-dimension KEEP / LIFT line. Example: ``hook: 9 [KEEP], shareability: 7 [LIFT TO 9+]``."""
     scores = result.get("scores") if isinstance(result, dict) else None
-    if not isinstance(scores, dict):
+    if not isinstance(scores, dict) or not scores:
         return ""
     parts = []
     for name in DIMENSIONS:
@@ -172,19 +170,25 @@ def dimension_breakdown(result: dict) -> str:
 def _native_follow(label: str) -> str:
     """Platform CTA the judge and rewriter should ask for. Instagram keeps the handle."""
     return {
-        "youtube": "a clear Subscribe CTA ('Subscribe for the next coffee truth')",
-        "threads": "a reply prompt that names Purity Beans",
-        "linkedin": "one B2B question or a business sample-pack invitation",
-        "facebook": "a comment question and a follow for the Pure Pantry Provisions page",
+        "youtube": "a clear YouTube-native Subscribe CTA ('Subscribe for the next coffee truth')",
+        "threads": "a reply prompt native to Threads that names Purity Beans",
+        "linkedin": "one B2B question to the professional network, or a business starter pack invitation",
+        "facebook": "an easy household question and a follow for the Pure Pantry Provisions page",
         "shopify": "a shop CTA on p3online.in",
     }.get(platform_for(label), "a platform-native follow or subscribe CTA")
+
+
+def follow_cta_dimension(label: str) -> str:
+    """Judge rubric for follow_cta. Instagram keeps the handle; other platforms stay native."""
+    if platform_for(label) == "instagram":
+        return DIMENSIONS["follow_cta"]
+    return _native_follow(label) + " (never an Instagram handle)"
 
 
 def dimensions_for(label: str) -> dict:
     """Scoring rubric. Non-Instagram pieces are not judged on the Instagram handle."""
     dims = dict(DIMENSIONS)
-    if platform_for(label) != "instagram":
-        dims["follow_cta"] = _native_follow(label) + "; never an Instagram handle"
+    dims["follow_cta"] = follow_cta_dimension(label)
     return dims
 
 
@@ -196,6 +200,14 @@ def cta_instruction(label: str, *, hook: bool = False) -> str:
     return _native_follow(label)
 
 
+def native_cta_instruction(label: str) -> str:
+    """Rewrite/ladder CTA line. Instagram may name the handle; other platforms must not."""
+    if platform_for(label) == "instagram":
+        return "Add a comment trigger and a clear 'Follow @purepantryprovisions' reason."
+    return (f"Add a comment trigger and {_native_follow(label)}. "
+            "Do not tell the audience to follow an Instagram handle.")
+
+
 def closing_cta(label: str) -> str:
     """Last-line instruction. Instagram keeps the handle; other platforms do not."""
     if platform_for(label) == "instagram":
@@ -205,9 +217,9 @@ def closing_cta(label: str) -> str:
         return closer
     closer = {
         "youtube": "End with 'Subscribe for the next coffee truth.'",
-        "threads": "End with a reply question that names Purity Beans.",
-        "linkedin": "End with one B2B question or a business sample-pack invitation.",
-        "facebook": "End with a comment question and a follow for the Pure Pantry Provisions page.",
+        "threads": "End with a reply prompt native to Threads that names Purity Beans.",
+        "linkedin": "End with one B2B question to the professional network, or a business starter pack invitation.",
+        "facebook": "End with an easy household question and a follow for the Pure Pantry Provisions page.",
         "shopify": "End with one shareable takeaway.",
     }.get(platform_for(label), "End with a platform-native follow or subscribe CTA.")
     if label not in ("instagram_post", "carousel", "growth_reel"):
@@ -382,7 +394,7 @@ def feedback_for(label: str, result: dict, attempt: int = 0) -> str:
     if result.get("better_hook"):
         parts.append(f"Suggested hook: {result['better_hook']}")
     parts.append(f"Use a DIFFERENT hook and angle from the last draft. Starting point: \"{tmpl}\". "
-                 f"Format rules: {FORMAT_RULES.get(fmt, '')}. Add a comment trigger and {cta_instruction(label)}. "
+                 f"Format rules: {FORMAT_RULES.get(fmt, '')}. {native_cta_instruction(label)} "
                  "Never invent urgency, reviews, metrics, health claims, '100%', or prices; never knock chicory.")
     return " ".join(p for p in parts if p)
 
@@ -405,6 +417,7 @@ def hook_block(label: str) -> str:
         lead = ("VIRAL HOOK TEMPLATES: no non-retired templates are available for this format. "
                 "Create a completely original hook pattern from verified facts; do not reuse any "
                 "retired hook or strategy.")
+    cta = native_cta_instruction(label)
     return (lead + f"\nFORMAT MECHANICS: {FORMAT_RULES.get(fmt, '')}. "
             "Include a curiosity gap that pays off, a comment trigger (question or this-or-that), a "
-            f"save/share reason, and {cta_instruction(label, hook=True)}.")
+            f"save/share reason. {cta}")

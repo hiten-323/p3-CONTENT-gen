@@ -37,6 +37,13 @@ def test_morning_after_generate_stays_on_today():
     assert content_date_for_slot("morning", now) == datetime.date(2026, 10, 11)
 
 
+def test_generate_before_6am_ist_stays_on_today():
+    """A late generate cron still before 06:00 IST writes today's file, not yesterday's."""
+    now = datetime.datetime(2026, 12, 2, 22, 2, tzinfo=datetime.timezone.utc)
+    assert content_date_for_slot("generate", now=now) == datetime.date(2026, 12, 3)
+    assert content_date_for_slot("morning", now=now) == datetime.date(2026, 12, 2)
+
+
 def test_asset_date_prefers_the_content_file():
     assert asset_date({"date": "October 10, 2026"}) == "2026-10-10"
     assert asset_date({}) == datetime.datetime.now(IST).date().isoformat()

@@ -225,8 +225,20 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
             "awe-inspiring hook and a tension-then-payoff scene arc: problem with stakes, the turn, "
             "then the payoff before the CTA. "
         )
-    from content_generator.core.viral_gate import closing_cta
-    closer = closing_cta(label)
+    try:
+        from content_generator.core.viral_gate import native_cta_instruction, platform_for
+        closer = native_cta_instruction(label)
+        if platform_for(label) != "instagram":
+            if "p3online.in" not in closer:
+                closer += " Shop p3online.in is allowed as the buy link."
+        elif label not in ("instagram_post", "carousel", "growth_reel"):
+            closer += " And 'Shop p3online.in'."
+    except Exception:
+        closer = "End with a platform-native CTA. Do not tell the audience to follow an Instagram handle."
+        if label in ("instagram_post", "carousel", "growth_reel", "reel_1", "reel_2", "stories"):
+            closer = "End with 'Follow @purepantryprovisions'."
+            if label not in ("instagram_post", "carousel", "growth_reel"):
+                closer += " And 'Shop p3online.in'."
     craft = ""
     if label in ("yt_short", "reel_1", "reel_2", "growth_reel", "instagram_post", "carousel"):
         try:
