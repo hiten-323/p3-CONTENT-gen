@@ -545,6 +545,27 @@ def records_for_content_date(date_iso: str) -> list[dict]:
         return [dict(r, ledger_key=k) for k, r in data["records"].items() if str(r.get("content_date", "")).startswith(str(date_iso)[:10])]
 
 
+def is_asset_verified_live(date: str, label: str) -> bool:
+    """True if this content-pack label already went live for the given date."""
+    if not date or not label:
+        return False
+    try:
+        from content_generator.core.live_piece_guard import label_for_record, POSTED_STATES as _states
+    except Exception:
+        label_for_record = None  # type: ignore[assignment]
+        _states = POSTED_STATES
+    for row in records_for_content_date(date):
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "") not in _states:
+            continue
+        if str(row.get("asset") or "").strip() == label:
+            return True
+        if label_for_record and label_for_record(row) == label:
+            return True
+    return False
+
+
 def records_for_today() -> list[dict]:
     from content_generator.core.ist_dates import today_ist
     with _LOCK:

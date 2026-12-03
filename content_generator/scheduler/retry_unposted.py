@@ -616,14 +616,30 @@ def _preserve_live_assets_from_disk(content: dict, date: str) -> None:
     """Ensure any asset already verified live in the ledger or prior content is not overwritten."""
     if not isinstance(content, dict):
         return
-    from content_generator.publisher.publishing_ledger import is_asset_verified_live
+    try:
+        from content_generator.core.live_piece_guard import restore_live_pieces
+        restore_live_pieces(content)
+    except Exception as exc:
+        log.warning("[retry] live piece restore skipped: %s", exc)
+    try:
+        from content_generator.core.live_piece_guard import KNOWN_LABELS, extract_piece, place_piece
+        from content_generator.publisher.publishing_ledger import is_asset_verified_live
+        from content_generator.scheduler.publish_recovery import _load_content
+    except Exception as exc:
+        log.warning("[retry] live piece disk preserve skipped: %s", exc)
+        return
     on_disk, _ = _load_content(date)
     if not isinstance(on_disk, dict):
         return
-    for k, v in on_disk.items():
-        if k in ("linkedin_post", "instagram_post", "threads_post", "facebook_post", "blog_post"):
-            if is_asset_verified_live(date, k):
-                content[k] = v
+    snaps = content.get("_posted_snapshots") if isinstance(content.get("_posted_snapshots"), dict) else {}
+    for label in KNOWN_LABELS:
+        if label in snaps:
+            continue
+        if not is_asset_verified_live(date, label):
+            continue
+        disk_piece = extract_piece(on_disk, label)
+        if disk_piece:
+            place_piece(content, label, disk_piece)
 
 
 def main() -> int:
