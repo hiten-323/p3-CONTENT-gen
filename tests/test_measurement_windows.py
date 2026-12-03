@@ -35,3 +35,10 @@ def test_completed_windows_are_not_repeated() -> None:
         {"window": "24h"}, {"window": "72h"}, {"window": "7d"}
     ])
     assert _next_due_window(post, now) is None
+
+
+def test_late_backfill_when_scheduled_windows_were_missed() -> None:
+    # 7d stays collectable until 240h; late starts only after that window closes.
+    post, now = _post(241)
+    assert _next_due_window(post, now) == ("late", 241)
+

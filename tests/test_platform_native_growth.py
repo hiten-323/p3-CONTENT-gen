@@ -66,12 +66,13 @@ def test_stories_prompt_has_no_fabricated_proof():
 
 def test_threads_is_conversational_and_avoids_promo_links():
     th = th_prompt.build(("CHICORY TRUTH", "40% filler in commercial coffee"), day=1)
-    # Native Threads must not force promotional links or hashtag clutter in the thread copy
-    assert "NO PROMOTIONAL LINKS" in th
-    assert "NO HASHTAG CLUTTER" in th
+    # One dated shop link, at most one hashtag, stay under 480 characters.
     assert "UNDER 480 CHARACTERS" in th
-    assert "Follow for daily coffee truths" in th
+    assert "dated utm_campaign" in th or "utm_campaign" in th.lower()
+    assert "0 or 1 hashtag" in th.lower() or "at most one hashtag" in th.lower()
+    assert "hashtag block" in th.lower() or "no hashtag clutter" in th.lower()
     assert "with Purity Beans and https://" not in th
+    assert "NO PROMOTIONAL LINKS" not in th
 
 
 def test_portfolio_commercial_cap_in_ignition():

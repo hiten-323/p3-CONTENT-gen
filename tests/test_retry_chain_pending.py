@@ -53,7 +53,7 @@ def test_bare_morning_post_does_not_hide_carousel_or_reels():
         ("morning", "instagram"), ("morning", "instagram_story"), ("morning", "facebook"),
         ("generate", "linkedin"), ("generate", "threads"))]
     pending = ru.pending_targets(dt.datetime(2026, 10, 23, 21, 57), records=rec, pack_exists=True)
-    # At 21:57 IST (after 18:00 cutoff), growth_reel is no longer chased
+    # At 21:57 IST (after the 21:53 IST evening-slot cutoff), growth_reel is no longer chased
     for target in ("carousel", "reel_1", "youtube"):
         assert target in pending
     assert "growth_reel" not in pending

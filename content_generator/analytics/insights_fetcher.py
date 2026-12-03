@@ -35,6 +35,8 @@ _WINDOW_MAX_AGE_HOURS = {"early": 14, "24h": 48, "72h": 120, "7d": 240}
 # early window gives the same-day slot runs a first read (same-day learning)
 # and is stored as a snapshot only; it is never written as a learning sample.
 _WINDOW_MIN_AGE_HOURS = {"early": 2, "24h": 18, "72h": 66, "7d": 160}
+LATE_BACKFILL_MAX_HOURS = 90 * 24
+LATE_WINDOW = "late"
 
 
 def _load_posts() -> list[dict]:
@@ -605,6 +607,18 @@ def _next_due_window(post: dict, now: datetime.datetime) -> tuple[str, int] | No
         low = _WINDOW_MIN_AGE_HOURS.get(name, hours)
         if name not in resolved and low <= age <= _WINDOW_MAX_AGE_HOURS[name]:
             return name, hours
+    # Late backfill is only for posts that missed a scheduled window after
+    # the 7d window has closed. A post that already has 24h/72h/7d snapshots
+    # must not be fetched again as "late".
+    if {"24h", "72h", "7d"} <= completed:
+        return None
+    if (
+        age > _WINDOW_MAX_AGE_HOURS["7d"]
+        and LATE_WINDOW not in resolved
+        and age <= LATE_BACKFILL_MAX_HOURS
+        and not post.get("insights_recorded")
+    ):
+        return LATE_WINDOW, int(age)
     return None
 
 
@@ -690,7 +704,7 @@ def fetch_pending_insights() -> dict:
         due = _next_due_window(post, now)
         if due is None:
             age = _hours_since(str(post.get("published_at") or ""), now)
-            if age > _WINDOW_MAX_AGE_HOURS["7d"] and not post.get("insights_recorded"):
+            if age > LATE_BACKFILL_MAX_HOURS and not post.get("insights_recorded"):
                 post["measurement_terminal"] = True
                 post["measurement_status"] = "too_old_for_comparable_window"
             else:

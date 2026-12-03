@@ -32,6 +32,16 @@ WINDOW_MAX_AGE_HOURS = {"early": 14, "24h": 48, "72h": 120, "7d": 240}
 # so a strict 24h floor made the 24h read fall through to 72h on every post.
 # "early" is a same-day snapshot for the outcome tracker, never a learning sample.
 WINDOW_MIN_AGE_HOURS = {"early": 2, "24h": 18, "72h": 66, "7d": 160}
+# Stories expire at 24h. Fetch in an 18-23.9h window so a slightly late
+# generate run still captures insights before expiry (the old 20-24h
+# band was often already closed when the next generate ran).
+STORY_WINDOW_MIN_HOURS = 18
+STORY_WINDOW_MAX_HOURS = 23.9
+# Posts that missed every scheduled window still get one lifetime read
+# (up to 90 days, matching daily_feedback lookback). Stories cannot be
+# backfilled after they expire.
+LATE_BACKFILL_MAX_HOURS = 90 * 24
+LATE_WINDOW = "late"
 _LAST_HTTP_ERROR = {"code": 0, "detail": ""}
 MAX_ATTEMPTS = 5
 MAX_API_FETCHES_PER_RUN = 12
@@ -643,7 +653,7 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
             continue
         age = _age_hours(post.get("published_at"), current)
         snapshots = post.setdefault("measurement_snapshots", [])
-        if platform == "instagram_story" and age > 24 and "24h" not in {
+        if platform == "instagram_story" and age > STORY_WINDOW_MAX_HOURS and "24h" not in {
             str(s.get("window")) for s in snapshots if isinstance(s, dict)
         }:
             post["measurement_status"] = "story_measurement_window_missed"
@@ -654,23 +664,35 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         abandoned = set(post.get("failed_windows") or [])
         missed = post.setdefault("missed_windows", {})
         for name, hours in WINDOWS:
-            max_age = 24 if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name]
+            max_age = STORY_WINDOW_MAX_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name]
             if name == "early":
                 continue  # optional same-day read; missing it burns nothing
             if name not in completed | abandoned and age > max_age:
                 abandoned.add(name)
                 missed[name] = "outside_comparable_collection_window"
         post["failed_windows"] = sorted(abandoned)
-        if age > WINDOW_MAX_AGE_HOURS["7d"] and not post.get("insights_recorded"):
+        if age > LATE_BACKFILL_MAX_HOURS and not post.get("insights_recorded"):
             post["measurement_terminal"] = True
             post["measurement_status"] = "too_old_for_comparable_window"
             continue
         due = next((
             (name, hours) for name, hours in WINDOWS
             if name not in completed | abandoned
-            and age >= (20 if platform == "instagram_story" and name == "24h" else WINDOW_MIN_AGE_HOURS.get(name, hours))
-            and age <= (24 if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name])
+            and age >= (STORY_WINDOW_MIN_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MIN_AGE_HOURS.get(name, hours))
+            and age <= (STORY_WINDOW_MAX_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name])
         ), None)
+        if due is None and platform != "instagram_story":
+            # Skip late backfill when 24h/72h/7d already landed; only catch posts
+            # that missed a scheduled window after the 7d window has closed.
+            if {"24h", "72h", "7d"} <= completed:
+                pass
+            elif (
+                age > WINDOW_MAX_AGE_HOURS["7d"]
+                and LATE_WINDOW not in completed
+                and LATE_WINDOW not in abandoned
+                and not post.get("insights_recorded")
+            ):
+                due = (LATE_WINDOW, int(age))
         if due is None:
             continue
         window, hours = due
@@ -730,7 +752,7 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         if window == "early":
             # Same-day read for the outcome tracker only; never a learning sample.
             continue
-        terminal_window = "24h" if platform == "instagram_story" else "7d"
+        terminal_window = "24h" if platform == "instagram_story" else ("late" if window == LATE_WINDOW else "7d")
         # Each observation updates one sample keyed by the publication ID. This
         # makes the 24h signal available to tomorrow's prompts while keeping 72h
         # and 7d refinements from masquerading as new independent posts.

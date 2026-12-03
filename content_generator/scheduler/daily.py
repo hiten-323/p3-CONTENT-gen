@@ -1227,21 +1227,21 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
     from content_generator.core.blog_flags import blog_enabled
     review_targets = [
         ("reel_1",         "reels",         0),
-                ("carousel",       "carousel",      None),
+        ("growth_reel",    "growth_reel",    None),
+        # Score the evening Short before Stories so a passing Short is not
+        # left unscored after the global editorial deadline.
+        ("evening_yt_short", "evening_yt_short", None),
+        # Stories used to be scored last and often hit the editorial time
+        # budget (editorial_below_8 / unscored). Score them immediately after
+        # the day's reels so a passing Story is not dropped for the clock.
+        ("stories",        "stories",        "story_1"),
+        ("carousel",       "carousel",      None),
         ("instagram_post", "instagram_post", None),
         ("linkedin_post",  "linkedin_post",  None),
         ("facebook_post",  "facebook_post",  None),
         ("threads_post",   "threads_post",   None),
-        ("growth_reel",    "growth_reel",    None),
         ("yt_short",       "yt_short",       None),
-        # The generated Story used to be excluded from this loop, so
-        # instagram.post_story published it only when some other path had
-        # already stamped a score. A nested string index targets
-        # content["stories"]["story_1"] and makes the Story take the same
-        # editorial + viral gate as every other asset.
-        ("stories",        "stories",        "story_1"),
         ("growth_reel_fb", "growth_reel_fb", None),
-        ("evening_yt_short", "evening_yt_short", None),
     ]
     # Blog regen only when explicitly enabled; Blogs bot owns Shopify blog.
     if blog_enabled():
@@ -1305,6 +1305,17 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
 
         for attempt in range(attempts_allowed):
             if _editorial_deadline_passed() or _time.monotonic() >= _piece_deadline:
+                from content_generator.core.publish_bar import clears_quality_bar
+                if clears_quality_bar(piece):
+                    # Already measured at 8.0 editorial and 9.0 viral. Do not
+                    # stamp a time-budget hold that would leave a passing
+                    # Short (or any other piece) unapproved. Gates stay as-is.
+                    piece.pop("editorial_error", None)
+                    logger.info(
+                        "[editorial] time budget reached — %s already clears the 8.0/9.0 bar; keeping it",
+                        label,
+                    )
+                    break
                 piece.setdefault("editorial_error", "editorial time budget reached before this piece passed")
                 logger.warning("[editorial] time budget reached — %s left unapproved (held for retry)", label)
                 break
@@ -1323,6 +1334,12 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                 # The measured score belonged to the non-compliant draft.
                 piece.pop("editorial_score", None)
                 piece.pop("viral_potential", None)
+            if label == "threads_post":
+                # Fill an empty hook from the first line and cap leftover
+                # hashtags before the piece is judged unscoreable.
+                from content_generator.publisher.threads_format import sanitize_threads
+                from content_generator.core.ist_dates import today_ist
+                piece.update(sanitize_threads(piece, date=today_ist().isoformat()))
             if label == "yt_short":
                 # Fill missing scene fields from copy already on the scene, or
                 # ask the model to repair only those fields, before this

@@ -80,7 +80,10 @@ def test_failed_rows_do_not_count_as_live_reels():
 def test_growth_reel_window_closes_before_the_evening_reel():
     assert rs.reel_window_open("growth_reel", 10, 7)
     assert rs.reel_window_open("growth_reel", 17, 59)
-    assert not rs.reel_window_open("growth_reel", 18, 0)
+    # Delayed morning crons (past the old 18:00 IST cutoff) must still publish.
+    assert rs.reel_window_open("growth_reel", 18, 0)
+    assert rs.reel_window_open("growth_reel", 21, 52)
+    assert not rs.reel_window_open("growth_reel", 21, 53)
     assert not rs.reel_window_open("growth_reel", 22, 7)
     assert rs.reel_window_open("reel_1", 23, 0)
     assert not rs.reel_window_open("reel_2", 12, 0)
@@ -105,7 +108,8 @@ def test_reel_2_is_never_due_or_regenerated():
 def test_growth_reel_due_in_the_morning_only():
     assert "growth_reel" in ru.unposted_targets([], 10)
     assert "growth_reel" in ru.unposted_targets([], 17)
-    assert "growth_reel" not in ru.unposted_targets([], 18)
+    assert "growth_reel" in ru.unposted_targets([], 18)  # delayed morning cron still due
+    assert "growth_reel" not in ru.unposted_targets([], 22)
     assert "growth_reel" not in ru.unposted_targets([], 23)
 
 

@@ -11,14 +11,17 @@ publishes, measures, and learns on GitHub Actions.
 
 ```
 06:13 IST  GENERATE   insights + Shopify revenue → learn → generate content
-                      → editorial gate (8.0) → images → LinkedIn/blog/YouTube publish
-09:53 IST  MORNING    Instagram carousel  (owner-chosen morning window)
-21:53 IST  EVENING    Instagram reel post (owner-chosen evening window)
+                      → editorial 8.0 / viral 9.0 gates → images
+                      → LinkedIn / Threads / YouTube (when the piece passes)
+09:53 IST  MORNING    IG carousel + feed + Story + growth_reel + Facebook
+21:53 IST  EVENING    IG reel_1 + Facebook mirror + evening YouTube Short
 ```
 
-The publishing times above are the canonical production schedule. They are
-maintained in `content_generator/core/slot_registry.py` and the workflow cron
-is checked against that registry by the config-drift test.
+The engine publishes this schedule itself on GitHub Actions (`daily.yml`,
+`retry-unposted.yml`). Two Instagram reels a day, spread apart: `growth_reel`
+at 09:53 IST and `reel_1` at 21:53 IST (`reel_2` is retired). The times live
+in `founder_policies.yaml` and `content_generator/core/reel_schedule.py`;
+`tests/test_reel_policy_drift.py` fails if they drift from the workflow crons.
 
 ## Autonomous publishing control
 
@@ -92,11 +95,17 @@ python -m content_generator.scheduler.daily --now      # manual run
 python -m content_generator.scheduler.daily --report   # 7-day report
 ```
 
-## Daily founder workflow (the only manual step)
+## Daily operation (autonomous — nothing is posted by hand)
 
-1. Open `output/ugc/tool_brief_<date>.json`
-2. Paste Step 1 into Nano Banana Pro → generate the still frame
-3. Paste Step 2 into Seedance → animate it
-4. (Optional) OpenArt VFX to put yourself in the scene
-5. Post as the day's reel — captions, hashtags, and triggers are already
-   published by the engine
+Publishing is on by default. The generate, morning and evening slots — plus
+retry-unposted — post to every configured platform when a piece clears the
+8.0 editorial / visual and 9.0 viral gates, brand-claim rules, and UTM check.
+
+Do **not** generate or post reels (or any other asset) by hand. If a slot
+is late or a piece is held, the retry chain picks it up; do not paste
+captions into Instagram, YouTube, LinkedIn, Threads or Facebook yourself.
+
+Optional founder-shot footage may still be dropped into `brand_assets/`
+for a later run to use as a real product clip. That is an input, not a
+manual publish step. Pause publishing only via `config/publishing_pause.json`
+(or the Instagram-only pause file), never by turning the workflows off.
