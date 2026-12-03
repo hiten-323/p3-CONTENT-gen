@@ -129,7 +129,7 @@ def test_stale_publication_is_not_mislabeled_as_a_24h_observation(tmp_path, monk
     now = dt.datetime(2026, 10, 25, 12, 0, tzinfo=dt.timezone.utc)
     posts_path.write_text(json.dumps([{
         "media_id": "fb_old", "asset_id": "facebook_day1", "platform": "facebook",
-        "published_at": (now - dt.timedelta(days=30)).isoformat(),
+        "published_at": (now - dt.timedelta(days=120)).isoformat(),
         "insights_recorded": False, "measurement_snapshots": [],
         "fetch_attempts_by_window": {}, "failed_windows": [],
     }]), encoding="utf-8")
@@ -382,3 +382,48 @@ def test_facebook_skips_invalid_metric_and_preserves_valid_metrics(monkeypatch):
         "views": 150, "reach": 45,
     }
     assert not any("post_impressions" in u or "post_engaged_users" in u for u in seen)
+
+
+def test_late_backfill_fetches_posts_that_missed_every_scheduled_window(tmp_path, monkeypatch):
+    """A 30-day Facebook post that missed 24h/72h/7d still gets one lifetime read, labeled late."""
+    posts_path = tmp_path / "published_posts.json"
+    now = dt.datetime(2026, 12, 1, 12, 0, tzinfo=dt.timezone.utc)
+    posts_path.write_text(json.dumps([{
+        "media_id": "fb_missed", "asset_id": "facebook_day1", "platform": "facebook",
+        "published_at": (now - dt.timedelta(days=30)).isoformat(),
+        "hook": "This Purica jar lists one ingredient",
+        "insights_recorded": False, "measurement_snapshots": [],
+        "fetch_attempts_by_window": {}, "failed_windows": ["24h", "72h", "7d"],
+    }]), encoding="utf-8")
+    monkeypatch.setattr(platform_learning, "POSTS_PATH", posts_path)
+    monkeypatch.setattr(
+        platform_learning, "_fetch_platform_metrics",
+        lambda post: ({"views": 80, "likes": 9}, "ok"),
+    )
+    result = platform_learning.fetch_pending_platform_metrics(now=now)
+    row = json.loads(posts_path.read_text(encoding="utf-8"))[0]
+    assert result["snapshots"] == 1
+    snap = row["measurement_snapshots"][0]
+    assert snap["window"] == "late"
+    assert snap["window"] != "24h"
+    assert row["insights_recorded"] is True
+
+
+def test_stories_are_not_late_backfilled_after_expiry(tmp_path, monkeypatch):
+    posts_path = tmp_path / "published_posts.json"
+    now = dt.datetime(2026, 12, 1, 12, 0, tzinfo=dt.timezone.utc)
+    posts_path.write_text(json.dumps([{
+        "media_id": "story_old", "asset_id": "ig_story_1", "platform": "instagram_story",
+        "published_at": (now - dt.timedelta(hours=30)).isoformat(),
+        "insights_recorded": False, "measurement_snapshots": [],
+        "fetch_attempts_by_window": {}, "failed_windows": [],
+    }]), encoding="utf-8")
+    monkeypatch.setattr(platform_learning, "POSTS_PATH", posts_path)
+    monkeypatch.setattr(
+        platform_learning, "_fetch_platform_metrics",
+        lambda post: (_ for _ in ()).throw(AssertionError("expired stories must not be queried")),
+    )
+    result = platform_learning.fetch_pending_platform_metrics(now=now)
+    row = json.loads(posts_path.read_text(encoding="utf-8"))[0]
+    assert result["snapshots"] == 0
+    assert row.get("measurement_terminal") is True

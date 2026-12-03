@@ -49,6 +49,11 @@ def test_block_is_claim_safe():
 
 
 def test_story_line_and_kill_switch(monkeypatch):
-    assert pl.story_link_line("Sip better") == "Sip better · Link in bio"
+    line = pl.story_link_line("Sip better", date="2026-11-27")
+    assert line.startswith("Sip better · https://p3online.in/")
+    assert "utm_source=instagram" in line
+    assert "utm_medium=story" in line
+    assert "utm_campaign=" in line
+    assert "link in bio" not in line.lower()
     monkeypatch.setenv("PRODUCT_LINKS", "0")
     assert pl.with_product_link("Body", {"featured_product": "Bold"}, "linkedin") == "Body"

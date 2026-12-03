@@ -30,7 +30,7 @@ GROWTH_TOPICS = [
 
     "Why cafe coffee and home coffee will never taste the same",
 
-    "What freeze-drying actually does to a coffee bean",
+    "What freeze-drying actually does to instant coffee",
 
     "The morning routine of people who never feel groggy",
 
@@ -197,7 +197,9 @@ it, then make commenting the keyword the way to receive it.
 
 Generate ONE complete growth-track Instagram Reel about coffee culture.
 
-Return a single JSON object.
+Return a single JSON object
+
+FORMAT: 1-2s hook, tight pacing, burned-in captions, strong cover, one CTA (never an Instagram handle), 3-5 hashtags including #PurityBeans, cinematic, distinct. Never write "I read the label so you don't have to", bean/beans (except Purity Beans), or unverified prices..
 
 
 
@@ -279,7 +281,7 @@ HARD RULES:
 
   "ai_image_prompts": [
 
-    "3-5 paste-ready cinematic image prompts. Photographic (never 'render'), natural light, macro detail, steam/texture/hands/beans. 9:16 vertical. Each prompt MUST include realism ingredients: skin pores if hands/faces present, one light source with correct shadows, natural grain, a lived-in imperfection (water ring, crumbs, steam fog on surface), slightly off-center framing. BANNED words: perfect, flawless, 3D, render, CGI, illustration. NO labels, NO products framed as ads, NO logos, NO text in image."
+    "3-5 paste-ready cinematic image prompts. Photographic (never 'render'), natural light, macro detail, steam/texture/hands/jars. 9:16 vertical. Each prompt MUST include realism ingredients: skin pores if hands/faces present, one light source with correct shadows, natural grain, a lived-in imperfection (water ring, crumbs, steam fog on surface), slightly off-center framing. BANNED words: perfect, flawless, 3D, render, CGI, illustration. NO labels, NO products framed as ads, NO logos, NO text in image."
 
   ],
 
@@ -299,7 +301,7 @@ HARD RULES:
 
   "caption": "120-200 words. Personal, curious, documentary voice. Zero selling. Ends with a question that invites comments.",
 
-  "cta_options": ["3 soft CTAs for A/B testing — follow/save/share/comment style only"],
+  "cta_options": ["One clear save or shop CTA. Never an Instagram handle."],
 
   "comment_trigger": "A question or opinion-bait line that demands a response",
 
@@ -307,7 +309,7 @@ HARD RULES:
 
   "share_trigger": "Why sharing this feels like doing a friend a favor",
 
-  "hashtags": "25 hashtags: 5 large (#coffee), 5 medium, 5 small, 5 niche, 5 India-local. NO brand hashtags.",
+  "hashtags": "3-5 hashtags including #PurityBeans. No hashtag dumps.",
 
   "seo_keywords": ["5-8 search phrases people actually type"],
 

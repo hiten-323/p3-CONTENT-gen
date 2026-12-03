@@ -8,19 +8,19 @@ from content_generator.rotation import WEBSITE_URL, get_todays_viral_idea, get_t
 
 
 
-HASHTAG_25 = (
+HASHTAG_SET = "#PurityBeans #InstantCoffee #CoffeeLabel"
 
-    "#Coffee #CoffeeLover #InstantCoffee #MorningCoffee #CoffeeTime "
-
-    "#PremiumCoffee #GlassJar #GourmetCoffee #PureCoffee #CoffeeCommunity "
-
-    "#IndianCoffee #CoffeeIndia #MadeInIndia #IndianBrands #SupportIndianBrands "
-
-    "#CoffeeAddict #CoffeeDaily #CoffeeGram #CoffeeCulture #CoffeeLife "
-
-    "#PurityBeans #PurityBeansCoffee #PurityBeansExperience #BrewPure #PureCoffeeExperience"
-
-)
+REEL_FORMAT_RULES = """
+REELS FORMAT (STRICT):
+- Hook lands in the first 1-2 seconds (max 12 words). Never reuse "I read the label so you don't have to".
+- Tight pacing; burned-in captions on every frame; a strong cover/thumbnail.
+- Single clear CTA (save or shop). NEVER use an Instagram handle or "Follow @...".
+- 3-5 hashtags only, always including #PurityBeans. No hashtag dumps.
+- Cinematic, real product footage only. Every reel must be distinct from recent ones.
+- Never write bean/beans (except the brand name Purity Beans). No unverified prices or per-cup ranges.
+- The only verified per-cup figure is retail Ultra Blend 100g at Rs 309 for at least 66 cups (about Rs 5 a cup), and only when Ultra Blend is named.
+- Mention Purity Beans. Use "pure" only for Bold, Purica, Purista, Prima; never call Ultra Blend pure.
+"""
 
 
 
@@ -46,7 +46,7 @@ def build(reel_id: str, arch: tuple, time_slot: str,
 
     if name_contains_chicory(featured):
 
-        follow_spoken = HONEST_FOLLOW_CTA
+        follow_spoken = "Save this for your next brew. Ultra Blend is 70% coffee and 30% chicory."
 
         villain_spoken = "Ultra Blend is 70% coffee and 30% chicory, a smooth milk coffee."
 
@@ -64,13 +64,13 @@ def build(reel_id: str, arch: tuple, time_slot: str,
 
     else:
 
-        follow_spoken = PURE_JAR_FOLLOW_CTA + "."
+        follow_spoken = "Save this for your next brew."
 
         villain_spoken = "Name the everyday brewing mistake precisely — boiling water, a wet spoon, an open lid"
 
         featured_rule = (
 
-            f"FEATURED JAR TODAY: {featured}. Praise it on its own merits (bean, process, taste, glass jar). "
+            f"FEATURED JAR TODAY: {featured}. Praise it on its own merits (process, taste, glass jar). "
 
             "Do not attack chicory and never compare zero-chicory jars with Ultra Blend."
 
@@ -78,7 +78,7 @@ def build(reel_id: str, arch: tuple, time_slot: str,
 
 
 
-    prompt = f"""{brand_block()}
+    prompt = f"""{brand_block()}\n\n{REEL_FORMAT_RULES}
 
 
 
@@ -182,7 +182,7 @@ ABSOLUTE RULES:
 
     {{"on_screen": "PURITY BEANS FIX", "spoken": "Payoff, then the jar: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee."}},
 
-    {{"on_screen": "FOLLOW @PUREPANTRYPROVISIONS", "spoken": "{follow_spoken}"}}
+    {{"on_screen": "SAVE THIS", "spoken": "{follow_spoken}"}}
 
   ],
 
@@ -190,9 +190,9 @@ ABSOLUTE RULES:
 
   "alt_hook": "A/B option — 4 words, completely different archetype",
 
-  "caption": "HOOK LINE (stops scroll, max 12 words).\\n\\nShort story or insight that coffee lovers relate to. Introduce Purity Beans naturally — not as an ad. Explain why real coffee drinkers should care. Mention: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. Available at {WEBSITE_URL}\\n\\nFollow @purepantryprovisions for daily honest coffee craft. Shop {WEBSITE_URL}",
+  "caption": "HOOK LINE (stops scroll, max 12 words).\\n\\nShort story or insight that coffee lovers relate to. Introduce Purity Beans naturally — not as an ad. Explain why real coffee drinkers should care. Mention: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. Available at {WEBSITE_URL}\\n\\nSave this for your next brew. Shop {WEBSITE_URL}",
 
-  "cta": "Follow @purepantryprovisions for daily pure coffee craft. Explore pure jars at {WEBSITE_URL}",
+  "cta": "Save this for your next brew. Explore the jars at {WEBSITE_URL}",
 
   "comment_trigger": "Comment COFFEE and tell us how you take your morning cup.",
 
@@ -202,7 +202,7 @@ ABSOLUTE RULES:
 
   "seo_keywords": ["premium instant coffee", "gourmet instant coffee", "freeze dried coffee", "agglomerated coffee", "coffee without preservatives", "instant coffee", "Purity Beans instant coffee", "coffee lovers india", "instant coffee brand india"],
 
-  "hashtags": "{HASHTAG_25}",
+  "hashtags": "{HASHTAG_SET}",
 
   "visual_direction": "Shot type. Lighting. Motion. Colour grade. Dark marble surfaces, warm amber light, Purity Beans jar prominent.",
 
