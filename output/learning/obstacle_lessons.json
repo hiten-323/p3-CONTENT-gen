@@ -241,8 +241,228 @@
       "status": "external"
     },
     {
+      "code": "generic_hook",
+      "count": 9999,
+      "feedback": "The hook 'Your instant coffee jar is hiding something' is generic and could apply to any brand \u2014 it fails the specificity test and scores low on hook_strength. The body immediately pivots to Ultra Blend (a 70/30 chicory blend) as the 'honest' answer, but the hook frames hiding ingredients as a betrayal. This creates cognitive dissonance: you accuse the category of deception, then offer a product t",
+      "first_seen": "2026-10-24",
+      "fix": "later draft passed the same gates",
+      "gate": "generic_hook",
+      "id": "threads|generic_hook|generic_hook",
+      "label": "threads_post",
+      "last_seen": "2026-12-03",
+      "platform": "threads",
+      "reason": "The hook 'Your instant coffee jar is hiding something' is generic and could apply to any brand \u2014 it fails the specificity test and scores low on hook_strength. The body immediately pivots to Ultra Blend (a 70/30 chicory blend) as the 'honest' answer, but the hook frames hiding ingredients as a betra",
+      "recent_samples": [
+        "The hook is passive and generic \u2014 'Your instant coffee jar lists 70% coffee...' sounds like a label reading exercise, not a revelation. No betrayal, curiosity gap, or identity challenge. The body copy immediately pivots to a product pitch for Ultra Blend without earning trust or triggering emotion. ",
+        "The hook 'Most \"instant coffee\" jars hide the coffee-to-chicory ratio in fine print' is a generic industry observation that applies to every competitor \u2014 it does not uniquely position Purity Beans and fails the 2-second scroll stop test. The body copy pivots immediately to Ultra Blend's 70/30 disclo",
+        "The hook 'Your instant coffee jar is hiding something' is generic and could apply to any brand \u2014 it fails the specificity test and scores low on hook_strength. The body immediately pivots to Ultra Blend (a 70/30 chicory blend) as the 'honest' answer, but the hook frames hiding ingredients as a betra"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "llm_viral",
+      "count": 9999,
+      "feedback": "viral: score 6.86 < 9.0 (weakest: curiosity_gap, format_fit, follow_cta). Hook is strong and specific (8), but the curiosity gap closes too early \u2014 the reveal happens in scene 1, leaving scenes 2-4 as pure education without an open loop. Re-engineer: keep the 'what are they hiding?' question alive until scene 3. Format fit is weak: 14s total runtime is too short for YouTube Shorts algorithm (targe",
+      "first_seen": "2026-10-23",
+      "fix": "later draft passed the same gates",
+      "gate": "llm_viral",
+      "id": "youtube|llm_viral|llm_viral",
+      "label": "yt_short",
+      "last_seen": "2026-12-03",
+      "platform": "youtube",
+      "reason": "viral: score 6.86 < 9.0 (weakest: curiosity_gap, format_fit, follow_cta). Hook is strong and specific (8), but the curiosity gap closes too early \u2014 the reveal happens in scene 1, leaving scenes 2-4 as pure education without an open loop. Re-engineer: keep the 'what are they hiding?' question alive u",
+      "recent_samples": [
+        "Overall score 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels like a product demo rather than a story worth forwarding. To fix: 1) Open Scene 1 with the betrayal hook visually \u2014 show a hand circling 'chicory' in fine print on a competitor jar, then smash c",
+        "viral: score 5.86 < 9.0 (weakest: follow_cta, curiosity_gap, hook, format_fit). 1) Hook is informative but not visceral; it states a fact instead of creating a pattern interrupt that stops a scroll in <1s. 2) Curiosity gap opens ('hidden percentages') but pays off immediately in the same sentence \u2014 ",
+        "viral: score 6.86 < 9.0 (weakest: curiosity_gap, format_fit, follow_cta). Hook is strong and specific (8), but the curiosity gap closes too early \u2014 the reveal happens in scene 1, leaving scenes 2-4 as pure education without an open loop. Re-engineer: keep the 'what are they hiding?' question alive u"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 9999,
+      "feedback": "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend']",
+      "first_seen": "2026-10-18",
+      "fix": "Ultra Blend is 70% coffee and 30% chicory. Do not call it pure or attack chicory.",
+      "gate": "product_truth",
+      "id": "linkedin|product_truth|product_truth",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-03",
+      "platform": "linkedin",
+      "reason": "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend']",
+      "recent_samples": [
+        "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend', 'product truth: only Ultra Blend is 30% chicory']",
+        "brand: ['product truth: invented product claim']",
+        "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend']"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 9999,
+      "feedback": "This reads like a B2B distributor memo, not a LinkedIn post that builds consumer brand equity. Hook 'What we get asked about shelf life' is generic FMCG language \u2014 could be any brand. Body mixes Purica (freeze-dried Arabica) and Bold (agglomerated pure",
+      "first_seen": "2026-10-24",
+      "fix": "",
+      "gate": "generic_hook",
+      "id": "linkedin|generic_hook|generic_hook",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-03",
+      "platform": "linkedin",
+      "reason": "This reads like a B2B distributor memo, not a LinkedIn post that builds consumer brand equity. Hook 'What we get asked about shelf life' is generic FMCG language \u2014 could be any brand. Body mixes Purica (freeze-dried Arabica) and Bold (agglomerated pure",
+      "recent_samples": [
+        "The hook repeats the same idea of \u2018front label\u2019 twice, which feels redundant and does not create a sharp, memorable reason to stop scrolling. It reads as a generic statement that could apply to any brand, weakening the urgency. To improve, start with a bold, betrayal or curiosity statement that imme",
+        "The post violates brand rules by featuring Ultra Blend (a 70% coffee, 30% chicory blend) as the solution and promoting it with a direct purchase link. Chicory blends must not be positioned as the answer to a problem, and any anti\u2011chicory language must be avoided. Additionally, the hook is generic an",
+        "This reads like a B2B distributor memo, not a LinkedIn post that builds consumer brand equity. Hook 'What we get asked about shelf life' is generic FMCG language \u2014 could be any brand. Body mixes Purica (freeze-dried Arabica) and Bold (agglomerated pure"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 9999,
+      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "first_seen": "2026-10-24",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "threads|product_truth|banned_claim:100%",
+      "label": "threads_post",
+      "last_seen": "2026-12-03",
+      "platform": "threads",
+      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "recent_samples": [
+        "Rewrite the hook to be a clear betrayal statement that names the problem and Purity Beans uniquely (e.g., \"Most instant Robusta mixes hide chicory. Purista is 100% pure coffee \u2013 no filler.\"). Follow the hook with a relatable pain point (\"You taste bitterness because of hidden chicory\") and then a be",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: bean-based wording is prohibited; describe the product as instant coffee']",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 9999,
+      "feedback": "Overall 7.9 is below the 8.0 threshold. Shareability (7.5) and Emotion Pull (7.0) are the drag factors. The hook is strong and brand clarity is excellent, but the narrative leans too heavily on a cost-per-cup utility pitch (Scene 3) which feels transactional rather than identity-driven. Indian coffee drinkers share content that validates their identity as 'smart, informed buyers' or triggers pride",
+      "first_seen": "2026-10-14",
+      "fix": "Ultra Blend is 70% coffee and 30% chicory. Do not call it pure or attack chicory.",
+      "gate": "product_truth",
+      "id": "youtube|product_truth|product_truth",
+      "label": "yt_short",
+      "last_seen": "2026-12-03",
+      "platform": "youtube",
+      "reason": "Overall 7.9 is below the 8.0 threshold. Shareability (7.5) and Emotion Pull (7.0) are the drag factors. The hook is strong and brand clarity is excellent, but the narrative leans too heavily on a cost-per-cup utility pitch (Scene 3) which feels transactional rather than identity-driven. Indian coffe",
+      "recent_samples": [
+        "Content is strong and meets the minimum threshold. The hook is clear and specific to Purista's granule behavior, which drives brand clarity. The save trigger is practical and time-bound. To push the score higher, consider tightening the opening sentence to reduce any potential ambiguity and ensure t",
+        "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the so",
+        "Overall 7.9 is below the 8.0 threshold. Shareability (7.5) and Emotion Pull (7.0) are the drag factors. The hook is strong and brand clarity is excellent, but the narrative leans too heavily on a cost-per-cup utility pitch (Scene 3) which feels transactional rather than identity-driven. Indian coffe"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 9999,
+      "feedback": "The post has strong brand clarity and a decent hook with specific numbers, but fails on emotion and shareability. The distributor anecdote feels invented and generic \u2014 real founder stories use specific names, dates, or tension. The middle section drags: the math breakdown (66 cups, \u20b95/cup) is save-worthy but buried after a weak transition. The 'Two different products. Two honest labels.' paragraph",
+      "first_seen": "2026-11-16",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "linkedin|ladder_exhausted|generic_hook",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-03",
+      "platform": "linkedin",
+      "reason": "The post has strong brand clarity and a decent hook with specific numbers, but fails on emotion and shareability. The distributor anecdote feels invented and generic \u2014 real founder stories use specific names, dates, or tension. The middle section drags: the math breakdown (66 cups, \u20b95/cup) is save-w",
+      "recent_samples": [
+        "The hook 'A Bangalore retailer flipped my Purica jar...' is competent but generic \u2014 it could be any FMCG founder story. It lacks a visceral, surprising detail that makes the reader lean in (e.g., the retailer doing it one-handed while holding a chai, or the label window catching the fluorescent ligh",
+        "The retailer anecdote is a strong, specific hook that earns the 7.5 \u2014 it drops the reader into a real moment rather than a generic opener. However, the middle section loses momentum: the label-rewrite paragraph is functional but flat, the co-packer detail feels like filler, and the product rundown (",
+        "The post has strong brand clarity and a decent hook with specific numbers, but fails on emotion and shareability. The distributor anecdote feels invented and generic \u2014 real founder stories use specific names, dates, or tension. The middle section drags: the math breakdown (66 cups, \u20b95/cup) is save-w"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 9999,
+      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "first_seen": "2026-10-23",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "youtube|product_truth|banned_claim:100%",
+      "label": "yt_short",
+      "last_seen": "2026-12-03",
+      "platform": "youtube",
+      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure c",
+      "recent_samples": [
+        "Overall 7.6 is below the 8.0 threshold. The core issue is the Caf\u00e9 Latte vs. Ultra Blend comparison logic: a Caf\u00e9 Latte is defined by espresso + milk (100% coffee), not a 70/30 coffee-chicory ratio. The 70/30 ratio applies to instant coffee *powder* composition, not the final beverage. This factual ",
+        "brand: ['Missing brand mention', \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Shopify price truth: price \u20b9180 is not a live Shopify price']",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure c"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "other",
+      "count": 9999,
+      "feedback": "Critical issues: (1) Text contains a glaring repetition",
+      "first_seen": "2026-10-09",
+      "fix": "Publish readback was unavailable. Do not invent a success.",
+      "gate": "other",
+      "id": "threads|other|other",
+      "label": "threads_post",
+      "last_seen": "2026-12-03",
+      "platform": "threads",
+      "reason": "Critical issues: (1) Text contains a glaring repetition",
+      "recent_samples": [
+        "The hook 'You've been drinking",
+        "The opening line is a strong scroll-stopper that targets a common pain point (burnt taste). The mid-copy clearly differentiates Purista using freeze-drying. The comment and save triggers are well-placed. Consider tightening the hashtag list to the most high-performing 5-8 tags to avoid dilution. The",
+        "Critical issues: (1) Text contains a glaring repetition"
+      ],
+      "stage": "generation",
+      "status": "external"
+    },
+    {
+      "code": "payoff",
+      "count": 9999,
+      "feedback": "Overall 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels educational but not 'forward-to-a-friend' urgent. The betrayal hook works, but the payoff (price per cup) is utilitarian, not emotional. To push shareability to 8+: add a relatable 'morning betrayal' moment (Scene 3) where the viewer sees themselves \u2014 e.g., 'You paid for coffee. You got roasted root",
+      "first_seen": "2026-10-23",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "youtube|product_truth|payoff",
+      "label": "yt_short",
+      "last_seen": "2026-12-03",
+      "platform": "youtube",
+      "reason": "Overall 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels educational but not 'forward-to-a-friend' urgent. The betrayal hook works, but the payoff (price per cup) is utilitarian, not emotional. To push shareability to 8+: add a relatable 'morning betrayal'",
+      "recent_samples": [
+        "Scene 4 is truncated mid-sentence ('Sip. Nod. Text: 'A'). The payoff moment \u2014 the single most important retention anchor \u2014 is missing. This causes an immediate attention drop at the end and breaks the loop_note promise of mirroring Scene 1. The hook is strong for a 70/30 transparency angle, but the ",
+        "The 'clock contradiction' hook is confusing, not intriguing \u2014 viewers don't understand why a jar would say '7:00 AM brewed' (jars don't display brew times). This cognitive load kills retention at second 1. The tension scene (label close-up) promises a reveal but delivers only a vague 'cup is older t",
+        "Overall 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels educational but not 'forward-to-a-friend' urgent. The betrayal hook works, but the payoff (price per cup) is utilitarian, not emotional. To push shareability to 8+: add a relatable 'morning betrayal' "
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 9559,
+      "feedback": "Overall 7.9 falls below the 8.0 threshold. Shareability (7.0) is the primary drag: the 'roasted root' betrayal framing is strong but the reveal pivots to a chicory product, which dilutes the outrage-to-solution arc and makes the share feel like a bait-and-switch. Saveability (7.5) is solid due to the price-per-cup math and variant map, but the absence of Bold (the agglomerated pure-coffee SKU) in",
+      "first_seen": "2026-11-17",
+      "fix": "",
+      "gate": "llm_viral",
+      "id": "youtube|llm_viral|product_truth",
+      "label": "yt_short",
+      "last_seen": "2026-12-03",
+      "platform": "youtube",
+      "reason": "Overall 7.9 falls below the 8.0 threshold. Shareability (7.0) is the primary drag: the 'roasted root' betrayal framing is strong but the reveal pivots to a chicory product, which dilutes the outrage-to-solution arc and makes the share feel like a bait-and-switch. Saveability (7.5) is solid due to th",
+      "recent_samples": [
+        "The hook (\u20b9180 vs \u20b95) is strong and specific, driving a 7.8 hook_strength. However, the emotional arc relies solely on 'relief' from saving money \u2014 it lacks identity pride, betrayal, or curiosity triggers that drive shares. Shareability sits at 7.2 because the content feels like a utility calculatio",
+        "Overall 7.5 is below the 8.0 threshold. Shareability is 7.0 \u2014 the concrete per-cup math drives saves but lacks a social currency trigger that makes people forward it to friends. Emotion_pull 6.5 \u2014 the comfort of a daily ritual is present but no stronger identity moment (pride, betrayal, relief) to s",
+        "Overall 7.9 falls below the 8.0 threshold. Shareability (7.0) is the primary drag: the 'roasted root' betrayal framing is strong but the reveal pivots to a chicory product, which dilutes the outrage-to-solution arc and makes the share feel like a bait-and-switch. Saveability (7.5) is solid due to th"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "metrics_gap",
-      "count": 53,
+      "count": 54,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-29",
       "fix": "Grant the read permission named in the reason.",
@@ -299,26 +519,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 9999,
-      "feedback": "The hook 'Your coffee jar lists chicory' is generic \u2014 it could be any brand's post and does not create curiosity or betrayal. The body reads like a spec sheet (ratio, price, cups, cost-per-cup) with zero story or emotional anchor. There is no pattern interrupt, no 'why this matters' moment, and no identity trigger for the reader. The CTA 'Follow @purepantryprovisions for honest coffee craft' is pa",
-      "first_seen": "2026-10-24",
-      "fix": "later draft passed the same gates",
-      "gate": "generic_hook",
-      "id": "threads|generic_hook|generic_hook",
-      "label": "threads_post",
-      "last_seen": "2026-12-02",
-      "platform": "threads",
-      "reason": "The hook 'Your coffee jar lists chicory' is generic \u2014 it could be any brand's post and does not create curiosity or betrayal. The body reads like a spec sheet (ratio, price, cups, cost-per-cup) with zero story or emotional anchor. There is no pattern interrupt, no 'why this matters' moment, and no i",
-      "recent_samples": [
-        "The post mentions Ultra Blend\u2019s 70/30 coffee\u2011chicory split honestly, which complies with brand rules. However, the hook is generic and could apply to any coffee brand, reducing its scroll\u2011stop power. Brand clarity is weak because the copy does not position Purity Beans as the superior choice\u2014 it sim",
-        "The hook 'Your daily milk coffee costs \u20b9180 at the cafe' is a generic math opener that could belong to any coffee brand \u2014 it does not leverage Purity Beans' unique 70/30 honesty angle. The body states the ratio but frames it as a cost-saving utility play, not as a transparency win; there is no betra",
-        "The hook 'Your coffee jar lists chicory' is generic \u2014 it could be any brand's post and does not create curiosity or betrayal. The body reads like a spec sheet (ratio, price, cups, cost-per-cup) with zero story or emotional anchor. There is no pattern interrupt, no 'why this matters' moment, and no i"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 9999,
       "feedback": "viral: score 8.29 < 9.0 (weakest: follow_cta). Follow CTA feels transactional; reframe as ongoing value ('ingredient test on every jar' is good but spoken line is passive). Frame 6 overlay only shows handle \u2014 add 'for the ingredient test on every jar' text overlay to match spoken promise. Frame 1 text overlay 'THE INGREDIENT ORDER TEST \u2014 6:47 AM' is strong; keep. Ensure Frame 2 quick cuts are <=1s",
@@ -354,26 +554,6 @@
         "brand: ['product truth: only Ultra Blend is 30% chicory', 'product truth: only Ultra Blend is 30% chicory', 'product truth: invented product claim']",
         "The hook is strong and clear, but the narrative can be tightened to keep viewers engaged longer. Remove the explicit price line from the main caption and move it to a subtle on-screen text in the final frame so it doesn\u2019t feel like a sales pitch. Replace the second frame\u2019s spoken line with a quick, ",
         "Critical failures: 1) Hook leads with Ultra Blend's 30% chicory disclosure \u2014 this triggers betrayal, not trust, and positions the hero product as the 'compromised' one. 2) Frame 3 repeats the same 70/30 line verbatim \u2014 attention flatlines. 3) Frame 4 says 'Spray dried looks like fine powder. Ultra B"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 9999,
-      "feedback": "Overall score 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels like a product demo rather than a story worth forwarding. To fix: 1) Open Scene 1 with the betrayal hook visually \u2014 show a hand circling 'chicory' in fine print on a competitor jar, then smash cut to Ultra Blend's front-label honesty. That visual 'aha' travels in DMs. 2) Scene 3: replace the p",
-      "first_seen": "2026-10-23",
-      "fix": "later draft passed the same gates",
-      "gate": "llm_viral",
-      "id": "youtube|llm_viral|llm_viral",
-      "label": "yt_short",
-      "last_seen": "2026-12-02",
-      "platform": "youtube",
-      "reason": "Overall score 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels like a product demo rather than a story worth forwarding. To fix: 1) Open Scene 1 with the betrayal hook visually \u2014 show a hand circling 'chicory' in fine print on a competitor jar, then smash c",
-      "recent_samples": [
-        "viral: score 6.4 < 9.0 (weakest: comment_trigger, format_fit). The hook is good but a bit wordy; tighten it to hit instantly. Add a clear loopable ending (e.g., end with the same kettle\u2011steam shot you start with) so the short feels endless. The comment prompt could be more compelling \u2013 tie it to a p",
-        "viral: score 7.4 < 9.0 (weakest: hook, curiosity_gap, format_fit). The opening hook is a bit long for a YouTube Short where the first 1-2 seconds dictate survival. Tighten the hook to under 8 words to create an instant pattern interrupt. Ensure the video pacing cuts faster in the first 3 seconds to ",
-        "Overall score 7.9 falls below the 8.0 threshold. Shareability is the weak link at 7.0 \u2014 the content feels like a product demo rather than a story worth forwarding. To fix: 1) Open Scene 1 with the betrayal hook visually \u2014 show a hand circling 'chicory' in fine print on a competitor jar, then smash c"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -476,26 +656,6 @@
         "Use a different layout and the next background provider. Do not repeat a failed plate."
       ],
       "stage": "render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 9999,
-      "feedback": "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend', 'product truth: only Ultra Blend is 30% chicory']",
-      "first_seen": "2026-10-18",
-      "fix": "Ultra Blend is 70% coffee and 30% chicory. Do not call it pure or attack chicory.",
-      "gate": "product_truth",
-      "id": "linkedin|product_truth|product_truth",
-      "label": "linkedin_post",
-      "last_seen": "2026-12-02",
-      "platform": "linkedin",
-      "reason": "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend', 'product truth: only Ultra Blend is 30% chicory']",
-      "recent_samples": [
-        "brand: ['product truth: Shopify price truth: price \u20b985 is not a live Shopify price']",
-        "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory']",
-        "brand: ['product truth: chicory is 0% on the pure jars and 30% only in Ultra Blend', 'product truth: only Ultra Blend is 30% chicory']"
-      ],
-      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -1269,26 +1429,6 @@
         "REJECTED AS SALES-LED (Critical failures: 1) Growth track asset (FOLLOW objective) illegally shows the product (featured_product: Bold) and includes a hard buy CTA with website link \u2014 growth track must NEVER show product, logos, or promotional CTAs. 2) Copy contradicts itself: hook describes chicory",
         "REJECTED AS SALES-LED (The hook ('bitter ring... over-extracted commercial dust') is strong and specific, creating a vivid sensory trigger that stops the scroll. However, the body immediately repeats the hook verbatim, wasting the first 2 seconds of earned attention \u2014 a critical retention drop. The ",
         "REJECTED AS SALES-LED (Overall 7.5 is below the 8.0 threshold. The hook is specific and visual (bitter ring at 3 PM) which stops the scroll, but it does not name the brand or product, so the reader must commit to the body to learn the solution \u2014 a small friction that costs shares. Body dives into ma"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 9999,
-      "feedback": "The post violates brand rules by featuring Ultra Blend (a 70% coffee, 30% chicory blend) as the solution and promoting it with a direct purchase link. Chicory blends must not be positioned as the answer to a problem, and any anti\u2011chicory language must be avoided. Additionally, the hook is generic and does not create an immediate scroll\u2011stop; it could apply to any coffee brand. To improve, focus on",
-      "first_seen": "2026-10-24",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "linkedin|generic_hook|generic_hook",
-      "label": "linkedin_post",
-      "last_seen": "2026-12-02",
-      "platform": "linkedin",
-      "reason": "The post violates brand rules by featuring Ultra Blend (a 70% coffee, 30% chicory blend) as the solution and promoting it with a direct purchase link. Chicory blends must not be positioned as the answer to a problem, and any anti\u2011chicory language must be avoided. Additionally, the hook is generic an",
-      "recent_samples": [
-        "The hook is too generic and redundant, failing to create a sharp, memorable reason to stop scrolling. It repeats the same phrase twice, which feels like filler. To raise hook strength and shareability, craft a concise, punchy betrayal or curiosity hook that immediately highlights the unique transpar",
-        "The hook repeats the same idea of \u2018front label\u2019 twice, which feels redundant and does not create a sharp, memorable reason to stop scrolling. It reads as a generic statement that could apply to any brand, weakening the urgency. To improve, start with a bold, betrayal or curiosity statement that imme",
-        "The post violates brand rules by featuring Ultra Blend (a 70% coffee, 30% chicory blend) as the solution and promoting it with a direct purchase link. Chicory blends must not be positioned as the answer to a problem, and any anti\u2011chicory language must be avoided. Additionally, the hook is generic an"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -2241,26 +2381,6 @@
       ],
       "stage": "generation",
       "status": "fixed"
-    },
-    {
-      "code": "banned_claim:100%",
-      "count": 9999,
-      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
-      "first_seen": "2026-10-24",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "threads|product_truth|banned_claim:100%",
-      "label": "threads_post",
-      "last_seen": "2026-12-01",
-      "platform": "threads",
-      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
-      "recent_samples": [
-        "Rewrite the hook to be a clear betrayal statement that names the problem and Purity Beans uniquely (e.g., \"Most instant Robusta mixes hide chicory. Purista is 100% pure coffee \u2013 no filler.\"). Follow the hook with a relatable pain point (\"You taste bitterness because of hidden chicory\") and then a be",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: bean-based wording is prohibited; describe the product as instant coffee']",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
     },
     {
       "code": "llm_viral",
@@ -3568,26 +3688,6 @@
     {
       "code": "product_truth",
       "count": 9999,
-      "feedback": "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory']",
-      "first_seen": "2026-10-14",
-      "fix": "Ultra Blend is 70% coffee and 30% chicory. Do not call it pure or attack chicory.",
-      "gate": "product_truth",
-      "id": "youtube|product_truth|product_truth",
-      "label": "yt_short",
-      "last_seen": "2026-11-30",
-      "platform": "youtube",
-      "reason": "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the so",
-      "recent_samples": [
-        "Overall score 7.7 < 8 threshold. Hook is strong (visual contrast + curiosity gap) but Scene 3 visual direction truncates mid-sentence ('Vacuum freezi'), breaking the education arc and losing the 'how it works' payoff that drives saves. Scene 3 spoken line uses 'superior' without a comparator \u2014 vague",
-        "Content is strong and meets the minimum threshold. The hook is clear and specific to Purista's granule behavior, which drives brand clarity. The save trigger is practical and time-bound. To push the score higher, consider tightening the opening sentence to reduce any potential ambiguity and ensure t",
-        "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the so"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 9999,
       "feedback": "brand: ['product truth: Shopify price truth: price \u20b9300 is not a live Shopify price']",
       "first_seen": "2026-10-23",
       "fix": "",
@@ -3601,26 +3701,6 @@
         "Reject because the hook references Ultra Blend's 30% chicory. This violates the anti-chicory attack rule: roasted root filler, bad, or poison language is prohibited. Additionally, the content reads like a blog and reveals the jar late. The description explicitly calls Ultra Blend '70% coffee and 30%",
         "The content is honest and well-structured. The hook works because it describes a universal frustration with poor instant coffee. The label zoom revelation is a strong moment. To improve, ensure the 'zero chicory' claim is visually obvious on the jar label in scene 3 so viewers immediately connect th",
         "brand: ['product truth: Shopify price truth: price \u20b9300 is not a live Shopify price']"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 9999,
-      "feedback": "The retailer anecdote is a strong, specific hook that earns the 7.5 \u2014 it drops the reader into a real moment rather than a generic opener. However, the middle section loses momentum: the label-rewrite paragraph is functional but flat, the co-packer detail feels like filler, and the product rundown (Bold/Purista/Purica/Ultra Blend) reads like a spec sheet instead of a story. That sag between the re",
-      "first_seen": "2026-11-16",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "linkedin|ladder_exhausted|generic_hook",
-      "label": "linkedin_post",
-      "last_seen": "2026-11-30",
-      "platform": "linkedin",
-      "reason": "The retailer anecdote is a strong, specific hook that earns the 7.5 \u2014 it drops the reader into a real moment rather than a generic opener. However, the middle section loses momentum: the label-rewrite paragraph is functional but flat, the co-packer detail feels like filler, and the product rundown (",
-      "recent_samples": [
-        "The content reads like a generic brand announcement. The hook 'When a retail buyer flips our coffee jar over' is functional but lacks a personal angle or conflict to stop the scroll. The body over-explains the 70/30 split and buries the product benefit. The distributor CTA feels premature for cold L",
-        "The hook 'A Bangalore retailer flipped my Purica jar...' is competent but generic \u2014 it could be any FMCG founder story. It lacks a visceral, surprising detail that makes the reader lean in (e.g., the retailer doing it one-handed while holding a chai, or the label window catching the fluorescent ligh",
-        "The retailer anecdote is a strong, specific hook that earns the 7.5 \u2014 it drops the reader into a real moment rather than a generic opener. However, the middle section loses momentum: the label-rewrite paragraph is functional but flat, the co-packer detail feels like filler, and the product rundown ("
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -4280,26 +4360,6 @@
       ],
       "stage": "publish",
       "status": "external"
-    },
-    {
-      "code": "banned_claim:100%",
-      "count": 9999,
-      "feedback": "brand: ['Missing brand mention', \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Shopify price truth: price \u20b9180 is not a live Shopify price']",
-      "first_seen": "2026-10-23",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "youtube|product_truth|banned_claim:100%",
-      "label": "yt_short",
-      "last_seen": "2026-11-28",
-      "platform": "youtube",
-      "reason": "brand: ['Missing brand mention', \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Shopify price truth: price \u20b9180 is not a live Shopify price']",
-      "recent_samples": [
-        "schema: 1 validation error for YoutubeShortSchema tags Input should be a valid list [type=list_type, input_value=\"['bold', 'purecoffee', '...emium', 'indiancoffee']\", input_type=str] For further information visit https://errors.pydantic.dev/2.14/v/list_type | brand: ['Missing brand mention', 'Missin",
-        "Overall 7.6 is below the 8.0 threshold. The core issue is the Caf\u00e9 Latte vs. Ultra Blend comparison logic: a Caf\u00e9 Latte is defined by espresso + milk (100% coffee), not a 70/30 coffee-chicory ratio. The 70/30 ratio applies to instant coffee *powder* composition, not the final beverage. This factual ",
-        "brand: ['Missing brand mention', \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Shopify price truth: price \u20b9180 is not a live Shopify price']"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
     },
     {
       "code": "product_truth",
@@ -5167,26 +5227,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "other",
-      "count": 9999,
-      "feedback": "The opening line is a strong scroll-stopper that targets a common pain point (burnt taste). The mid-copy clearly differentiates Purista using freeze-drying. The comment and save triggers are well-placed. Consider tightening the hashtag list to the most high-performing 5-8 tags to avoid dilution. The overall structure supports follower growth well.",
-      "first_seen": "2026-10-09",
-      "fix": "Publish readback was unavailable. Do not invent a success.",
-      "gate": "other",
-      "id": "threads|other|other",
-      "label": "threads_post",
-      "last_seen": "2026-11-27",
-      "platform": "threads",
-      "reason": "The opening line is a strong scroll-stopper that targets a common pain point (burnt taste). The mid-copy clearly differentiates Purista using freeze-drying. The comment and save triggers are well-placed. Consider tightening the hashtag list to the most high-performing 5-8 tags to avoid dilution. The",
-      "recent_samples": [
-        "The post reads like a spec sheet",
-        "The hook 'You've been drinking",
-        "The opening line is a strong scroll-stopper that targets a common pain point (burnt taste). The mid-copy clearly differentiates Purista using freeze-drying. The comment and save triggers are well-placed. Consider tightening the hashtag list to the most high-performing 5-8 tags to avoid dilution. The"
-      ],
-      "stage": "publish",
-      "status": "external"
     },
     {
       "code": "shareability",
@@ -6174,26 +6214,6 @@
         "Overall score 7.9 falls below the 8.0 threshold. Hook is strong and brand clarity is excellent, but emotion_pull (7.0) and shareability (7.5) are below the 8.0 floor. The post reads like a B2B pitch rather than a founder insight that earns organic shares. To lift emotion_pull: add a specific, human ",
         "brand: ['Missing required brand facts']",
         "Content is strong on brand clarity and emotional pull. The hook effectively targets the frustration of poor-tasting home brew coffee. Minor deduction on saveability due to the standard 'grocery run' framing; consider making the save trigger more specific to ingredient-conscious buyers. The CTA and d"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "payoff",
-      "count": 9999,
-      "feedback": "The 'clock contradiction' hook is confusing, not intriguing \u2014 viewers don't understand why a jar would say '7:00 AM brewed' (jars don't display brew times). This cognitive load kills retention at second 1. The tension scene (label close-up) promises a reveal but delivers only a vague 'cup is older than you think' \u2014 no payoff, just more confusion. Emotion arc flatlines: no anger, pride, joy, or nos",
-      "first_seen": "2026-10-23",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "youtube|product_truth|payoff",
-      "label": "yt_short",
-      "last_seen": "2026-11-25",
-      "platform": "youtube",
-      "reason": "The 'clock contradiction' hook is confusing, not intriguing \u2014 viewers don't understand why a jar would say '7:00 AM brewed' (jars don't display brew times). This cognitive load kills retention at second 1. The tension scene (label close-up) promises a reveal but delivers only a vague 'cup is older t",
-      "recent_samples": [
-        "Overall score 7.4 is below the 8.0 threshold. The hook is strong and specific to Ultra Blend's 70/30 composition, but the script cuts off mid-sentence at Scene 3 ('Ninety-four deg'), leaving the payoff and CTA unresolved. This incomplete narrative kills retention \u2014 viewers cannot act on a lesson the",
-        "Scene 4 is truncated mid-sentence ('Sip. Nod. Text: 'A'). The payoff moment \u2014 the single most important retention anchor \u2014 is missing. This causes an immediate attention drop at the end and breaks the loop_note promise of mirroring Scene 1. The hook is strong for a 70/30 transparency angle, but the ",
-        "The 'clock contradiction' hook is confusing, not intriguing \u2014 viewers don't understand why a jar would say '7:00 AM brewed' (jars don't display brew times). This cognitive load kills retention at second 1. The tension scene (label close-up) promises a reveal but delivers only a vague 'cup is older t"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -7501,25 +7521,6 @@
       "recent_samples": [
         "Hook is retailer-centric, not buyer-centric \u2014 'your buyer puts the jar back' speaks to distributors, not the LinkedIn audience (founders, operators, category managers). Emotion_pull is low: no pride, betrayal, or curiosity trigger for the reader. Body paragraph 2 (Bengaluru retailer) is strong proof",
         "The hook is the strongest line \u2014 it opens with a specific customer moment that proves product quality and triggers curiosity. However, the body loses momentum by listing all three pure variants in a flat feature dump (Bold, Purista, Purica) instead of deepening the story or insight. The Ultra Blend "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 9558,
-      "feedback": "Overall 7.5 is below the 8.0 threshold. Shareability is 7.0 \u2014 the concrete per-cup math drives saves but lacks a social currency trigger that makes people forward it to friends. Emotion_pull 6.5 \u2014 the comfort of a daily ritual is present but no stronger identity moment (pride, betrayal, relief) to spike shares. Hook_strength 7.0 \u2014 'You pour 100 ml milk every morning' is specific and visual but mis",
-      "first_seen": "2026-11-17",
-      "fix": "",
-      "gate": "llm_viral",
-      "id": "youtube|llm_viral|product_truth",
-      "label": "yt_short",
-      "last_seen": "2026-11-17",
-      "platform": "youtube",
-      "reason": "Overall 7.5 is below the 8.0 threshold. Shareability is 7.0 \u2014 the concrete per-cup math drives saves but lacks a social currency trigger that makes people forward it to friends. Emotion_pull 6.5 \u2014 the comfort of a daily ritual is present but no stronger identity moment (pride, betrayal, relief) to s",
-      "recent_samples": [
-        "The hook (\u20b9180 vs \u20b95) is strong and specific, driving a 7.8 hook_strength. However, the emotional arc relies solely on 'relief' from saving money \u2014 it lacks identity pride, betrayal, or curiosity triggers that drive shares. Shareability sits at 7.2 because the content feels like a utility calculatio",
-        "Overall 7.5 is below the 8.0 threshold. Shareability is 7.0 \u2014 the concrete per-cup math drives saves but lacks a social currency trigger that makes people forward it to friends. Emotion_pull 6.5 \u2014 the comfort of a daily ritual is present but no stronger identity moment (pride, betrayal, relief) to s"
       ],
       "stage": "generation",
       "status": "gate_holding"
