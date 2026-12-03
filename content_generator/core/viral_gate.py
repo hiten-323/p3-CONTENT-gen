@@ -48,9 +48,11 @@ FORMAT_RULES = {
 
 LABEL_FORMAT = {
     "reel_1": "reel", "reel_2": "reel", "growth_reel": "reel", "yt_short": "yt_short",
+    "evening_yt_short": "yt_short",
     "carousel": "carousel", "instagram_post": "instagram_post", "story": "story",
     "instagram_story": "story", "stories": "story", "threads_post": "threads_post",
-    "linkedin_post": "linkedin_post", "facebook_post": "facebook_post", "blog_post": "blog_post",
+    "linkedin_post": "linkedin_post", "facebook_post": "facebook_post",
+    "growth_reel_fb": "facebook_post", "blog_post": "blog_post",
 }
 
 # Proven hook templates per format. Filled only with verified facts; never with invented numbers.
@@ -125,13 +127,13 @@ def format_for(label: str) -> str:
 
 def platform_for(label: str) -> str:
     key = str(label or "").strip().lower()
-    if key == "yt_short":
+    if key in {"yt_short", "evening_yt_short"}:
         return "youtube"
     if key == "threads_post":
         return "threads"
     if key == "linkedin_post":
         return "linkedin"
-    if key == "facebook_post":
+    if key in {"facebook_post", "growth_reel_fb"}:
         return "facebook"
     if key == "blog_post":
         return "shopify"
@@ -139,6 +141,78 @@ def platform_for(label: str) -> str:
                "story", "instagram_story", "stories"}:
         return "instagram"
     return ""
+
+
+def _format_score(score: float) -> str:
+    return str(int(score)) if score == int(score) else f"{score:g}"
+
+
+def dimension_breakdown(result: dict) -> str:
+    """Per-dimension KEEP / LIFT line for the rewriter.
+
+    Example: ``hook: 9 [KEEP], shareability: 7 [LIFT TO 9+]``.
+    Empty when the judge did not return dimension scores.
+    """
+    scores = result.get("scores") if isinstance(result, dict) else None
+    if not isinstance(scores, dict):
+        return ""
+    parts = []
+    for name in DIMENSIONS:
+        if name not in scores:
+            continue
+        try:
+            score = float(scores[name])
+        except (TypeError, ValueError):
+            continue
+        tag = "KEEP" if score >= PASS_MARK else "LIFT TO 9+"
+        parts.append(f"{name}: {_format_score(score)} [{tag}]")
+    return ", ".join(parts)
+
+
+def _native_follow(label: str) -> str:
+    """Platform CTA the judge and rewriter should ask for. Instagram keeps the handle."""
+    return {
+        "youtube": "a clear Subscribe CTA ('Subscribe for the next coffee truth')",
+        "threads": "a reply prompt that names Purity Beans",
+        "linkedin": "one B2B question or a business sample-pack invitation",
+        "facebook": "a comment question and a follow for the Pure Pantry Provisions page",
+        "shopify": "a shop CTA on p3online.in",
+    }.get(platform_for(label), "a platform-native follow or subscribe CTA")
+
+
+def dimensions_for(label: str) -> dict:
+    """Scoring rubric. Non-Instagram pieces are not judged on the Instagram handle."""
+    dims = dict(DIMENSIONS)
+    if platform_for(label) != "instagram":
+        dims["follow_cta"] = _native_follow(label) + "; never an Instagram handle"
+    return dims
+
+
+def cta_instruction(label: str, *, hook: bool = False) -> str:
+    if platform_for(label) == "instagram":
+        if hook:
+            return "a clear follow CTA for @purepantryprovisions"
+        return "a clear 'Follow @purepantryprovisions' reason"
+    return _native_follow(label)
+
+
+def closing_cta(label: str) -> str:
+    """Last-line instruction. Instagram keeps the handle; other platforms do not."""
+    if platform_for(label) == "instagram":
+        closer = "End with 'Follow @purepantryprovisions'."
+        if label not in ("instagram_post", "carousel", "growth_reel"):
+            closer += " And 'Shop p3online.in'."
+        return closer
+    closer = {
+        "youtube": "End with 'Subscribe for the next coffee truth.'",
+        "threads": "End with a reply question that names Purity Beans.",
+        "linkedin": "End with one B2B question or a business sample-pack invitation.",
+        "facebook": "End with a comment question and a follow for the Pure Pantry Provisions page.",
+        "shopify": "End with one shareable takeaway.",
+    }.get(platform_for(label), "End with a platform-native follow or subscribe CTA.")
+    if label not in ("instagram_post", "carousel", "growth_reel"):
+        closer += " And 'Shop p3online.in'."
+    return closer
 
 
 def _text(piece) -> str:
@@ -182,11 +256,15 @@ def honesty_issues(piece: dict) -> list[str]:
 
 def build_prompt(label: str, piece: dict) -> str:
     fmt = format_for(label)
-    dims = "\n".join(f"- {k}: {v}" for k, v in DIMENSIONS.items())
+    dims = "\n".join(f"- {k}: {v}" for k, v in dimensions_for(label).items())
     body = _text({k: v for k, v in (piece or {}).items()
                   if not str(k).startswith(("editorial", "viral", "_"))})[:6000]
+    if platform_for(label) == "instagram":
+        brand = "Purity Beans (Instagram @purepantryprovisions, shop p3online.in)"
+    else:
+        brand = "Purity Beans (shop p3online.in)"
     return (
-        "You are a strict short-form growth editor for Purity Beans (Instagram @purepantryprovisions, shop p3online.in), "
+        f"You are a strict short-form growth editor for {brand}, "
         "an Indian instant-coffee brand. Score the VIRAL POTENTIAL of this piece honestly; most first drafts score 5-7.\n"
         f"Platform/format: {label} ({fmt}). FORMAT RULES: {FORMAT_RULES.get(fmt, 'platform-native pacing')}\n"
         f"Score each dimension 0-10:\n{dims}\n"
@@ -291,14 +369,21 @@ def feedback_for(label: str, result: dict, attempt: int = 0) -> str:
     fmt = format_for(label)
     tmpl = choose_template(label, attempt)
     weak = ", ".join(result.get("weakest") or [])
-    parts = [f"viral: score {result.get('overall')} < {PASS_MARK} (weakest: {weak or 'n/a'}).",
-             str(result.get("feedback") or "").strip()]
+    parts = [f"viral: score {result.get('overall')} < {PASS_MARK} (weakest: {weak or 'n/a'})."]
+    breakdown = dimension_breakdown(result)
+    if breakdown:
+        parts.append(
+            "Per-dimension scores (keep every dimension already at "
+            f"{PASS_MARK:.0f}; lift each score under {PASS_MARK:.0f} to {PASS_MARK:.0f}+): {breakdown}."
+        )
+    note = str(result.get("feedback") or "").strip()
+    if note:
+        parts.append(note)
     if result.get("better_hook"):
         parts.append(f"Suggested hook: {result['better_hook']}")
     parts.append(f"Use a DIFFERENT hook and angle from the last draft. Starting point: \"{tmpl}\". "
-                 f"Format rules: {FORMAT_RULES.get(fmt, '')}. Add a comment trigger and a clear "
-                 "'Follow @purepantryprovisions' reason. Never invent urgency, reviews, metrics, health "
-                 "claims, '100%', or prices; never knock chicory.")
+                 f"Format rules: {FORMAT_RULES.get(fmt, '')}. Add a comment trigger and {cta_instruction(label)}. "
+                 "Never invent urgency, reviews, metrics, health claims, '100%', or prices; never knock chicory.")
     return " ".join(p for p in parts if p)
 
 
@@ -322,4 +407,4 @@ def hook_block(label: str) -> str:
                 "retired hook or strategy.")
     return (lead + f"\nFORMAT MECHANICS: {FORMAT_RULES.get(fmt, '')}. "
             "Include a curiosity gap that pays off, a comment trigger (question or this-or-that), a "
-            "save/share reason, and a clear follow CTA for @purepantryprovisions.")
+            f"save/share reason, and {cta_instruction(label, hook=True)}.")

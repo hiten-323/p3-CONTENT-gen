@@ -35,7 +35,8 @@ def native_contract() -> str:
         "hook: one complete conversational sentence, a household question or a relatable opener. "
         "body: 150 to 250 words, warm and spoken, finished sentences, paragraph breaks, no headings. "
         "community_question: one easy question people can answer in a comment. "
-        "cta: Follow @purepantryprovisions and include the website. "
+        "cta: a comment question and a follow for the Pure Pantry Provisions page, and include the website. "
+        "Never use an Instagram handle. "
         "hashtags: a short set. "
         "The body must end on a complete sentence. "
         "Name Purity Beans and the featured jar in the first two sentences, and include one true brand fact. "
@@ -220,6 +221,6 @@ PLATFORM INTENT (FACEBOOK 2026):
   "hook": "Relatable 1-line hook that names today's jar for everyday Indian coffee drinkers.",
   "body": "150-250 words. Warm and spoken, not a blog. Today's jar is named in the first two sentences. One concrete check pays off the hook. Clear paragraph breaks.",
   "community_question": "A friendly, conversational question that asks about their morning routine, favorite mug, or family coffee debate.",
-  "cta": "Follow @purepantryprovisions for the next jar-label check. Discover pure coffee at {WEBSITE_URL}",
+  "cta": "Follow the Pure Pantry Provisions page for the next jar-label check. Discover pure coffee at {WEBSITE_URL}",
   "hashtags": "{FB_HASHTAGS}"
 }}"""

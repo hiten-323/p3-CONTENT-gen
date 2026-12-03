@@ -22,7 +22,10 @@ The self-critique loop costs about three LLM calls per round. By default
 OPENROUTER_API_KEY with an explicit OPENROUTER_MODELS list) for up to 6
 rounds, or when only the free stack is configured (Groq, Gemini, SambaNova,
 or OpenRouter) for at most 3 rounds so TPM/RPD are not blown in one generate
-slot. NVIDIA is still opt-in via FIRST_PASS_CLOUD_FALLBACKS=1. brief() always
+slot. A free-stack draft that has already cleared editorial (>= 8.0) and is
+close on viral (>= 8.0, still short of the 9.0 pass mark) may take 1-2 extra
+rewrites, 5 rounds total. Weak drafts stay at 3. NVIDIA is still opt-in via
+FIRST_PASS_CLOUD_FALLBACKS=1. brief() always
 runs because it is free. Nothing here raises: any failure returns the best
 draft so far.
 """
@@ -48,12 +51,17 @@ TARGETS = {
     "threads_post": ("threads_post", None),
     "growth_reel": ("growth_reel", None),
     "yt_short": ("yt_short", None),
+    "evening_yt_short": ("evening_yt_short", None),
+    "growth_reel_fb": ("growth_reel_fb", None),
     "stories": ("stories", "story_1"),
 }
 
 DEFAULT_ROUNDS = 3
 MAX_ROUNDS = 6
 FREE_MAX_ROUNDS = 3
+# Extra free-stack rewrites only. Not a blanket cap: viral PASS_MARK stays 9.0.
+FREE_CLOSE_MAX_ROUNDS = 5
+CLOSE_VIRAL_FLOOR = 8.0
 _DEADLINE: dict = {"at": None}
 _META_KEYS = ("editorial_score", "viral_potential", "editorial_error", "gate_rejection",
               "ladder_exhausted", "publish_blocked", "needs_regen", "held", "hold_reason",
@@ -124,6 +132,35 @@ def _budget_left() -> bool:
     return at is None or time.monotonic() < at
 
 
+def _close_on_viral(ev: dict | None) -> bool:
+    """Editorial has cleared and viral is close, so one or two more rewrites can land.
+
+    Viral under CLOSE_VIRAL_FLOOR stays on the free cap. PASS_MARK is not involved
+    and is never lowered.
+    """
+    if not isinstance(ev, dict) or ev.get("passed"):
+        return False
+    try:
+        editorial = float(ev.get("editorial"))
+        viral = float(ev.get("viral"))
+    except (TypeError, ValueError):
+        return False
+    return editorial >= _editorial_threshold() and viral >= CLOSE_VIRAL_FLOOR
+
+
+def close_round_extension(scheduled: int, *, explicit_cap: bool) -> bool:
+    """Free stack may extend only from its own 3-round cap. Paid primaries and explicit caps stay put."""
+    if explicit_cap or paid_primary_provider():
+        return False
+    return int(scheduled) == FREE_MAX_ROUNDS
+
+
+def draft_round_cap(ev: dict | None, scheduled: int, *, extend: bool) -> int:
+    if extend and _close_on_viral(ev):
+        return max(int(scheduled), FREE_CLOSE_MAX_ROUNDS)
+    return int(scheduled)
+
+
 # ── the gates' own rubric ────────────────────────────────────────────────────
 
 def _editorial_threshold() -> float:
@@ -150,7 +187,7 @@ def rubric_block(label: str) -> str:
     from content_generator.core import viral_gate
     rules, rubric = _editorial_rubric()
     fmt = viral_gate.format_for(label)
-    dims = "\n".join(f"- {k}: {v}" for k, v in viral_gate.DIMENSIONS.items())
+    dims = "\n".join(f"- {k}: {v}" for k, v in viral_gate.dimensions_for(label).items())
     honesty = sorted({why for _rx, why in viral_gate._DISHONEST})
     thr = _editorial_threshold()
     return (
@@ -339,7 +376,9 @@ def evaluate(label: str, result) -> dict:
     if vg.get("passed"):
         return {"passed": True, "stage": "viral", "editorial": e, "viral": v, "feedback": ""}
     fb = viral_gate.feedback_for(label, vg, 0) if v is not None else str(vg.get("feedback") or "")
-    return {"passed": False, "stage": "viral", "editorial": e, "viral": v, "feedback": fb}
+    scores = vg.get("scores") if isinstance(vg.get("scores"), dict) else {}
+    return {"passed": False, "stage": "viral", "editorial": e, "viral": v,
+            "scores": scores, "feedback": fb}
 
 
 def _rank(ev: dict) -> tuple:
@@ -351,16 +390,34 @@ def _rank(ev: dict) -> tuple:
 def rewrite_prompt(base_prompt: str, label: str, draft, ev: dict, round_no: int) -> str:
     from content_generator.core import viral_gate
     body = json.dumps(draft, ensure_ascii=False)[:5000]
+    breakdown = viral_gate.dimension_breakdown(ev if isinstance(ev, dict) else {})
+    if breakdown:
+        dim_line = (
+            "PER-DIMENSION VIRAL SCORES — leave every [KEEP] dimension intact and "
+            f"lift every [LIFT TO 9+] dimension to {viral_gate.PASS_MARK:.0f}+: {breakdown}\n"
+        )
+        rewrite_rule = (
+            "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
+            "Fix every point above, keep every [KEEP] dimension intact, lift every [LIFT TO 9+] "
+            "dimension to 9+, and use a sharper, specific, honest hook. Keep every brand and claim "
+            "rule. Return ONLY the JSON object."
+        )
+    else:
+        dim_line = ""
+        rewrite_rule = (
+            "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
+            "Fix every point above, lift the weakest dimensions to 9+, and use a sharper, specific, "
+            "honest hook. Keep every brand and claim rule. Return ONLY the JSON object."
+        )
     return (
         f"{base_prompt}\n\n"
         f"SELF-CRITIQUE ROUND {round_no}: your previous draft of {label} did NOT clear the gates "
         f"(failed at: {ev.get('stage')}; editorial {ev.get('editorial')} vs {_editorial_threshold():.1f}; "
         f"viral {ev.get('viral')} vs {viral_gate.PASS_MARK:.1f}).\n"
         f"JUDGE FEEDBACK: {str(ev.get('feedback') or '')[:1500]}\n"
+        f"{dim_line}"
         f"PREVIOUS DRAFT JSON:\n{body}\n\n"
-        "Rewrite the COMPLETE piece in exactly the same JSON shape so it clears both gates. "
-        "Fix every point above, lift the weakest dimensions to 9+, and use a sharper, specific, "
-        "honest hook. Keep every brand and claim rule. Return ONLY the JSON object."
+        f"{rewrite_rule}"
     )
 
 
@@ -383,23 +440,27 @@ def generate(label: str, prompt: str, tokens: int, *, call=None, evaluator=None,
     if label not in TARGETS or not self_critique_enabled():
         return draft, record
     evaluator = evaluator or evaluate
-    n = max_rounds or rounds()
+    explicit = max_rounds is not None and bool(max_rounds)
+    scheduled = max(1, int(max_rounds)) if explicit else rounds()
+    extend = close_round_extension(scheduled, explicit_cap=explicit)
+    ceiling = FREE_CLOSE_MAX_ROUNDS if extend else scheduled
     record["enabled"] = True
     best, best_ev = draft, None
     current = draft
-    for i in range(n):
+    for i in range(ceiling):
         try:
             ev = evaluator(label, current)
         except Exception as e:  # a scorer outage is not a verdict; keep the best draft
             logger.warning("[first-pass] %s scoring failed in round %d: %s", label, i + 1, e)
             break
+        cap = draft_round_cap(ev, scheduled, extend=extend)
         record["rounds"] = i + 1
         record["history"].append({k: ev.get(k) for k in ("stage", "editorial", "viral", "passed")})
         logger.info("[first-pass] %s round %d/%d: stage=%s editorial=%s viral=%s passed=%s",
-                    label, i + 1, n, ev.get("stage"), ev.get("editorial"), ev.get("viral"), ev.get("passed"))
+                    label, i + 1, cap, ev.get("stage"), ev.get("editorial"), ev.get("viral"), ev.get("passed"))
         if best_ev is None or _rank(ev) > _rank(best_ev):
             best, best_ev = current, ev
-        if ev.get("passed") or i + 1 >= n or not _budget_left():
+        if ev.get("passed") or i + 1 >= cap or not _budget_left():
             break
         try:
             candidate = call(rewrite_prompt(prompt, label, current, ev, i + 1),

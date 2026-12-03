@@ -84,12 +84,25 @@ def evergreen_piece(label: str, day: int, attempt: int = 0) -> dict | None:
     return dict(piece) if isinstance(piece, dict) and piece else None
 
 
-def build_feedback(rung: str, feedback: str, attempt: int, day: int = 0) -> str:
+def simple_format_hint(label: str = "") -> str:
+    """Evergreen instruction. Instagram keeps the handle CTA; other platforms do not."""
+    from content_generator.core.viral_gate import closing_cta, platform_for
+    if not label or platform_for(label) == "instagram":
+        return SIMPLE_FORMAT_HINT
+    return (
+        "SIMPLER EVERGREEN FORMAT: write a short, warm, platform-native piece built only from verified "
+        "catalog facts: either a product spotlight on the official studio jar card or one practical brew tip. "
+        f"Specific hook, one concrete takeaway. {closing_cta(label)} "
+        "Never attack chicory and never compare zero-chicory jars with Ultra Blend."
+    )
+
+
+def build_feedback(rung: str, feedback: str, attempt: int, day: int = 0, label: str = "") -> str:
     fb = str(feedback or "").strip()
     if rung == "alt_angle":
         return f"{fb}\n{angle_hint(attempt, day)}".strip()
     if rung == "evergreen":
-        return f"{fb}\n{SIMPLE_FORMAT_HINT}".strip()
+        return f"{fb}\n{simple_format_hint(label)}".strip()
     return fb
 
 
@@ -121,9 +134,9 @@ def run_ladder(label, piece, evaluate, rewrite, *, day: int = 0, threshold: floa
         if rung == "evergreen":
             candidate = evergreen(label, day, attempt)
             if candidate is None:
-                candidate = rewrite(label, current, build_feedback(rung, feedback, attempt, day))
+                candidate = rewrite(label, current, build_feedback(rung, feedback, attempt, day, label))
         else:
-            candidate = rewrite(label, current, build_feedback(rung, feedback, attempt, day))
+            candidate = rewrite(label, current, build_feedback(rung, feedback, attempt, day, label))
         if not isinstance(candidate, dict) or not candidate:
             history.append({"attempt": attempt, "rung": rung, "passed": False, "feedback": "no candidate"})
             continue
@@ -212,9 +225,8 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
             "awe-inspiring hook and a tension-then-payoff scene arc: problem with stakes, the turn, "
             "then the payoff before the CTA. "
         )
-    closer = "End with 'Follow @purepantryprovisions'."
-    if label not in ("instagram_post", "carousel", "growth_reel"):
-        closer += " And 'Shop p3online.in'."
+    from content_generator.core.viral_gate import closing_cta
+    closer = closing_cta(label)
     craft = ""
     if label in ("yt_short", "reel_1", "reel_2", "growth_reel", "instagram_post", "carousel"):
         try:

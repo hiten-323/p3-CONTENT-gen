@@ -112,7 +112,7 @@ Return ONLY a single valid JSON object with these keys:
   "title": "Engaging question-style title for Facebook Video",
   "caption": "150-250 words. Warm, conversational tone with paragraphs. Includes true coffee bean facts. Ends with community debate question.",
   "community_question": "One specific question that demands a quick comment (e.g. 'Do you boil your milk with the coffee, or pour it over? Tell me below.')",
-  "cta": "Follow @purepantryprovisions for real coffee insights. Share this with the coffee lover in your house.",
+  "cta": "Follow the Pure Pantry Provisions page for real coffee insights. Share this with the coffee lover in your house.",
   "hashtags": "#PurityBeans #IndianCoffeeLovers #CoffeeTalk #HomeBrewing #PureCoffee",
   "script": [
     {{"time": "0-3s", "beat": "relatable_hook", "on_screen": "DO YOU DO THIS?", "spoken": "The opening household question", "visual": "Pouring coffee into a mug"}},

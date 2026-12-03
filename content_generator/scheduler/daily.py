@@ -1478,7 +1478,7 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                     merged = _apply_regeneration(label, ladder.scratch_base(piece), improved)
                 elif merged is None:
                     improved = _regenerate_piece(
-                        label, piece, ladder.build_feedback(rung, feedback, attempt + 1, day_no), content)
+                        label, piece, ladder.build_feedback(rung, feedback, attempt + 1, day_no, label), content)
                     if not improved:
                         logger.warning("[editorial] Regeneration failed for %s — keeping current piece", label)
                         continue
