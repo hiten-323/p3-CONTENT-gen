@@ -35,7 +35,7 @@ def native_contract() -> str:
         "hook: one complete conversational sentence, a household question or a relatable opener. "
         "body: 150 to 250 words, warm and spoken, finished sentences, paragraph breaks, no headings. "
         "community_question: one easy question people can answer in a comment. "
-        "cta: Follow @purepantryprovisions and include the website. "
+        "cta: Invite a comment or a household question, and include the website. Do not tell readers to follow an Instagram handle. "
         "hashtags: a short set. "
         "The body must end on a complete sentence. "
         "Name Purity Beans and the featured jar in the first two sentences, and include one true brand fact. "
@@ -213,13 +213,13 @@ PLATFORM INTENT (FACEBOOK 2026):
   1. Relatable Opening Hook: Connect with a shared Indian coffee experience or common morning habit, and name today's jar.
   2. Insight: One specific check (the crema, the ingredient list, the water temperature) that pays off the hook.
   3. Conversation Starter: A question that compels people to comment their own habits or tag a family member.
-  4. Follow CTA: A specific reason to follow, taken from this post, plus the website.
+  4. Close CTA: A specific reason to comment or visit the shop, taken from this post, plus the website. Do not tell readers to follow an Instagram handle.
 
 {{
   "angle": "{angle[0]}",
   "hook": "Relatable 1-line hook that names today's jar for everyday Indian coffee drinkers.",
   "body": "150-250 words. Warm and spoken, not a blog. Today's jar is named in the first two sentences. One concrete check pays off the hook. Clear paragraph breaks.",
   "community_question": "A friendly, conversational question that asks about their morning routine, favorite mug, or family coffee debate.",
-  "cta": "Follow @purepantryprovisions for the next jar-label check. Discover pure coffee at {WEBSITE_URL}",
+  "cta": "Ask who checks the jar label in their house, then find the jar at {WEBSITE_URL}",
   "hashtags": "{FB_HASHTAGS}"
 }}"""
