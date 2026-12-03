@@ -449,6 +449,27 @@ def mark_fresh(content: dict, labels) -> list[str]:
 
 
 
+def repair_unposted_story_prices(content: dict) -> bool:
+    """Run Story price-truth repair on a pack that already cleared 8.0/9.0.
+
+    retry-unposted maps ig_story to carousel/instagram_post labels, so a
+    Story held only on an invented ₹ figure (including ₹3,000) was never
+    re-validated after #193. This path repairs and re-checks brand + gates
+    without lowering them.
+    """
+    if not isinstance(content, dict):
+        return False
+    stories = content.get("stories") if isinstance(content.get("stories"), dict) else {}
+    piece = stories.get("story_1") if isinstance(stories.get("story_1"), dict) else None
+    if not piece:
+        return False
+    from content_generator.core.brand_validator import repair_cleared_story_price_hold
+    if not repair_cleared_story_price_hold(piece):
+        return False
+    log.warning("[retry] ig_story unverified price repaired; 8.0/9.0 gates still clear")
+    return True
+
+
 def recover_blocked_stories(content: dict, todo: list[str]) -> bool:
     """Replace a claim-blocked Instagram Story so the next publish can succeed.
 
@@ -727,7 +748,9 @@ def main() -> int:
 
     # A claim-blocked Story otherwise republishes the same story_1 forever.
     # Save before the slot reloads the pack from disk.
-    if recover_blocked_stories(content, todo):
+    # Price-only holds on an already 8.0/9.0 Story are repaired here — they
+    # are not in labels_to_regen (ig_story maps to carousel/feed labels).
+    if repair_unposted_story_prices(content) or recover_blocked_stories(content, todo):
         save_content(content)
 
     # 2. Publish through the normal paths; the ledger dedupes by date+slot+platform+asset.

@@ -119,7 +119,11 @@ _ANTI_CHICORY = re.compile(
     r"|\b(?:poison|adulterant)\b.{0,32}?\b(?:chicory|roasted\s+root)\b"
     rf"|{_HIDDEN_CHICORY}"
     rf"|{_CHICORY_FILLER}"
-    rf"|{_CHICORY_BULK}",
+    rf"|{_CHICORY_BULK}"
+    r"|hides?\s+chicory"
+    r"|chicory\s+(?:disguised|behind)"
+    r"|hiding\s+\d+\s*%\s*filler"
+    r"|\b\d+\s*%\s*filler\b",
     re.I,
 )
 _FALSE_PURITY_TOKEN = (
@@ -275,6 +279,30 @@ def name_contains_chicory(name: str) -> bool:
         if product:
             slugs = [str(product.get("slug") or key)]
     return any(_catalog_has_chicory(SHOPIFY_PRODUCTS.get(slug) or {}) for slug in slugs)
+
+
+
+
+def ultra_blend_feature_prompt(featured: str | None = None) -> str:
+    """Prompt clause used on Ultra Blend / chicory-SKU feature days.
+
+    Generators, the fallback ladder, and prompt builders must include this
+    so anti-chicory / no-chicory attacks are not injected. Never call the
+    featured chicory jar "pure" and never write a percent-purity claim.
+    """
+    if not name_contains_chicory(featured or ""):
+        return ""
+    return (
+        "ULTRA BLEND FEATURE DAY (mandatory): the featured jar contains chicory. "
+        "Retail Ultra Blend is 70% coffee and 30% chicory; B2B Ultra Blend is "
+        "80% Arabica and 20% chicory. Tell that ratio honestly and positively "
+        "as a traditional milk-coffee cup. Do NOT attack chicory, roasted root, "
+        "root filler, hidden chicory, '30% filler', or 'chicory disguised as coffee'. "
+        "Do not frame the featured jar as the fix for an anti-chicory problem. "
+        "Never call Ultra Blend pure, and never write a percent-purity claim. "
+        "If a suggested hook, villain, or angle attacks chicory, discard it and "
+        "write a brew, label-ratio, or milk-coffee ritual hook instead."
+    )
 
 
 def featured_product_name(content: dict | None) -> str:

@@ -197,6 +197,10 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
         if key not in keys:
             keys.append(key)
     featured = (piece or {}).get("featured_product") or "the featured Purity Beans jar"
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    featured_rule = ultra_blend_feature_prompt(
+        str(featured if featured != "the featured Purity Beans jar" else "")
+    )
     reasons = _re.sub(r"\s+", " ", str(feedback or ""))[:900]
     banned = is_banned_claim_failure(feedback)
     if banned:
@@ -237,6 +241,7 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
         f"{brand}\n\n"
         f"TASK: Write a BRAND-NEW {label} from scratch for {featured}. It must pass schema and an "
         f"editorial score of {threshold}.\n"
+        f"{(featured_rule + chr(10)) if featured_rule else ''}"
         f"{why}"
         "Per-cup price and cup count belong only to Ultra Blend, in a sentence "
         "that names Ultra Blend. If the featured jar is anything else, omit the figure.\n"

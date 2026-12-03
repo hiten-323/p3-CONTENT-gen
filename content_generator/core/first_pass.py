@@ -368,6 +368,7 @@ def evaluate(label: str, result) -> dict:
     if not piece:
         return {"passed": False, "stage": "shape", "editorial": None, "viral": None,
                 "feedback": "draft has no usable piece object"}
+    original_hook = piece.get("hook") if isinstance(piece, dict) else None
     piece = copy.deepcopy(piece)
     from content_generator.scheduler import daily
     from content_generator.core.piece_integrity import ensure_structural_fields
@@ -375,6 +376,11 @@ def evaluate(label: str, result) -> dict:
     daily._inject_brand_into_piece(label, piece)
     schema = daily._schema_issues(label, piece)
     ok, copy_issues = daily._validate_piece_copy(label, piece)
+    # validate_asset may repair unverified Story prices on this deepcopy and
+    # return ok=True, which used to skip write-back and leave ₹3,000 in the pack.
+    if ok and str(label or "") in {"stories", "story", "instagram_story"}:
+        if isinstance(piece, dict) and piece.get("hook") != original_hook:
+            _write_back_piece(label, result, piece)
     if (not ok) and not schema:
         from content_generator.core import price_truth as _pt
         if _pt.only_unverified_price_issues(copy_issues):

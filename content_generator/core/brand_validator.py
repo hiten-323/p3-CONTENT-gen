@@ -400,3 +400,44 @@ def validate_asset(label: str, piece: dict,
         issues.extend(f"product truth: {hit['reason']}" for hit in hits)
 
     return is_valid, issues
+
+
+def story_scores_clear_gates(piece: dict) -> bool:
+    """True when a Story already has a measured 8.0 editorial and 9.0 viral pass.
+
+    Ladder exhaustion holds are ignored here so a price-only brand hold can
+    be repaired without lowering either gate.
+    """
+    if not isinstance(piece, dict) or not piece:
+        return False
+    probe = dict(piece)
+    probe.pop("ladder_exhausted", None)
+    probe.pop("held", None)
+    probe.pop("hold_reason", None)
+    probe.pop("publish_blocked", None)
+    probe.pop("needs_regen", None)
+    from content_generator.core.publish_bar import quality_block
+    return not bool(quality_block(probe, "stories"))
+
+
+def repair_cleared_story_price_hold(piece: dict) -> bool:
+    """Repair a Story that already cleared 8.0/9.0 and is held only on an unverified ₹ price.
+
+    Strips invented amounts (including comma forms like ₹3,000), re-runs brand
+    validation, and clears a fallback-ladder hold only when brand + quality
+    gates still pass. Returns True when the piece is then publishable under
+    the unchanged 8.0/9.0 bar. Never lowers a gate.
+    """
+    if not isinstance(piece, dict) or not piece:
+        return False
+    if not story_scores_clear_gates(piece):
+        return False
+    ok, issues = validate_asset("stories", piece)
+    if not ok:
+        return False
+    from content_generator.core.publish_bar import clear_ladder_hold, quality_block
+    clear_ladder_hold(piece)
+    err = str(piece.get("editorial_error") or "")
+    if "shopify price" in err.lower() or "live shopify price" in err.lower():
+        piece.pop("editorial_error", None)
+    return not bool(quality_block(piece, "stories"))
