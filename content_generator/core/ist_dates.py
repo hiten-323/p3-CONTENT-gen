@@ -72,8 +72,8 @@ def content_date_for_slot(slot: str, now: datetime.datetime | None = None) -> da
     GitHub often starts the 22:00 IST evening cron after midnight. That run is
     still yesterday's reel, not a request for a file the 06:00 generate has
     not written yet. A manual evening dispatch after noon stays on today.
-    Morning and generate only roll back when they themselves spill past
-    midnight into the next day's pre-generate window.
+    Morning only rolls back when it spills past midnight into the next
+    day's pre-generate window. Generate never rolls back before 06:00 IST.
     """
     if now is None:
         now_ist = datetime.datetime.now(IST)
@@ -86,7 +86,7 @@ def content_date_for_slot(slot: str, now: datetime.datetime | None = None) -> da
     slot_id = str(slot or "").strip().lower()
     if slot_id == "evening" and minutes < 12 * 60:
         return today - datetime.timedelta(days=1)
-    if slot_id in {"morning", "generate"} and minutes < 6 * 60:
+    if slot_id == "morning" and minutes < 6 * 60:
         return today - datetime.timedelta(days=1)
     return today
 
