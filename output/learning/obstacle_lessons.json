@@ -168,26 +168,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "ladder_exhausted",
-      "count": 9999,
-      "feedback": "The hot take format fits Threads well, but the curiosity gap can be sharpened by leaning deeper into what industrial heat destroys. Make the opening line punchier by directly challenging a common coffee-making belief.",
-      "first_seen": "2026-11-05",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "threads|ladder_exhausted|ladder_exhausted",
-      "label": "threads_post",
-      "last_seen": "2026-12-02",
-      "platform": "threads",
-      "reason": "FALLBACK LADDER EXHAUSTED",
-      "recent_samples": [
-        "The hook 'Your coffee lost its soul before you opened the jar' is abstract and poetic, not concrete \u2014 it fails the 2-second scroll-stop test because it doesn't signal a specific revelation or threat. The body jumps straight to product specs (50g \u20b9329, 100g \u20b9559) without bridging why the reader shoul",
-        "The hook 'You've been paying for chicory, not coffee' is a generic betrayal frame that any coffee brand could use \u2014 it does not anchor to Purity Beans specifically and fails the 2-second scroll-stop test. The body jumps straight to product claim ('Bold is pure coffee') without proving the accusation",
-        "The hot take format fits Threads well, but the curiosity gap can be sharpened by leaning deeper into what industrial heat destroys. Make the opening line punchier by directly challenging a common coffee-making belief."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
       "code": "metrics_gap",
       "count": 9999,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
@@ -196,7 +176,7 @@
       "gate": "metrics_gap",
       "id": "instagram|metrics_gap|metrics_gap",
       "label": "instagram_measurement",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-03",
       "platform": "instagram",
       "reason": "Instagram reach, views, saves, shares and watch time need instagram_manage_insights on the Instagram token; likes and comments are measured without it.",
       "recent_samples": [
@@ -214,7 +194,7 @@
       "gate": "metrics_gap",
       "id": "instagram_story|metrics_gap|metrics_gap",
       "label": "instagram_story_measurement",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-03",
       "platform": "instagram_story",
       "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
       "recent_samples": [
@@ -232,13 +212,70 @@
       "gate": "metrics_gap",
       "id": "linkedin|metrics_gap|metrics_gap",
       "label": "linkedin_measurement",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-03",
       "platform": "linkedin",
       "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
       "recent_samples": [
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "permission",
+      "count": 9999,
+      "feedback": "Learning uses likes and comments only until the token is re-issued with insights access.",
+      "first_seen": "2026-10-17",
+      "fix": "Re-issue the Instagram token with instagram_manage_insights.",
+      "gate": "permission",
+      "id": "instagram|permission|permission",
+      "label": "instagram_insights",
+      "last_seen": "2026-12-03",
+      "platform": "instagram",
+      "reason": "Instagram media insights refused: token lacks instagram_manage_insights",
+      "recent_samples": [
+        "Unsupported post request. Object with ID '494003270464484' does not exist, cannot be loade",
+        "Learning uses likes and comments only until the token is re-issued with insights access."
+      ],
+      "stage": "measurement",
+      "status": "external"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 53,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-29",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "facebook|metrics_gap|metrics_gap",
+      "label": "facebook_measurement",
+      "last_seen": "2026-12-03",
+      "platform": "facebook",
+      "reason": "Facebook post likes, comments and impressions need pages_read_engagement (and read_insights) on the Page token.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "ladder_exhausted",
+      "count": 9999,
+      "feedback": "The hot take format fits Threads well, but the curiosity gap can be sharpened by leaning deeper into what industrial heat destroys. Make the opening line punchier by directly challenging a common coffee-making belief.",
+      "first_seen": "2026-11-05",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "threads|ladder_exhausted|ladder_exhausted",
+      "label": "threads_post",
+      "last_seen": "2026-12-02",
+      "platform": "threads",
+      "reason": "FALLBACK LADDER EXHAUSTED",
+      "recent_samples": [
+        "The hook 'Your coffee lost its soul before you opened the jar' is abstract and poetic, not concrete \u2014 it fails the 2-second scroll-stop test because it doesn't signal a specific revelation or threat. The body jumps straight to product specs (50g \u20b9329, 100g \u20b9559) without bridging why the reader shoul",
+        "The hook 'You've been paying for chicory, not coffee' is a generic betrayal frame that any coffee brand could use \u2014 it does not anchor to Purity Beans specifically and fails the 2-second scroll-stop test. The body jumps straight to product claim ('Bold is pure coffee') without proving the accusation",
+        "The hot take format fits Threads well, but the curiosity gap can be sharpened by leaning deeper into what industrial heat destroys. Make the opening line punchier by directly challenging a common coffee-making belief."
+      ],
+      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1457,25 +1494,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "permission",
-      "count": 9999,
-      "feedback": "Learning uses likes and comments only until the token is re-issued with insights access.",
-      "first_seen": "2026-10-17",
-      "fix": "Re-issue the Instagram token with instagram_manage_insights.",
-      "gate": "permission",
-      "id": "instagram|permission|permission",
-      "label": "instagram_insights",
-      "last_seen": "2026-12-02",
-      "platform": "instagram",
-      "reason": "Instagram media insights refused: token lacks instagram_manage_insights",
-      "recent_samples": [
-        "Unsupported post request. Object with ID '494003270464484' does not exist, cannot be loade",
-        "Learning uses likes and comments only until the token is re-issued with insights access."
-      ],
-      "stage": "measurement",
-      "status": "external"
-    },
-    {
       "code": "product_truth",
       "count": 9999,
       "feedback": "brand: ['product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 70% coffee and 30% chicory']",
@@ -2109,24 +2127,6 @@
         "REJECTED AS SALES-LED (The hook 'Swirl your mug. No legs. No cling.' is strong sensory contrast but lacks immediate stakes \u2014 the viewer doesn't yet know *why* legs matter for *their* evening ritual. Reframe to: 'Your 7 PM black coffee should leave golden legs. If it doesn't, you're drinking water co"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 52,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-29",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "facebook|metrics_gap|metrics_gap",
-      "label": "facebook_measurement",
-      "last_seen": "2026-12-02",
-      "platform": "facebook",
-      "reason": "Facebook post likes, comments and impressions need pages_read_engagement (and read_insights) on the Page token.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
