@@ -238,6 +238,76 @@ def price_findings(text: str) -> list[str]:
     return issues
 
 
+
+def prompt_block() -> str:
+    """Exact live Shopify SKU prices for writer / rewrite prompts."""
+    try:
+        rows = table()
+    except Exception as exc:
+        logger.debug("[prices] prompt block unavailable: %s", exc)
+        return (
+            "LIVE SHOPIFY PRICES: the catalog could not be loaded. "
+            "Do not invent any ₹, Rs, or INR amount."
+        )
+    lines = [
+        "LIVE SHOPIFY PRICES (the only ₹ amounts you may write; omit prices when unsure):",
+    ]
+    for row in rows:
+        grams = int(row["grams"]) if row.get("grams") else None
+        size = f"{grams}g" if grams else (row.get("variant") or "")
+        name = str(row.get("slug") or "sku").replace("_", " ")
+        price = int(round(row["price"]))
+        line = f"- {name} {size}: ₹{price}".replace("  ", " ")
+        if row.get("per_cup") and row.get("cups"):
+            line += f" (about ₹{row['per_cup']} a cup, at least {row['cups']} cups per {size})"
+        lines.append(line)
+    lines.append(
+        "Never invent a ₹, Rs, or INR amount — including monthly spend, 'people spend', "
+        "cafe-wide figures, or discounts — that is not in this list. "
+        "Stories may omit prices entirely; that is preferred when a figure is not a live SKU price."
+    )
+    return "\n".join(lines)
+
+
+def only_unverified_price_issues(issues) -> bool:
+    """True when every issue is a Shopify price-truth miss (no other brand/claim failures)."""
+    if not issues:
+        return False
+    rows = issues if isinstance(issues, (list, tuple)) else [issues]
+    if not rows:
+        return False
+    for raw in rows:
+        text = raw.get("reason") if isinstance(raw, dict) else str(raw)
+        text = str(text or "")
+        if not text:
+            return False
+        lowered = text.lower()
+        if "shopify price" not in lowered and "live shopify price" not in lowered and "per-cup" not in lowered:
+            return False
+    return True
+
+
+def _replace_unverified_amount(match: re.Match) -> str:
+    n = _num(match.group(1))
+    if n in allowed_amounts():
+        return match.group(0)
+    return "more than you'd expect"
+
+
+def repair_unverified_prices(obj):
+    """Replace unverified ₹/Rs/INR figures with a price-free phrase. Leaves live SKU prices intact."""
+    if isinstance(obj, str):
+        if not price_findings(obj):
+            return obj
+        return _AMOUNT.sub(_replace_unverified_amount, obj)
+    if isinstance(obj, list):
+        return [repair_unverified_prices(item) for item in obj]
+    if isinstance(obj, dict):
+        return {key: repair_unverified_prices(val) for key, val in obj.items()}
+    return obj
+
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     if "--refresh" in sys.argv:
