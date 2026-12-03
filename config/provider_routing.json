@@ -1,26 +1,73 @@
 {
-  "_doc": "Starting LLM provider per platform/format so no single free quota runs out. 'auto' = provider with the most headroom today. The full failover chain in llm_router stays as fallback.",
+  "_doc": "Starting LLM provider per platform/format. xAI (Grok) leads every route as the main writer and scorer (owner, 17 Nov 2026); the per-platform free provider follows so no single free quota runs out when xAI 429s. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback.",
   "routes": {
-    "ig_reel": "groq",
-    "stories": "gemini",
-    "ig_post": "cerebras",
-    "linkedin": "github_models",
-    "threads": "openrouter",
-    "facebook": ["mistral", "gemini"],
-    "yt_short": "auto",
-    "blog": "auto",
-    "default": "auto"
+    "ig_reel": [
+      "xai",
+      "groq"
+    ],
+    "stories": [
+      "xai",
+      "gemini"
+    ],
+    "ig_post": [
+      "xai",
+      "cerebras"
+    ],
+    "linkedin": [
+      "xai",
+      "gemini"
+    ],
+    "threads": [
+      "xai",
+      "openrouter"
+    ],
+    "facebook": [
+      "xai",
+      "mistral",
+      "gemini"
+    ],
+    "yt_short": [
+      "xai"
+    ],
+    "blog": [
+      "xai"
+    ],
+    "default": [
+      "xai"
+    ]
   },
   "rotate_at_fraction": 0.8,
   "daily_free_quota": {
     "_doc": "Conservative known free-tier daily request limits; unknown = no % gate (429s still rotate).",
-    "gemini": {"requests": 1000},
-    "groq": {"requests": 1000, "tokens": 200000},
-    "cerebras": {"requests": 14400, "tokens": 1000000},
-    "openrouter": {"requests": 50},
-    "github_models": {"requests": 150},
-    "mistral": {"requests": 2000},
-    "cloudflare": {"requests": 1000},
-    "huggingface": {"requests": 300}
-  }
+    "gemini": {
+      "requests": 1000
+    },
+    "groq": {
+      "requests": 1000,
+      "tokens": 200000
+    },
+    "cerebras": {
+      "requests": 14400,
+      "tokens": 1000000
+    },
+    "openrouter": {
+      "requests": 50
+    },
+    "mistral": {
+      "requests": 2000
+    },
+    "cloudflare": {
+      "requests": 1000
+    },
+    "huggingface": {
+      "requests": 300
+    },
+    "xai": {
+      "paid": true,
+      "_doc": "Paid tier, not percent-gated; 429s fall through to free chain"
+    }
+  },
+  "primary_providers": [
+    "xai"
+  ]
 }

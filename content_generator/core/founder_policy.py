@@ -41,7 +41,9 @@ def _history_path() -> str:
 _DEFAULTS = {
     "version": {"number": "1.0", "effective_date": "", "author": "Founder", "changes": []},
     "business": {"objective": "growth", "target_kpi": "followers"},
-    "content":  {"auto_publish": True, "reels_per_day": 1, "blogs_per_week": 7,
+    "content":  {"auto_publish": True, "reels_per_day": 2, "blogs_per_week": 7,
+                 "reel_slots": {"growth_reel": "09:53", "reel_1": "21:53"},
+                 "retired_reels": ["reel_2"],
                  "require_real_jar": True,
                  "enable_extended_content": True,
                  "core_avatar": "Urban Indian coffee drinker, 22-40, who cares about what they consume",

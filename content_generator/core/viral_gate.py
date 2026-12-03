@@ -58,7 +58,7 @@ HOOK_TEMPLATES = {
     "reel": [
         "Stop stirring your coffee like this ↓ (pattern interrupt + fix)",
         "POV: it's 9:40 at the office and the cup actually tastes good",
-        "I read the label so you don't have to: <one real label fact>",
+        "The back of this jar lists <one real, specific label fact>",
         "You've been making instant coffee wrong. Here's the 30-second fix",
         "Freeze-dried vs spray-dried: watch what happens in hot water",
     ],

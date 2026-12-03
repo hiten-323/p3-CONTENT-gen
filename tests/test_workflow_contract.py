@@ -43,9 +43,12 @@ def main() -> None:
     # Soft Meta notice on generate (does not fail the generate slot).
     assert "Soft Meta token notice" in text or "Meta token soft-check" in text
 
-    # Repository synchronization failures must never be swallowed.
+    # Repository synchronization failures must never be swallowed. State is
+    # saved to the engine-state branch (main is protected); a failed save
+    # fails the step.
     assert "git pull --rebase --autostash || true" not in text
-    assert re.search(r"git pull --rebase --autostash\s*$", text, re.M)
+    assert "engine_state save || true" not in text
+    assert re.search(r"engine_state save -m [^\n]*\\\n\s*\|\| \{ echo \"::error::[^\n]*exit 1; \}", text)
 
     # No stale production-window references.
     assert "08:00 / 20:00" not in text
@@ -118,6 +121,9 @@ _PUBLISHING_STEPS = (
 )
 
 _LLM_PROBE_ENV = {
+    # xAI (Grok), the main writer and scorer since 17 Nov 2026.
+    "XAI_API_KEY": "${{ secrets.XAI_API_KEY }}",
+    "GROK_API_KEY": "${{ secrets.GROK_API_KEY }}",
     "NVIDIA_API_KEY": "${{ secrets.NVIDIA_API_KEY }}",
     "NVIDIA_MODEL": "${{ secrets.NVIDIA_MODEL }}",
     "GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}",
@@ -156,6 +162,11 @@ def test_dry_run_gates_publishing_steps():
 
     for name in _PUBLISHING_STEPS:
         condition = str(by_name[name].get("if") or "")
+        if name == "Run autonomous pipeline":
+            # Runs in a dry run too (generation only); DRY_RUN forces publishing
+            # off in Python. Publishing is on by default otherwise (16 Nov 2026).
+            assert "DRY_RUN: ${{ github.event.inputs.dry_run }}" in WORKFLOW.read_text(encoding="utf-8")
+            continue
         assert "github.event.inputs.dry_run != 'true'" in condition, name
 
     assert "success()" in by_name["Run autonomous pipeline"]["if"]
@@ -479,7 +490,14 @@ def test_recovery_workflows_persist_creative_output():
     for wf_name in ("retry-unposted.yml", "publish-recovery.yml"):
         wf_path = ROOT / ".github" / "workflows" / wf_name
         text = wf_path.read_text(encoding="utf-8")
-        assert "git add -f output/learning/publishing_ledger.json" in text
-        assert "output/learning/published_posts.json" in text
-        assert "output/creative/" in text
+        # engine_state save persists every changed state file, including the
+        # ledger, published posts and re-rendered creatives + provenance.
+        assert "content_generator.ops.engine_state save" in text
+        assert "|| { echo \"::error::Could not push ledger\"; exit 1; }" in text
+    from content_generator.ops import engine_state
+    for rel in ("output/learning/publishing_ledger.json", "output/learning/published_posts.json",
+                "output/creative/reel_1_2026-11-16.jpg", "output/creative/jar_provenance.json",
+                "output/publish_log.json", "output/learning/publish_diagnostics.json",
+                "output/content_2026-11-16.json"):
+        assert engine_state.is_state_path(rel), rel
 

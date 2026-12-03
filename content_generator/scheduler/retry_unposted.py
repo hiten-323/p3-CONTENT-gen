@@ -35,8 +35,16 @@ TARGETS = {
     "youtube":     ("generate", ("youtube",), ("yt_short",), 6),
     "threads":     ("generate", ("threads",), ("threads_post",), 6),
     "blog":        ("generate", ("blog",), ("blog_post",), 6),
+    "evening_fb":  ("evening", ("facebook",), ("growth_reel_fb", "reel_1"), 21),
+    "evening_youtube": ("evening", ("youtube",), ("evening_yt_short", "yt_short"), 21),
 }
-PIECE_ASSET = {"carousel": "carousel", "reel_1": "reel_1", "growth_reel": "growth_reel"}
+PIECE_ASSET = {
+    "carousel": "carousel",
+    "reel_1": "reel_1",
+    "growth_reel": "growth_reel",
+    "evening_fb": "growth_reel_fb",
+    "evening_youtube": "evening_yt_short",
+}
 LEGACY_BARE_ASSET = frozenset({"reel_1"})
 REEL_TARGETS = ("growth_reel", "reel_1")
 # Reels owned by the evening slot: prewarmed before it, backstopped after midnight.
@@ -164,13 +172,31 @@ def _target_rows(records: list[dict], target: str) -> list[dict]:
             and _asset_matches(r, target)]
 
 
-def unposted_targets(records: list[dict], now_hour: int) -> list[str]:
+def linkedin_window_open(now_ist: dt.datetime | None = None) -> bool:
+    """LinkedIn optimal B2B window: weekdays (Mon-Fri) 08:00 - 10:30 IST (best Tue-Thu)."""
+    if now_ist is None:
+        now = dt.datetime.now(dt.timezone.utc)
+        now_ist = now + dt.timedelta(hours=5, minutes=30)
+    # Callers that pass only an hour (tests, dry runs) skip this check, so the
+    # result never depends on the wall clock.
+    # Weekday check: Monday is 0, Sunday is 6. Weekdays are 0..4.
+    if now_ist.weekday() >= 5:
+        return False
+    t = now_ist.time()
+    return dt.time(8, 0) <= t <= dt.time(10, 30)
+
+
+def unposted_targets(records: list[dict], now_hour: int, now_ist: dt.datetime | None = None) -> list[str]:
     out = []
+    now_minute = now_ist.minute if now_ist is not None and now_ist.hour == now_hour else 0
     for name, (slot, platforms, _labels, hour) in active_targets().items():
         if now_hour < hour:
             continue
-        if name in REEL_SLOT and not reel_window_open(name, now_hour):
+        if name in REEL_SLOT and not reel_window_open(name, now_hour, now_minute):
             # growth_reel is not chased past its morning window (never next to reel_1).
+            continue
+        if name == "linkedin" and now_ist is not None and not linkedin_window_open(now_ist):
+            # Restrict LinkedIn retries to optimal weekday B2B window (08:00-10:30 IST)
             continue
         if not any(_row_covers(r, name, slot, platforms) for r in records):
             out.append(name)
@@ -273,7 +299,7 @@ def pending_targets(now_ist: dt.datetime | None = None, records: list[dict] | No
         return [NO_PACK]
     if records is None:
         records = records_for_date(date)
-    due = [t for t in unposted_targets(records, now_ist.hour) if not target_refuses_retry(records, t)]
+    due = [t for t in unposted_targets(records, now_ist.hour, now_ist) if not target_refuses_retry(records, t)]
     # reel_1 regenerates from 10:00 but cannot publish before 21:53. Counting it
     # as still due made the chain re-dispatch every few minutes all afternoon
     # (6 Nov: "Still due today: reel_1", then a GitHub 500 on that dispatch
@@ -292,10 +318,17 @@ def is_mandatory(target: str) -> bool:
 def labels_to_regen(todo: list[str], approved: dict | None, records: list[dict] | None) -> list[str]:
     """Mandatory unapproved labels, plus prepublish_gate SKIPPED or FAILED rows."""
     approved, queued = approved or {}, []
+    live_assets = set()
+    for r in (records or []):
+        if r.get("status") in ("VERIFIED_LIVE", "POSTED_LIVE") and r.get("asset"):
+            live_assets.add(r.get("asset"))
+
     for name, (slot, platforms, labs, _hour) in TARGETS.items():
         if name not in todo:
             continue
-        labels = labs[:1]
+        labels = [l for l in labs[:1] if l not in live_assets and PIECE_ASSET.get(name) not in live_assets]
+        if not labels:
+            continue
         mandatory = is_mandatory(name) and not any(label in approved for label in labs)
         gate = any(
             r.get("slot") == slot and str(r.get("platform") or "").lower() in platforms
@@ -540,9 +573,15 @@ def ensure_yt_video(content: dict) -> bool:
     from content_generator.publisher.youtube import find_native_short
     if find_native_short(content):
         return True
-    piece = content.get("yt_short") if isinstance(content, dict) else None
+    piece = None
+    if isinstance(content, dict):
+        for key in ("yt_short", "evening_yt_short"):
+            cand = content.get(key)
+            if isinstance(cand, dict) and cand:
+                piece = cand
+                break
     if not isinstance(piece, dict) or not piece:
-        log.warning("[retry] no yt_short piece to render")
+        log.warning("[retry] no yt_short or evening_yt_short piece to render")
         return False
     try:
         from content_generator.core.ist_dates import asset_date
@@ -558,8 +597,27 @@ def ensure_yt_video(content: dict) -> bool:
     return bool(find_native_short(content) or path)
 
 
+def _preserve_live_assets_from_disk(content: dict, date: str) -> None:
+    """Ensure any asset already verified live in the ledger or prior content is not overwritten."""
+    if not isinstance(content, dict):
+        return
+    from content_generator.publisher.publishing_ledger import is_asset_verified_live
+    on_disk, _ = _load_content(date)
+    if not isinstance(on_disk, dict):
+        return
+    for k, v in on_disk.items():
+        if k in ("linkedin_post", "instagram_post", "threads_post", "facebook_post", "blog_post"):
+            if is_asset_verified_live(date, k):
+                content[k] = v
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    try:
+        from content_generator.scheduler.daily import _do_fetch_insights
+        _do_fetch_insights()
+    except Exception as exc:
+        logging.getLogger(__name__).warning("retry-unposted pre-flight measurement skipped: %s", exc)
     from content_generator.core.ist_dates import today_ist
     from content_generator.publisher.publishing_ledger import records_for_today
     from content_generator.scheduler.publish_recovery import _load_content
@@ -588,7 +646,7 @@ def main() -> int:
         return 0
 
     records = records_for_date(date)
-    missing = [t for t in unposted_targets(records, ist_hour) if not target_refuses_retry(records, t)]
+    missing = [t for t in unposted_targets(records, ist_hour, now_ist) if not target_refuses_retry(records, t)]
     if only is not None:
         missing = [t for t in missing if t in only]
     # Reel targets stay in `missing` after the evening slot time, including
@@ -622,6 +680,7 @@ def main() -> int:
         log.warning("Gate regen (from scratch, 8.0 editorial / 9.0 viral unchanged): %s", regen_need)
         mark_fresh(content, regen_need)
         _do_editorial(content, only=set(regen_need))
+        _preserve_live_assets_from_disk(content, date)
         save_content(content)
         approved = _approved(content)
         regen_need = [
@@ -716,6 +775,14 @@ def main() -> int:
 
 def _cli() -> int:
     import sys
+    from content_generator.core.publishing_pause import publishing_paused
+    if publishing_paused():
+        # Owner pause: nothing is due, nothing is published, the chain stops.
+        if "--pending" in sys.argv[1:]:
+            print("PENDING:")
+        else:
+            print("[retry] publishing paused by config/publishing_pause.json; nothing published")
+        return 0
     if "--pending" in sys.argv[1:]:
         logging.basicConfig(level=logging.ERROR)
         try:

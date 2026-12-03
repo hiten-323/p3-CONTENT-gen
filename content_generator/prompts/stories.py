@@ -11,10 +11,19 @@ def build(day: int = 0) -> str:
 
     return f"""{brand_block()}
 
+STORY FORMAT (STRICT):
+- Minimal on-screen text: headline 2-4 words, subtext max 8 words. No dense paragraphs on the frame.
+- Real product photo of today's jar only. Never an AI-invented or generic jar.
+- Single link (link sticker / on-frame URL) with a dated UTM campaign. No second link.
+- No prices on any frame, no hashtags, no "comment" or "reply" CTAs.
+- Never write bean/beans (except the brand name Purity Beans), a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, or single-origin.
+
+
 Generate ONE 4-story Instagram Story sequence for Purity Beans. Return a single JSON object.
 
 COMPANION CONCEPT (shared with today's YouTube Short — the same vertical video
 is posted to both): {companion}
+ON-CANVAS WORD CAP: Every frame headline, subtext, body or question on-screen must be concise (<= 12 words per frame) to fit vertical mobile screens without clutter.
 IMPORTANT: This concept is deliberately DIFFERENT from today's Instagram Reels.
 Do not reuse the reels' hooks or angles.
 
@@ -31,7 +40,7 @@ Do not reuse the reels' hooks or angles.
     "type": "bts",
     "badge": "BEHIND THE SCENES",
     "headline": "Max 12 words — raw sourcing fact or industry truth. Unscripted feel.",
-    "body": "2-3 sentences — unfiltered Indian coffee supply chain reality. One specific shocking detail.",
+    "body": "One short line (max 12 words). No prices, no hashtags, no comment CTA.",
     "screenshot_hook": "The one fact that makes them screenshot and share"
   }},
   "story_3": {{
@@ -46,7 +55,7 @@ Do not reuse the reels' hooks or angles.
     "reply_keyword": "1-2 WORDS ALL CAPS",
     "offer": "What they get on reply — specific and immediate. Max 15 words.",
     "question_sticker": "Fun easy question for the sticker — one-sentence answer",
-    "link": "https://{WEBSITE_URL}"
+    "link": "the single p3online.in URL with a dated utm_campaign — no other links"
   }}
 }}"""
 

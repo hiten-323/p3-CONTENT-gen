@@ -1,8 +1,10 @@
 """
 LLM router — circuit breaker, rate limiter, retry, cost tracking.
 
-Call order: Gemini → Groq → Cerebras → OpenRouter(:free) → GitHub Models →
-Mistral → Cloudflare Workers AI → Hugging Face → DeepSeek → NVIDIA (last).
+Call order: xAI (Grok, main writer and scorer since 17 Nov 2026) → Gemini → Groq →
+SambaNova → Cerebras → OpenRouter(:free) → Mistral → Cloudflare Workers AI → Hugging Face →
+DeepSeek → NVIDIA (last). GitHub Models was retired on 30 Jul 2026 and is not in
+the chain (only reachable by naming it in LLM_PROVIDER_ORDER).
 LLM_PROVIDER_ORDER overrides. Missing keys are skipped; failover is quick.
 Each provider has an independent circuit breaker: after 3 consecutive failures
 it is disabled for 15 minutes before being retried.
@@ -16,7 +18,7 @@ from threading import Semaphore, Lock
 from dataclasses import dataclass, field
 
 from content_generator.providers import gemini, groq, openrouter, deepseek, cerebras, nvidia, ollama
-from content_generator.providers import github_models, mistral, cloudflare, huggingface
+from content_generator.providers import github_models, mistral, cloudflare, huggingface, xai, sambanova
 from content_generator.parsers.json_parser import extract
 
 logger = logging.getLogger(__name__)
@@ -79,6 +81,7 @@ class _ProviderState:
 
 
 _STATES = {
+    "xai": _ProviderState("xai"),
     "ollama": _ProviderState("ollama"),
     "nvidia": _ProviderState("nvidia"),
     "gemini": _ProviderState("gemini"),
@@ -89,6 +92,7 @@ _STATES = {
     "huggingface": _ProviderState("huggingface"),
     "cerebras": _ProviderState("cerebras"),
     "groq": _ProviderState("groq"),
+    "sambanova": _ProviderState("sambanova"),
     "openrouter": _ProviderState("openrouter"),
 }
 
@@ -152,9 +156,11 @@ def _record_usage(label: str, provider: str, usage: dict) -> None:
 
 
 _ALL_PROVIDERS = {
+    "xai": xai.call,
     "gemini": gemini.call,
     "nvidia": nvidia.call,
     "groq": groq.call,
+    "sambanova": sambanova.call,
     "cerebras": cerebras.call,
     "deepseek": deepseek.call,
     "github_models": github_models.call,
@@ -167,8 +173,11 @@ _ALL_PROVIDERS = {
 # answered in ~3s on day 286 while NVIDIA timed out or returned empty. NVIDIA is
 # last. Providers without a key return (None, {}) and are skipped instantly.
 # LLM_PROVIDER_ORDER="a,b,..." overrides; unnamed providers keep this order after it.
+# xAI first (owner, 17 Nov 2026): the paid Grok key is the main writer and
+# scorer; on 429/5xx the router falls through to the free chain below.
+# GitHub Models is left out: it was retired on 30 Jul 2026 (HTTP 200 "OK").
 _DEFAULT_ORDER = (
-    "gemini", "groq", "cerebras", "openrouter", "github_models",
+    "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
     "mistral", "cloudflare", "huggingface", "deepseek", "nvidia",
 )
 
@@ -186,13 +195,14 @@ def _provider_order() -> list:
 _PROVIDERS = _provider_order()
 
 _KEY_GETTERS = (
+    ("xai", xai.get_key),
     ("ollama", ollama.get_key),
     ("nvidia", nvidia.get_key),
     ("groq", groq.get_key),
+    ("sambanova", sambanova.get_key),
     ("gemini", gemini.get_key),
     ("cerebras", cerebras.get_key),
     ("deepseek", deepseek.get_key),
-    ("github_models", github_models.get_key),
     ("mistral", mistral.get_key),
     ("cloudflare", cloudflare.get_key),
     ("huggingface", huggingface.get_key),
@@ -331,7 +341,7 @@ def _try_provider(
     return None
 
 
-def call(prompt: str, label: str, max_tokens: int = 3000) -> dict:
+def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = None) -> dict:
     """
     Route a prompt through providers in order, parse the response, return a dict.
     A provider that answers with malformed/empty JSON is treated as an unusable
@@ -347,6 +357,8 @@ def call(prompt: str, label: str, max_tokens: int = 3000) -> dict:
     from content_generator.providers import provider_budget
     base = [n for n, _ in _PROVIDERS]
     routed = provider_budget.order_for(label, base)
+    if prefer and prefer in routed:
+        routed = [prefer] + [n for n in routed if n != prefer]
     fns = dict(_PROVIDERS)
     active_providers = [(n, fns[n]) for n in routed]
     logger.info("[llm-route] %s start=%s order=%s", label, routed[0] if routed else "-", ",".join(routed))
@@ -371,7 +383,7 @@ def call(prompt: str, label: str, max_tokens: int = 3000) -> dict:
     _log_cascade_verdict(label)
     raise RuntimeError(
         f"All LLM providers failed for '{label}'. "
-        "Set NVIDIA_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY in GitHub Secrets."
+        "Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
     )
 
 
@@ -382,7 +394,7 @@ def _run_cascade(active_providers, full_prompt: str, max_tokens: int, label: str
             retries = 1
         elif name == "gemini":
             retries = 2
-        elif name in ("groq", "deepseek", "cerebras", "openrouter"):
+        elif name in ("groq", "sambanova", "deepseek", "cerebras", "openrouter"):
             retries = 2
         else:
             retries = 1  # free-tier OpenAI-compatible providers: fail over fast

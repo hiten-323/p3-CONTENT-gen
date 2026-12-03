@@ -193,7 +193,7 @@ def _track(result: dict, content: dict, slot: str, piece: dict) -> None:
             # `slot` is the time of day, not a format — it made every record say
             # "morning"/"evening" and made format-level learning impossible.
             # growth_template_id is the structure that should learn from real views.
-            fmt = _first(piece, "growth_template_id", "type") or slot
+            fmt = _first(piece, "growth_template_id", "ad_template_id", "type") or slot
 
             if not hook:
                 logger.warning(
@@ -282,6 +282,27 @@ def _skipped(slot: str, day: int = 0, reason: str = "") -> dict:
     return res
 
 
+def _measure_before_slot(slot: str) -> None:
+    """Read due metrics (early/24h/72h/7d) for every platform before this slot posts.
+
+    The generate slot was the only measurement run, so posts were observed once
+    a day and the 24h window was routinely missed. Morning and evening slots now
+    take a read too, which gives same-day "early" signals. Read-only API calls;
+    a failure or timeout here never blocks publishing.
+    """
+    flag = os.getenv("SLOT_MEASUREMENT", "").strip()
+    if flag == "0" or (flag != "1" and os.getenv("PYTEST_CURRENT_TEST")):
+        return
+    try:
+        from content_generator.scheduler.watchdog import run_with_hard_timeout
+        from content_generator.scheduler.daily import _do_fetch_insights
+        result = run_with_hard_timeout(f"insights_fetch_{slot}", _do_fetch_insights,
+                                       timeout_s=int(os.getenv("SLOT_MEASUREMENT_TIMEOUT_S", "150")))
+        logger.info("[slots] %s measurement: %s", slot, result)
+    except Exception as exc:
+        logger.warning("[slots] %s measurement skipped: %s", slot, type(exc).__name__)
+
+
 def run_publish_slot(slot: str, force_retry: bool = False, on_date: datetime.date | None = None,
                      only_asset: str = "") -> dict:
     """
@@ -323,6 +344,7 @@ def run_publish_slot(slot: str, force_retry: bool = False, on_date: datetime.dat
     # behind that read as a completed run, and because the workflow reports a
     # skipped slot as green, every later slot that day skipped in silence. The
     # lock file is committed to the repo, so that state outlived the container.
+    _measure_before_slot(slot)
     try:
         result = _execute_publish_slot(slot, on_date=slot_date, only_asset=only_asset)
     except Exception:
@@ -444,19 +466,33 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
                          {"instagram": [asset], "facebook": [asset]})
 
     if slot == "evening":
-        # reel_1 only — 21:53 IST. growth_reel posts in the morning; reel_2 is retired.
+        # Evening growth triad (Instagram, Facebook, YouTube Shorts) — 21:53 IST.
+        # reel_1 for Instagram, dedicated growth_reel_fb for Facebook, evening_yt_short for YouTube Shorts.
         from content_generator.core.editorial_engine import approved_assets
         approved = approved_assets(content)
         out = _publish_slot_reel(slot, day, content, approved, slot_date, only_asset)
+        # A held evening Reel must not skip a passing YouTube Short. 20-27 Nov
+        # produced zero YouTube ledger rows because this path returned the
+        # reel contract before the Short was attempted.
+        yt_result = _publish_evening_youtube(content, approved, slot, day, only_asset)
         if out.get("contract"):
-            return out["contract"]
+            return _attach_youtube_to_contract(out["contract"], yt_result, approved, slot, day, content)
         chosen, result, fb_result, ig_paused = out["chosen"], out["result"], out["fb_result"], out["ig_paused"]
         _attach_sales_push(result, content, slot, day)
-        if ig_paused:
-            return _contract(slot, day, content, {"facebook": fb_result}, {"facebook": [chosen]})
-        return _contract(slot, day, content,
-                         {"instagram": result, "facebook": fb_result},
-                         {"instagram": [chosen], "facebook": [chosen]})
+
+        contract_results = {"facebook": fb_result}
+        expected_assets = {"facebook": ["growth_reel_fb" if "growth_reel_fb" in approved else chosen]}
+        if not ig_paused:
+            contract_results["instagram"] = result
+            expected_assets["instagram"] = [chosen]
+        if yt_result.get("success") and not yt_result.get("skipped"):
+            contract_results["youtube"] = yt_result
+            expected_assets["youtube"] = ["evening_yt_short" if "evening_yt_short" in approved else "yt_short"]
+        elif yt_result.get("success") is False and not yt_result.get("skipped"):
+            contract_results["youtube"] = yt_result
+            expected_assets["youtube"] = ["evening_yt_short" if "evening_yt_short" in approved else "yt_short"]
+
+        return _contract(slot, day, content, contract_results, expected_assets)
 
     return {"slot": slot, "success": False, "error": f"unknown_slot_{slot}"}
 
@@ -536,6 +572,9 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
     reel_block = quality_block(reel, chosen)
     if reel_block:
         return {"contract": _held(slot, day, content, reason_code(reel_block) + " — " + reel_block)}
+    from content_generator.publisher.reels_format import sanitize_reel
+    from content_generator.core.ist_dates import today_ist as _today_ist
+    reel = sanitize_reel(reel, date=_today_ist().isoformat())
     body = str(reel.get("caption") or reel.get("hook_text") or reel.get("chosen_hook") or reel.get("hook") or "").strip()
     cta  = str(reel.get("cta") or "").strip()
     if cta and cta.lower() not in body.lower():
@@ -624,11 +663,23 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
                 mirror_piece=reel, mirror_label=chosen,
             )
     elif mirror_facebook:
-        fb_result = _mirror_to_facebook(
-            content, day, slot, message=caption,
-            mirror_piece=reel, mirror_label=chosen,
-            video_path=video_path if 'video_path' in locals() else None,
-        )
+        fb_growth = approved.get("growth_reel_fb") if isinstance(approved, dict) else None
+        if fb_growth and isinstance(fb_growth, dict):
+            fb_body = str(fb_growth.get("caption") or fb_growth.get("body") or caption).strip()
+            fb_question = str(fb_growth.get("community_question") or "").strip()
+            if fb_question and fb_question not in fb_body:
+                fb_body = f"{fb_body}\n\n{fb_question}"
+            fb_result = _mirror_to_facebook(
+                content, day, slot, message=fb_body,
+                mirror_piece=fb_growth, mirror_label="growth_reel_fb",
+                video_path=video_path if 'video_path' in locals() else None,
+            )
+        else:
+            fb_result = _mirror_to_facebook(
+                content, day, slot, message=caption,
+                mirror_piece=reel, mirror_label=chosen,
+                video_path=video_path if 'video_path' in locals() else None,
+            )
     else:
         fb_result = {"success": True, "skipped": True, "error": ""}
 
@@ -716,6 +767,66 @@ def _mirror_to_facebook(content: dict, day: int, slot: str,
 
 class _InstagramPaused(Exception):
     """Internal: owner kill switch skips an Instagram step (not an error)."""
+
+
+
+def _publish_evening_youtube(content: dict, approved: dict, slot, day: int,
+                             only_asset: str = "") -> dict:
+    """Upload a passing evening or daytime Short. Independent of the IG reel."""
+    yt_result = {"success": True, "skipped": True}
+    try:
+        from content_generator.publisher.youtube import is_configured as yt_ready, post_content as yt_post
+        if yt_ready() and (not only_asset or only_asset in ("evening_yt_short", "yt_short")):
+            yt_piece = approved.get("evening_yt_short") or approved.get("yt_short")
+            if yt_piece:
+                logger.info("[slots] publishing evening YouTube Shorts growth reel")
+                from content_generator.publisher.publishing_ledger import publish_with_ledger
+                yt_content = dict(content)
+                yt_asset_name = "evening_yt_short" if "evening_yt_short" in approved else "yt_short"
+                yt_content["yt_short"] = yt_piece
+                # Keep the evening key so prepublish can authorize either asset.
+                if yt_asset_name == "evening_yt_short":
+                    yt_content["evening_yt_short"] = yt_piece
+                yt_result = publish_with_ledger(
+                    "youtube", yt_content, slot, day,
+                    lambda: yt_post(yt_content, day=day),
+                    asset=yt_asset_name,
+                )
+    except Exception as yt_exc:
+        logger.warning("[slots] evening YouTube Shorts publish skipped or failed: %s", yt_exc)
+        yt_result = {"success": False, "error": str(yt_exc)}
+    return yt_result
+
+
+def _attach_youtube_to_contract(contract: dict, yt_result: dict, approved: dict,
+                                slot, day: int, content: dict) -> dict:
+    """Fold a YouTube attempt into an already-built evening reel contract."""
+    if not isinstance(contract, dict):
+        return contract
+    if yt_result.get("skipped") and yt_result.get("success"):
+        return contract
+    asset = "evening_yt_short" if "evening_yt_short" in approved else "yt_short"
+    results = {"youtube": yt_result}
+    expected = {"youtube": [asset]}
+    # Rebuild so the contract lists YouTube beside the held/failed reel.
+    existing = {}
+    expected_full = dict(expected)
+    # Prefer original platforms from the contract if present.
+    raw = contract.get("results") or contract.get("platforms") or {}
+    if isinstance(raw, dict):
+        for platform, row in raw.items():
+            if platform == "youtube":
+                continue
+            if isinstance(row, dict):
+                existing[platform] = {
+                    "success": row.get("status") == "published" or row.get("success") is True,
+                    "error": row.get("error") or "",
+                    "media_id": row.get("remote_id") or row.get("media_id") or "",
+                }
+                expected_full[platform] = [row.get("asset_id") or platform]
+    existing.update(results)
+    expected_full.update(expected)
+    return _contract(slot, day, content, existing, expected_full)
 
 
 def _contract(slot: str, day: int, content: dict,

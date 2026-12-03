@@ -1,0 +1,222 @@
+"""Daily feedback adaptation engine: delivers real yesterday/last 7 days feedback into prompts.
+
+Builds a compact (<= 900 chars) platform-specific feedback block containing:
+1. YESTERDAY / LAST 7 DAYS on <platform>: top & bottom performer (hook, angle, metrics)
+   only when real non-zero audience signal exists; else 'no reliable metrics yet - use gate feedback below'.
+2. GATE FEEDBACK DIGEST: top 3 recurring weakest dimensions for this platform over last 3 days
+   with concrete fix from passing pieces.
+3. DO NOT REPEAT: recent hooks and premises to avoid repetition.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+import os
+import re
+from pathlib import Path
+from typing import Any
+
+logger = logging.getLogger(__name__)
+
+_MAX_BLOCK_CHARS = 900
+_LEARNING_DIR = Path(os.getenv("LEARNING_DIR", "output/learning"))
+_POSTS_PATH = _LEARNING_DIR / "published_posts.json"
+_LESSONS_PATH = _LEARNING_DIR / "obstacle_lessons.json"
+_OUTCOMES_PATH = _LEARNING_DIR / "post_outcomes.json"
+# Never echo a past hook that carries founder-banned wording back into a prompt.
+_BANNED = re.compile(r"100\s*%|\bfresh|lab[\s-]*tested|single[\s-]*origin|\bbeans?\b(?<!purity beans)|factory in punjab", re.I)
+# An asset label stored as the hook ("threads_post") is not a hook.
+_LABEL_ONLY = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)+$")
+# mark_fixed() notes say a later draft passed; they teach the writer nothing.
+_NON_FIX = re.compile(r"later draft passed|passed the same gates", re.I)
+_DEFAULT_FIX = {
+    "generic_hook": "Open on one concrete jar, clock time or label line the viewer can check; no 'most people' openers.",
+    "llm_viral": "Give one save/share reason and a specific comment question tied to the payoff.",
+    "product_truth": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima; Ultra Blend 70/30 is never 'pure'.",
+    "brand": "Name Purity Beans in the copy and keep the text field non-empty.",
+    "editorial": "Hook, tension, payoff, one CTA; cut filler.",
+    "aesthetic": "Real product photo or cinematic real footage; one focal point, high contrast, little text.",
+    "tension": "State what goes wrong for the viewer before the answer.",
+    "payoff": "Pay off the hook's promise before any CTA.",
+    "ladder_exhausted": "Change the angle entirely; do not polish the rejected premise.",
+}
+
+
+def _read_json(path: Path, fallback: Any) -> Any:
+    try:
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        logger.debug("[daily-feedback] failed reading %s: %s", path, exc)
+    return fallback
+
+
+def _post_metrics(post: dict) -> dict:
+    metrics: dict = {}
+    for snap in post.get("measurement_snapshots") or []:
+        if isinstance(snap, dict) and isinstance(snap.get("metrics"), dict):
+            metrics.update({k: v for k, v in snap["metrics"].items() if isinstance(v, (int, float))})
+    return metrics
+
+
+def _engagement_score(metrics: dict) -> float:
+    """Interactions weighted by intent; views only break ties between equals."""
+    return (
+        float(metrics.get("likes") or 0)
+        + 2 * float(metrics.get("comments") or 0)
+        + 3 * float(metrics.get("shares") or 0)
+        + 3 * float(metrics.get("reposts") or 0)
+        + 2 * float(metrics.get("saves") or 0)
+        + float(metrics.get("clicks") or 0)
+        + 0.01 * float(metrics.get("views") or metrics.get("video_views") or 0)
+    )
+
+
+def _metric_summary(metrics: dict) -> str:
+    keys = ("views", "reach", "likes", "comments", "shares", "saves", "reposts", "clicks")
+    parts = [f"{k}={int(metrics[k])}" for k in keys if isinstance(metrics.get(k), (int, float))]
+    return ", ".join(parts[:5]) or "no counts"
+
+
+def _safe_hook(text: str, limit: int = 70) -> str:
+    """Whole-word excerpt; drops hooks carrying banned wording so it is never echoed."""
+    clean = " ".join(str(text or "").split())
+    if not clean or _BANNED.search(clean) or _LABEL_ONLY.match(clean):
+        return ""
+    if len(clean) <= limit:
+        return clean
+    cut = clean[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    return cut + "…"
+
+
+def _platform_posts(posts: list, plat: str) -> list[dict]:
+    out = []
+    for p in posts if isinstance(posts, list) else []:
+        if not isinstance(p, dict):
+            continue
+        p_plat = str(p.get("platform") or "").lower()
+        if p_plat == plat or (plat == "instagram" and p_plat == "instagram"):
+            out.append(p)
+    return out
+
+
+def _performance_lines(posts: list[dict], plat: str, today: dt.date) -> list[str]:
+    """Top and bottom measured posts, widening 7 -> 30 -> 90 days until signal exists."""
+    for days, label in ((7, "LAST 7 DAYS"), (30, "LAST 30 DAYS"), (90, "LAST 90 DAYS")):
+        cutoff = (today - dt.timedelta(days=days)).isoformat()
+        scored = []
+        for p in posts:
+            if str(p.get("published_at") or "") < cutoff:
+                continue
+            metrics = _post_metrics(p)
+            score = _engagement_score(metrics)
+            if score <= 0:
+                continue
+            hook = _safe_hook(p.get("hook") or p.get("topic") or "")
+            if not hook:
+                continue
+            scored.append((score, hook, str(p.get("format") or p.get("track") or plat), metrics))
+        if not scored:
+            continue
+        scored.sort(key=lambda row: row[0], reverse=True)
+        lines = [f"MEASURED RESULTS on {plat} ({label}, {len(scored)} posts with real audience signal):"]
+        top = scored[0]
+        lines.append(f"- TOP PERFORMER (copy its mechanism, not its words): \"{top[1]}\" [{top[2]}; {_metric_summary(top[3])}]")
+        if len(scored) > 1:
+            bottom = scored[-1]
+            lines.append(f"- BOTTOM PERFORMER (avoid this pattern): \"{bottom[1]}\" [{bottom[2]}; {_metric_summary(bottom[3])}]")
+        if days > 7:
+            lines.append("- Older signal: treat as direction, not proof.")
+        return lines
+    return [f"MEASURED RESULTS on {plat}: no reliable metrics yet — use gate feedback below (no audience signal in 90 days)"]
+
+
+def _gate_lines(lessons: list, plat: str, today: dt.date) -> list[str]:
+    """Most recent recurring gate holds (last 3 days), each with its fix. No raw counts."""
+    cutoff = (today - dt.timedelta(days=3)).isoformat()
+    recent = []
+    for row in lessons if isinstance(lessons, list) else []:
+        if not isinstance(row, dict):
+            continue
+        r_plat = str(row.get("platform") or "").lower()
+        if not (r_plat == plat or (plat == "instagram" and r_plat.startswith("instagram"))):
+            continue
+        if str(row.get("last_seen") or "") < cutoff or row.get("status") == "external":
+            continue
+        recent.append(row)
+    if not recent:
+        return []
+    recent.sort(key=lambda r: (str(r.get("last_seen") or ""), int(r.get("count") or 0)), reverse=True)
+    lines = ["GATE HOLDS IN THE LAST 3 DAYS (fix these first):"]
+    seen = set()
+    for row in recent:
+        code = str(row.get("code") or row.get("gate") or "")
+        if not code or code in seen:
+            continue
+        seen.add(code)
+        fix = " ".join(str(row.get("fix") or "").split())
+        if not fix or _NON_FIX.search(fix):
+            fix = _DEFAULT_FIX.get(code, "")
+        fix = fix[:140]
+        lines.append(f"- {code}" + (f": {fix}" if fix else ""))
+        if len(seen) >= 3:
+            break
+    return lines
+
+
+def build_feedback_block(platform: str, today: str | None = None) -> str:
+    """Build a concise platform-tailored feedback block (<= 900 chars)."""
+    plat = str(platform or "").strip().lower()
+    if plat.endswith("_post"):
+        plat = plat.replace("_post", "")
+    elif plat in ("reel_1", "reel_2", "growth_reel", "stories"):
+        plat = "instagram"
+    elif plat in ("yt_short", "youtube_short", "evening_yt_short"):
+        plat = "youtube"
+
+    today_str = today or dt.date.today().isoformat()
+    today_date = dt.date.fromisoformat(today_str)
+    lines = [f"### ADAPTATION & PERFORMANCE FEEDBACK ({plat.upper()}):"]
+
+    posts = _platform_posts(_read_json(_POSTS_PATH, []), plat)
+    lines.extend(_performance_lines(posts, plat, today_date))
+
+    lessons_data = _read_json(_LESSONS_PATH, {})
+    lines.extend(_gate_lines((lessons_data or {}).get("lessons") or [], plat, today_date))
+
+    cutoff = (today_date - dt.timedelta(days=7)).isoformat()
+    recent_hooks: list[str] = []
+    for p in posts:
+        if str(p.get("published_at") or "") < cutoff:
+            continue
+        h = _safe_hook(p.get("hook") or "")
+        if h and h not in recent_hooks:
+            recent_hooks.append(h)
+    if recent_hooks:
+        lines.append("DO NOT REPEAT (hooks used in the last 7 days):")
+        lines.extend(f"- \"{h}\"" for h in recent_hooks[:3])
+    elif plat == "linkedin":
+        lines.append("DO NOT REPEAT: generic 'walked away from contract' or 'pilot batch failed' premises")
+
+    block = "\n".join(lines)
+    if len(block) <= _MAX_BLOCK_CHARS:
+        return block
+    return block[:_MAX_BLOCK_CHARS].rsplit("\n", 1)[0]
+
+
+def persist_daily_feedback(injected: dict[str, str], today: str | None = None) -> Path:
+    """Save daily feedback block snapshot for human audit."""
+    today_str = today or dt.date.today().isoformat()
+    out_dir = Path(os.getenv("LEARNING_DIR", "output/learning"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / f"daily_feedback_{today_str}.json"
+    
+    payload = {
+        "date": today_str,
+        "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "injected_feedback": injected,
+    }
+    out_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    logger.info("[daily-feedback] Saved feedback audit to %s", out_file)
+    return out_file
