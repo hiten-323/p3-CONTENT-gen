@@ -37,6 +37,7 @@ def build(reel_id: str, arch: tuple, time_slot: str,
     from content_generator.core.product_truth import (
 
         HONEST_FOLLOW_CTA, PURE_JAR_FOLLOW_CTA, name_contains_chicory,
+        ultra_blend_feature_prompt,
 
     )
 
@@ -77,6 +78,9 @@ def build(reel_id: str, arch: tuple, time_slot: str,
         )
 
 
+
+
+    featured_rule = (featured_rule + "\n\n" + ultra_blend_feature_prompt(featured)).strip()
 
     prompt = f"""{brand_block()}\n\n{REEL_FORMAT_RULES}
 

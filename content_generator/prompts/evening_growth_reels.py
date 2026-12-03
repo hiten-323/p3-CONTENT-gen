@@ -9,6 +9,7 @@ import json
 from content_generator.core.history_benchmark import build_history_benchmark_prompt
 from content_generator.prompts.brand import brand_block
 from content_generator.prompts.piece_craft import craft_block
+from content_generator.core.product_truth import ultra_blend_feature_prompt
 from content_generator.rotation import PRODUCTS, WEBSITE_URL, pick
 
 # Distinct evening angles tailored for prime time leisure scroll (7:30 PM - 10:30 PM IST)
@@ -27,6 +28,8 @@ EVENING_ANGLES = [
 def build_instagram_evening_growth(day: int, product: str = "", avoid: str = "", history_context: str = "") -> str:
     """Instagram Evening Growth Reel: Cinematic ASMR, audio-sync cuts, high save & share trigger."""
     product = product or str(pick(PRODUCTS, day))
+    featured_rule = ultra_blend_feature_prompt(product)
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
     angle = EVENING_ANGLES[day % len(EVENING_ANGLES)]
     benchmark = history_context or build_history_benchmark_prompt("instagram", day)
 
@@ -35,6 +38,7 @@ def build_instagram_evening_growth(day: int, product: str = "", avoid: str = "",
 Goal: Maximize save rate, audio-synced engagement, and follower conversion during evening peak scroll.
 
 {avoid}
+{extra}
 {benchmark}
 
 TODAY'S PRODUCT REFERENCE: {product}
@@ -84,6 +88,8 @@ Return ONLY a single valid JSON object with these keys:
 def build_facebook_evening_growth(day: int, product: str = "", avoid: str = "", history_context: str = "") -> str:
     """Facebook Evening Growth Reel: Relatable conversational debate & community discussion."""
     product = product or str(pick(PRODUCTS, day))
+    featured_rule = ultra_blend_feature_prompt(product)
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
     angle = EVENING_ANGLES[day % len(EVENING_ANGLES)]
     benchmark = history_context or build_history_benchmark_prompt("facebook", day)
 
@@ -92,6 +98,7 @@ def build_facebook_evening_growth(day: int, product: str = "", avoid: str = "", 
 Goal: Drive deep comment section debates and community shares across Indian coffee drinkers (ages 25-55).
 
 {avoid}
+{extra}
 {benchmark}
 
 TODAY'S PRODUCT REFERENCE: {product}
@@ -130,6 +137,8 @@ Return ONLY a single valid JSON object with these keys:
 def build_youtube_evening_growth(day: int, product: str = "", avoid: str = "", history_context: str = "") -> str:
     """YouTube Shorts Evening Growth Reel: Search-optimized, rapid retention loop, subscribe trigger."""
     product = product or str(pick(PRODUCTS, day))
+    featured_rule = ultra_blend_feature_prompt(product)
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
     angle = EVENING_ANGLES[day % len(EVENING_ANGLES)]
     benchmark = history_context or build_history_benchmark_prompt("youtube", day)
 
@@ -138,6 +147,7 @@ def build_youtube_evening_growth(day: int, product: str = "", avoid: str = "", h
 Goal: Maximize replay-driven retention through rapid cuts, a search-driven title, and a seamless loop.
 
 {avoid}
+{extra}
 {benchmark}
 
 FEATURED COFFEE PRODUCT: {product}

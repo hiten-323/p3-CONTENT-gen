@@ -102,6 +102,8 @@ def test_committed_2026_10_12_yt_short_scene_is_honest():
         # The UTM link rule (2026-11-14) also postdates this pack.
         # So do the founder hard bans on fresh and bean-based wording (2026-11-14).
         "published links require utm_source", "fresh/freshly made", "bean-based wording",
+        # "hides chicory" / "chicory disguised" / "30% filler" detectors postdate this pack.
+        "anti-chicory attack is not allowed when Ultra Blend",
     )
     assert [f for f in remaining_findings(data)
             if not any(r in str(f) for r in later_rules)] == []

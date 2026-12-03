@@ -3,11 +3,16 @@ from content_generator.prompts.brand import brand_block
 
 
 def build(angle: tuple, avoid: str = "", day: int = 0) -> str:
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    from content_generator.rotation import PRODUCTS, pick
+    featured_rule = ultra_blend_feature_prompt(str(pick(PRODUCTS, day)))
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
     return f"""{brand_block()}
 
 Generate ONE ultra-viral, conversation-starting, follower-converting Threads post. Return a single JSON object.
 
 {avoid}
+{extra}
 
 KNOWLEDGE ANGLE: [{angle[0]}] — {angle[1]}
 
@@ -20,7 +25,7 @@ NATIVE THREADS ARCHITECTURE (OPTIMIZED FOR REPLIES, QUOTES & FOLLOWS):
 PLATFORM RULES (STRICT):
 - Total length MUST BE UNDER 480 CHARACTERS.
 - FORBID COMPETITOR-KNOCKING: Do not use speculative competitor attacks or hedging phrases ('might be', 'other brands cut', 'most brands secretly'). Speak only about Purity Beans' own processes and verifiable label facts.
-- ULTRA BLEND DISCLOSURE: Ultra Blend is 70% pure coffee and 30% chicory (never pure coffee). Disclose this honestly for traditional South Indian filter-style coffee lovers; never attack chicory or treat it as a filler attack.
+- ULTRA BLEND DISCLOSURE: Ultra Blend is 70% coffee and 30% chicory (never call it pure). Disclose this honestly for traditional South Indian filter-style coffee lovers; never attack chicory or treat it as a filler attack.
 - LAYOUT: the CONVERSATION HOOK alone on the first line, then a blank line, then the insight that ANSWERS it (a concrete fact, check, comparison or action), then the discussion spark. Never one run-on paragraph.
 - One p3online.in link with a dated utm_campaign, and no other links.
 - 0 or 1 hashtag only (optional #PurityBeans). Never a hashtag block.
@@ -42,6 +47,8 @@ def regeneration_prompt(piece: dict, feedback: str, threshold: float, brand: str
                         from_scratch: bool = False) -> str:
     """Native Threads regen. The model must return text, not another platform's pack."""
     featured = (piece or {}).get("featured_product") or "the featured Purity Beans jar"
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    featured_rule = ultra_blend_feature_prompt(str(featured if featured != "the featured Purity Beans jar" else ""))
     reasons = " ".join(str(feedback or "").split())[:600]
     source = ""
     if not from_scratch and isinstance(piece, dict):
@@ -52,6 +59,7 @@ def regeneration_prompt(piece: dict, feedback: str, threshold: float, brand: str
         f"{brand}\n\n"
         f"TASK: Write a native Threads post for {featured}. "
         f"It must pass an editorial score of {threshold}.\n"
+        f"{(featured_rule + chr(10)) if featured_rule else ''}"
         f"{source}"
         f"REJECTION TO FIX:\n{reasons}\n"
         "This is a Threads post, not a blog, a reel, or a Facebook article. "

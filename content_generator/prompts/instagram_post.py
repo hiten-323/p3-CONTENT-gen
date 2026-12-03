@@ -13,12 +13,17 @@ HASHTAG_25 = (
 
 def build(day: int, avoid: str) -> str:
     emotion = COMMERCIAL_EMOTIONS[day % len(COMMERCIAL_EMOTIONS)]
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    from content_generator.rotation import PRODUCTS, pick
+    featured_rule = ultra_blend_feature_prompt(str(pick(PRODUCTS, day)))
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
 
     prompt = f"""{brand_block()}
 
 Generate ONE complete publish-ready Instagram feed post (single image) for Purity Beans. Return a single JSON object.
 
 {avoid}
+{extra}
 
 EMOTION TO EVOKE: {emotion[0]} — {emotion[1]}
 

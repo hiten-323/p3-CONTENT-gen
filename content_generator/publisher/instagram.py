@@ -822,6 +822,9 @@ def post_story(content: dict, day: int = 0) -> dict:
         # through the SAME bar as every other asset, and fails closed when it
         # carries no verdict at all. The old "unscored is unchanged" rule let
         # a generated Story publish while every other asset was held.
+        if story_piece:
+            from content_generator.core.brand_validator import repair_cleared_story_price_hold
+            repair_cleared_story_price_hold(story_piece)
         from content_generator.core.publish_bar import quality_block, reason_code
         story_block = quality_block(story_piece, "stories")
         if story_block:

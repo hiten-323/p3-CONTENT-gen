@@ -52,6 +52,8 @@ def regeneration_prompt(piece: dict, feedback: str, threshold: float, brand: str
                         from_scratch: bool = False) -> str:
     """Native Facebook regen. The rejected article is not the source text."""
     featured = (piece or {}).get("featured_product") or "the featured Purity Beans jar"
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    featured_rule = ultra_blend_feature_prompt(str(featured if featured != "the featured Purity Beans jar" else ""))
     reasons = re.sub(r"\s+", " ", str(feedback or ""))[:600]
     source = ""
     if not from_scratch and isinstance(piece, dict):
@@ -71,6 +73,7 @@ def regeneration_prompt(piece: dict, feedback: str, threshold: float, brand: str
         f"TASK: Write a native Facebook post for {featured}. "
         f"It must pass an editorial score of {threshold} and the facebook_post format rule: "
         "conversational, relatable household angle, a question that is easy to answer.\n"
+        f"{(featured_rule + chr(10)) if featured_rule else ''}"
         f"{source}"
         f"REJECTION TO FIX:\n{reasons}\n"
         "Do not reuse a banned claim, a wrong price, or a sentence that was cut off. "
@@ -192,11 +195,16 @@ def accept_facebook_regen(improved: dict, original: dict | None = None) -> dict 
 
 
 def build(angle: tuple, avoid: str = "", day: int = 0) -> str:
+    from content_generator.core.product_truth import ultra_blend_feature_prompt
+    from content_generator.rotation import PRODUCTS, pick
+    featured_rule = ultra_blend_feature_prompt(str(pick(PRODUCTS, day)))
+    extra = f"\n{featured_rule}\n" if featured_rule else ""
     return f"""{brand_block()}
 
 Generate ONE original, relatable, community-engaging Facebook post for Pure Pantry Provisions / Purity Beans. Return a single JSON object.
 
 {avoid}
+{extra}
 
 COMMUNITY ANGLE: [{angle[0]}] — {angle[1]}
 
