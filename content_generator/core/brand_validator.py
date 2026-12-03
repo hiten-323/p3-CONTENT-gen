@@ -321,6 +321,25 @@ def validate_asset(label: str, piece: dict,
             check_brand_mention=False,
             check_length=False,
         )
+        if not is_valid:
+            from content_generator.core import price_truth as _pt
+            if _pt.only_unverified_price_issues(issues):
+                repaired = _pt.repair_unverified_prices(piece)
+                if isinstance(piece, dict) and isinstance(repaired, dict):
+                    piece.clear()
+                    piece.update(repaired)
+                story_text = " ".join(
+                    str(piece.get(key) or "")
+                    for key in ("headline", "hook", "chosen_hook", "sub", "subtext",
+                                "poll", "caption")
+                ).strip()
+                is_valid, issues = validate_asset_copy(
+                    story_text,
+                    check_brand_facts=True,
+                    check_website=False,
+                    check_brand_mention=False,
+                    check_length=False,
+                )
 
     else:
         # Fallback validation for any other type
@@ -368,6 +387,14 @@ def validate_asset(label: str, piece: dict,
     except Exception as e:
         logger.warning("[validator] product truth unavailable: %s", e)
         return False, issues + ["product truth check failed closed"]
+    if hits and clean_label == "stories":
+        from content_generator.core import price_truth as _pt
+        if _pt.only_unverified_price_issues(hits):
+            repaired = _pt.repair_unverified_prices(piece)
+            if isinstance(piece, dict) and isinstance(repaired, dict):
+                piece.clear()
+                piece.update(repaired)
+            hits = asset_product_truth_findings(piece, featured=featured)
     if hits:
         is_valid = False
         issues.extend(f"product truth: {hit['reason']}" for hit in hits)
