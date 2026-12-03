@@ -243,7 +243,12 @@ def validate_asset(label: str, piece: dict,
         is_valid, issues = validate_asset_copy(caption, check_brand_facts=True, check_website=True, check_brand_mention=True, check_length=True)
 
     elif clean_label == "linkedin_post":
-        combined_text = f"{piece.get('hook', '')} {piece.get('body', '')} {piece.get('cta', '')}"
+        # The tagged link lives in the first comment (no URL in the body, for
+        # reach). The publisher posts exactly this comment text, so it counts
+        # toward the website check.
+        from content_generator.publisher.linkedin import first_comment_text
+        first_comment = str(piece.get("first_comment") or first_comment_text({"linkedin_post": piece}))
+        combined_text = " ".join(str(piece.get(k) or "") for k in ("hook", "body", "brand_bridge", "closing_question", "cta")) + f" {first_comment}"
         is_valid, issues = validate_asset_copy(combined_text, check_brand_facts=True, check_website=True, check_brand_mention=True, check_length=True)
 
     elif clean_label == "blog_post":

@@ -26,9 +26,17 @@ _POSTS_PATH = os.path.join(_LEARNING_DIR, "published_posts.json")
 _TIMEOUT = 30
 MIN_AGE_HOURS = 20
 MAX_FETCH_ATTEMPTS = 5
-MEASUREMENT_WINDOWS = (("24h", 24), ("72h", 72), ("7d", 168))
+MEASUREMENT_WINDOWS = (("early", 2), ("24h", 24), ("72h", 72), ("7d", 168))
 MAX_MEDIA_FETCHES_PER_RUN = 8
-_WINDOW_MAX_AGE_HOURS = {"24h": 48, "72h": 120, "7d": 240}
+_WINDOW_MAX_AGE_HOURS = {"early": 14, "24h": 48, "72h": 120, "7d": 240}
+# Measurement runs at 06:13 (generate), 09:53 (morning) and 21:53 (evening) IST.
+# Posts go live after 06:13, so a strict 24h lower bound made the next
+# generate run see every post at ~23h and skip its 24h read entirely. The
+# early window gives the same-day slot runs a first read (same-day learning)
+# and is stored as a snapshot only; it is never written as a learning sample.
+_WINDOW_MIN_AGE_HOURS = {"early": 2, "24h": 18, "72h": 66, "7d": 160}
+LATE_BACKFILL_MAX_HOURS = 90 * 24
+LATE_WINDOW = "late"
 
 
 def _load_posts() -> list[dict]:
@@ -86,6 +94,7 @@ def track_published_post(
     payoff_type: str = "",
     decision_version: str = "",
     platform: str = "",
+    extra_fields: dict | None = None,
 ) -> None:
     if not media_id:
         return
@@ -99,7 +108,7 @@ def track_published_post(
     posts = _load_posts()
     if any(p.get("media_id") == media_id for p in posts):
         return
-    posts.append({
+    new_entry = {
         "media_id": media_id,
         "asset_id": asset_id,
         "platform": platform,
@@ -122,7 +131,10 @@ def track_published_post(
         "insights_recorded": False,
         "measurement_snapshots": [],
         "fetch_attempts_by_window": {},
-    })
+    }
+    if isinstance(extra_fields, dict):
+        new_entry.update(extra_fields)
+    posts.append(new_entry)
     _save_posts(posts)
     logger.info("[insights] Tracking published post %s (%s, platform=%s)", media_id, asset_id, platform)
 
@@ -200,13 +212,18 @@ def track_dispatch_results(result: dict, content: dict, day_number: int = 0) -> 
     li = result.get("linkedin") or {}
     if li.get("success") and li.get("post_id"):
         li_piece = content.get("linkedin_post") or {}
+        raw_hashtags = li_piece.get("hashtags") or []
+        hashtags_str = " ".join(raw_hashtags) if isinstance(raw_hashtags, list) else str(raw_hashtags)
+        commentary = str(li_piece.get("commentary") or li_piece.get("body") or "")
+        ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
         track_published_post(
             media_id=li["post_id"],
             asset_id=f"linkedin_day{day_number}",
             track="authority",
-            hook=str(li_piece.get("headline") or "")[:120],
+            hook=str(li_piece.get("hook") or li_piece.get("hook_text") or li_piece.get("headline") or "")[:120],
             topic="linkedin_post",
             format_used="thought_leadership",
+            hashtags=hashtags_str,
             kpi_at_creation=li_piece.get("target_kpi_at_creation", ""),
             policy_version=li_piece.get("policy_version_at_creation", ""),
             attention_mechanism=li_piece.get("attention_mechanism", ""),
@@ -214,6 +231,14 @@ def track_dispatch_results(result: dict, content: dict, day_number: int = 0) -> 
             payoff_type=li_piece.get("payoff_type", ""),
             decision_version=li_piece.get("decision_version", ""),
             platform="linkedin",
+            extra_fields={
+                "angle": str(li_piece.get("angle") or li_piece.get("chosen_angle") or content.get("metadata", {}).get("linkedin_angle") or ""),
+                "featured_product": str(li_piece.get("featured_product") or content.get("metadata", {}).get("featured_product") or ""),
+                "cta_type": str(li_piece.get("cta_type") or ""),
+                "has_image": bool(li.get("image_urn") or li.get("image_path") or li_piece.get("image_path")),
+                "char_count": len(commentary),
+                "posted_at_ist_hour": ist_now.hour,
+            },
         )
 
     # 5. Threads
@@ -435,6 +460,17 @@ def _fetch_media_insights(media_id: str) -> dict | None:
                 break
 
     if not raw:
+        # The token has instagram_basic but not instagram_manage_insights, so
+        # /insights is refused while like_count/comments_count are still
+        # readable on the media object itself. Keep those REAL audience counts
+        # instead of discarding the whole observation; reach/views/saves stay
+        # unknown (never coerced to zero) and the gap is logged once per run.
+        # Only for the confirmed missing-scope case: any other failure (network,
+        # outage, unknown error) still records nothing for this window.
+        public = {k: v for k, v in (("likes", likes), ("comments", comments)) if v is not None}
+        if public and _insights_missing_scope:
+            _note_public_only()
+            return public
         logger.warning("[insights] No metrics returned for %s — not measured", media_id)
         return None
 
@@ -455,20 +491,72 @@ def _fetch_media_insights(media_id: str) -> dict | None:
     return out
 
 
+_PUBLIC_ONLY_NOTED = {"done": False}
+
+
+def _note_public_only() -> None:
+    """Log (once per process) that Instagram reach/views/saves need a token scope."""
+    if _PUBLIC_ONLY_NOTED["done"]:
+        return
+    _PUBLIC_ONLY_NOTED["done"] = True
+    logger.warning(
+        "[insights] instagram_manage_insights is missing on the Instagram token: "
+        "measuring likes and comments only (reach, views, saves, shares, watch time unknown)"
+    )
+    try:
+        from content_generator.core.obstacle_lessons import record
+        record(
+            "instagram", "instagram_insights", "measurement", "permission",
+            "Instagram media insights refused: token lacks instagram_manage_insights",
+            "Learning uses likes and comments only until the token is re-issued with insights access.",
+            fix="Re-issue the Instagram token with instagram_manage_insights.",
+        )
+    except Exception as exc:
+        logger.debug("[insights] lesson record skipped: %s", exc)
+
+
+ACCOUNT_METRICS = ("reach", "views", "accounts_engaged", "total_interactions", "profile_views", "website_clicks")
+
+
+def _release_breaker_after_account_metrics() -> None:
+    """Account-level metric failures must not stop per-post like/comment reads.
+
+    The 1 Dec 2026 run tripped the 8-failure breaker on account metrics alone, so
+    the media loop that reads like_count/comments_count never ran (0 records).
+    The known missing-scope flag is kept so /insights is still skipped.
+    """
+    global _consecutive_failures, _circuit_open
+    _consecutive_failures = 0
+    _circuit_open = False
+
+
 def _fetch_account_insights() -> dict:
     account_id = os.getenv("INSTAGRAM_ACCOUNT_ID")
     if not account_id:
         return {}
-    data = _graph_get(
-        f"{account_id}/insights",
-        {"metric": "profile_views,website_clicks", "period": "day"},
-    )
     out = {}
-    for item in ((data or {}).get("data") or []):
-        values = item.get("values") or [{}]
-        value = values[0].get("value")
-        if value is not None:
-            out[item.get("name", "")] = value
+    # "impressions" was retired for IG users (v22); it only returns
+    # "(#100) The value must be a valid insights metric".
+    candidate_metrics = ACCOUNT_METRICS
+    for m in candidate_metrics:
+        if _insights_missing_scope:
+            # Every account metric needs instagram_manage_insights; do not spend
+            # calls (or the breaker) once the scope is known to be missing.
+            break
+        try:
+            data = _graph_get(
+                f"{account_id}/insights",
+                {"metric": m, "period": "day", "metric_type": "total_value"},
+            )
+            for item in ((data or {}).get("data") or []):
+                values = item.get("values") or [{}]
+                val = values[0].get("value")
+                if val is None and isinstance(item.get("total_value"), dict):
+                    val = item["total_value"].get("value")
+                if val is not None:
+                    out[item.get("name", m)] = val
+        except Exception as exc:
+            logger.debug("[insights] account metric %s unavailable: %s", m, exc)
     return out
 
 
@@ -508,14 +596,29 @@ def _next_due_window(post: dict, now: datetime.datetime) -> tuple[str, int] | No
     age = _hours_since(str(post.get("published_at") or ""), now)
     missed = post.setdefault("missed_windows", {})
     for name, hours in MEASUREMENT_WINDOWS:
+        if name == "early":
+            continue  # optional same-day read; missing it burns nothing
         if name not in resolved and age > _WINDOW_MAX_AGE_HOURS[name]:
             abandoned.add(name)
             missed[name] = "outside_comparable_collection_window"
     post["failed_windows"] = sorted(abandoned)
     resolved = completed | abandoned
     for name, hours in MEASUREMENT_WINDOWS:
-        if name not in resolved and hours <= age <= _WINDOW_MAX_AGE_HOURS[name]:
+        low = _WINDOW_MIN_AGE_HOURS.get(name, hours)
+        if name not in resolved and low <= age <= _WINDOW_MAX_AGE_HOURS[name]:
             return name, hours
+    # Late backfill is only for posts that missed a scheduled window after
+    # the 7d window has closed. A post that already has 24h/72h/7d snapshots
+    # must not be fetched again as "late".
+    if {"24h", "72h", "7d"} <= completed:
+        return None
+    if (
+        age > _WINDOW_MAX_AGE_HOURS["7d"]
+        and LATE_WINDOW not in resolved
+        and age <= LATE_BACKFILL_MAX_HOURS
+        and not post.get("insights_recorded")
+    ):
+        return LATE_WINDOW, int(age)
     return None
 
 
@@ -574,6 +677,7 @@ def fetch_pending_insights() -> dict:
 
     follower_count = _fetch_follower_count()
     acct = _fetch_account_insights()
+    _release_breaker_after_account_metrics()
     _append_account_snapshot(now, follower_count, acct)
     _append_follower_snapshot(now, follower_count)
 
@@ -600,7 +704,7 @@ def fetch_pending_insights() -> dict:
         due = _next_due_window(post, now)
         if due is None:
             age = _hours_since(str(post.get("published_at") or ""), now)
-            if age > _WINDOW_MAX_AGE_HOURS["7d"] and not post.get("insights_recorded"):
+            if age > LATE_BACKFILL_MAX_HOURS and not post.get("insights_recorded"):
                 post["measurement_terminal"] = True
                 post["measurement_status"] = "too_old_for_comparable_window"
             else:
@@ -648,6 +752,10 @@ def fetch_pending_insights() -> dict:
         }
         post.setdefault("measurement_snapshots", []).append(snapshot)
         snapshots_written += 1
+        if window == "early":
+            # Same-day read for the outcome tracker only; not a learning sample.
+            logger.info("[insights] %s early window %s", post.get("asset_id"), metrics)
+            continue
 
         # Every successful window updates the same publication's learning record.
         # The upsert key is publication_id + platform, so 24h/72h/7d never count

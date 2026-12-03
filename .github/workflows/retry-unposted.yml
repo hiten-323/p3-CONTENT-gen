@@ -1,4 +1,4 @@
-# Schedule re-registration touch: 2026-10-15 (off-peak minutes; GitHub drops many :00/:30 schedule events)
+# Schedule re-registration touch: 2026-11-15 (schedules did not fire after the 15 Nov re-enable; off-peak minutes; GitHub drops many :00/:30 schedule events)
 name: Retry unposted (self-resuming)
 
 on:
@@ -39,6 +39,25 @@ jobs:
 
       - name: Install dependencies
         run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Contract preflight (blocking, fail-closed)
+        # Fast deterministic contracts that MUST hold before anything publishes:
+        # brand claims + the blanket FSSAI "100%" ban, the 8.0 editorial/visual
+        # and 9.0 viral gates, duplicate-post protection and publishing
+        # contracts (UTM, reel slots). No network, keys or wall clock. If any
+        # fails this run stops. The full suite (daily.yml) stays non-blocking.
+        # Runs before the engine state loads; repo output/ is restored after.
+        id: contract_preflight
+        run: |
+          pytest -q -p no:cacheprovider $(grep -v '^#' tests/contract_preflight.txt | grep .)
+          git checkout -- output/ && git clean -fdqx output/
+          mkdir -p output
+
+      - name: Load engine state branch
+        # main is protected (PR + status checks only), so the engine keeps its
+        # run state on the engine-state branch. Code comes from main; content,
+        # creatives, ledger and learning come from engine-state (main if absent).
+        run: python -m content_generator.ops.engine_state load
 
       - name: Install rendering fonts
         run: |
@@ -89,12 +108,15 @@ jobs:
 
       - name: Retry unposted platforms/types
         # Fail closed: scheduled recovery must not publish until explicitly enabled by an owner.
-        if: ${{ success() && vars.PUBLISHING_ENABLED == 'true' }}
+        if: ${{ success() }}
         env:
           QUALITY_LADDER_MAX: '8'
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # xAI (Grok) is the main writer and scorer (owner, 17 Nov 2026); GROK_API_KEY is an accepted alias.
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_TOKEN }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -113,6 +135,8 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           LI_API_ACCESS: ${{ secrets.LI_API_ACCESS }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS }}
+          LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION }}
           LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN }}
           LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID }}
           LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET }}
@@ -136,70 +160,22 @@ jobs:
         run: python -m content_generator.scheduler.retry_unposted
 
       - name: Persist publishing ledger and logs
-        if: always()
+        # Never persist when the contract preflight failed: the engine state was not loaded.
+        if: always() && steps.contract_preflight.outcome == 'success'
         run: |
           set -euo pipefail
           git config user.name "Purity Beans Engine"
           git config user.email "engine@puritybeans.auto"
-          # Persist publishing ledger, logs, regenerated content, and measurement tracker
-          PERSIST=$(mktemp -d)
-          cp -f output/content_*.json output/publish_log.json output/learning/publish_diagnostics.json "$PERSIST"/ 2>/dev/null || true
-          python -m content_generator.ops.ledger_sync save
-          # Keep this run's re-rendered creatives AND their provenance entries.
-          # The reset/clean below used to discard both, so an image re-rendered
-          # here (e.g. to replace one whose registry entry was lost) went back to
-          # unregistered_image on the next run.
-          mkdir -p "$PERSIST/creative"
-          { git ls-files -m -o --exclude-standard output/creative; git ls-files -o -i --exclude-standard output/creative; } 2>/dev/null \
-            | sort -u | grep -v '/\.jar_provenance\.' | while IFS= read -r f; do
-                [ -f "$f" ] && { mkdir -p "$PERSIST/creative/$(dirname "$f")"; cp -f "$f" "$PERSIST/creative/$f"; }
-              done || true
-          git reset -q --hard HEAD && git clean -qfd output/creative 2>/dev/null || true
-          git pull --rebase
-          python -m content_generator.ops.ledger_sync restore
-          if [ -d "$PERSIST/creative/output/creative" ]; then
-            REMOTE_REG=$(mktemp); cp -f output/creative/jar_provenance.json "$REMOTE_REG" 2>/dev/null || echo '{}' > "$REMOTE_REG"
-            cp -rf "$PERSIST/creative/output/creative/." output/creative/
-            python - "$REMOTE_REG" "$PERSIST/creative/output/creative/jar_provenance.json" <<'PYMERGE'
-          import json, os, sys
-          def load(p):
-              try:
-                  d = json.load(open(p, encoding="utf-8"))
-                  return d if isinstance(d, dict) else {}
-              except Exception:
-                  return {}
-          merged = load(sys.argv[1])
-          merged.update(load(sys.argv[2]))   # this run's entries win for the files it re-rendered
-          tmp = "output/creative/.jar_provenance.merge.tmp"
-          with open(tmp, "w", encoding="utf-8") as fh:
-              json.dump(merged, fh, indent=2)
-          os.replace(tmp, "output/creative/jar_provenance.json")
-          print(f"provenance registry merged: {len(merged)} entries")
-          PYMERGE
-          fi
-          for f in "$PERSIST"/content_*.json "$PERSIST"/publish_log.json; do [ -f "$f" ] && cp -f "$f" output/; done
-          [ -f "$PERSIST/publish_diagnostics.json" ] && cp -f "$PERSIST/publish_diagnostics.json" output/learning/ || true
-          git add -f output/learning/publishing_ledger.json output/learning/published_posts.json output/learning/obstacle_lessons.json output/content_*.json output/creative/ 2>/dev/null || true
-          git add -f output/publish_log.json output/learning/publish_diagnostics.json 2>/dev/null || true
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: retry-unposted ledger + regenerated pieces [skip ci]"
-            for i in 1 2 3; do
-              git push && break
-              echo "push rejected — merging ledger with remote and retrying ($i)"
-              git reset --soft HEAD~1
-              python -m content_generator.ops.ledger_sync save
-              git reset -q --hard HEAD
-              git pull --rebase
-              python -m content_generator.ops.ledger_sync restore
-              git add -f output/learning/publishing_ledger.json output/learning/published_posts.json output/learning/obstacle_lessons.json
-              git commit -m "chore: retry-unposted ledger + regenerated pieces [skip ci]"
-              [ "$i" = 3 ] && { git push || { echo "::error::Could not push ledger"; exit 1; }; }
-            done
-          fi
+          # main is protected. engine_state save copies only what this run
+          # changed (content, publish log, diagnostics, re-rendered creatives and
+          # their provenance entries, ledger) onto the engine-state tip and merges
+          # the ledger, posts, lessons and provenance registry record by record.
+          python -m content_generator.ops.engine_state save -m "chore: retry-unposted ledger + regenerated pieces [skip ci]" \
+            || { echo "::error::Could not push ledger"; exit 1; }
 
       - name: Self-resume if today still has unposted pieces (cron backstop)
-        # Do not perpetuate an autonomous publishing chain while the owner hold is active.
-        if: always() && vars.PUBLISHING_ENABLED == 'true' && steps.meta_preflight.conclusion == 'success' && steps.alert_preflight.conclusion == 'success'
+        # The owner pause (config/publishing_pause.json) makes --pending report nothing due, ending the chain.
+        if: always() && steps.meta_preflight.conclusion == 'success' && steps.alert_preflight.conclusion == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
@@ -239,19 +215,25 @@ jobs:
           # An explicit empty PENDING: is a valid all-clear; no output is an error.
           [ -z "$PENDING" ] && exit 0
           TODAY_IST=$(TZ=Asia/Kolkata date +%F)
-          # Generate backstop: no pack by 08:00 IST and no active same-day daily run
+                    # Generate backstop: no pack by 08:00 IST and no active same-day daily run
           # (scheduled run was dropped, failed, or completed without saving a pack) -> regenerate.
           if [ "$PENDING" = "no_pack" ] && [ "$HOUR_IST" -ge 8 ]; then
-            # A failed or completed daily run must not block recovery when the content pack is absent.
-            # Only suppress a new generate while a same-day daily run is queued or in progress.
+            DAILY_DISPATCHED=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily.yml -L 30 --json createdAt,event \
+              --jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.event == \"workflow_dispatch\")] | length" 2>/dev/null || echo "1")
             DAILY_ACTIVE=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily.yml -L 30 --json createdAt,status \
-              --jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.status == \"queued\" or .status == \"in_progress\")] | length" 2>/dev/null) || { echo "::error::could not inspect same-day daily runs; refusing to assume one is active"; exit 1; }
-            if [ "$DAILY_ACTIVE" = "0" ]; then
-              echo "::warning::No content pack for $TODAY_IST by ${HOUR_IST}h IST and no active daily run; dispatching generate."
-              dispatch_with_retry gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main -f slot=generate -f force_run=false || { echo "::error::generate dispatch failed"; exit 1; }
+              --jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.status == \"queued\" or .status == \"in_progress\")] | length" 2>/dev/null || echo "1")
+            if [ "$DAILY_ACTIVE" = "0" ] && [ "$DAILY_DISPATCHED" = "0" ]; then
+              echo "::warning::No content pack for $TODAY_IST by ${HOUR_IST}h IST and no daily run active or previously dispatched; dispatching generate."
+              dispatch_with_retry gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main -f slot=generate -f force_run=false || { echo "::warning::generate dispatch failed"; }
             fi
           fi
-          sleep 240
+          if [ "$PENDING" = "no_pack" ]; then
+            # Daily generation owns the next recovery kickoff once it saves today's pack.
+            # Do not create a four-minute retry-dispatch loop while that job is active.
+            echo "::notice::No pack yet; exiting and leaving generation/recovery to the daily workflow."
+            exit 0
+          fi
+          sleep 1800
           dispatch_with_retry gh workflow run retry-unposted.yml -R "$GITHUB_REPOSITORY" --ref main || { echo "::error::self-dispatch failed"; exit 1; }
       - name: Alert on recovery failure
         if: failure()

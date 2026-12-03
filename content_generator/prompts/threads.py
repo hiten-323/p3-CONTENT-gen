@@ -15,13 +15,17 @@ NATIVE THREADS ARCHITECTURE (OPTIMIZED FOR REPLIES, QUOTES & FOLLOWS):
 1. CONVERSATION HOOK: Raw observation or contrarian stance that sparks immediate mental reaction (e.g. 'Unpopular opinion: most bitter instant coffee is just water that was too hot.').
 2. UNVARNISHED INSIGHT: 1-2 punchy lines breaking down the reality (dose per cup, or 85°C extraction). Name the jar in the first lines and answer the hook before the CTA. Freeze-drying may be explained only when the linked jar is Purica or Purista (or Variety Box / Gourmet Duo Mini). Bold is agglomerated pure coffee. You must not call Bold freeze-dried. Do not name a process for Ultra Blend. A freeze-dried vs agglomerated comparison may link Bold for the agglomerated side only. Never attack chicory or other brands. Never write the word fully. Stay under 480 characters.
 3. DISCUSSION SPARK: Prompt an effortless reply or quote ('Check the ingredient panel on your kitchen jar right now — what does it list?', 'Agree or disagree?').
-4. FOLLOWER CONVERSION: Give a clear reason to follow ('Follow for daily coffee truths Big Coffee hides.').
+4. CLOSE: Invite a reply with a concrete check (read the jar in front of you). Never knock other brands or 'Big Coffee'.
 
 PLATFORM RULES (STRICT):
 - Total length MUST BE UNDER 480 CHARACTERS.
+- FORBID COMPETITOR-KNOCKING: Do not use speculative competitor attacks or hedging phrases ('might be', 'other brands cut', 'most brands secretly'). Speak only about Purity Beans' own processes and verifiable label facts.
+- ULTRA BLEND DISCLOSURE: Ultra Blend is 70% pure coffee and 30% chicory (never pure coffee). Disclose this honestly for traditional South Indian filter-style coffee lovers; never attack chicory or treat it as a filler attack.
 - LAYOUT: the CONVERSATION HOOK alone on the first line, then a blank line, then the insight that ANSWERS it (a concrete fact, check, comparison or action), then the discussion spark. Never one run-on paragraph.
-- NO PROMOTIONAL LINKS (links suppress reach in the Threads algorithm).
-- NO HASHTAG CLUTTER (Threads is conversation-led, not tag-stuffed).
+- One p3online.in link with a dated utm_campaign, and no other links.
+- 0 or 1 hashtag only (optional #PurityBeans). Never a hashtag block.
+- Short, confident, conversational hook on the first line. Never hedge ("might be", "unpopular opinion", "did you know").
+- Never knock competitors or "Big Coffee". Never write bean/beans except the brand name Purity Beans.
 - Raw, witty, insider perspective. Zero corporate pitch.
 - Optional subtle brand signature only if natural (e.g., '— Hiten Jain / Purity Beans').
 
@@ -55,7 +59,7 @@ def regeneration_prompt(piece: dict, feedback: str, threshold: float, brand: str
         'Return ONE JSON object with exactly this key: ["text"]. '
         "text is under 480 characters. Put the hook alone on the first line, then a blank line, "
         "then the payoff that answers the hook, then one reply prompt. "
-        "Name the jar. No promotional link. No hashtag block. "
+        "Name the jar. One dated p3online.in link. At most one hashtag. Confident hook, no hedging, no knocking competitors. "
         "Do not include an editorial_score. Return ONLY the JSON object."
     )
 

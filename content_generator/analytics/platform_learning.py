@@ -24,10 +24,25 @@ logger = logging.getLogger(__name__)
 LEARNING_DIR = Path(os.getenv("LEARNING_DIR", "output/learning"))
 POSTS_PATH = LEARNING_DIR / "published_posts.json"
 LEDGER_PATH = LEARNING_DIR / "publishing_ledger.json"
-WINDOWS = (("24h", 24), ("72h", 72), ("7d", 168))
+WINDOWS = (("early", 2), ("24h", 24), ("72h", 72), ("7d", 168))
 # A window is only comparable within its collection grace period. Late API reads
 # must not be mislabeled as historical 24h/72h measurements.
-WINDOW_MAX_AGE_HOURS = {"24h": 48, "72h": 120, "7d": 240}
+WINDOW_MAX_AGE_HOURS = {"early": 14, "24h": 48, "72h": 120, "7d": 240}
+# Collection runs at 06:13, 09:53 and 21:53 IST and posts go live after 06:13,
+# so a strict 24h floor made the 24h read fall through to 72h on every post.
+# "early" is a same-day snapshot for the outcome tracker, never a learning sample.
+WINDOW_MIN_AGE_HOURS = {"early": 2, "24h": 18, "72h": 66, "7d": 160}
+# Stories expire at 24h. Fetch in an 18-23.9h window so a slightly late
+# generate run still captures insights before expiry (the old 20-24h
+# band was often already closed when the next generate ran).
+STORY_WINDOW_MIN_HOURS = 18
+STORY_WINDOW_MAX_HOURS = 23.9
+# Posts that missed every scheduled window still get one lifetime read
+# (up to 90 days, matching daily_feedback lookback). Stories cannot be
+# backfilled after they expire.
+LATE_BACKFILL_MAX_HOURS = 90 * 24
+LATE_WINDOW = "late"
+_LAST_HTTP_ERROR = {"code": 0, "detail": ""}
 MAX_ATTEMPTS = 5
 MAX_API_FETCHES_PER_RUN = 12
 _TIMEOUT = 20
@@ -192,10 +207,13 @@ def reconcile_verified_publications() -> dict[str, int]:
                 "failed_windows": [],
                 "measurement_status": "pending",
             }
+            _apply_creative(post, rec)
             posts.append(post)
             by_id[media_id] = post
             added += 1
         else:
+            if _apply_creative(post, rec):
+                enriched += 1
             changed = False
             for field, value in (
                 ("platform", platform),
@@ -219,6 +237,24 @@ def reconcile_verified_publications() -> dict[str, int]:
     return {"added": added, "enriched": enriched, "migrated_legacy": migrated, "skipped_unverified": skipped, "total": len(posts)}
 
 
+def _apply_creative(post: dict, rec: dict) -> bool:
+    """Copy hook/topic/format from the ledger's creative summary into empty fields."""
+    creative = rec.get("creative") if isinstance(rec, dict) else None
+    if not isinstance(creative, dict) or not creative:
+        return False
+    changed = False
+    for field in ("hook", "topic", "hook_strategy", "cta", "product", "hashtag_count", "char_count"):
+        value = creative.get(field)
+        if value not in (None, "") and not post.get(field):
+            post[field] = value
+            changed = True
+    fmt = creative.get("format")
+    if fmt and post.get("format") in (None, "", "post", "generate", "morning", "evening"):
+        post["format"] = fmt
+        changed = True
+    return changed
+
+
 def _request_json(url: str, *, headers: dict[str, str] | None = None) -> dict | None:
     request = urllib.request.Request(url, headers=headers or {"Accept": "application/json"})
     try:
@@ -231,6 +267,8 @@ def _request_json(url: str, *, headers: dict[str, str] | None = None) -> dict | 
             detail = exc.read().decode("utf-8", "replace")[:300]
         except Exception:
             detail = ""
+        _LAST_HTTP_ERROR["code"] = int(getattr(exc, "code", 0) or 0)
+        _LAST_HTTP_ERROR["detail"] = detail
         logger.warning("[platform-learning] API returned HTTP %s: %s", exc.code, detail)
     except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
         logger.warning("[platform-learning] API request failed: %s", type(exc).__name__)
@@ -293,12 +331,16 @@ def _fetch_youtube(media_id: str) -> dict | None:
     key = os.getenv("YOUTUBE_API_KEY") or os.getenv("GOOGLE_API_KEY")
     access_token = None if key else _youtube_access_token()
     if not key and not access_token:
-        return None
+        return _fetch_youtube_public(media_id)
     params = urllib.parse.urlencode({"part": "statistics", "id": media_id, **({"key": key} if key else {})})
     headers = {"Accept": "application/json"}
     if access_token:
         headers["Authorization"] = f"Bearer {access_token}"
+    _LAST_HTTP_ERROR["detail"] = ""
     data = _request_json(f"https://www.googleapis.com/youtube/v3/videos?{params}", headers=headers)
+    if data is None and "insufficient" in _LAST_HTTP_ERROR["detail"].lower():
+        _YT_SCOPE_MISSING["missing"] = True
+        return _fetch_youtube_public(media_id)
     items = (data or {}).get("items") or []
     if not items:
         return None
@@ -320,16 +362,30 @@ def _fetch_facebook(media_id: str) -> dict | None:
     # Keep engagement fields independent from Insights permissions: a missing
     # insights scope must not discard otherwise valid like/comment/share counts.
     data = _meta_get(media_id, token, "shares,likes.summary(true),comments.summary(true)")
+    if not data and "nonexisting field (shares)" in _LAST_HTTP_ERROR["detail"].lower():
+        # Photo/video objects have no `shares` edge; one bad field must not
+        # discard the likes and comments that the same object does expose.
+        data = _meta_get(media_id, token, "likes.summary(true),comments.summary(true)")
+    if not data and "pages_read_engagement" in _LAST_HTTP_ERROR["detail"].lower():
+        _FB_SCOPE_MISSING["missing"] = True
+        return None
     if not data:
         return None
     out: dict[str, Any] = {}
-    query = urllib.parse.urlencode({
-        "metric": "post_impressions,post_engaged_users,post_video_views",
-    })
-    insights = _request_json(
-        f"{_meta_base()}/{urllib.parse.quote(media_id, safe='_')}/insights?{query}",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-    )
+    # Query valid post metrics; skip unknown/unsupported metrics (e.g. video_views on photos)
+    # instead of letting one bad metric return OAuthException (#100) and drop all metrics.
+    insights_data = []
+    # post_impressions / post_engaged_users were retired by Meta (15 Nov 2025) and
+    # now return "(#100) The value must be a valid insights metric".
+    for m in FB_POST_METRICS:
+        query = urllib.parse.urlencode({"metric": m, "period": "lifetime"})
+        res = _request_json(
+            f"{_meta_base()}/{urllib.parse.quote(media_id, safe='_')}/insights?{query}",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        )
+        if res and "data" in res:
+            insights_data.extend(res["data"])
+    insights = {"data": insights_data}
     if isinstance(data.get("shares"), dict) and "count" in data["shares"]:
         out["shares"] = data["shares"]["count"]
     likes = (data.get("likes") or {}).get("summary") or {}
@@ -346,12 +402,64 @@ def _fetch_facebook(media_id: str) -> dict | None:
         name = item.get("name")
         if value is None:
             continue
-        if name == "post_impressions":
-            out["impressions"] = value
-        elif name == "post_video_views":
-            out["views"] = value
-        elif name == "post_engaged_users":
-            out["engaged_users"] = value
+        if isinstance(value, dict):
+            value = sum(v for v in value.values() if isinstance(v, (int, float)))
+        key = FB_METRIC_NAMES.get(str(name or ""))
+        if key and isinstance(value, (int, float)):
+            out[key] = value
+    return out or None
+
+
+_FB_SCOPE_MISSING = {"missing": False}
+FB_POST_METRICS = ("post_media_view", "post_total_media_view_unique", "post_clicks", "post_video_views")
+FB_METRIC_NAMES = {
+    "post_media_view": "views",
+    "post_total_media_view_unique": "reach",
+    "post_clicks": "clicks",
+    "post_video_views": "video_views",
+}
+_YT_SCOPE_MISSING = {"missing": False}
+
+
+def _public_youtube_enabled() -> bool:
+    flag = os.getenv("YOUTUBE_PUBLIC_STATS", "").strip()
+    if flag in ("0", "1"):
+        return flag == "1"
+    return not os.getenv("PYTEST_CURRENT_TEST")
+
+
+def _fetch_youtube_public(media_id: str) -> dict | None:
+    """Public view count from the watch page when the OAuth token has upload scope only.
+
+    The repository's YouTube refresh token is scoped for uploads, so
+    videos.list answers 403 insufficient scopes. The public watch page still
+    carries the view count every viewer sees. Likes/comments stay unknown.
+    """
+    if not _public_youtube_enabled():
+        return None
+    vid = "".join(ch for ch in str(media_id or "") if ch.isalnum() or ch in "-_")
+    if not vid:
+        return None
+    request = urllib.request.Request(
+        f"https://www.youtube.com/watch?v={vid}",
+        headers={"User-Agent": "Mozilla/5.0 (PurityBeans measurement)", "Accept-Language": "en-US,en;q=0.8"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+            html = response.read(2_500_000).decode("utf-8", "replace")
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+        logger.warning("[platform-learning] YouTube public page failed: %s", type(exc).__name__)
+        return None
+    return parse_youtube_public_stats(html)
+
+
+def parse_youtube_public_stats(html: str) -> dict | None:
+    import re
+    text = str(html or "")
+    out: dict[str, Any] = {}
+    match = re.search(r'"videoDetails":\{.*?"viewCount":"(\d+)"', text, re.S)
+    if match:
+        out["views"] = int(match.group(1))
     return out or None
 
 
@@ -382,11 +490,65 @@ def _fetch_threads(media_id: str) -> dict | None:
     return out or None
 
 
+def _linkedin_version() -> str:
+    override = os.getenv("LINKEDIN_VERSION") or os.getenv("LI_API_VERSION")
+    if override and override.strip():
+        return override.strip()
+    try:
+        from content_generator.publisher.linkedin import active_api_version
+        return active_api_version()
+    except Exception:
+        return "202406"
+
+
 def _fetch_linkedin(media_id: str) -> dict | None:
     token = os.getenv("LINKEDIN_ACCESS_TOKEN") or os.getenv("LI_API_ACCESS")
-    version = os.getenv("LINKEDIN_VERSION") or os.getenv("LI_API_VERSION") or "202610"
     if not token:
         return None
+    version = _linkedin_version()
+    
+    # If an organization URN is configured, use organizationalEntityShareStatistics
+    org_urn = (
+        os.getenv("LI_AUTHOR_URN")
+        or os.getenv("LINKEDIN_AUTHOR_URN")
+        or os.getenv("LINKEDIN_ORGANIZATION_URN")
+        or ""
+    ).strip()
+    if org_urn.startswith("urn:li:organization:"):
+        encoded_org = urllib.parse.quote(org_urn, safe="")
+        encoded_share = urllib.parse.quote(media_id, safe="")
+        url = (
+            f"https://api.linkedin.com/rest/organizationalEntityShareStatistics"
+            f"?q=organizationalEntity&organizationalEntity={encoded_org}&shares=List({encoded_share})"
+        )
+        data = _request_json(
+            url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "LinkedIn-Version": version,
+                "X-Restli-Protocol-Version": "2.0.0",
+                "Accept": "application/json",
+            },
+        )
+        if data and isinstance(data.get("elements"), list) and data["elements"]:
+            stats = data["elements"][0].get("totalShareStatistics") or {}
+            out: dict[str, Any] = {}
+            if stats.get("uniqueImpressionsCount") is not None:
+                out["impressions"] = stats["uniqueImpressionsCount"]
+            elif stats.get("impressionCount") is not None:
+                out["impressions"] = stats["impressionCount"]
+            if stats.get("clickCount") is not None:
+                out["clicks"] = stats["clickCount"]
+            if stats.get("likeCount") is not None:
+                out["likes"] = stats["likeCount"]
+            if stats.get("commentCount") is not None:
+                out["comments"] = stats["commentCount"]
+            if stats.get("shareCount") is not None:
+                out["shares"] = stats["shareCount"]
+            if out:
+                return out
+
+    # Fall back to socialActions for member posts or likes/comments
     encoded = urllib.parse.quote(media_id, safe=":")
     data = _request_json(
         f"https://api.linkedin.com/rest/socialActions/{encoded}",
@@ -399,7 +561,7 @@ def _fetch_linkedin(media_id: str) -> dict | None:
     )
     if not data:
         return None
-    out: dict[str, Any] = {}
+    out = {}
     likes = data.get("likesSummary") or {}
     comments = data.get("commentsSummary") or {}
     if likes.get("totalLikes") is not None:
@@ -415,21 +577,37 @@ def _fetch_platform_metrics(post: dict) -> tuple[dict | None, str]:
     if not media_id:
         return None, "missing_media_id"
     if platform == "youtube":
-        if not ((os.getenv("YOUTUBE_API_KEY") or os.getenv("GOOGLE_API_KEY")) or (os.getenv("YOUTUBE_CLIENT_ID") and os.getenv("YOUTUBE_CLIENT_SECRET") and os.getenv("YOUTUBE_REFRESH_TOKEN"))):
+        has_creds = (os.getenv("YOUTUBE_API_KEY") or os.getenv("GOOGLE_API_KEY")) or (
+            os.getenv("YOUTUBE_CLIENT_ID") and os.getenv("YOUTUBE_CLIENT_SECRET") and os.getenv("YOUTUBE_REFRESH_TOKEN"))
+        if not has_creds and not _public_youtube_enabled():
             return None, "missing_youtube_credentials"
+        _YT_SCOPE_MISSING["missing"] = not has_creds
         metrics = _fetch_youtube(media_id)
+        if metrics and _YT_SCOPE_MISSING["missing"]:
+            return metrics, "measured_public_view_count"
     elif platform == "facebook":
         if not (os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN") or os.getenv("FACEBOOK_ACCESS_TOKEN")):
             return None, "missing_facebook_page_token"
+        _FB_SCOPE_MISSING["missing"] = False
         metrics = _fetch_facebook(media_id)
+        if not metrics and _FB_SCOPE_MISSING["missing"]:
+            return None, "missing_pages_read_engagement_permission"
     elif platform == "threads":
         if not os.getenv("THREADS_ACCESS_TOKEN"):
             return None, "missing_threads_access_token"
         metrics = _fetch_threads(media_id)
     elif platform == "linkedin":
-        if not (os.getenv("LINKEDIN_ACCESS_TOKEN") or os.getenv("LI_API_ACCESS")) or not os.getenv("LINKEDIN_VERSION"):
-            return None, "missing_linkedin_token_or_version"
+        if not (os.getenv("LINKEDIN_ACCESS_TOKEN") or os.getenv("LI_API_ACCESS")):
+            return None, "missing_linkedin_token"
+        _LAST_HTTP_ERROR["code"] = 0
+        _LAST_HTTP_ERROR["detail"] = ""
         metrics = _fetch_linkedin(media_id)
+        if not metrics:
+            code = int(_LAST_HTTP_ERROR.get("code") or 0)
+            if code in (401, 403):
+                return None, "linkedin_scope_missing_r_member_social_or_r_organization_social"
+            return None, "api_returned_no_metrics"
+        return metrics, "measured" 
     elif platform == "instagram_story":
         # A Story is short-lived; use the same native Meta media-insights adapter
         # while it is still available, and never pretend a post-expiry absence is zero.
@@ -475,7 +653,7 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
             continue
         age = _age_hours(post.get("published_at"), current)
         snapshots = post.setdefault("measurement_snapshots", [])
-        if platform == "instagram_story" and age > 24 and "24h" not in {
+        if platform == "instagram_story" and age > STORY_WINDOW_MAX_HOURS and "24h" not in {
             str(s.get("window")) for s in snapshots if isinstance(s, dict)
         }:
             post["measurement_status"] = "story_measurement_window_missed"
@@ -486,21 +664,35 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         abandoned = set(post.get("failed_windows") or [])
         missed = post.setdefault("missed_windows", {})
         for name, hours in WINDOWS:
-            max_age = 24 if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name]
+            max_age = STORY_WINDOW_MAX_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name]
+            if name == "early":
+                continue  # optional same-day read; missing it burns nothing
             if name not in completed | abandoned and age > max_age:
                 abandoned.add(name)
                 missed[name] = "outside_comparable_collection_window"
         post["failed_windows"] = sorted(abandoned)
-        if age > WINDOW_MAX_AGE_HOURS["7d"] and not post.get("insights_recorded"):
+        if age > LATE_BACKFILL_MAX_HOURS and not post.get("insights_recorded"):
             post["measurement_terminal"] = True
             post["measurement_status"] = "too_old_for_comparable_window"
             continue
         due = next((
             (name, hours) for name, hours in WINDOWS
             if name not in completed | abandoned
-            and age >= (20 if platform == "instagram_story" and name == "24h" else hours)
-            and age <= (24 if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name])
+            and age >= (STORY_WINDOW_MIN_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MIN_AGE_HOURS.get(name, hours))
+            and age <= (STORY_WINDOW_MAX_HOURS if platform == "instagram_story" and name == "24h" else WINDOW_MAX_AGE_HOURS[name])
         ), None)
+        if due is None and platform != "instagram_story":
+            # Skip late backfill when 24h/72h/7d already landed; only catch posts
+            # that missed a scheduled window after the 7d window has closed.
+            if {"24h", "72h", "7d"} <= completed:
+                pass
+            elif (
+                age > WINDOW_MAX_AGE_HOURS["7d"]
+                and LATE_WINDOW not in completed
+                and LATE_WINDOW not in abandoned
+                and not post.get("insights_recorded")
+            ):
+                due = (LATE_WINDOW, int(age))
         if due is None:
             continue
         window, hours = due
@@ -511,6 +703,13 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         metrics, status = _fetch_platform_metrics(post)
         post["measurement_status"] = status
         if not metrics:
+            if status == "linkedin_scope_missing_r_member_social_or_r_organization_social":
+                post["measurement_status"] = status
+                post["measurement_terminal"] = True
+                post.setdefault("failed_windows", []).append(window)
+                post["failed_windows"] = sorted(set(post["failed_windows"]))
+                blocked += 1
+                continue
             if status.startswith("missing_"):
                 # No request was made for a missing credential/media ID, so it must
                 # not consume the API budget and starve other platforms' due posts.
@@ -550,7 +749,10 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         }
         snapshots.append(snapshot)
         snapshots_written += 1
-        terminal_window = "24h" if platform == "instagram_story" else "7d"
+        if window == "early":
+            # Same-day read for the outcome tracker only; never a learning sample.
+            continue
+        terminal_window = "24h" if platform == "instagram_story" else ("late" if window == LATE_WINDOW else "7d")
         # Each observation updates one sample keyed by the publication ID. This
         # makes the 24h signal available to tomorrow's prompts while keeping 72h
         # and 7d refinements from masquerading as new independent posts.
@@ -591,4 +793,12 @@ def fetch_pending_platform_metrics(now: dt.datetime | None = None) -> dict[str, 
         "posts": len(posts),
     }
     logger.info("[platform-learning] %s", result)
+    # Per-platform breakdown log
+    platform_counts: dict[str, dict[str, Any]] = {}
+    for p_name in ("linkedin", "facebook", "threads", "youtube", "instagram_story"):
+        p_posts = [p for p in posts if _platform(p.get("platform"), p.get("asset_id")) == p_name]
+        m_count = sum(1 for p in p_posts if any(s.get("source", "").startswith(p_name) for s in p.get("measurement_snapshots", [])))
+        b_count = sum(1 for p in p_posts if p.get("measurement_status", "").startswith("missing_") or "scope_missing" in p.get("measurement_status", ""))
+        last_reason = next((p.get("measurement_status") for p in reversed(p_posts) if p.get("measurement_status")), "none")
+        logger.info("[learning] %s measured=%d blocked=%d reason=%s", p_name, m_count, b_count, last_reason)
     return result

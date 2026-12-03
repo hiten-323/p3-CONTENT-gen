@@ -37,6 +37,8 @@ def test_nothing_pending_once_each_piece_is_live():
         ("generate", "linkedin"), ("generate", "youtube"), ("generate", "threads"))]
     rec.append({"slot": "morning", "platform": "instagram", "status": live, "asset": "instagram_post"})
     rec.append({"slot": "morning", "platform": "instagram", "status": live, "asset": "carousel"})
+    rec.append({"slot": "evening", "platform": "facebook", "status": live, "asset": "growth_reel_fb"})
+    rec.append({"slot": "evening", "platform": "youtube", "status": live, "asset": "evening_yt_short"})
     for asset in ("reel_1", "growth_reel"):
         rec.append({"slot": REEL_SLOT[asset], "platform": "instagram_video", "status": live, "asset": asset})
     assert ru.pending_targets(T(12), records=rec, pack_exists=True) == []
@@ -51,7 +53,7 @@ def test_bare_morning_post_does_not_hide_carousel_or_reels():
         ("morning", "instagram"), ("morning", "instagram_story"), ("morning", "facebook"),
         ("generate", "linkedin"), ("generate", "threads"))]
     pending = ru.pending_targets(dt.datetime(2026, 10, 23, 21, 57), records=rec, pack_exists=True)
-    # At 21:57 IST (after 18:00 cutoff), growth_reel is no longer chased
+    # At 21:57 IST (after the 21:53 IST evening-slot cutoff), growth_reel is no longer chased
     for target in ("carousel", "reel_1", "youtube"):
         assert target in pending
     assert "growth_reel" not in pending
@@ -68,6 +70,10 @@ def test_approved_evening_reel_waits_until_its_slot():
         ("generate", "linkedin"), ("generate", "youtube"), ("generate", "threads"))]
     rec.append({"slot": "morning", "platform": "instagram", "status": live, "asset": "instagram_post"})
     rec.append({"slot": "morning", "platform": "instagram", "status": live, "asset": "carousel"})
+    rec.extend([
+        {"slot": "evening", "platform": "facebook", "status": live, "asset": "growth_reel_fb"},
+        {"slot": "evening", "platform": "youtube", "status": live, "asset": "evening_yt_short"},
+    ])
     rec.append({"slot": "morning", "platform": "instagram_video", "status": live, "asset": "growth_reel"})
     assert ru.pending_targets(dt.datetime(2026, 11, 6, 19, 28), records=rec, pack_exists=True) == []
     assert ru.pending_targets(dt.datetime(2026, 11, 6, 21, 52), records=rec, pack_exists=True) == []
@@ -87,9 +93,11 @@ def test_workflows_chain_on_due_targets_not_ledger_rows():
     assert "DAILY_ACTIVE" in retry and 'status == \\"in_progress\\"' in retry
     assert "actions: write" in daily
     assert "gh workflow run retry-unposted.yml" in daily
-    # Owner hold disables the retry kickoff and all actual publishing paths.
-    assert "vars.PUBLISHING_ENABLED == 'true'" in daily
-    assert "vars.PUBLISHING_ENABLED == 'true'" in retry
+    # Publishing is on by default; the retry kickoff is not gated by the variable.
+    assert "vars.PUBLISHING_ENABLED" not in daily
+    assert "vars.PUBLISHING_ENABLED" not in retry
+    # Missing-pack recovery exits; daily owns the next retry kickoff.
+    assert "No pack yet; exiting" in retry
 
 
 def test_instagram_reel_alias_counts_as_posted():
@@ -125,3 +133,18 @@ def test_pending_probe_error_returns_nonzero(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["retry_unposted.py", "--pending"])
     assert ru._cli() == 1
     assert capsys.readouterr().out.startswith("PENDING_ERROR:RuntimeError")
+
+
+def test_retry_unposted_dispatches_generate_at_most_once_per_day():
+    wf = ROOT / ".github/workflows"
+    retry = (wf / "retry-unposted.yml").read_text(encoding="utf-8")
+    assert "DAILY_DISPATCHED" in retry
+    assert "DAILY_ACTIVE" in retry
+    assert "No pack yet; exiting" in retry
+
+
+def test_daily_autonomous_pipeline_does_not_depend_on_test_step_success():
+    wf = ROOT / ".github/workflows"
+    daily = (wf / "daily.yml").read_text(encoding="utf-8")
+    assert "Verify render, measurement, governance and workflow contracts" in daily
+    assert "continue-on-error: true" in daily

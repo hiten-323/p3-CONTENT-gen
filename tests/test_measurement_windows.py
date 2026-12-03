@@ -12,7 +12,7 @@ def _post(age_hours: int, snapshots=None):
 
 
 def test_windows_are_ordered_and_terminal() -> None:
-    assert MEASUREMENT_WINDOWS == (("24h", 24), ("72h", 72), ("7d", 168))
+    assert MEASUREMENT_WINDOWS == (("early", 2), ("24h", 24), ("72h", 72), ("7d", 168))
 
 
 def test_24h_is_first_due_window() -> None:
@@ -35,3 +35,10 @@ def test_completed_windows_are_not_repeated() -> None:
         {"window": "24h"}, {"window": "72h"}, {"window": "7d"}
     ])
     assert _next_due_window(post, now) is None
+
+
+def test_late_backfill_when_scheduled_windows_were_missed() -> None:
+    # 7d stays collectable until 240h; late starts only after that window closes.
+    post, now = _post(241)
+    assert _next_due_window(post, now) == ("late", 241)
+

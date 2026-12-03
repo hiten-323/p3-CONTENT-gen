@@ -282,15 +282,21 @@ def generate_daily_content(
         ctx += "\n\n" + verified_learning
 
     # Continuous learning — inject what worked / failed from past posts
+    injected_daily_feedback = {}
     try:
         from content_generator.core.learning_engine import get_learning_block
         from content_generator.analytics.instagram_growth import get_instagram_growth_block
+        from content_generator.core.daily_feedback import build_feedback_block, persist_daily_feedback
         learning = get_learning_block()
         if learning:
             ctx += "\n\n" + learning
         ig_growth = get_instagram_growth_block()
         if ig_growth:
             ctx += "\n\n" + ig_growth
+        # Build platform feedback blocks
+        for pf in ("linkedin", "instagram", "threads", "facebook", "youtube"):
+            injected_daily_feedback[pf] = build_feedback_block(pf, todays_date)
+        persist_daily_feedback(injected_daily_feedback, todays_date)
         # Post-generation visual QA becomes an input to the NEXT generation.
         # This is deliberately separate from measured performance learning:
         # heuristics can constrain bad/repetitive visuals, but never masquerade
@@ -355,11 +361,16 @@ def generate_daily_content(
 
     if _extended:
         from content_generator.prompts import threads, facebook
+        from content_generator.prompts.evening_growth_reels import (
+            build_facebook_evening_growth, build_youtube_evening_growth,
+        )
         phase1_tasks.update({
                 "stories":       (stories.build,  (day_number,),                                                      1500),
             "yt_short":      (yt_short.build, (product, day_number),                                              1500),
             "threads_post":  (threads.build,  (th_angle, avoid, day_number),                                      600),
             "facebook_post": (facebook.build, (fb_angle, avoid, day_number),                                     800),
+            "growth_reel_fb": (build_facebook_evening_growth, (day_number, str(product), avoid),                 1200),
+            "evening_yt_short": (build_youtube_evening_growth, (day_number, str(product), avoid),                1200),
         })
 
     phase1_results: dict[str, dict] = {}
@@ -369,21 +380,34 @@ def generate_daily_content(
     # workers makes it worse, not better. Raise GEN_MAX_WORKERS only when a
     # high-quota provider (valid Gemini key) is carrying the load.
     _workers = max(1, int(os.getenv("GEN_MAX_WORKERS", "2")))
+    # First-pass quality (owner, 17 Nov 2026): the writer gets the gates' exact
+    # rubric, top past pieces and recent feedback, then (with the xAI key) drafts,
+    # self-scores with the same scorers and rewrites up to N times before saving.
+    # The editorial loop below still re-scores everything; no gate is changed.
+    from content_generator.core import first_pass
+    first_pass.start_budget()
+    first_pass_report: dict[str, dict] = {}
+
+    def _first_pass_prompt(label: str, base: str) -> str:
+        extra = first_pass.brief(label)
+        return base + ("\n\n" + extra if extra else "")
+
     with ThreadPoolExecutor(max_workers=_workers) as pool:
         from content_generator.prompts.growth_engine import prompt_block
         futures = {
             pool.submit(
-                llm_call,
-                fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx,
+                first_pass.generate,
                 label,
+                _first_pass_prompt(label, fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx),
                 tokens,
+                call=llm_call,
             ): label
             for label, (fn, args, tokens) in phase1_tasks.items()
         }
         for future in as_completed(futures):
             label = futures[future]
             try:
-                phase1_results[label] = future.result()
+                phase1_results[label], first_pass_report[label] = future.result()
             except Exception as e:
                 logger.error("[pipeline] %s failed: %s", label, e)
                 raise
@@ -407,7 +431,7 @@ def generate_daily_content(
         )
 
     # Fill optional keys with empty dicts so downstream code doesn't KeyError
-    for optional in ("blog_post", "stories", "yt_short", "threads_post", "facebook_post"):
+    for optional in ("blog_post", "stories", "yt_short", "threads_post", "facebook_post", "growth_reel_fb", "evening_yt_short"):
         phase1_results.setdefault(optional, {})
 
     # Semantic Premise Lock: verify portfolio premise diversity
@@ -516,6 +540,8 @@ def generate_daily_content(
         "growth_reel":    _stamp_growth_reel(phase1_results.get("growth_reel", {}), day_number),
         "threads_post":   phase1_results.get("threads_post", {}),
         "facebook_post":  phase1_results.get("facebook_post", {}),
+        "growth_reel_fb": phase1_results.get("growth_reel_fb", {}),
+        "evening_yt_short": phase1_results.get("evening_yt_short", {}),
         **vp,
         **_image_prompts(),
         "featured_product": product,
@@ -534,6 +560,14 @@ def generate_daily_content(
             "new_followers":           300,
         },
     }
+
+    # Distinct ad-creator video templates for today's reels and Short, chosen
+    # from real measured outcomes (post_outcomes) with exploration.
+    try:
+        from content_generator.creative.ad_creator import assign_templates
+        output["video_templates"] = assign_templates(output, day_number)
+    except Exception as exc:
+        logger.debug("[pipeline] ad template assignment skipped: %s", exc)
 
     try:
         from content_generator.creative.product_reel_templates import attach_product_reels
@@ -561,6 +595,8 @@ def generate_daily_content(
             "passes": False,
             "audit_error": str(exc),
         }
+
+    output["first_pass_report"] = first_pass_report
 
     if os.getenv("ENABLE_USAGE_LOG", "false").lower() == "true":
         output["usage"] = get_usage_log()

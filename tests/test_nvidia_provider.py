@@ -35,16 +35,16 @@ def _clean_router():
     router.reset_cascade_log()
 
 
-def test_provider_order_free_first_nvidia_last():
+def test_provider_order_xai_first_free_next_nvidia_last():
     names = [name for name, _fn in router._PROVIDERS]
-    assert names == ["gemini", "groq", "cerebras", "openrouter", "github_models",
+    assert names == ["xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
                      "mistral", "cloudflare", "huggingface", "deepseek", "nvidia"]
 
 
 def test_provider_order_env_override(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER_ORDER", "nvidia, gemini")
     names = [name for name, _fn in router._provider_order()]
-    assert names[:2] == ["nvidia", "gemini"] and len(names) == 10
+    assert names[:2] == ["nvidia", "gemini"] and "sambanova" in names and len(names) == 11
 
 
 def test_empty_model_env_keeps_the_default(monkeypatch):

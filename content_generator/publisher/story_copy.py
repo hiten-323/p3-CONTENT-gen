@@ -17,14 +17,14 @@ from __future__ import annotations
 import re
 
 STORY_COPY_BANK: list[tuple[str, str]] = [
-    ("READ THE BACK", "Commercial jars often hide root fillers. Demand pure bean."),
-    ("ONE INGREDIENT", "Pure Coffee. Zero fillers, zero compromise."),
-    ("TURN THE JAR", "The real truth is on the back panel. Check yours tonight."),
-    ("STOP DRINKING ROOT", "Real coffee lovers drink pure beans. Taste the difference."),
-    ("FRONT IS MARKETING", "Flip your jar around. Is it pure coffee or cheap root filler?"),
-    ("CLEAN MORNING ENERGY", "No heavy crash. Pure Arabica & Robusta craft in every cup."),
-    ("YOUR KITCHEN TEST", "Does your coffee leave muddy residue? Demand pure coffee."),
-    ("BREW PURE", "Join real coffee lovers switching to pure coffee."),
+    ("READ THE BACK", "The ingredient line is the only honest part."),
+    ("ONE INGREDIENT", "Bold, Purica, Purista and Prima print coffee only."),
+    ("TURN THE JAR", "The real story is on the back panel."),
+    ("LABEL FIRST", "If the panel is long, ask why."),
+    ("FRONT IS MARKETING", "Flip the jar. Read what is actually inside."),
+    ("HONEST GLASS", "Purity Beans prints the recipe on the jar."),
+    ("YOUR KITCHEN TEST", "Read the ingredient line before you brew."),
+    ("BREW HONEST", "Purity Beans. One honest label on every jar."),
 ]
 
 # The pair that printed identically for weeks. Tests ban it as a default.
@@ -33,7 +33,9 @@ _BANNED_DEFAULT_SUB = "Reply and tell me how you take your coffee"
 
 
 def _clean_line(value, max_words: int = 12) -> str:
-    text = " ".join(str(value or "").replace("\n", " ").split())
+    text = sanitize_story_line(value, max_words=max_words)
+    if not text:
+        text = " ".join(str(value or "").replace("\n", " ").split())
     if not text:
         return ""
     lower = text.lower()
@@ -281,3 +283,24 @@ def stories_block_from_content(content: dict, day: int = 0) -> dict:
             "option_b": "Read the back",
         }
     }
+
+
+_STORY_HASHTAG = re.compile(r"#\w+")
+_STORY_COMMENT_CTA = re.compile(r"\b(?:comment|reply|dm|drop a)\b.{0,40}", re.I)
+_STORY_PRICE = re.compile(r"₹\s*\d+(?:\s*[–-]\s*₹?\s*\d+)?|\b(?:rs\.?|inr)\s*\d+|\b\d+\s*(?:rs|rupees?)\b", re.I)
+_STORY_BEAN = re.compile(r"(?<![Pp]urity )\bbeans?\b", re.I)
+_STORY_LINK = re.compile(r"https?://\S+|p3online\.in\S*", re.I)
+
+
+def sanitize_story_line(text: str, max_words: int = 12) -> str:
+    """Minimal on-screen Story text: no hashtags, prices, comment CTAs, or bean wording."""
+    line = " ".join(str(text or "").replace("\n", " ").split())
+    line = _STORY_HASHTAG.sub("", line)
+    line = _STORY_COMMENT_CTA.sub("", line)
+    line = _STORY_PRICE.sub("", line)
+    line = _STORY_BEAN.sub("coffee", line)
+    line = re.sub(r"\s+", " ", line).strip(" ·-–—")
+    words = line.split()
+    if len(words) > max_words:
+        line = " ".join(words[:max_words])
+    return line.strip(" ·-–—")

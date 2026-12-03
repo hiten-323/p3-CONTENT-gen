@@ -55,12 +55,14 @@ def run_full_pipeline(day_number: int = None) -> dict:
     """
     from content_generator.scheduler.run_lock import RunLock
 
-    # ── Run lock — skip if today already ran ──────────────────────────────────
+    # ── Run lock — skip if today already ran (bypassed in dry-run mode) ───────
+    is_dry = bool(os.getenv("DRY_RUN"))
     lock = RunLock()
-    lock.__enter__()
-    if lock.already_ran:
-        logger.info("[scheduler] Today's run already completed — exiting")
-        return {"_skipped": True, "reason": "already_ran_today"}
+    if not is_dry:
+        lock.__enter__()
+        if lock.already_ran:
+            logger.info("[scheduler] Today's run already completed — exiting")
+            return {"_skipped": True, "reason": "already_ran_today"}
 
     # The lock is marked completed only after the work finishes, and released if
     # it raises. This path called __enter__() and never __exit__(), release() or
@@ -72,9 +74,11 @@ def run_full_pipeline(day_number: int = None) -> dict:
     try:
         result = _run_generate_slot(day_number)
     except Exception:
-        lock.release()          # crashed — let the next attempt proceed
+        if not is_dry:
+            lock.release()          # crashed — let the next attempt proceed
         raise
-    lock.mark_completed()
+    if not is_dry:
+        lock.mark_completed()
     return result
 
 
@@ -167,6 +171,13 @@ def _run_generate_slot(day_number: int = None) -> dict:
     _inject_brand_into_content(content, day=dn)
     _refresh_shopify_prices()
 
+    # ── 3a. Distinctness gate (before scoring) ───────────────────────────────
+    # Every piece today must be its own idea, and no surface may repeat an
+    # opening from the last 14 days. Collisions are regenerated here, so the
+    # editorial gate below scores the distinct version. No gate is lowered.
+    with timed_step("distinctness_gate", timeout_s=int(os.getenv("DISTINCT_TIMEOUT_S", "420")), fatal=False):
+        _do_distinctness(content, stage="pre_editorial")
+
     # Soft deadline inside the review loop stops new attempts before the hard
     # timeout, so pieces that already PASSED are kept and saved. Previously the
     # hard timeout raised and the run exited, discarding passing drafts (day 286:
@@ -187,6 +198,14 @@ def _run_generate_slot(day_number: int = None) -> dict:
                      "for retry-unposted", exc)
     finally:
         _EDITORIAL_DEADLINE["at"] = None
+
+    # ── 3b. Distinctness re-check after editorial rewrites ───────────────────
+    # Editorial regenerations can drift back into a collision. Anything still
+    # colliding is regenerated once more and re-scored by the same editorial
+    # gate before it can be approved.
+    with timed_step("distinctness_recheck", timeout_s=int(os.getenv("DISTINCT_TIMEOUT_S", "420")), fatal=False):
+        _do_distinctness(content, stage="post_editorial",
+                         rescore=lambda labels: _rescore_with_deadline(content, labels), max_rounds=1)
 
     # ── 4. Business objectives ────────────────────────────────────────────────
     with timed_step("objective_assignment", timeout_s=10):
@@ -458,7 +477,7 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
         "instagram_post": ["caption", "cta"],
         "linkedin_post":  ["cta"],
         "blog_post":      ["conclusion"],
-        "yt_short":       ["cta", "description"],
+        "yt_short":       ["cta", "description", "tagline"],
     }
     fields = TEXT_FIELDS.get(label, [])
     for field in fields:
@@ -470,7 +489,8 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
         needs_website = "p3online.in" not in low
         # Rotate the appended brand line so captions aren't a chicory sermon
         # every day (one-note-messaging fix). Deterministic by piece text.
-        line = _brand_tagline(val)
+        feat = str(piece.get("featured_product") or piece.get("product") or "")
+        line = _brand_tagline(val, feat)
         if needs_brand and needs_website:
             piece[field] = val.rstrip() + f" {line} Shop: {site_link(label)}"
         elif needs_brand:
@@ -480,11 +500,46 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
 
     # CTA field is mandatory on brand-track assets — create it if the LLM skipped it
     if label in ("reel_1", "carousel", "instagram_post") and not str(piece.get("cta", "")).strip():
-        piece["cta"] = f"{_brand_tagline(str(piece))} Shop Purity Beans: {site_link(label)}"
+        feat = str(piece.get("featured_product") or piece.get("product") or "")
+        piece["cta"] = f"{_brand_tagline(str(piece), feat)} Shop Purity Beans: {site_link(label)}"
 
     # Carousel: the schema requires the FINAL SLIDE to carry brand + website.
     # Injection previously only touched caption/cta, so any carousel whose last
     # slide omitted the link was rejected outright (a silent daily loss).
+    if label == "reel_1":
+        caption_and_cta = f"{piece.get('caption', '')} {piece.get('cta', '')}"
+        try:
+            from content_generator.core.brand_validator import validate_brand_facts
+            if not validate_brand_facts(caption_and_cta):
+                feat = str(piece.get("featured_product") or "").lower()
+                if "ultra" in feat:
+                    line = "Purity Beans — Ultra Blend is 70% coffee."
+                else:
+                    line = "Bold, Purista, Purica, and Prima are pure coffee."
+                if piece.get("caption"):
+                    piece["caption"] = piece["caption"].rstrip() + f" {line}"
+                else:
+                    piece["cta"] = (str(piece.get("cta") or "").rstrip() + f" {line}").strip()
+        except Exception:
+            pass
+
+    if label == "yt_short":
+        scenes = piece.get("scenes")
+        spoken_all = " ".join([str(s.get("spoken") or "") + " " + str(s.get("on_screen") or "")
+                              for s in (scenes or []) if isinstance(s, dict)])
+        full_text = " ".join([str(piece.get(k) or "") for k in ("tagline", "product", "cta", "description")] + [spoken_all]).lower()
+        if "purity beans" not in full_text:
+            if isinstance(scenes, list) and scenes and isinstance(scenes[-1], dict):
+                last = scenes[-1]
+                if last.get("spoken"):
+                    last["spoken"] = str(last["spoken"]).rstrip() + " — Purity Beans."
+                elif last.get("on_screen"):
+                    last["on_screen"] = str(last["on_screen"]).rstrip() + " | Purity Beans"
+            elif piece.get("tagline"):
+                piece["tagline"] = str(piece["tagline"]).rstrip() + " — Purity Beans"
+            elif piece.get("cta"):
+                piece["cta"] = str(piece["cta"]).rstrip() + " — Purity Beans"
+
     if label == "carousel":
         slides = piece.get("slides")
         if isinstance(slides, list) and slides and isinstance(slides[-1], dict):
@@ -497,17 +552,68 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
                 body = (body.rstrip() + f" Shop: {site_link(label)}").strip()
             last["body"] = body
     # Any store link already in the copy (model-written or older template)
-    # gets its UTM tags here, before the product-truth gate sees it.
-    for field, val in list(piece.items()):
-        if isinstance(val, str):
-            piece[field] = tag_store_links(val, label)
-    slides = piece.get("slides")
-    if isinstance(slides, list):
-        for slide in slides:
-            if isinstance(slide, dict):
-                for key, val in list(slide.items()):
-                    if isinstance(val, str):
-                        slide[key] = tag_store_links(val, label)
+    # gets its UTM tags here, before the product-truth gate sees it. This
+    # walks every nested field: on 15 Nov a model-written link inside a
+    # YouTube Short scene/script list was never tagged, so the Short failed
+    # "published links require utm_*" on all 9 ladder attempts.
+    _tag_links_everywhere(piece, label)
+    if label == "stories":
+        _ensure_story_brand_fact(piece)
+    return piece
+
+
+def _tag_links_everywhere(node, label: str, _depth: int = 0):
+    """Tag every p3online.in link in any nested string of a piece, in place."""
+    from content_generator.core.utm import tag_store_links
+    if _depth > 6:
+        return node
+    if isinstance(node, dict):
+        for key, val in list(node.items()):
+            if isinstance(val, str):
+                node[key] = tag_store_links(val, label)
+            elif isinstance(val, (dict, list)):
+                _tag_links_everywhere(val, label, _depth + 1)
+    elif isinstance(node, list):
+        for i, val in enumerate(node):
+            if isinstance(val, str):
+                node[i] = tag_store_links(val, label)
+            elif isinstance(val, (dict, list)):
+                _tag_links_everywhere(val, label, _depth + 1)
+    return node
+
+
+# One true, product-matched brand fact per featured jar. Ultra Blend is the
+# 70/30 chicory blend and is never called pure.
+_STORY_FACTS = (
+    ("ultra", "Ultra Blend: 70% coffee, 30% chicory."),
+    ("purista", "Purista is pure Robusta."),
+    ("purica", "Purica is pure Arabica."),
+    ("prima", "Prima is pure Arabica."),
+    ("bold", "Bold is pure coffee."),
+)
+_STORY_TEXT_KEYS = ("headline", "hook", "chosen_hook", "sub", "subtext", "poll", "caption")
+
+
+def _ensure_story_brand_fact(piece: dict) -> dict:
+    """A Story frame is one short line and often drops the brand fact.
+
+    The brand validator still requires one, so 15 Nov's Story failed
+    "Missing required brand facts" on all 9 attempts. Add a single fact that
+    matches the featured jar to the sub line, only when no fact is present.
+    """
+    from content_generator.core.brand_validator import validate_brand_facts
+    if not isinstance(piece, dict):
+        return piece
+    text = " ".join(str(piece.get(k) or "") for k in _STORY_TEXT_KEYS)
+    if validate_brand_facts(text):
+        return piece
+    featured = str(piece.get("featured_product") or piece.get("product") or "").lower()
+    scope = featured or text.lower()
+    fact = next((f for key, f in _STORY_FACTS if key in scope),
+                "Bold, Purista, Purica and Prima are pure coffee.")
+    field = "sub" if "sub" in piece or "subtext" not in piece else "subtext"
+    current = str(piece.get(field) or "").strip()
+    piece[field] = f"{current} {fact}".strip() if current else fact
     return piece
 
 
@@ -525,8 +631,20 @@ _BRAND_TAGLINES = (
     "Purity Beans — read the label: 70% coffee in Ultra Blend.",
 )
 
-def _brand_tagline(seed_text: str) -> str:
-    return _BRAND_TAGLINES[hash(seed_text) % len(_BRAND_TAGLINES)]
+def _brand_tagline(seed_text: str, featured_product: str = "") -> str:
+    feat = (featured_product or "").lower()
+    if "ultra" in feat:
+        ultra_taglines = (
+            "Purity Beans — Ultra Blend is 70% coffee.",
+            "Purity Beans — read the label: 70% coffee in Ultra Blend.",
+        )
+        return ultra_taglines[hash(seed_text) % len(ultra_taglines)]
+    pure_taglines = (
+        "Bold, Purista, Purica, and Prima are pure coffee.",
+        "Purity Beans — pure Arabica in Purica and Prima.",
+        "Purity Beans — Purista is pure Robusta. Bold is pure coffee.",
+    )
+    return pure_taglines[hash(seed_text) % len(pure_taglines)]
 
 
 _UNSUPPORTED_STATS = [
@@ -1030,7 +1148,7 @@ def _materialize_missing_piece(content: dict, label: str, day_no: int, featured:
 def _build_native_with_platform_prompt(label: str, content: dict, day_no: int,
                                        featured: str) -> dict | None:
     """Same phase-1 builders generator.py uses for facebook, threads, and Shorts."""
-    if label not in ("facebook_post", "threads_post", "yt_short"):
+    if label not in ("facebook_post", "threads_post", "yt_short", "growth_reel_fb", "evening_yt_short"):
         return None
     try:
         from content_generator.pipeline.generator import _optimized_pick
@@ -1051,6 +1169,14 @@ def _build_native_with_platform_prompt(label: str, content: dict, day_no: int,
             prompt = threads.build(
                 _optimized_pick(THREADS_ANGLES, day_no, label="threads_angle"), avoid, day_no)
             tokens = 600
+        elif label == "growth_reel_fb":
+            from content_generator.prompts.evening_growth_reels import build_facebook_evening_growth
+            prompt = build_facebook_evening_growth(day_no, product, avoid)
+            tokens = 1500
+        elif label == "evening_yt_short":
+            from content_generator.prompts.evening_growth_reels import build_youtube_evening_growth
+            prompt = build_youtube_evening_growth(day_no, product, avoid)
+            tokens = 1500
         else:
             from content_generator.prompts import yt_short
             prompt = yt_short.build(product, day_no)
@@ -1063,6 +1189,7 @@ def _build_native_with_platform_prompt(label: str, content: dict, day_no: int,
 
 
 def _do_editorial(content: dict, only: set | None = None) -> None:
+    import time as _time
     """
     Review each content piece. Regenerates up to QUALITY_MAX_REGEN times.
     Skips LLM review entirely if all providers are exhausted (circuit open).
@@ -1100,19 +1227,21 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
     from content_generator.core.blog_flags import blog_enabled
     review_targets = [
         ("reel_1",         "reels",         0),
-                ("carousel",       "carousel",      None),
+        ("growth_reel",    "growth_reel",    None),
+        # Score the evening Short before Stories so a passing Short is not
+        # left unscored after the global editorial deadline.
+        ("evening_yt_short", "evening_yt_short", None),
+        # Stories used to be scored last and often hit the editorial time
+        # budget (editorial_below_8 / unscored). Score them immediately after
+        # the day's reels so a passing Story is not dropped for the clock.
+        ("stories",        "stories",        "story_1"),
+        ("carousel",       "carousel",      None),
         ("instagram_post", "instagram_post", None),
         ("linkedin_post",  "linkedin_post",  None),
         ("facebook_post",  "facebook_post",  None),
         ("threads_post",   "threads_post",   None),
-        ("growth_reel",    "growth_reel",    None),
         ("yt_short",       "yt_short",       None),
-        # The generated Story used to be excluded from this loop, so
-        # instagram.post_story published it only when some other path had
-        # already stamped a score. A nested string index targets
-        # content["stories"]["story_1"] and makes the Story take the same
-        # editorial + viral gate as every other asset.
-        ("stories",        "stories",        "story_1"),
+        ("growth_reel_fb", "growth_reel_fb", None),
     ]
     # Blog regen only when explicitly enabled; Blogs bot owns Shopify blog.
     if blog_enabled():
@@ -1171,8 +1300,22 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
             piece["featured_product"] = featured
 
         viral_score_misses = 0
+        _piece_budget = max(45, int(os.getenv("EDITORIAL_PIECE_TIMEOUT_S", "180")))
+        _piece_deadline = _time.monotonic() + _piece_budget
+
         for attempt in range(attempts_allowed):
-            if _editorial_deadline_passed():
+            if _editorial_deadline_passed() or _time.monotonic() >= _piece_deadline:
+                from content_generator.core.publish_bar import clears_quality_bar
+                if clears_quality_bar(piece):
+                    # Already measured at 8.0 editorial and 9.0 viral. Do not
+                    # stamp a time-budget hold that would leave a passing
+                    # Short (or any other piece) unapproved. Gates stay as-is.
+                    piece.pop("editorial_error", None)
+                    logger.info(
+                        "[editorial] time budget reached — %s already clears the 8.0/9.0 bar; keeping it",
+                        label,
+                    )
+                    break
                 piece.setdefault("editorial_error", "editorial time budget reached before this piece passed")
                 logger.warning("[editorial] time budget reached — %s left unapproved (held for retry)", label)
                 break
@@ -1191,6 +1334,12 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                 # The measured score belonged to the non-compliant draft.
                 piece.pop("editorial_score", None)
                 piece.pop("viral_potential", None)
+            if label == "threads_post":
+                # Fill an empty hook from the first line and cap leftover
+                # hashtags before the piece is judged unscoreable.
+                from content_generator.publisher.threads_format import sanitize_threads
+                from content_generator.core.ist_dates import today_ist
+                piece.update(sanitize_threads(piece, date=today_ist().isoformat()))
             if label == "yt_short":
                 # Fill missing scene fields from copy already on the scene, or
                 # ask the model to repair only those fields, before this
@@ -1632,6 +1781,13 @@ def _regenerate_piece(label: str, piece: dict, feedback: str, content: dict,
                 regen_prompt += "\n\n" + extra
         except Exception:
             logger.debug("[lessons] regen prompt suffix skipped for %s", label)
+        try:
+            from content_generator.core.first_pass import brief as _first_pass_brief
+            _fp_extra = _first_pass_brief(label)
+            if _fp_extra:
+                regen_prompt += "\n\n" + _fp_extra
+        except Exception:
+            pass
         if from_scratch:
             from content_generator.core.fallback_ladder import scratch_prompt
             regen_prompt = scratch_prompt(label, piece, feedback, threshold, brand_block())
@@ -1662,6 +1818,40 @@ def _regenerate_piece(label: str, piece: dict, feedback: str, content: dict,
     except Exception as e:
         logger.warning("[editorial] Regeneration error for %s: %s", label, e)
     return None
+
+
+def _rescore_with_deadline(content: dict, labels) -> None:
+    """Editorial re-score of regenerated pieces, bounded so it ends inside its step."""
+    import time as _time
+    budget = int(os.getenv("DISTINCT_RESCORE_S", "300"))
+    _EDITORIAL_DEADLINE["at"] = _time.monotonic() + max(30, budget)
+    try:
+        _do_editorial(content, only=set(labels))
+    finally:
+        _EDITORIAL_DEADLINE["at"] = None
+
+
+def _do_distinctness(content: dict, *, stage: str, rescore=None, max_rounds: int | None = None) -> dict:
+    """Run the distinctness gate with the normal piece regenerator. Non-blocking."""
+    flag = os.getenv("DISTINCTNESS_GATE", "").strip()
+    if flag == "0" or (flag != "1" and os.getenv("PYTEST_CURRENT_TEST")):
+        return {}
+    try:
+        from content_generator.core.distinctness import MAX_ROUNDS, enforce_distinctness
+
+        def _regen(label: str, piece: dict, feedback: str):
+            improved = _regenerate_piece(label, piece, feedback, content)
+            if not isinstance(improved, dict) or not improved:
+                return None
+            return _apply_regeneration(label, piece, improved)
+
+        return enforce_distinctness(
+            content, _regen, rescore=rescore, stage=stage,
+            max_rounds=MAX_ROUNDS if max_rounds is None else max_rounds,
+        )
+    except Exception as exc:
+        logger.warning("[distinctness] %s gate failed: %s", stage, type(exc).__name__)
+        return {}
 
 
 def _do_objectives(content: dict, dn: int) -> dict:
@@ -1982,6 +2172,14 @@ def _do_fetch_insights() -> dict:
     except Exception as e:
         logger.warning("[learning] cross-platform measurement failed: %s", e)
         results["other_platforms"] = {"error": type(e).__name__}
+    # Turn every platform's measured posts into reuse/retire decisions for the
+    # next generation (post_outcomes.json). Never blocks content.
+    try:
+        from content_generator.analytics.post_outcomes import refresh as refresh_outcomes
+        results["outcomes"] = refresh_outcomes()
+    except Exception as e:
+        logger.warning("[learning] outcome refresh failed: %s", e)
+        results["outcomes"] = {"error": type(e).__name__}
     return results
 
 
@@ -1992,15 +2190,21 @@ def _do_revenue_attribution() -> dict:
 
 
 def _publishing_enabled() -> bool:
-    if os.getenv("DRY_RUN", "").strip().lower() in ("1", "true", "yes", "on"):
+    """Publishing is on by default; only a dry run or the config pause holds it.
+
+    The PUBLISHING_ENABLED repository variable no longer gates publishing
+    (owner, 16 Nov 2026). Pause with config/publishing_pause.json.
+    """
+    from content_generator.core.publishing_pause import dry_run, publishing_paused
+    if dry_run():
         return False
-    return os.getenv("PUBLISHING_ENABLED", "false").strip().lower() in ("1", "true", "yes", "on")
+    return not publishing_paused()
 
 
 def _do_publish_if_enabled(content: dict, day_number: int) -> dict:
-    """Keep the generate slot available while the global publish hold is active."""
+    """Keep the generate slot available while publishing is paused or in a dry run."""
     if not _publishing_enabled():
-        logger.warning("[publish] PUBLISHING_ENABLED is not true — generation-only run; no platform calls")
+        logger.warning("[publish] publishing paused (config/publishing_pause.json) or dry run — generation-only run; no platform calls")
         return {
             "skipped": True,
             "reason": "publishing_disabled",
