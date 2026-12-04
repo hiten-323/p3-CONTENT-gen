@@ -165,7 +165,6 @@ jobs:
           OWNER_OVERRIDE_DATE: ${{ github.event.inputs.date }}
           OWNER_OVERRIDE_APPROVAL: ${{ github.event.inputs.approved_by }}
           OWNER_OVERRIDE_PACK_REF: ${{ github.event.inputs.pack_ref }}
-          PYTHONIOENCODING: utf-8
         run: python -m content_generator.scheduler.owner_override_publish
 
       - name: Persist publishing ledger and logs
