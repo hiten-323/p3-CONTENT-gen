@@ -258,3 +258,20 @@ def test_workflow_is_dispatch_only_with_empty_default_and_own_concurrency():
     # the chain/recovery workflows stay untouched by this feature
     for name in ("retry-unposted.yml", "publish-recovery.yml"):
         assert "owner_override" not in (ROOT / ".github/workflows" / name).read_text()
+
+
+def test_workflow_yaml_has_no_duplicate_keys():
+    """GitHub rejects a workflow with a duplicate mapping key; PyYAML silently accepts it."""
+    import yaml
+
+    class Strict(yaml.SafeLoader):
+        pass
+
+    def construct(loader, node, deep=False):
+        keys = [loader.construct_object(k, deep=deep) for k, _ in node.value]
+        dupes = {k for k in keys if keys.count(k) > 1}
+        assert not dupes, f"duplicate workflow keys: {dupes}"
+        return yaml.SafeLoader.construct_mapping(loader, node, deep)
+
+    Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct)
+    yaml.load((ROOT / ".github/workflows/owner-override-publish.yml").read_text(), Strict)
