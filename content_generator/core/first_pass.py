@@ -155,6 +155,16 @@ def _budget_left() -> bool:
     return at is None or time.monotonic() < at
 
 
+# A close draft (editorial >= 8.0 and viral >= 8.0) keeps its extra rounds a
+# little past the soft first-pass budget instead of being cut at round 3.
+CLOSE_GRACE_S = int(os.getenv("FIRST_PASS_CLOSE_GRACE_S", "300"))
+
+
+def _close_grace_left() -> bool:
+    at = _DEADLINE.get("at")
+    return at is None or time.monotonic() < at + max(0, CLOSE_GRACE_S)
+
+
 # ── the gates' own rubric ────────────────────────────────────────────────────
 
 def _editorial_threshold() -> float:
@@ -475,15 +485,23 @@ def generate(label: str, prompt: str, tokens: int, *, call=None, evaluator=None,
             break
         record["rounds"] = i + 1
         record["history"].append({k: ev.get(k) for k in ("stage", "editorial", "viral", "passed")})
-        cap = cap_for(ev, max_rounds=max_rounds)
-        logger.info("[first-pass] %s round %d/%d: stage=%s editorial=%s viral=%s passed=%s",
-                    label, i + 1, cap, ev.get("stage"), ev.get("editorial"), ev.get("viral"), ev.get("passed"))
         if best_ev is None or _rank(ev) > _rank(best_ev):
             best, best_ev = current, ev
-        if ev.get("passed") or i + 1 >= cap or not _budget_left():
+        # The cap follows the best draft so far: a close 8.x/8.x draft keeps
+        # its 5 rounds even when a later rewrite regressed below 8.0.
+        cap = max(cap_for(ev, max_rounds=max_rounds), cap_for(best_ev, max_rounds=max_rounds))
+        logger.info("[first-pass] %s round %d/%d: stage=%s editorial=%s viral=%s passed=%s",
+                    label, i + 1, cap, ev.get("stage"), ev.get("editorial"), ev.get("viral"), ev.get("passed"))
+        if ev.get("passed") or i + 1 >= cap:
             break
+        close = max_rounds is None and is_close_viral_draft(best_ev)
+        if not (_budget_left() or (close and _close_grace_left())):
+            break
+        # Rewrite from the best draft, not a weaker later attempt: never trade
+        # an 8.x draft for a regression.
+        base_draft, base_ev = (best, best_ev) if _rank(best_ev) > _rank(ev) else (current, ev)
         try:
-            candidate = call(rewrite_prompt(prompt, label, current, ev, i + 1),
+            candidate = call(rewrite_prompt(prompt, label, base_draft, base_ev, i + 1),
                              f"selfcritique_{label}", tokens)
         except Exception as e:
             logger.warning("[first-pass] %s rewrite failed in round %d: %s", label, i + 1, e)

@@ -1105,6 +1105,30 @@ def _editorial_deadline_passed() -> bool:
     return at is not None and _time.monotonic() >= at
 
 
+# A close draft (editorial >= 8.0, viral >= 8.0) may keep its remaining close
+# rounds for a short grace after the soft editorial deadline. The soft deadline
+# sits 240s before the hard timeout, so the grace stays inside it. A deadline of
+# 0.0 means the hard timeout already fired: no grace then.
+_EDITORIAL_CLOSE_GRACE_S = min(200, max(0, int(os.getenv("EDITORIAL_CLOSE_GRACE_S", "120"))))
+
+
+def _editorial_close_grace_left() -> bool:
+    import time as _time
+    at = _EDITORIAL_DEADLINE.get("at")
+    if at is None:
+        return True
+    if at <= 0.0:
+        return False
+    return _time.monotonic() < at + _EDITORIAL_CLOSE_GRACE_S
+
+
+def _put_piece(content: dict, key: str, idx, piece: dict) -> None:
+    if idx is not None:
+        content[key][idx] = piece
+    else:
+        content[key] = piece
+
+
 def _materialize_missing_piece(content: dict, label: str, day_no: int, featured: str) -> dict | None:
     """Create a missing targeted asset. Gates still run on whatever comes back.
 
@@ -1302,10 +1326,37 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
         viral_score_misses = 0
         _piece_budget = max(45, int(os.getenv("EDITORIAL_PIECE_TIMEOUT_S", "180")))
         _piece_deadline = _time.monotonic() + _piece_budget
+        from content_generator.core.best_draft import BestDraft, held_summary
+        best = BestDraft()
+        close_extensions = 0
 
         for attempt in range(attempts_allowed):
-            if _editorial_deadline_passed() or _time.monotonic() >= _piece_deadline:
+            out_of_time = _editorial_deadline_passed() or _time.monotonic() >= _piece_deadline
+            if out_of_time and best.close_rounds_left():
+                # A close 8.x/8.x draft keeps up to 5 scored rounds on the
+                # time-budget path too (gates unchanged; it still needs 9.0).
+                if _time.monotonic() >= _piece_deadline and close_extensions < 2:
+                    close_extensions += 1
+                    _piece_deadline = _time.monotonic() + _piece_budget
+                    logger.info("[editorial] %s close draft (%s) — extending its time budget for "
+                                "close round %d/%d", label, held_summary(best.piece),
+                                best.close_attempts + 1, 5)
+                out_of_time = (
+                    (_editorial_deadline_passed() and not _editorial_close_grace_left())
+                    or _time.monotonic() >= _piece_deadline
+                )
+            if out_of_time:
                 from content_generator.core.publish_bar import clears_quality_bar
+                restored = False
+                if best.better_than(piece):
+                    # Hold the best measured draft with its true scores, not
+                    # whatever the last rewrite left behind.
+                    piece = best.restore()
+                    _put_piece(content, key, idx, piece)
+                    restored = True
+                    logger.warning("[editorial] time budget reached — %s restored best draft from "
+                                   "attempt %d (%s)", label, (best.attempt or 0) + 1,
+                                   held_summary(piece))
                 if clears_quality_bar(piece):
                     # Already measured at 8.0 editorial and 9.0 viral. Do not
                     # stamp a time-budget hold that would leave a passing
@@ -1316,7 +1367,13 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                         label,
                     )
                     break
-                piece.setdefault("editorial_error", "editorial time budget reached before this piece passed")
+                if restored or best.rank is not None:
+                    piece["editorial_error"] = (
+                        "editorial time budget reached before this piece passed — best draft kept ("
+                        + held_summary(piece) + ")"
+                    )
+                else:
+                    piece.setdefault("editorial_error", "editorial time budget reached before this piece passed")
                 logger.warning("[editorial] time budget reached — %s left unapproved (held for retry)", label)
                 break
             _drop_unmeasured_score(piece)
@@ -1417,6 +1474,7 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                                        label, gate_reason[:200], attempt + 1, attempts_allowed)
                     else:
                         piece.pop("gate_rejection", None)
+                best.offer(piece, attempt)
                 if verdict == "PASS":
                     if label == "blog_post" and not str(piece.get("hold_reason") or "").startswith("provider_failure"):
                         piece.pop("hold_reason", None)
@@ -1440,6 +1498,17 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
 
             if attempt + 1 < attempts_allowed:
                 _remember_obstacle(label, feedback, "generation")
+                if best.close() and best.better_than(piece):
+                    # Never trade a close 8.x draft for a weaker later attempt:
+                    # the next rewrite starts from the best measured draft.
+                    piece = best.restore()
+                    _put_piece(content, key, idx, piece)
+                    vp = piece.get("viral_potential")
+                    if isinstance(vp, dict) and vp.get("overall") is not None:
+                        from content_generator.core import viral_gate as _vg
+                        feedback = _vg.feedback_for(label, vp, attempt)
+                    logger.info("[editorial] %s regressed — rewriting from best draft (attempt %d, %s)",
+                                label, (best.attempt or 0) + 1, held_summary(piece))
                 rung = ladder.rung_for(attempt + 1)
                 logger.info("[ladder] %s attempt %d/%d rung=%s", label, attempt + 2, attempts_allowed, rung)
                 ladder_log.setdefault(label, []).append({"attempt": attempt + 1, "rung": rung, "feedback": str(feedback)[:300]})
@@ -1509,6 +1578,12 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                     _alert(f"FALLBACK LADDER EXHAUSTED — {label} held after {attempts_allowed} attempts: {str(reason)[:300]}")
                 except Exception:
                     logger.error("[ladder] alert failed for %s", label)
+                if best.better_than(piece):
+                    piece = best.restore()
+                    _put_piece(content, key, idx, piece)
+                    reason = f"{reason} — best draft kept ({held_summary(piece)})"
+                    logger.warning("[editorial] %s ladder exhausted — holding best draft from attempt %d",
+                                   label, (best.attempt or 0) + 1)
                 from content_generator.core.publish_bar import hold_exhausted
                 hold_exhausted(piece, str(reason))
                 _remember_obstacle(label, str(reason), "generation", gate="ladder_exhausted")

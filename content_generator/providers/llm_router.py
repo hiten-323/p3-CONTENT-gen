@@ -11,6 +11,7 @@ it is disabled for 15 minutes before being retried.
 A threading.Semaphore(2) limits concurrent outbound API calls to prevent
 burst rate-limiting when the pipeline runs tasks in parallel.
 """
+import os
 import re
 import time
 import logging
@@ -37,6 +38,15 @@ _QUOTA_COOLDOWN_S = 120
 _DAILY_QUOTA_COOLDOWN_S = 3600
 _QUOTA_TRIP_AT = 2
 _DAILY_QUOTA = re.compile(r"per day|daily|RPD|TPD|quota exceeded for metric.*per_day", re.I)
+# 5xx retry wait (seconds, doubled per attempt). It was 15s/30s per provider,
+# which burned minutes of the editorial clock during a 429/5xx storm.
+_RETRY_WAIT_S = float(os.getenv("LLM_RETRY_WAIT_S", "3"))
+# After this many rate-limited / circuit-open providers in one cascade, jump
+# straight to NVIDIA (the provider that kept answering on 4 Dec) instead of
+# walking every other throttled free provider first.
+_STORM_FAILOVER_AFTER = int(os.getenv("LLM_429_FAILOVER_AFTER", "2"))
+# Providers that take a big (> Groq 8k TPM) prompt directly.
+_BIG_PROMPT_PROVIDERS = ("nvidia", "gemini")
 
 
 # ── Circuit breaker ───────────────────────────────────────────────────────────
@@ -255,7 +265,7 @@ def _try_provider(
 
     from content_generator.providers import provider_budget
     for attempt in range(retries):
-        wait = 15 * (2 ** attempt)
+        wait = _RETRY_WAIT_S * (2 ** attempt)
         t0 = time.time()
         with _API_SEMAPHORE:
             text, usage = call_fn(prompt, max_tokens)
@@ -324,6 +334,12 @@ def _try_provider(
             state.record_failure(quota_error=True, daily=bool(_DAILY_QUOTA.search(detail)))
             return None
 
+        if status == 413 and str(detail or "").startswith("skipped:"):
+            # Oversized for this provider's token limit (Groq 8k TPM). The
+            # request was never sent; it is not a provider failure and must
+            # not open the circuit breaker for the prompts that do fit.
+            return None
+
         if status in _RETRY_STATUSES:
             if attempt < retries - 1:
                 time.sleep(wait)
@@ -339,6 +355,33 @@ def _try_provider(
         name, retries, label, time.time() - started,
     )
     return None
+
+
+def route_for_size(order: list[str], full_prompt: str, max_tokens: int, label: str = "",
+                   prefer: str | None = None) -> list[str]:
+    """Never send a prompt Groq cannot take; route big prompts to NVIDIA/Gemini first.
+
+    A ~21k-token request used to be offered to Groq, skipped as "413", counted as
+    a Groq failure and, after three of those, opened Groq's circuit for 15 min.
+    Paid primaries (xai, or an explicit prefer) keep their place in front.
+    """
+    order = list(order or [])
+    if "groq" not in order:
+        return order
+    try:
+        fits = groq.fits(full_prompt, max_tokens)
+    except Exception:
+        fits = True
+    if fits:
+        return order
+    front = [n for n in order if n == "xai" or (prefer and n == prefer and n != "groq")]
+    big = [n for n in _BIG_PROMPT_PROVIDERS if n in order and n not in front]
+    rest = [n for n in order if n not in front and n not in big and n != "groq"]
+    logger.warning(
+        "[llm-route] %s prompt ~%d tokens is over Groq's limit — not sending to Groq; order=%s",
+        label, len(full_prompt) // 4 + int(max_tokens or 0), ",".join(front + big + rest),
+    )
+    return front + big + rest
 
 
 def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = None) -> dict:
@@ -361,6 +404,7 @@ def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = N
         routed = [prefer] + [n for n in routed if n != prefer]
     fns = dict(_PROVIDERS)
     active_providers = [(n, fns[n]) for n in routed]
+    routed = route_for_size(routed, full_prompt, max_tokens, label, prefer=prefer)
     logger.info("[llm-route] %s start=%s order=%s", label, routed[0] if routed else "-", ",".join(routed))
     if ollama.is_available() and _STATES["ollama"].is_available():
         active_providers = [("ollama", ollama.call)] + [p for p in active_providers if p[0] != "ollama"]
@@ -387,8 +431,34 @@ def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = N
     )
 
 
+_THROTTLED = frozenset({"quota_429", "circuit_open"})
+
+
+def _last_category(label: str, provider: str) -> str:
+    with _cascade_lock:
+        for row in reversed(_cascade_log):
+            if row.get("label") == label and row.get("provider") == provider:
+                return str(row.get("category") or "")
+    return ""
+
+
+def storm_reorder(remaining: list, throttled: int) -> list:
+    """Move NVIDIA to the front once enough providers were rate limited / open."""
+    if throttled < _STORM_FAILOVER_AFTER:
+        return remaining
+    idx = next((i for i, (n, _f) in enumerate(remaining) if n == "nvidia"), None)
+    if not idx:  # None (absent) or 0 (already next)
+        return remaining
+    if not _STATES["nvidia"].is_available():
+        return remaining
+    return [remaining[idx]] + remaining[:idx] + remaining[idx + 1:]
+
+
 def _run_cascade(active_providers, full_prompt: str, max_tokens: int, label: str) -> dict | None:
-    for name, fn in active_providers:
+    queue = list(active_providers)
+    throttled = 0
+    while queue:
+        name, fn = queue.pop(0)
         # NVIDIA and Ollama back off or fail fast; others retry
         if name in ("nvidia", "ollama"):
             retries = 1
@@ -400,6 +470,15 @@ def _run_cascade(active_providers, full_prompt: str, max_tokens: int, label: str
             retries = 1  # free-tier OpenAI-compatible providers: fail over fast
         raw = _try_provider(name, fn, full_prompt, max_tokens, label, retries)
         if not raw:
+            if _last_category(label, name) in _THROTTLED:
+                throttled += 1
+                reordered = storm_reorder(queue, throttled)
+                if reordered is not queue:
+                    logger.warning(
+                        "[llm-route] %s: %d providers rate limited/open — failing over to nvidia now",
+                        label, throttled,
+                    )
+                    queue = reordered
             continue
 
         try:

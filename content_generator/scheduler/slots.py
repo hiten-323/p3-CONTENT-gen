@@ -350,11 +350,47 @@ def run_publish_slot(slot: str, force_retry: bool = False, on_date: datetime.dat
     except Exception:
         lock.release()          # crashed — let the next slot attempt proceed
         raise
-    # A HOLD is a legitimate completion: we looked and decided not to publish.
-    # Only a crash leaves the lock unmarked.
-    if not retrying_completed_slot:
-        lock.mark_completed()
+    # The slot is done only when it actually published something (or its asset
+    # is already live). A HOLD used to mark the lock completed, so on 3 Dec a
+    # retry-unposted run that HELD the evening reel at 22:43 IST made the real
+    # 21:53 evening cron (delayed to 23:49) skip with "already_ran". A held or
+    # failed slot releases its lock so the next slot run can try again; the
+    # publishing ledger still prevents duplicate posts.
+    if slot_finished(result):
+        if not retrying_completed_slot:
+            lock.mark_completed()
+    elif not retrying_completed_slot:
+        logger.info("[slots] %s slot did not publish (%s) — lock released, slot stays due",
+                    slot, (result or {}).get("reason") or (result or {}).get("status"))
+        lock.release()
     return result
+
+
+_FINISHED_HOLDS = ("already_published", "already published", "auto_publish_disabled",
+                   "auto_publish=false")
+
+
+def slot_finished(result: dict | None) -> bool:
+    """True when the slot's own Instagram asset published or is already live.
+
+    A YouTube Short or a Story that published beside a held reel/feed does not
+    finish the slot: the reel/feed is still due, so the slot's next scheduled
+    run must not be skipped as already_ran.
+    """
+    if not isinstance(result, dict):
+        return False
+    platforms = {str(p) for p in (result.get("published_platforms") or [])}
+    if "instagram" in platforms:
+        return True
+    try:
+        from content_generator.core.instagram_pause import instagram_paused
+        paused = instagram_paused()
+    except Exception:
+        paused = False
+    if paused and str(result.get("status") or "") == "published":
+        return True
+    reason = str(result.get("reason") or "").lower()
+    return any(token in reason for token in _FINISHED_HOLDS)
 
 
 def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_asset: str = "") -> dict:
@@ -393,12 +429,29 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
         approved = approved_assets(content)
 
         def _hold_feed(reason: str) -> dict:
-            # A held feed does not hold the morning reel or the sales story.
-            logger.info("[slots] morning growth_reel (feed held): %s",
-                        _morning_reel(content, day, slot_date, only_asset))
+            # A held feed does not hold the morning reel, the sales story, or
+            # any other asset that cleared the 8.0/9.0 bar on its own (3 Dec:
+            # a repaired 8.7/9.12 Story never posted because the carousel was held).
+            independent = {}
+            if only_asset in ("", "stories"):
+                independent = publish_cleared_independents(content, approved, slot, day)
+            if only_asset != "stories":
+                logger.info("[slots] morning growth_reel (feed held): %s",
+                            _morning_reel(content, day, slot_date, only_asset))
             held = _held(slot, day, content, reason)
+            if independent:
+                held["independent"] = independent
+                live = [name for name, r in independent.items()
+                        if isinstance(r, dict) and r.get("success") and not r.get("skipped")]
+                if live:
+                    logger.info("[slots] morning feed held (%s) but published independently: %s",
+                                reason, live)
             _attach_sales_push(held, content, slot, day)
             return held
+
+        if only_asset == "stories":
+            # Recovery of a cleared Story only (e.g. carried across midnight IST).
+            return _hold_feed("story_only_recovery")
 
         if "carousel" not in approved and "instagram_post" not in approved:
             return _hold_feed("canonical_validation_failed")
@@ -476,7 +529,13 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
         # reel contract before the Short was attempted.
         yt_result = _publish_evening_youtube(content, approved, slot, day, only_asset)
         if out.get("contract"):
-            return _attach_youtube_to_contract(out["contract"], yt_result, approved, slot, day, content)
+            # A held reel_1 must not hold a Facebook piece that cleared the
+            # 8.0/9.0 bar on its own (same rule as the Short above).
+            fb_independent = _publish_evening_fb_independent(content, approved, slot, day, only_asset)
+            contract = _attach_youtube_to_contract(out["contract"], yt_result, approved, slot, day, content)
+            if fb_independent is not None and isinstance(contract, dict):
+                contract.setdefault("independent", {})["facebook"] = fb_independent
+            return contract
         chosen, result, fb_result, ig_paused = out["chosen"], out["result"], out["fb_result"], out["ig_paused"]
         _attach_sales_push(result, content, slot, day)
 
@@ -495,6 +554,55 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
         return _contract(slot, day, content, contract_results, expected_assets)
 
     return {"slot": slot, "success": False, "error": f"unknown_slot_{slot}"}
+
+
+def cleared_story(content: dict) -> dict | None:
+    """The generated story_1 when it already clears the shared 8.0/9.0 bar.
+
+    Runs the Story price-truth repair first (#193/#195), never a gate change.
+    """
+    if not isinstance(content, dict):
+        return None
+    stories = content.get("stories") if isinstance(content.get("stories"), dict) else {}
+    piece = stories.get("story_1") if isinstance(stories.get("story_1"), dict) else None
+    if not piece:
+        return None
+    try:
+        from content_generator.core.brand_validator import repair_cleared_story_price_hold
+        repair_cleared_story_price_hold(piece)
+    except Exception as exc:
+        logger.debug("[slots] story price repair skipped: %s", exc)
+    from content_generator.core.publish_bar import clears_quality_bar
+    if piece.get("held") or not clears_quality_bar(piece):
+        return None
+    return piece
+
+
+def publish_cleared_independents(content: dict, approved: dict, slot: str, day: int) -> dict:
+    """Publish each morning asset that cleared the gates on its own.
+
+    Only assets that already clear 8.0 editorial / 9.0 viral are attempted, so
+    a held asset never writes a prepublish SKIPPED/FAILED row here. Every
+    publisher still runs its own prepublish gate.
+    """
+    out: dict = {}
+    from content_generator.core.instagram_pause import instagram_paused
+    if cleared_story(content) is not None and not instagram_paused():
+        try:
+            from content_generator.publisher.instagram import post_story
+            from content_generator.publisher.publishing_ledger import publish_with_ledger
+            out["instagram_story"] = publish_with_ledger(
+                "instagram_story", content, slot, day, lambda: post_story(content, day=day))
+            logger.info("[slots] independent instagram story: %s", out["instagram_story"].get("success"))
+        except Exception as exc:
+            logger.warning("[slots] independent instagram story failed: %s", exc)
+            out["instagram_story"] = {"success": False, "error": str(exc)[:200]}
+    fb_piece = (approved or {}).get("facebook_post")
+    if isinstance(fb_piece, dict) and fb_piece:
+        from content_generator.core.publish_bar import clears_quality_bar
+        if clears_quality_bar(fb_piece):
+            out["facebook"] = _mirror_to_facebook(content, day, slot)
+    return out
 
 
 def _morning_reel(content: dict, day: int, slot_date, only_asset: str = "") -> dict:
@@ -796,6 +904,28 @@ def _publish_evening_youtube(content: dict, approved: dict, slot, day: int,
         logger.warning("[slots] evening YouTube Shorts publish skipped or failed: %s", yt_exc)
         yt_result = {"success": False, "error": str(yt_exc)}
     return yt_result
+
+
+def _publish_evening_fb_independent(content: dict, approved: dict, slot: str, day: int,
+                                    only_asset: str = "") -> dict | None:
+    """growth_reel_fb on Facebook when it clears the bar while reel_1 is held."""
+    if only_asset and only_asset != "growth_reel_fb":
+        return None
+    fb_growth = (approved or {}).get("growth_reel_fb")
+    if not isinstance(fb_growth, dict) or not fb_growth:
+        return None
+    from content_generator.core.publish_bar import clears_quality_bar
+    if not clears_quality_bar(fb_growth):
+        return None
+    body = str(fb_growth.get("caption") or fb_growth.get("body") or fb_growth.get("hook") or "").strip()
+    question = str(fb_growth.get("community_question") or "").strip()
+    if question and question not in body:
+        body = f"{body}\n\n{question}"
+    if not body:
+        return None
+    logger.info("[slots] evening reel held — publishing cleared growth_reel_fb on Facebook independently")
+    return _mirror_to_facebook(content, day, slot, message=body,
+                               mirror_piece=fb_growth, mirror_label="growth_reel_fb")
 
 
 def _attach_youtube_to_contract(contract: dict, yt_result: dict, approved: dict,

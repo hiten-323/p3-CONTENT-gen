@@ -496,7 +496,66 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
     saved = finish_attempt(ticket, result)
     result["ledger_status"] = saved.get("status", "")
     result["ledger_attempt_count"] = saved.get("attempt_count", 0)
+    if result.get("success"):
+        record_publish_outputs(platform, slot, day_number, named, result, str(ticket.get("key", "")))
     return result
+
+
+def publish_log_path() -> Path:
+    """output/publish_log.json next to the real ledger; a test ledger keeps its own copy."""
+    default = Path(os.getenv("LEARNING_DIR", "output/learning")) / "publishing_ledger.json"
+    if _PATH.resolve() == default.resolve():
+        return Path(os.getenv("PUBLISH_LOG_PATH", os.path.join("output", "publish_log.json")))
+    return _PATH.parent / "publish_log.json"
+
+
+def record_publish_outputs(platform: str, slot: str, day_number: int, asset: str,
+                           result: dict, key: str = "") -> None:
+    """Every successful publish also lands in publish_log.json and published_posts.json.
+
+    Only the generate-slot dispatcher wrote publish_log.json, and published_posts
+    was filled only at the next run's insights reconciliation, so morning/evening
+    and retry publishes never refreshed either file on engine-state. Failures
+    here never change the publish outcome.
+    """
+    log = logging.getLogger(__name__)
+    path = publish_log_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        except (OSError, ValueError):
+            entries = []
+        if not isinstance(entries, list):
+            entries = []
+        content_date = key.split("|")[0] if key else ""
+        entries.append({
+            "date": content_date or _now().date().isoformat(),
+            "day_number": day_number,
+            "slot": slot,
+            "platform": platform,
+            "asset": asset or "",
+            "source": "publish_with_ledger",
+            "published_at": _iso(),
+            "results": {platform: {
+                "success": True,
+                "media_id": str(result.get("media_id") or result.get("post_id")
+                                or result.get("video_id") or result.get("id") or ""),
+                "url": str(result.get("permalink") or result.get("url") or ""),
+                "ledger_status": str(result.get("ledger_status") or ""),
+            }},
+        })
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(entries[-300:], indent=2, default=str), encoding="utf-8")
+        os.replace(tmp, path)
+    except Exception as exc:
+        log.warning("[publish-ledger] publish_log write skipped: %s", exc)
+    try:
+        from content_generator.analytics import platform_learning
+        if Path(platform_learning.LEDGER_PATH).resolve() == _PATH.resolve():
+            platform_learning.reconcile_verified_publications()
+    except Exception as exc:
+        log.warning("[publish-ledger] published_posts reconciliation skipped: %s", exc)
 
 
 POSTED_STATES = ("VERIFIED_LIVE", "PUBLISHED_UNVERIFIED", "UNCERTAIN")
