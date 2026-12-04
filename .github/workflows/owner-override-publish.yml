@@ -1,0 +1,178 @@
+# One-shot OWNER OVERRIDE publisher (workflow_dispatch only; never scheduled).
+#
+# Publishes the named, already-generated pieces for one content date through the
+# normal publisher + ledger path, skipping ONLY the viral-side holds for those
+# named pieces (content_generator/core/owner_override.py). Editorial 8.0 floor,
+# the visual gate, product-truth, prohibited-claim and the blanket percent-purity
+# ban still apply; thresholds are unchanged. Every publish is stamped
+# `owner_override` + the approving message in the ledger, publish_log.json and
+# published_posts.json. With empty `targets` the job exits 0 and does nothing.
+name: Owner override publish (one-shot)
+
+on:
+  workflow_dispatch:
+    inputs:
+      owner_override_targets:
+        description: 'Comma list of stored pieces to publish: reel_1, linkedin_post, yt_short. Blank = do nothing.'
+        required: false
+        default: ''
+      date:
+        description: 'IST content date of the stored pack (YYYY-MM-DD)'
+        required: false
+        default: ''
+      approved_by:
+        description: "The owner's approving message (recorded verbatim in the audit trail)"
+        required: false
+        default: ''
+      pack_ref:
+        description: 'Optional engine-state commit id to read the stored pack from (pins the exact stored versions)'
+        required: false
+        default: ''
+
+concurrency:
+  group: purity-beans-owner-override
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  publish:
+    name: Publish the named stored pieces (owner override)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check inputs
+        id: inputs
+        env:
+          TARGETS: ${{ github.event.inputs.owner_override_targets }}
+          DATE: ${{ github.event.inputs.date }}
+          APPROVAL: ${{ github.event.inputs.approved_by }}
+          PACK_REF: ${{ github.event.inputs.pack_ref }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(echo "$TARGETS" | tr -d ' ,')" ]; then
+            echo "No owner_override_targets named: nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::date must be YYYY-MM-DD"; exit 1; }
+          [ -n "$APPROVAL" ] || { echo "::error::approved_by (the owner's approving message) is required"; exit 1; }
+          [ -z "$PACK_REF" ] || [[ "$PACK_REF" =~ ^[0-9a-fA-F]{7,40}$ ]] || { echo "::error::pack_ref must be a commit id"; exit 1; }
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.11
+        if: steps.inputs.outputs.go == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        if: steps.inputs.outputs.go == 'true'
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Contract preflight (blocking, fail-closed)
+        id: contract_preflight
+        if: steps.inputs.outputs.go == 'true'
+        run: |
+          pytest -q -p no:cacheprovider $(grep -v '^#' tests/contract_preflight.txt | grep .)
+          git checkout -- output/ && git clean -fdqx output/
+          mkdir -p output
+
+      - name: Load engine state branch
+        if: steps.inputs.outputs.go == 'true'
+        run: python -m content_generator.ops.engine_state load
+
+      - name: Install rendering fonts
+        if: steps.inputs.outputs.go == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation ffmpeg
+
+      - name: Resolve Meta publishing account
+        id: meta_preflight
+        if: steps.inputs.outputs.go == 'true'
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          META_TOKEN_MODE: strict
+          META_PUBLISH_PREFLIGHT: "true"
+        run: python -m content_generator.ops.meta_token_health
+
+      - name: Publish the named stored pieces
+        id: publish
+        if: steps.inputs.outputs.go == 'true' && success()
+        env:
+          QUALITY_LADDER_MAX: '8'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # xAI (Grok) is the main writer and scorer (owner, 17 Nov 2026); GROK_API_KEY is an accepted alias.
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          ENABLE_TIMED_SLOTS: "true"
+          WEBSITE_URL: https://p3online.in
+          INSTAGRAM_ACCOUNT_ID: ${{ steps.meta_preflight.outputs.instagram_account_id || secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          LI_API_ACCESS: ${{ secrets.LI_API_ACCESS }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS }}
+          LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION }}
+          LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN }}
+          LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID }}
+          LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET }}
+          LI_REFRESH_TOKEN: ${{ secrets.LI_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+          SHOPIFY_BLOG_ID: ${{ secrets.SHOPIFY_BLOG_ID }}
+          BLOG_ENABLED: "false"
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NURTURE_FROM_EMAIL: ${{ secrets.NURTURE_FROM_EMAIL }}
+          PYTHONIOENCODING: utf-8
+          OWNER_OVERRIDE_TARGETS: ${{ github.event.inputs.owner_override_targets }}
+          OWNER_OVERRIDE_DATE: ${{ github.event.inputs.date }}
+          OWNER_OVERRIDE_APPROVAL: ${{ github.event.inputs.approved_by }}
+          OWNER_OVERRIDE_PACK_REF: ${{ github.event.inputs.pack_ref }}
+          PYTHONIOENCODING: utf-8
+        run: python -m content_generator.scheduler.owner_override_publish
+
+      - name: Persist publishing ledger and logs
+        if: always() && steps.contract_preflight.outcome == 'success'
+        run: |
+          set -euo pipefail
+          git config user.name "Purity Beans Engine"
+          git config user.email "engine@puritybeans.auto"
+          python -m content_generator.ops.engine_state save -m "chore: owner-override publish ledger [skip ci]" \
+            || { echo "::error::Could not push ledger"; exit 1; }
