@@ -208,6 +208,10 @@ def reconcile_verified_publications() -> dict[str, int]:
                 "measurement_status": "pending",
             }
             _apply_creative(post, rec)
+            if isinstance(rec.get("owner_override"), dict) and rec["owner_override"]:
+                # Carry the owner-override audit stamp onto the tracker row.
+                post["reason"] = "owner_override"
+                post["owner_override"] = rec["owner_override"]
             posts.append(post)
             by_id[media_id] = post
             added += 1
@@ -228,6 +232,11 @@ def reconcile_verified_publications() -> dict[str, int]:
             # A verified publication ledger is authoritative for platform identity.
             if str(post.get("platform") or "").lower() != platform:
                 post["platform"] = platform
+                changed = True
+            if isinstance(rec.get("owner_override"), dict) and rec["owner_override"] \
+                    and post.get("owner_override") != rec["owner_override"]:
+                post["reason"] = "owner_override"
+                post["owner_override"] = rec["owner_override"]
                 changed = True
             if changed:
                 enriched += 1

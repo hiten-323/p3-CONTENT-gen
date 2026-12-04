@@ -48,9 +48,14 @@ def viral_block(piece: dict | None) -> str:
 
 def quality_block(piece: dict | None, label: str = "") -> str:
     """Editorial threshold, then the LLM viral judge. Ladder exhaustion wins."""
-    del label  # callers pass the asset name for logs; the bar itself is shared
     if not isinstance(piece, dict) or not piece:
         return "missing piece"
+    from content_generator.core import owner_override
+    if owner_override.waived(label):
+        # Owner's one-shot override (core/owner_override): the ladder hold and the
+        # 9.0 viral score are waived for this named piece. The editorial 8.0 floor
+        # is not, and the thresholds themselves are unchanged.
+        return owner_override.waiver_block(piece)
     ladder = ladder_block(piece)
     if ladder:
         return ladder
