@@ -483,6 +483,10 @@ def _apply_growth_director_gates(content: dict, valid: list[str]) -> list[str]:
     except Exception as e:
         logger.warning("[editorial] portfolio commercial cap error (%s) — failing closed", e)
 
+    from content_generator.core import owner_override
+    for key in valid:
+        if key not in kept and owner_override.waived(key):
+            kept.append(key)  # the portfolio cap is a viral-side hold the owner waived
     dropped = [k for k in valid if k not in kept]
     if dropped:
         logger.warning("[editorial] Growth Director gates dropped %s — quality over schedule",
@@ -501,6 +505,26 @@ def asset_gate_reason(content: dict, key: str, piece: dict | None = None) -> str
     """
     piece = piece if piece is not None else _piece_for(content, key)
     if not piece:
+        return ""
+    from content_generator.core import owner_override
+    if owner_override.waived(key):
+        # One-shot owner override: the viral-side holds (ladder, viral score,
+        # north-star, 80/20, payoff, viral readiness) are skipped for this named
+        # piece. Product truth below still applies; thresholds are unchanged.
+        blocked = owner_override.waiver_block(piece)
+        if blocked:
+            return blocked
+        try:
+            from content_generator.core.product_truth import asset_product_truth_findings, featured_product_name
+            featured = featured_product_name(content)
+            if featured and not piece.get("featured_product"):
+                piece["featured_product"] = featured
+            hits = asset_product_truth_findings(piece, featured=featured)
+            if hits:
+                return f"product truth: {hits[0].get('reason')}"
+        except Exception as e:
+            return f"product truth: check error ({e}) — failing closed"
+        logger.warning("[owner-override] %s: viral-side holds waived by the owner", key)
         return ""
     try:
         from content_generator.core.publish_bar import ladder_block, viral_block

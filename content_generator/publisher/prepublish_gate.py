@@ -152,6 +152,19 @@ def authorize_publish(content: Any, platform: str) -> dict:
         return {"allowed": False, "asset_key": key, "reason": f"quality_gate_error:{type(exc).__name__}",
                 "checks": {"editorial": True}}
 
+    from content_generator.core import owner_override
+    if owner_override.waived(key):
+        # One-shot owner override: viral readiness, shareability and the growth
+        # engine review are viral-side holds the owner waived for this piece.
+        # Editorial floor, product truth and prohibited claims were checked above.
+        logger.warning("[prepublish] %s %s: viral-side checks waived by owner override", platform, key)
+        if platform == "youtube":
+            scenes, script = asset.get("scenes"), asset.get("script")
+            if not (isinstance(scenes, list) and len(scenes) >= 3) and not (isinstance(script, list) and len(script) >= 3):
+                return {"allowed": False, "asset_key": key, "reason": "youtube_short_missing_3_beat_plan", "checks": {"editorial": True}}
+        return {"allowed": True, "asset_key": key, "reason": "owner_override",
+                "checks": {"editorial": True, "owner_override": True}}
+
     try:
         from content_generator.core.viral_readiness import evaluate_viral_readiness
         readiness = evaluate_viral_readiness(asset, platform=platform)

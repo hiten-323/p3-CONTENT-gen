@@ -425,6 +425,12 @@ def finish_attempt(ticket: dict, result: dict) -> dict:
             "url": str(record.get("url") or ""),
             "verification_method": str(record.get("verification_method") or ""),
         })
+        from content_generator.core import owner_override
+        stamp = owner_override.audit_for_platform(str(record.get("platform") or "").lower())
+        if stamp:
+            # One-shot owner override (core/owner_override): auditable reason + approving message.
+            record["owner_override"] = stamp
+            history[-1].update({"reason": owner_override.REASON, "approved_by": stamp["approved_by"]})
         record["history"] = history[-100:]
         if success and str(record.get("platform") or "").lower() == "threads":
             _clear_threads_credential_blocks(data, record.get("content_date", ""))
@@ -529,7 +535,9 @@ def record_publish_outputs(platform: str, slot: str, day_number: int, asset: str
         if not isinstance(entries, list):
             entries = []
         content_date = key.split("|")[0] if key else ""
-        entries.append({
+        from content_generator.core import owner_override
+        stamp = owner_override.audit_for_platform(platform)
+        entries.append({**({"reason": owner_override.REASON, "owner_override": stamp} if stamp else {}),
             "date": content_date or _now().date().isoformat(),
             "day_number": day_number,
             "slot": slot,
