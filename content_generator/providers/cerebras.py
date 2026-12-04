@@ -79,10 +79,9 @@ def call(prompt: str, max_tokens: int) -> tuple[str | None, dict]:
             last_failure = {"status_code": resp.status_code, "model": model,
                             "error": resp.text}
             if resp.status_code == 429:
-                logger.warning("Cerebras %s rate limited (429) — attempt %d/2 — sleeping", model, attempt + 1)
-                if attempt < 1:
-                    time.sleep(BACKOFF[attempt])
-                    continue
+                # No sleep on a 429: the router fails over to the next provider
+                # (NVIDIA) instead of spending the editorial clock waiting here.
+                logger.warning("Cerebras %s rate limited (429) — failing over without sleeping", model)
                 # Quota may be model-specific; try the next configured model.
                 break
 

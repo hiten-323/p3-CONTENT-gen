@@ -37,6 +37,10 @@ _TOKEN_LIMIT = int(os.getenv("GROQ_MAX_PROMPT_TOKENS", "8000"))
 _PROMPT_BUDGET = int(os.getenv("GROQ_PROMPT_BUDGET_TOKENS", "5000"))
 _TPM_COOLDOWN_S = 60
 _DAILY_COOLDOWN_S = 6 * 3600
+# Compaction can trim a prompt somewhat; it cannot faithfully squeeze a ~21k
+# token rewrite prompt into 5k. Anything larger than this goes to providers with
+# a big context (NVIDIA/Gemini) and is never sent to Groq.
+_MAX_COMPACT_FROM = int(os.getenv("GROQ_MAX_COMPACT_FROM_TOKENS", "12000"))
 
 # model id -> monotonic deadline; TPD/RPD and TPM/RPM are tracked separately
 # so a daily miss on one model does not skip a model that only needs a minute.
@@ -102,6 +106,25 @@ def _pick(paras: list[str], budget: int) -> list[str]:
     return [paras[i] for i in sorted(chosen)]
 
 
+def fits(prompt: str, max_tokens: int) -> bool:
+    """True when this request can go to Groq under its 8k TPM limit.
+
+    Mirrors call(): compaction first, then the hard limit. The router asks this
+    before sending, so an oversized (~21k token) prompt is never sent to Groq
+    and never counts as a Groq failure that opens its circuit breaker.
+    """
+    prompt_budget = min(_TOKEN_LIMIT, _PROMPT_BUDGET)
+    estimate = _estimated_tokens(prompt, max_tokens)
+    if estimate <= prompt_budget:
+        return True
+    if estimate > _MAX_COMPACT_FROM:
+        return False
+    compact = compact_prompt(prompt, prompt_budget - int(max_tokens))
+    if compact and _estimated_tokens(compact, max_tokens) <= prompt_budget:
+        return True
+    return estimate <= _TOKEN_LIMIT
+
+
 def _retry_after_s(resp) -> float | None:
     try:
         raw = (resp.headers or {}).get("retry-after") or (resp.headers or {}).get("Retry-After")
@@ -158,6 +181,11 @@ def call(prompt: str, max_tokens: int) -> tuple[str | None, dict]:
 
     prompt_budget = min(_TOKEN_LIMIT, _PROMPT_BUDGET)
     estimate = _estimated_tokens(prompt, max_tokens)
+    if estimate > _MAX_COMPACT_FROM:
+        logger.warning("Groq skipped — request is about %d tokens, too large to compact under %d",
+                       estimate, _TOKEN_LIMIT)
+        return None, {"status_code": 413, "model": "",
+                      "error": f"skipped: ~{estimate} tokens exceeds {_TOKEN_LIMIT}"}
     if estimate > prompt_budget:
         compact = compact_prompt(prompt, prompt_budget - int(max_tokens))
         if compact and _estimated_tokens(compact, max_tokens) <= prompt_budget:

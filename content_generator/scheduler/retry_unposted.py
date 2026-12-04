@@ -27,7 +27,9 @@ _EVENING_PLATFORMS = _REEL_PLATFORMS
 TARGETS = {
     "ig_feed":     ("morning", ("instagram",), ("instagram_post",), 10),
     "carousel":    ("morning", ("instagram",), ("carousel",), 10),
-    "ig_story":    ("morning", ("instagram_story",), ("carousel", "instagram_post"), 10),
+    # "stories" is approved only when story_1 itself clears 8.0/9.0 (see
+    # _approved), so a cleared Story publishes even while the feed is held.
+    "ig_story":    ("morning", ("instagram_story",), ("carousel", "instagram_post", "stories"), 10),
     "facebook":    ("morning", ("facebook",), ("facebook_post",), 10),
     "reel_1":      (REEL_SLOT["reel_1"], _REEL_PLATFORMS, ("reel_1",), 10),
     "growth_reel": (REEL_SLOT["growth_reel"], _REEL_PLATFORMS, ("growth_reel",), 10),
@@ -51,6 +53,9 @@ REEL_TARGETS = ("growth_reel", "reel_1")
 EVENING_REEL_TARGETS = tuple(t for t in REEL_TARGETS if REEL_SLOT.get(t) == "evening")
 INSTAGRAM_TARGETS = frozenset({"ig_feed", "carousel", "ig_story", "reel_1", "growth_reel"})
 MANDATORY_SLOTS = ("morning", "evening")
+# A Story that cleared 8.0/9.0 but did not post stays recoverable after
+# midnight IST until this hour (before the next day's generate/morning Story).
+STORY_CARRYOVER_UNTIL_IST = int(os.getenv("STORY_CARRYOVER_UNTIL_IST", "6"))
 MANDATORY_BUDGET_S = int(os.getenv("MANDATORY_REGEN_BUDGET_S", "2400"))
 _RATE = re.compile(r"429|rate.?limit|too many|throttl|quota", re.I)
 BASE_BACKOFF_MIN = 30
@@ -539,7 +544,41 @@ def _approved(content: dict) -> dict:
         # authorize it, approve nothing rather than falling back to editorial-only.
         log.error("[retry] pre-publish gate check failed (%s) — refusing all retry publishes", e)
         return {}
+    try:
+        from content_generator.scheduler.slots import cleared_story
+        story = cleared_story(content)
+        if story is not None:
+            approved["stories"] = story
+    except Exception as e:
+        log.debug("[retry] cleared-story check skipped: %s", e)
     return approved
+
+
+def story_carryover_due(date: str, records: list[dict], content: dict | None) -> bool:
+    """Yesterday's cleared-but-unposted Story is still due before STORY_CARRYOVER_UNTIL_IST."""
+    if "ig_story" not in active_targets() or not isinstance(content, dict):
+        return False
+    if "ig_story" not in unposted_targets(records, 23) or target_refuses_retry(records, "ig_story"):
+        return False
+    from content_generator.scheduler.slots import cleared_story
+    return cleared_story(content) is not None
+
+
+def evening_independent_assets(todo: list[str], approved: dict, ist_hour: int, ist_minute: int,
+                               *, override: bool = False, only: set | None = None) -> list[str]:
+    """Evening Facebook / YouTube pieces that cleared the gates and publish on their own.
+
+    The evening loop used to run only for reel_1, so with reel_1 held a cleared
+    growth_reel_fb or evening Short was never attempted by retry-unposted.
+    """
+    if not (override or only is not None or (ist_hour, ist_minute) >= _evening_clock()):
+        return []
+    out = []
+    if "evening_fb" in todo and "growth_reel_fb" in (approved or {}):
+        out.append("growth_reel_fb")
+    if "evening_youtube" in todo and any(k in (approved or {}) for k in ("evening_yt_short", "yt_short")):
+        out.append("evening_yt_short")
+    return out
 
 
 def _feed_content_for_discovery(content: dict) -> dict:
@@ -689,6 +728,12 @@ def main() -> int:
         # must not lose yesterday's mandatory evening reel.
         y = (dt.date.fromisoformat(date) - dt.timedelta(days=1)).isoformat()
         due = [t for t in EVENING_REEL_TARGETS if t in unposted_targets(records_for_date(y), 23)]
+        if ist_hour < STORY_CARRYOVER_UNTIL_IST:
+            y_records = records_for_date(y)
+            y_content, _y_why = _load_content(y)
+            if story_carryover_due(y, y_records, y_content):
+                log.warning("Story carry-over: %s cleared Story (8.0/9.0) still unposted; publishing it now.", y)
+                due.append("ig_story")
         if due:
             log.warning("Evening backstop: %s still missing %s; publishing them now.", y, due)
             date, ist_hour, only = y, 23, set(due)
@@ -776,9 +821,18 @@ def main() -> int:
             continue
         os.environ["FORCE_SLOT"] = slot
         if slot == "evening":
-            for asset in plan["reels"]:
+            assets = list(plan["reels"]) + [
+                a for a in evening_independent_assets(
+                    todo, approved, ist_hour, minute, override=bool(override), only=only)
+                if a not in plan["reels"]]
+            for asset in assets:
                 res = run_publish_slot(slot, force_retry=True, on_date=on_date, only_asset=asset)
                 log.info("%s %s result: %s", slot, asset, res.get("status"))
+            continue
+        if only is not None and "ig_story" in only:
+            # Carry-over: post only the cleared Story, never yesterday's feed.
+            res = run_publish_slot(slot, force_retry=True, on_date=on_date, only_asset="stories")
+            log.info("%s story carry-over result: %s", slot, res.get("status"))
             continue
         res = run_publish_slot(slot, force_retry=True, on_date=on_date)
         log.info("%s result: %s", slot, res.get("status"))
