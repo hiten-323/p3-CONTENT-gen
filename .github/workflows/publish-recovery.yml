@@ -87,6 +87,25 @@ jobs:
         env:
           FORCE_SLOT: generate
           ENABLE_TIMED_SLOTS: "true"
+          # Recovery also renders and scores images. Keep the same free vision
+          # providers available here as in the daily and retry workflows.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+          # Same configured background providers as the daily generation workflow.
+          PIXAZO_API_KEY: ${{ secrets.PIXAZO_API_KEY }}
+          FAL_KEY: ${{ secrets.FLUX_API_KEY }}
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
+          KAGGLE_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           # xAI (Grok) is the main writer and scorer (owner, 17 Nov 2026), for any
           # copy check or rewrite reached from recovery; GROK_API_KEY is an alias.
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
