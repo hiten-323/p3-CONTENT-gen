@@ -501,3 +501,25 @@ def test_recovery_workflows_persist_creative_output():
                 "output/content_2026-11-16.json"):
         assert engine_state.is_state_path(rel), rel
 
+
+
+def test_recovery_workflow_has_the_same_vision_provider_environment():
+    """Recovery renders must receive the configured vision keys or fail closed."""
+    import yaml
+
+    path = ROOT / ".github" / "workflows" / "publish-recovery.yml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    steps = data["jobs"]["publish-recovery"]["steps"] if "publish-recovery" in data["jobs"] else next(iter(data["jobs"].values()))["steps"]
+    step = next(item for item in steps if item.get("name") == "Retry due publishing failures")
+    env = step.get("env") or {}
+    expected = {
+        "GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}",
+        "GROQ_API_KEY": "${{ secrets.GROQ_API_KEY }}",
+        "OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_TOKEN }}",
+        "HF_TOKEN": "${{ secrets.HF_TOKEN }}",
+        "NVIDIA_API_KEY": "${{ secrets.NVIDIA_API_KEY }}",
+        "NVIDIA_MODEL": "${{ secrets.NVIDIA_MODEL }}",
+        "GITHUB_MODELS_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    }
+    for name, value in expected.items():
+        assert env.get(name) == value, f"publish-recovery.yml is missing {name}"
