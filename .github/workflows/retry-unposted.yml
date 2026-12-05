@@ -215,9 +215,9 @@ jobs:
           # An explicit empty PENDING: is a valid all-clear; no output is an error.
           [ -z "$PENDING" ] && exit 0
           TODAY_IST=$(TZ=Asia/Kolkata date +%F)
-                    # Generate backstop: no pack by 08:00 IST and no active same-day daily run
+                    # Generate backstop: no pack by 07:00 IST and no active same-day daily run
           # (scheduled run was dropped, failed, or completed without saving a pack) -> regenerate.
-          if [ "$PENDING" = "no_pack" ] && [ "$HOUR_IST" -ge 8 ]; then
+          if [ "$PENDING" = "no_pack" ] && [ "$HOUR_IST" -ge 7 ]; then
             DAILY_DISPATCHED=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily.yml -L 30 --json createdAt,event \
               --jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.event == \"workflow_dispatch\")] | length" 2>/dev/null || echo "1")
             DAILY_ACTIVE=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily.yml -L 30 --json createdAt,status \
