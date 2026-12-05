@@ -188,6 +188,98 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 9999,
+      "feedback": "same_layout_as_last_tile:hero_center; layout_overused_in_last_9:hero_center",
+      "first_seen": "2026-11-16",
+      "fix": "",
+      "gate": "visual_gate_rejected",
+      "id": "ig_story|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-05",
+      "platform": "ig_story",
+      "reason": "same_layout_as_last_tile:hero_center; layout_overused_in_last_9:hero_center",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; Unformatted URL with UTM parameters exposed directly in the ad copy, destroying trust and aesthetic appeal; Generic and awkward body copy ('What is the first ingredient on your office...') that makes little grammatical sense; Flat, muddy purple background gradient lacking ri",
+        "aesthetic_below_8.0:6.0; Visible UTM parameters in body copy look unprofessional and break trust; Body copy is illegible at mobile scale; Headline relies on clickbait rather than premium benefit-led messaging",
+        "same_layout_as_last_tile:hero_center; layout_overused_in_last_9:hero_center"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 9999,
+      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-11-07",
+      "fix": "",
+      "gate": "aesthetic",
+      "id": "instagram_story|aesthetic|aesthetic",
+      "label": "stories",
+      "last_seen": "2026-12-05",
+      "platform": "instagram_story",
+      "reason": "vision_score_unavailable; vision_outage:all_providers_down",
+      "recent_samples": [
+        "A story frame that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:gemini",
+      "count": 60,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-11-25",
+      "fix": "",
+      "gate": "aesthetic",
+      "id": "ig_story|aesthetic|provider:gemini",
+      "label": "ig_story",
+      "last_seen": "2026-12-05",
+      "platform": "ig_story",
+      "reason": "vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; nvidia:missing_credentials; vision_provider:gemini:missing_credentials; vision_provider:groq:missing_credentials; vision",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:gemini",
+      "count": 1,
+      "feedback": "vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_credentials,openrouter:missing_credentials,huggingface:missing_credentials,nvidia:missing_credentials",
+      "first_seen": "2026-12-05",
+      "fix": "",
+      "gate": "visual_gate_rejected",
+      "id": "ig_story|visual_gate_rejected|provider:gemini",
+      "label": "ig_story",
+      "last_seen": "2026-12-05",
+      "platform": "ig_story",
+      "reason": "vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_credentials,openrouter:missing_crede",
+      "recent_samples": [
+        "vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_credentials,openrouter:missing_crede"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:gemini",
+      "count": 1,
+      "feedback": "vision_outage:all_providers_down; vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_credentials,openrouter:missing_credentials,huggingface:missing_credentials,nvidia:missing_credentials",
+      "first_seen": "2026-12-05",
+      "fix": "",
+      "gate": "vision_provider_outage",
+      "id": "ig_story|vision_provider_outage|provider:gemini",
+      "label": "ig_story",
+      "last_seen": "2026-12-05",
+      "platform": "ig_story",
+      "reason": "vision_outage:all_providers_down; vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_cr",
+      "recent_samples": [
+        "vision_outage:all_providers_down; vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_cr"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "metrics_gap",
       "count": 9999,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
@@ -1006,26 +1098,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 9999,
-      "feedback": "aesthetic_below_8.0:6.0; Visible UTM parameters in body copy look unprofessional and break trust; Body copy is illegible at mobile scale; Headline relies on clickbait rather than premium benefit-led messaging",
-      "first_seen": "2026-11-16",
-      "fix": "",
-      "gate": "visual_gate_rejected",
-      "id": "ig_story|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-04",
-      "platform": "ig_story",
-      "reason": "aesthetic_below_8.0:6.0; Visible UTM parameters in body copy look unprofessional and break trust; Body copy is illegible at mobile scale; Headline relies on clickbait rather than premium benefit-led messaging",
-      "recent_samples": [
-        "aesthetic_below_8.0:3.0; Raw, unformatted UTM tracking URL visible in the body copy, destroying brand trust and professionalism; Flat, uninspired purple gradient background lacking sophisticated lighting, depth, or texture; Clunky product drop shadow and reflection that looks hastily generated in ba",
-        "aesthetic_below_8.0:3.0; Unformatted URL with UTM parameters exposed directly in the ad copy, destroying trust and aesthetic appeal; Generic and awkward body copy ('What is the first ingredient on your office...') that makes little grammatical sense; Flat, muddy purple background gradient lacking ri",
-        "aesthetic_below_8.0:6.0; Visible UTM parameters in body copy look unprofessional and break trust; Body copy is illegible at mobile scale; Headline relies on clickbait rather than premium benefit-led messaging"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
       "code": "payoff",
       "count": 9999,
       "feedback": "The carousel is educationally strong and highly saveable, but fails the shareability and emotion thresholds for a REEL-worthy asset. The hook (Slide 1) is a solid curiosity gap but lacks the 'Betrayal' or 'Identity Challenge' punch needed to trigger a forward/share \u2014 it reads as a money-saving tip, not a revelation. Emotion_pull is mid because the narrative stays rational/transactional (price per",
@@ -1786,24 +1858,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 9999,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-11-07",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "instagram_story|aesthetic|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-04",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:3.0; Unformatted tracking URL is visibly displayed as body copy, ruining the professional aesthetic.; Typography lacks refined hierarchy; the subtitle font is plain and poorly spaced beneath the headline.; The product label design looks amateurish and clip-art heavy rather than p",
-      "recent_samples": [
-        "A story frame that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
       "code": "process_match",
       "count": 9999,
       "feedback": "Strong opening hook with vivid domestic scene and betrayal trigger. Attention drops at sentence 4 ('Bold is agglomerated pure coffee...') \u2014 technical process detail arrives before emotional payoff. The Ultra Blend disclosure in sentence 7 is honest but placed too late; it reads like a compliance footnote rather than a transparency proof point. Community question and CTA are solid but the save_trig",
@@ -2360,7 +2414,7 @@
     },
     {
       "code": "editorial",
-      "count": 7283,
+      "count": 7284,
       "feedback": "",
       "first_seen": "2026-10-23",
       "fix": "",
@@ -3163,6 +3217,24 @@
     },
     {
       "code": "llm_viral",
+      "count": 2,
+      "feedback": "The hook has a strong visceral image but reveals the outcome immediately, leaving no open loop. Build a curiosity gap by delaying the reaction: show the ritual first, then the rejection. The body mentions price (\u20b9369) and process (agglomerated) but doesn't explain why agglomeration matters for taste \u2014 add one line on texture/dissolution to give a save-worthy tip. Shareability is low because the 'spit into sink' moment is off-putting to share; reframe the share trigger around 'the taste test that",
+      "first_seen": "2026-12-04",
+      "fix": "",
+      "gate": "llm_viral_readiness_failed",
+      "id": "facebook|llm_viral_readiness_failed|llm_viral",
+      "label": "facebook_post",
+      "last_seen": "2026-12-04",
+      "platform": "facebook",
+      "reason": "viral readiness gate (5.9/10 < 9.0)",
+      "recent_samples": [
+        "The hook has a strong visceral image but reveals the outcome immediately, leaving no open loop. Build a curiosity gap by delaying the reaction: show the ritual first, then the rejection. The body mentions price (\u20b9369) and process (agglomerated) but doesn't explain why agglomeration matters for taste"
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "llm_viral",
       "count": 1,
       "feedback": "viral: score 5.0 < 9.0 (weakest: follow_cta, relatability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 3 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. The piece reads like a brand announcement, not a founder story. The hook states the outcome (walked away)",
       "first_seen": "2026-12-04",
@@ -3303,24 +3375,6 @@
         "The visual concept of 'dust vs. granules' is excellent and highly shareable, but the text hook is too safe and fails to trigger the required 'Betrayal' or 'Curiosity Gap' emotion. The phrase 'making instant coffee wrong' is vague and doesn't create an immediate stop-scroll effect. To improve shareab"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 1,
-      "feedback": "The hook has a strong visceral image but reveals the outcome immediately, leaving no open loop. Build a curiosity gap by delaying the reaction: show the ritual first, then the rejection. The body mentions price (\u20b9369) and process (agglomerated) but doesn't explain why agglomeration matters for taste \u2014 add one line on texture/dissolution to give a save-worthy tip. Shareability is low because the 'spit into sink' moment is off-putting to share; reframe the share trigger around 'the taste test that",
-      "first_seen": "2026-12-04",
-      "fix": "",
-      "gate": "llm_viral_readiness_failed",
-      "id": "facebook|llm_viral_readiness_failed|llm_viral",
-      "label": "facebook_post",
-      "last_seen": "2026-12-04",
-      "platform": "facebook",
-      "reason": "viral readiness gate (5.9/10 < 9.0)",
-      "recent_samples": [
-        "The hook has a strong visceral image but reveals the outcome immediately, leaving no open loop. Build a curiosity gap by delaying the reaction: show the ritual first, then the rejection. The body mentions price (\u20b9369) and process (agglomerated) but doesn't explain why agglomeration matters for taste"
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -7007,24 +7061,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "provider:gemini",
-      "count": 59,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-11-25",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "ig_story|aesthetic|provider:gemini",
-      "label": "ig_story",
-      "last_seen": "2026-11-25",
-      "platform": "ig_story",
-      "reason": "vision_score_unavailable; gemini:gemini-flash-latest:TimeoutError: The read operation timed out; gemini-flash-lite-latest:HTTPError: ; groq:no live model; github_models:openai/gpt-4.1-mini:ValueError: non-JSON response: 'OK\\r\\n'; openai/gpt-4o-mini:ValueError: non-JSON; openrouter:inclusionai/ling-3",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate."
-      ],
-      "stage": "render",
-      "status": "gate_holding"
-    },
-    {
       "code": "aesthetic",
       "count": 59,
       "feedback": "The hook 'I just did the math on our daily Ultra Blend habit...' is a personal anecdote, not a pattern interrupt. It lacks a betrayal, curiosity gap, or identity challenge. It reads like a blog post, not a scroll-stopping Facebook post. The body front-loads math without a visual anchor \u2014 'Rs 309', '66 cups', 'Rs 5 a cup' \u2014 numbers alone don't retain attention on Facebook where users skim. The 'acc",
@@ -9550,42 +9586,6 @@
       "reason": "brand: ['held: provider_failure during s0: All LLM providers failed for blog_section_s0: n",
       "recent_samples": [
         "brand: ['held: provider_failure during s0: All LLM providers failed for blog_section_s0: n"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "salesy_follow",
-      "count": 9999,
-      "feedback": "REJECTED AS SALES-LED (objective compliance: Asset assigned DISCOVERY objective is primari",
-      "first_seen": "2026-10-15",
-      "fix": "Lead with a useful coffee check. This stage rejects a sales-led asset.",
-      "gate": "other",
-      "id": "instagram|other|salesy_follow",
-      "label": "instagram_post",
-      "last_seen": "2026-10-15",
-      "platform": "instagram",
-      "reason": "REJECTED AS SALES-LED (objective compliance: Asset assigned DISCOVERY objective is primari",
-      "recent_samples": [
-        "REJECTED AS SALES-LED (objective compliance: Asset assigned DISCOVERY objective is primari"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "other",
-      "count": 9999,
-      "feedback": "BLOG TOO DRY / INVENTORY-LIKE (The introductory hook (\"If you are searching for instant co",
-      "first_seen": "2026-10-15",
-      "fix": "Fix the cited gate before the next draft.",
-      "gate": "other",
-      "id": "shopify|other|other",
-      "label": "blog_post",
-      "last_seen": "2026-10-15",
-      "platform": "shopify",
-      "reason": "BLOG TOO DRY / INVENTORY-LIKE (The introductory hook (\"If you are searching for instant co",
-      "recent_samples": [
-        "BLOG TOO DRY / INVENTORY-LIKE (The introductory hook (\"If you are searching for instant co"
       ],
       "stage": "generation",
       "status": "gate_holding"
