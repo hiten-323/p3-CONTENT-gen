@@ -501,3 +501,18 @@ def test_recovery_workflows_persist_creative_output():
                 "output/content_2026-11-16.json"):
         assert engine_state.is_state_path(rel), rel
 
+
+
+def test_retry_workflow_generates_missing_daily_pack_from_07_ist():
+    """A missed 06:13 IST cron must not wait another hour for the next retry."""
+    import yaml
+
+    path = ROOT / ".github" / "workflows" / "retry-unposted.yml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    steps = next(iter(data["jobs"].values()))["steps"]
+    step = next(item for item in steps if item.get("name") == "Self-resume if today still has unposted pieces (cron backstop)")
+    script = step["run"]
+    assert 'if [ "$PENDING" = "no_pack" ] && [ "$HOUR_IST" -ge 7 ]; then' in script
+    assert "DAILY_ACTIVE" in script and "DAILY_DISPATCHED" in script
+    assert "dispatch_with_retry gh workflow run daily.yml" in script
+    assert "no pack by 07:00 IST" in script
