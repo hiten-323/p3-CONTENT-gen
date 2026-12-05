@@ -226,6 +226,42 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 9999,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "instagram_story|metrics_gap|metrics_gap",
+      "label": "instagram_story_measurement",
+      "last_seen": "2026-12-05",
+      "platform": "instagram_story",
+      "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 9999,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-05",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:gemini",
       "count": 60,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -277,42 +313,6 @@
         "vision_outage:all_providers_down; vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; providers=gemini:missing_credentials,groq:missing_credentials,github_models:missing_cr"
       ],
       "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 9999,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "instagram_story|metrics_gap|metrics_gap",
-      "label": "instagram_story_measurement",
-      "last_seen": "2026-12-04",
-      "platform": "instagram_story",
-      "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 9999,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-04",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
