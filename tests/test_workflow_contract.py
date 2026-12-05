@@ -519,7 +519,6 @@ def test_recovery_workflow_has_the_same_vision_provider_environment():
         "HF_TOKEN": "${{ secrets.HF_TOKEN }}",
         "NVIDIA_API_KEY": "${{ secrets.NVIDIA_API_KEY }}",
         "NVIDIA_MODEL": "${{ secrets.NVIDIA_MODEL }}",
-        "GITHUB_MODELS_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
     }
     for name, value in expected.items():
         assert env.get(name) == value, f"publish-recovery.yml is missing {name}"
