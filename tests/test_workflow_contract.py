@@ -503,15 +503,15 @@ def test_recovery_workflows_persist_creative_output():
 
 
 
-def test_recovery_workflow_has_the_same_vision_provider_environment():
-    """Recovery renders must receive the configured vision keys or fail closed."""
+def test_recovery_workflows_receive_configured_vision_and_background_providers():
+    """Retries must render with the same configured providers as the daily workflow."""
     import yaml
 
-    path = ROOT / ".github" / "workflows" / "publish-recovery.yml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    steps = data["jobs"]["publish-recovery"]["steps"] if "publish-recovery" in data["jobs"] else next(iter(data["jobs"].values()))["steps"]
-    step = next(item for item in steps if item.get("name") == "Retry due publishing failures")
-    env = step.get("env") or {}
+    contracts = {
+        ".github/workflows/publish-recovery.yml": "Retry due publishing failures",
+        ".github/workflows/retry-unposted.yml": "Retry unposted platforms/types",
+        ".github/workflows/owner-override-publish.yml": "Publish the named stored pieces",
+    }
     expected = {
         "GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}",
         "GROQ_API_KEY": "${{ secrets.GROQ_API_KEY }}",
@@ -519,6 +519,28 @@ def test_recovery_workflow_has_the_same_vision_provider_environment():
         "HF_TOKEN": "${{ secrets.HF_TOKEN }}",
         "NVIDIA_API_KEY": "${{ secrets.NVIDIA_API_KEY }}",
         "NVIDIA_MODEL": "${{ secrets.NVIDIA_MODEL }}",
+        "PIXAZO_API_KEY": "${{ secrets.PIXAZO_API_KEY }}",
+        "FAL_KEY": "${{ secrets.FLUX_API_KEY }}",
+        "RUNWAY_API_KEY": "${{ secrets.RUNWAY_API_KEY }}",
+        "PEXELS_API_KEY": "${{ secrets.PEXELS_API_KEY }}",
+        "PIXABAY_API_KEY": "${{ secrets.PIXABAY_API_KEY }}",
+        "KAGGLE_API_TOKEN": "${{ secrets.KAGGLE_API_TOKEN }}",
+        "KAGGLE_TOKEN": "${{ secrets.KAGGLE_TOKEN }}",
+        "KAGGLE_API_KEY": "${{ secrets.KAGGLE_API_KEY }}",
+        "KAGGLE_USERNAME": "${{ secrets.KAGGLE_USERNAME }}",
+        "KAGGLE_KEY": "${{ secrets.KAGGLE_KEY }}",
     }
-    for name, value in expected.items():
-        assert env.get(name) == value, f"publish-recovery.yml is missing {name}"
+    for relative_path, step_name in contracts.items():
+        data = yaml.safe_load((ROOT / relative_path).read_text(encoding="utf-8"))
+        steps = next(iter(data["jobs"].values()))["steps"]
+        step = next(item for item in steps if item.get("name") == step_name)
+        env = step.get("env") or {}
+        for name, value in expected.items():
+            assert env.get(name) == value, f"{relative_path} is missing {name}"
+    # GitHub Models inference is retired; never wire it into the vision fallback.
+    recovery = yaml.safe_load((ROOT / ".github/workflows/publish-recovery.yml").read_text(encoding="utf-8"))
+    recovery_step = next(
+        item for item in next(iter(recovery["jobs"].values()))["steps"]
+        if item.get("name") == "Retry due publishing failures"
+    )
+    assert "GITHUB_MODELS_TOKEN" not in (recovery_step.get("env") or {})
