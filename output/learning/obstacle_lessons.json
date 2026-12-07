@@ -938,6 +938,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:hf_wan",
+      "count": 23,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_wan",
+      "label": "growth_reel",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "hf_wan:empty_result_or_missing_file",
+      "recent_samples": [
+        "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 19,
       "feedback": "viral: score 8.29 < 9.0 (weakest: hook, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece hits a very relatable Indian morning routine pain point regarding milk coffee. To push it higher, make the opening visual beat pu",
@@ -955,6 +974,25 @@
         "viral: score 8.29 < 9.0 (weakest: hook, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece hits a very relatable Indian "
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:hf_ltx",
+      "count": 19,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_ltx",
+      "label": "growth_reel",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "hf_ltx:empty_result_or_missing_file",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+        "Use the next provider in the configured fallback ladder; do not invent a jar or package."
+      ],
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -995,25 +1033,6 @@
         "brand: ['product truth: invented product claim']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:hf_wan",
-      "count": 14,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
-      "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_wan",
-      "label": "growth_reel",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "hf_wan:router_quota",
-      "recent_samples": [
-        "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "video_provider",
       "status": "gate_holding"
     },
     {
@@ -1077,22 +1096,21 @@
       "status": "gate_holding"
     },
     {
-      "code": "provider:hf_ltx",
-      "count": 10,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+      "code": "provider:kaggle_bank",
+      "count": 11,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
       "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_ltx",
+      "id": "growth_reel|provider|provider:kaggle_bank",
       "label": "growth_reel",
       "last_seen": "2026-12-07",
       "platform": "instagram",
-      "reason": "hf_ltx:router_quota",
+      "reason": "kaggle_bank:missing_credentials_or_config",
       "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-        "Use the next provider in the configured fallback ladder; do not invent a jar or package."
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
-      "stage": "video_provider",
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -1153,24 +1171,6 @@
         "brand: ['product truth: Ultra Blend is 80% Arabica and 20% chicory; do not invent a different coffee percentage', 'product truth: chicory is 0% on the pure jars and 20% only in Ultra Blend', 'product truth: chicory is 0% on the pure jars and 20% only in Ultra Blend']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:kaggle_bank",
-      "count": 8,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:kaggle_bank",
-      "label": "growth_reel",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "kaggle_bank:missing_credentials_or_config",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -1251,6 +1251,61 @@
         "viral: score 7.7 < 9.0 (weakest: curiosity_gap, comment_trigger). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The story has "
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 7,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-07",
+      "fix": "Lift format_fit, hook, follow_cta: 1. HONESTY FAILURE: The hook 'Ours lists coffee first' is false for the featured product (Ultra Blend), which is 20% chicory. This violates brand truth rules and will destroy trust. The reel features Ultra Blend but the script claims 'Ours lists coffee first' while later admitting Ultra Blend has chicory. This is a logical contradiction that undermines the entire message. 2. FORMAT FIT: The frames are too static and lack the required 'cut/new on beat every 1-2s",
+      "gate": "aesthetic",
+      "id": "reel_1|aesthetic|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:5.0; The glasses frame slightly overlaps and cuts into the base of the coffee jar, violating the clean product presentation rule.; Typography feels cluttered with too many varying styles, pill badges, and competing hierarchy elements (SHOP P3ONLINE.IN vs body copy vs badges).; Th",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate.",
+        "The hook is strong and specific, but tighten the narration to keep momentum. Remove the repetitive mention of Ultra Blend in both frame 3 and 4 \u2013 one concise reference is enough. Replace the line \"No additives, no fillers\" with a micro\u2011benefit (e.g., \"Just pure coffee, no extra steps\"). Keep the aud"
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:pixazo",
+      "count": 7,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pixazo",
+      "label": "growth_reel",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "pixazo:empty_result_or_missing_file",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:runway",
+      "count": 7,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:runway",
+      "label": "growth_reel",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "runway:missing_credentials_or_config",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -1391,6 +1446,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 6,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "reel_1|visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; The product is floating in mid-air rather than resting naturally on a surface, killing realism and perceived quality.; The background lighting and texture look heavily filtered and artificial, lacking the rich, organic depth expected of a premium coffee brand.; The website URL pill badge (`p3online.in`) looks dated, clumsy, and disrupts the premium aesthetic.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 5,
       "feedback": "viral: score 6.3 < 9.0 (weakest: hook, follow_cta). Dimension scores: hook: 5 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening line \"WHY DOES YOUR MUG TASTE HARSH?\" is a generic problem statement and doesn\u2019t grab attention instantly. Use a sha",
@@ -1431,25 +1504,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 5,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-12-07",
-      "fix": "Lift format_fit, hook, follow_cta: 1. HONESTY FAILURE: The hook 'Ours lists coffee first' is false for the featured product (Ultra Blend), which is 20% chicory. This violates brand truth rules and will destroy trust. The reel features Ultra Blend but the script claims 'Ours lists coffee first' while later admitting Ultra Blend has chicory. This is a logical contradiction that undermines the entire message. 2. FORMAT FIT: The frames are too static and lack the required 'cut/new on beat every 1-2s",
-      "gate": "aesthetic",
-      "id": "reel_1|aesthetic|aesthetic",
-      "label": "reel_1",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; Poor background integration: The coffee jar appears unnaturally dropped onto the slanted surface with a rudimentary drop shadow, lacking realistic lighting and ambient occlusion.; Foreground clutter: There is a blurry, unrecognizable out-of-focus object directly in the botto",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate.",
-        "The hook is strong and specific, but tighten the narration to keep momentum. Remove the repetitive mention of Ultra Blend in both frame 3 and 4 \u2013 one concise reference is enough. Replace the line \"No additives, no fillers\" with a micro\u2011benefit (e.g., \"Just pure coffee, no extra steps\"). Keep the aud"
-      ],
-      "stage": "render",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 5,
       "feedback": "viral: score 6.0 < 9.0 (weakest: curiosity_gap, hook, shareability, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Hook gives the answer immediately (80/20) instead of opening a loop \u2014 no reason to keep watching. C",
@@ -1485,60 +1539,6 @@
         "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
       ],
       "stage": "distinctness",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 4,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "reel_1|visual_gate|aesthetic",
-      "label": "reel_1",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; The 'p3online.in' pill looks like a third-party marketplace watermark, destroying premium D2C brand equity and making it look like a reseller listing rather than brand-owned content; Lighting is flat and lacks rich depth; the glass jar and black lid need stronger specular highlights and dimensional shadows to feel premium; Background is a generic golden gradient with dust particles\u2014safe but not scroll-stopping or art-directed en",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:pixazo",
-      "count": 4,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pixazo",
-      "label": "growth_reel",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "pixazo:empty_result_or_missing_file",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:runway",
-      "count": 4,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:runway",
-      "label": "growth_reel",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "runway:missing_credentials_or_config",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -2253,6 +2253,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:pexels",
+      "count": 2,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pexels",
+      "label": "growth_reel",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "pexels:rejected_after_visual_gate",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "process_match",
       "count": 1,
       "feedback": "The opening hook (\u201cCheck the first ingredient\u2026\u201d) is strong and stops scroll quickly, but the script could tighten the middle section. Frame 3 and 4 introduce Purista and Purica without visually differentiating agglomerated vs freeze\u2011dried, missing an extra curiosity hook. Add a quick visual cue (e.g., a subtle texture overlay) to highlight the process difference, then a one\u2011second pause before the",
@@ -2556,24 +2574,6 @@
         "The post effectively uses a betrayal hook that instantly grabs attention and sparks curiosity. The transparency angle is clear, though the Ultra Blend\u2019s chicory content could dilute the pure\u2011coffee narrative. Tighten the brand clarity by foregrounding Purity Beans as the champion of honest labeling "
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:pexels",
-      "count": 1,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pexels",
-      "label": "growth_reel",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "pexels:rejected_after_visual_gate",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -3366,6 +3366,42 @@
         "The hook 'Your 7:14 AM milk coffee fails because you're guessing the ratio' is specific but lacks immediate visceral punch \u2014 '7:14 AM' is oddly precise without narrative payoff. The barista comparison (Scene 2) creates good tension but the transition to Ultra Blend as the 'engineered ratio' solution"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 1,
+      "feedback": "aesthetic_below_8.0:3.0; Looks like a repurposed YouTube Shorts thumbnail rather than a native, high-end Instagram D2C ad.; Typography is basic and dated, featuring standard system fonts and generic drop shadows.; Boring, flat brown gradient background lacks depth, texture, or atmospheric lighting.; static_background:motion=11.3",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-07",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:3.0; Looks like a repurposed YouTube Shorts thumbnail rather than a native, high-end Instagram D2C ad.; Typography is basic and dated, featuring standard system fonts and generic drop shadows.; Boring, flat brown gradient background lacks depth, texture, or atmospheric lighting.;",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; Looks like a repurposed YouTube Shorts thumbnail rather than a native, high-end Instagram D2C ad.; Typography is basic and dated, featuring standard system fonts and generic drop shadows.; Boring, flat brown gradient background lacks depth, texture, or atmospheric lighting.;"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 1,
+      "feedback": "aesthetic_below_8.0:3.0; Extreme macro crop cuts off the context and visual hierarchy of the actual product packaging, failing to showcase a complete, sharp jar sitting on a surface.; The graphic design uses flat, uninspired clip-art style coffee bean illustrations and generic brown/yellow color blocking that lacks modern premium D2C aesthetics.; Typography feels dated with heavy, clunky serif fon",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:3.0; Extreme macro crop cuts off the context and visual hierarchy of the actual product packaging, failing to showcase a complete, sharp jar sitting on a surface.; The graphic design uses flat, uninspired clip-art style coffee bean illustrations and generic brown/yellow color blo",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; Extreme macro crop cuts off the context and visual hierarchy of the actual product packaging, failing to showcase a complete, sharp jar sitting on a surface.; The graphic design uses flat, uninspired clip-art style coffee bean illustrations and generic brown/yellow color blo"
+      ],
+      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -9751,42 +9787,6 @@
       "reason": "The hook 'One ingredient is easier to sell across a counter' is a B2B operational insight, not a consumer-facing scroll-stopper \u2014 it lacks curiosity gap, betrayal, or identity trigger. The body reads like a trade pitch (distributor network expansion) rather than a LinkedIn thought-leadership piece;",
       "recent_samples": [
         "The hook 'One ingredient is easier to sell across a counter' is a B2B operational insight, not a consumer-facing scroll-stopper \u2014 it lacks curiosity gap, betrayal, or identity trigger. The body reads like a trade pitch (distributor network expansion) rather than a LinkedIn thought-leadership piece; "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 59,
-      "feedback": "brand: ['product truth: Bold is agglomerated pure coffee, not freeze-dried; do not call Bold freeze-dried or a granule process']",
-      "first_seen": "2026-11-27",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "evening_yt_short|ladder_exhausted|product_truth",
-      "label": "evening_yt_short",
-      "last_seen": "2026-11-27",
-      "platform": "evening_yt_short",
-      "reason": "brand: ['product truth: Bold is agglomerated pure coffee, not freeze-dried; do not call Bold freeze-dried or a granule process']",
-      "recent_samples": [
-        "brand: ['product truth: Bold is agglomerated pure coffee, not freeze-dried; do not call Bold freeze-dried or a granule process']"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "other",
-      "count": 59,
-      "feedback": "The hook is excellent \u2014 specific, action-oriented, and impossible to ignore. However, the body loses momentum after the ingredient reveal. The personal pricing detail (\u20b9319/\u20b9509) reads like a brochure, not a conversation, and creates an attention drop at the moment the reader should feel validated. The CTA splits focus: 'Follow @purepantryprovisions' dilutes the primary share objective. The commun",
-      "first_seen": "2026-11-27",
-      "fix": "",
-      "gate": "editorial",
-      "id": "facebook|editorial|other",
-      "label": "facebook_post",
-      "last_seen": "2026-11-27",
-      "platform": "facebook",
-      "reason": "The hook is excellent \u2014 specific, action-oriented, and impossible to ignore. However, the body loses momentum after the ingredient reveal. The personal pricing detail (\u20b9319/\u20b9509) reads like a brochure, not a conversation, and creates an attention drop at the moment the reader should feel validated.",
-      "recent_samples": [
-        "The hook is excellent \u2014 specific, action-oriented, and impossible to ignore. However, the body loses momentum after the ingredient reveal. The personal pricing detail (\u20b9319/\u20b9509) reads like a brochure, not a conversation, and creates an attention drop at the moment the reader should feel validated. "
       ],
       "stage": "generation",
       "status": "gate_holding"
