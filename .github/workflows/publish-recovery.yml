@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   recover:
@@ -24,6 +25,34 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Generate backstop (dropped or late daily cron)
+        # GitHub delays or drops scheduled runs (daily.yml fired 6-9.5h late on 4-6 Dec; on
+        # 7 Dec neither the 06:13 generate nor the 09:53 morning cron had fired by 11:25 IST).
+        # retry-unposted carries the same backstop, but it is a cron too and went silent from
+        # 05:34 IST. This hourly workflow is a second, independent tick: after 07:00 IST, if
+        # today's pack is not on engine-state and no daily run for today is active or was
+        # already dispatched, dispatch ONE generate. A normal gated run; nothing is forced.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          HOUR_IST=$(TZ=Asia/Kolkata date +%H)
+          TODAY_IST=$(TZ=Asia/Kolkata date +%F)
+          if [ "$((10#$HOUR_IST))" -lt 7 ] || [ "$((10#$HOUR_IST))" -ge 23 ]; then echo "Outside 07-23 IST; no generate backstop."; exit 0; fi
+          if gh api "repos/${GITHUB_REPOSITORY}/contents/output/content_${TODAY_IST}.json?ref=engine-state" --jq .size >/dev/null 2>&1; then
+            echo "Pack for ${TODAY_IST} exists on engine-state; nothing to do."; exit 0
+          fi
+          RUNS=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily.yml -L 30 --json createdAt,status,event 2>/dev/null) || { echo "::warning::could not list daily runs; not dispatching"; exit 0; }
+          ACTIVE=$(printf '%s' "$RUNS" | jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.status == \"queued\" or .status == \"in_progress\")] | length")
+          DISPATCHED=$(printf '%s' "$RUNS" | jq "[.[] | select((.createdAt | fromdateiso8601 + 19800 | strftime(\"%Y-%m-%d\")) == \"$TODAY_IST\") | select(.event == \"workflow_dispatch\")] | length")
+          if [ "$ACTIVE" = "0" ] && [ "$DISPATCHED" = "0" ]; then
+            echo "::warning::No pack for ${TODAY_IST} at ${HOUR_IST}h IST and no daily run active or dispatched today; dispatching generate."
+            gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main -f slot=generate -f force_run=false || echo "::warning::generate dispatch failed"
+          else
+            echo "Daily run already active (${ACTIVE}) or dispatched (${DISPATCHED}) today; not dispatching."
+          fi
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v7
