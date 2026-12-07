@@ -5,7 +5,7 @@ Use this after a generate slot has already saved output/content_<date>.json
 and that day's featured jar contains chicory. The script rewrites attack
 lines (roasted root filler, never drink roasted root, chicory-as-poison,
 "hidden chicory fillers", "chicory fillers", and the same concealment framing)
-into an honest 70% coffee / 30% chicory disclosure.
+into an honest 80% Arabica / 20% chicory disclosure.
 
 It does not publish. It does not run the morning or evening slots.
 Pass --write to update the JSON. The default is a dry run.

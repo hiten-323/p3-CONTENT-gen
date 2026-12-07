@@ -164,7 +164,7 @@ PRODUCT_CATALOG = {
     },
     "ultra_blend": {
         "name":     "Purity Beans Ultra Blend",
-        "tagline":  "70% coffee — lower caffeine is allowed; not a zero-chicory jar",
+        "tagline":  "80% Arabica — lower caffeine is allowed; not a zero-chicory jar",
         "skus":     ["ultra_blend_50g", "ultra_blend_100g"],
         "best_for": ["corporate offices", "everyday drinkers", "first-time buyers"],
     },
@@ -293,7 +293,7 @@ Brand Name: Purity Beans
 Company: Pure Pantry Provisions
 Website: https://p3online.in
 Positioning: "India's Cleanest Instant Coffee" is approved. Use it. Never place it next to a zero-chicory or no-chicory claim about Ultra Blend.
-Core Promise: Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 70% coffee and 30% chicory. Never call Ultra Blend no-chicory or zero-chicory.
+Core Promise: Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 80% Arabica and 20% chicory. Never call Ultra Blend no-chicory or zero-chicory.
 Brand Personality: Premium, Honest, Modern, Indian, Trustworthy, Scientific, Transparent
 Tone: Confident, Simple, Educational, Never exaggerated, Never misleading
 Language: ENGLISH ONLY. Never generate Hindi, Punjabi, Hinglish, Urdu, or mixed-language content. All captions, scripts, subtitles, overlays, hooks, and CTAs must be English.
@@ -432,11 +432,11 @@ BRAND_FACT_ALIASES = {
         "pure coffee",
         "only coffee"
     ],
-    "70% coffee": [
-        "70% coffee",
-        "70 percent coffee",
-        "30% chicory",
-        "30 percent chicory",
+    "80% Arabica": [
+        "80% Arabica",
+        "80 percent Arabica",
+        "20% chicory",
+        "20 percent chicory",
     ],
     "Zero Chicory": [
         "zero chicory",

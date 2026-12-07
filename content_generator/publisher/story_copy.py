@@ -293,8 +293,9 @@ _STORY_LINK = re.compile(r"https?://\S+|p3online\.in\S*", re.I)
 
 
 def sanitize_story_line(text: str, max_words: int = 12) -> str:
-    """Minimal on-screen Story text: no hashtags, prices, comment CTAs, or bean wording."""
+    """Minimal on-screen Story text: no links, hashtags, prices, comment CTAs, or bean wording."""
     line = " ".join(str(text or "").replace("\n", " ").split())
+    line = _STORY_LINK.sub("", line)  # links live in captions only, never on screen
     line = _STORY_HASHTAG.sub("", line)
     line = _STORY_COMMENT_CTA.sub("", line)
     line = _STORY_PRICE.sub("", line)

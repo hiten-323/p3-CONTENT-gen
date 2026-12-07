@@ -134,7 +134,7 @@ def test_non_mini_day_receives_style_cues_without_publishing_the_mini_file(tmp_p
 
     hooked = build_reel_hook_prompt(
         product="Ultra Blend",
-        text="Gourmet Duo Mini is pure coffee. Ultra Blend is 70% coffee and 30% chicory.",
+        text="Gourmet Duo Mini is pure coffee. Ultra Blend is 80% Arabica and 20% chicory.",
         style_for="Ultra Blend",
         day=2,
     )
@@ -210,17 +210,17 @@ def test_ultra_blend_zero_chicory_still_fails_and_is_not_stamped_by_inspiration(
     assert "zero-chicory" not in lowered
     assert "no chicory" not in lowered
     assert "pure coffee" not in lowered
-    assert "70% coffee" in block
-    assert "30% chicory" in block
+    assert "80% Arabica" in block
+    assert "20% chicory" in block
 
     findings = product_truth_findings("Ultra Blend is zero-chicory.")
     assert findings
-    assert any("70% coffee" in item["reason"] and "30% chicory" in item["reason"] for item in findings)
+    assert any("80% Arabica" in item["reason"] and "20% chicory" in item["reason"] for item in findings)
     flagged = verify_claims("Ultra Blend is pure coffee with no chicory.")
     assert any(item["type"] == "product_truth" for item in flagged)
-    assert product_truth_findings("Ultra Blend is 70% coffee and 30% chicory.") == []
+    assert product_truth_findings("Ultra Blend is 80% Arabica and 20% chicory.") == []
 
-    caption = "Ultra Blend is 70% coffee and 30% chicory."
+    caption = "Ultra Blend is 80% Arabica and 20% chicory."
     content = {"reels": [{"product": "Ultra Blend", "caption": caption}]}
     attach_product_reels(content, featured_product="Ultra Blend")
     reel = content["reels"][0]
@@ -262,4 +262,4 @@ def test_daily_generation_prompt_borrows_style_for_the_featured_sku(monkeypatch)
         assert "CREATIVE REFERENCE — STYLE ONLY" in prompt
         assert "Do not post that file" in prompt
         assert "gourmet_duo_mini.mp4" in prompt
-        assert "Ultra Blend is 70% coffee and 30% chicory." in prompt
+        assert "Ultra Blend is 80% Arabica and 20% chicory." in prompt

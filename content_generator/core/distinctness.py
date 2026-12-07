@@ -70,7 +70,7 @@ ANGLE_POOL = (
 CONCEPTS = {
     "water_temperature": ("boil", "kettle", "degree", "°c", "100c", "94c", "temperature", "scorch", "burnt", "hot water"),
     "label_reading": ("label", "ingredient", "back of", "print", "panel", "lines on", "lines of text", "fine print"),
-    "chicory_blend": ("chicory", "70/30", "70%", "blend"),
+    "chicory_blend": ("chicory", "80/20", "80%", "blend"),
     "process": ("freeze-dried", "freeze dried", "agglomerat", "crystal", "granule", "drying"),
     "milk_coffee": ("milk coffee", "milk", "latte"),
     "aroma_taste": ("aroma", "smell", "caramel", "taste", "sip", "flavor", "flavour", "bitter"),

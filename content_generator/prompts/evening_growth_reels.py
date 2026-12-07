@@ -9,6 +9,7 @@ import json
 from content_generator.core.history_benchmark import build_history_benchmark_prompt
 from content_generator.prompts.brand import brand_block
 from content_generator.prompts.piece_craft import craft_block
+from content_generator.core.brand_validator import brand_facts_prompt
 from content_generator.core.product_truth import ultra_blend_feature_prompt
 from content_generator.rotation import PRODUCTS, WEBSITE_URL, pick
 
@@ -130,7 +131,9 @@ Return ONLY a single valid JSON object with these keys:
   ]
 }}
 
-{craft_block("facebook_post")}
+{brand_facts_prompt(product)}
+
+{craft_block("growth_reel_fb")}
 """
 
 
@@ -160,7 +163,7 @@ HARD PRODUCTION RULES:
 4. Seamless ending: the final spoken line must flow right back into the first word of the hook.
 5. Subscriber CTA: "Subscribe for the next coffee truth." Never use an Instagram-handle follow CTA or a food-science CTA. The shop URL belongs in the description only.
 6. Description must include the words Purity Beans and {WEBSITE_URL}, with at most 3 hashtags plus #Shorts / #PurityBeans.
-7. Never invent statistics, prices, stock, reviews, or health claims. Never write a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, single-origin, or any bean/beans wording except the brand name Purity Beans. Ultra Blend is 70/30 coffee and chicory — never call it pure. Purica/Purista are freeze-dried; Bold/Prima are agglomerated.
+7. Never invent statistics, prices, stock, reviews, or health claims. Never write a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, single-origin, or any bean/beans wording except the brand name Purity Beans. Ultra Blend is 80/20 coffee and chicory — never call it pure. Purica/Purista are freeze-dried; Bold/Prima are agglomerated.
 8. NEVER copy instruction text or schema labels into hook, title, tagline, or description. The strings in the schema below are field names and guidance, not copy to return.
 
 Return ONLY a single valid JSON object with these keys (values are guidance, not copy):
@@ -184,5 +187,5 @@ Return ONLY a single valid JSON object with these keys (values are guidance, not
   "loop_mechanic": "How the final line and shot restart scene 1"
 }}
 
-{craft_block("yt_short")}
+{craft_block("evening_yt_short")}
 """

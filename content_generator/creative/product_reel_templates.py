@@ -221,7 +221,7 @@ def inspiration_prompt_block(featured_product: str = "") -> str:
         "Do not write the reference filename or product name into captions, hooks, "
         "on-screen text, or product fields.\n"
         "Do not move the reference product's identity, price, or claims onto today's SKU.\n"
-        "Ultra Blend is 70% coffee and 30% chicory.\n"
+        "Ultra Blend is 80% Arabica and 20% chicory.\n"
         "Growth-track pieces with no jar stay unbranded.\n"
         f"{cue_lines}\n"
         f"{record['audio_note']}"

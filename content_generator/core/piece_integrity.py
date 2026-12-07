@@ -139,7 +139,36 @@ def _alias_hooks(piece: dict) -> None:
         piece["chosen_hook"] = hook
 
 
+def _overlay_from_spoken(spoken: str, words: int = 5) -> str:
+    """A short on-screen overlay cut from the frame's own spoken line (no links)."""
+    from content_generator.core.onscreen_text import strip_links
+    line = strip_links(spoken).replace("\n", " ")
+    head = re.split(r"(?<=[.!?])\s", line, maxsplit=1)[0]
+    cut = " ".join(head.split()[:words]).strip(" ,;:—–-")
+    return cut
+
+
+def repair_empty_on_screen(piece: dict) -> int:
+    """Fill an empty frame/beat ``on_screen`` from its spoken line. Returns frames repaired.
+
+    reel_1's from-scratch and evergreen-rewrite drafts returned ReelSchema frames
+    with on_screen "", so every such attempt failed schema (min_length=1).
+    """
+    fixed = 0
+    for key in ("frames", "script"):
+        for frame in piece.get(key) or []:
+            if not isinstance(frame, dict) or str(frame.get("on_screen") or "").strip():
+                continue
+            spoken = str(frame.get("spoken") or frame.get("voiceover") or "").strip()
+            overlay = _overlay_from_spoken(spoken)
+            if overlay:
+                frame["on_screen"] = overlay
+                fixed += 1
+    return fixed
+
+
 def _frames_from_script(piece: dict) -> None:
+    repair_empty_on_screen(piece)
     frames = [
         f for f in (piece.get("frames") or [])
         if isinstance(f, dict)
@@ -205,10 +234,10 @@ def _compose_caption(piece: dict, label: str, seed: str) -> str:
         text += " Purity Beans."
     if not any(token in low for token in (
         "pure coffee", "100 percent coffee", "zero chicory", "no chicory", "pure coffee",
-        "pure arabica", "pure robusta", "70% coffee", "70 percent coffee",
+        "pure arabica", "pure robusta", "80% Arabica", "80 percent Arabica",
     )):
         if "ultra" in low:
-            text += " Ultra Blend is 70% coffee."
+            text += " Ultra Blend is 80% Arabica."
         else:
             text += " Bold, Purista, Purica, and Prima are pure coffee with zero chicory."
     if "p3online.in" not in low:

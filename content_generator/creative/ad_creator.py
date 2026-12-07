@@ -230,7 +230,7 @@ def prompt_contract(label: str, day: int) -> str:
         f"- Teach one concrete coffee point before any ask. End card CTA: \"{spec['cta']}\".\n"
         "- The jar on screen is always the real photographed jar; never describe an AI or redesigned jar.\n"
         "- Same claim rules as everywhere: no purity percentage, no freshness, lab or acidity claims, no origin claims, "
-        "no health claims, no fake urgency, no giveaways, no competitor knocks. Ultra Blend is 70% coffee 30% chicory and "
+        "no health claims, no fake urgency, no giveaways, no competitor knocks. Ultra Blend is 80% Arabica 20% chicory and "
         "is never called pure. Freeze-dried only Purica/Purista; agglomerated only Bold/Prima. No spoken prices."
     )
 
@@ -238,6 +238,8 @@ def prompt_contract(label: str, day: int) -> str:
 # ── script -> timeline ───────────────────────────────────────────────────────
 
 def _clean(text: str) -> str:
+    from content_generator.core.onscreen_text import strip_links
+    text = strip_links(text)  # UTM links stay in the caption, never burned into a frame
     try:
         from content_generator.creative import render_claims as rc
         text = rc.guard(str(text or ""))

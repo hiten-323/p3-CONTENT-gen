@@ -20,7 +20,7 @@ def _cover_claim(product: str) -> str:
     from content_generator.creative.cinematic_frame import _product_class
     kind = _product_class(product)
     if kind == "ultra":
-        return "70% COFFEE. 30% CHICORY."
+        return "80% ARABICA. 20% CHICORY."
     if kind == "pure":
         return "PURE COFFEE. ZERO CHICORY."
     return "INDIA'S CLEANEST INSTANT COFFEE."

@@ -81,7 +81,7 @@ def test_structural_defaults_do_not_reintroduce_anti_chicory_copy():
         {
             "type": "facebook_post",
             "featured_product": "Ultra Blend",
-            "body": "Ultra Blend is 70% coffee and 30% chicory.",
+            "body": "Ultra Blend is 80% Arabica and 20% chicory.",
         },
         "facebook_post",
     )

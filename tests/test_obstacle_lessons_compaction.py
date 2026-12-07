@@ -25,7 +25,7 @@ def test_lessons_compaction_standardizes_ids_and_preserves_samples(monkeypatch, 
     assert len(data["lessons"]) == 1
     row = data["lessons"][0]
     assert row["count"] == 50
-    assert row["id"] == "linkedin|viral|generic_hook"
+    assert row["id"] == "linkedin_post|viral|generic_hook"  # keyed by content type
     assert row["code"] == "generic_hook"
     assert len(row["recent_samples"]) <= 3
 

@@ -44,7 +44,7 @@ UTM tagging apply to every post regardless of this switch.
 Describe the product as **instant coffee**, never as fresh/freshly made,
 lab-tested, zero-acidity, single-origin, coffee beans, whole beans, or
 bean-based coffee. Never make health claims, fake urgency, free-sample offers,
-or competitor attacks. Ultra Blend is 70% coffee and 30% chicory; its 100g jar
+or competitor attacks. Ultra Blend is 80% Arabica and 20% chicory; its 100g jar
 is ₹309 and yields at least 66 cups (about ₹5 per cup). Freeze-dried applies
 only to Purica and Purista; agglomerated applies only to Bold and Prima.
 Prices must come from the live Shopify price source. Every published link

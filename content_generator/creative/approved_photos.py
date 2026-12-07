@@ -352,7 +352,7 @@ SKU_COPY = {
     "purista": ("Deep Robusta, gently freeze-dried.",
                 "Freeze-dried pure Robusta instant coffee"),
     "ultra_blend": ("The filter-coffee comfort you grew up with.",
-                    "70% coffee, 30% chicory instant blend"),
+                    "80% Arabica, 20% chicory instant blend"),
 }
 
 

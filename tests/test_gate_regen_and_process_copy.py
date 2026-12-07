@@ -40,7 +40,7 @@ def test_ultra_blend_loses_a_stray_process_claim():
     align_process_piece(piece, "Ultra Blend")
     assert _reasons(piece["body"], featured="Ultra Blend") == []
     assert "freeze" not in piece["body"].lower()
-    assert "70% coffee" in piece["body"]
+    assert "80% Arabica" in piece["body"]
 
 
 def test_mixed_process_list_does_not_call_purista_agglomerated():
@@ -50,7 +50,7 @@ def test_mixed_process_list_does_not_call_purista_agglomerated():
         "body": (
             "Bold, Purista, and Purica by Purity Beans are pure coffee with zero chicory, "
             "agglomerated or freeze-dried, in glass jars. Ultra Blend by Purity Beans is "
-            "a smooth 70% coffee and 30% chicory blend. https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610"
+            "a smooth 80% Arabica and 20% chicory blend. https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610"
         ),
     }
     align_process_piece(piece, "Purista")
@@ -189,7 +189,7 @@ def test_nested_facebook_copy_is_scored_until_it_passes(monkeypatch):
                 "body": (
                     "Bold, Purista, and Purica by Purity Beans are pure coffee with zero chicory, "
                     "agglomerated or freeze-dried, in glass jars. Ultra Blend by Purity Beans is a "
-                    "smooth 70% coffee and 30% chicory blend. https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610"
+                    "smooth 80% Arabica and 20% chicory blend. https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610"
                 ),
             },
         },
@@ -250,7 +250,7 @@ def test_publish_gate_repairs_ultra_clause_and_reads_a_string_script():
     assert product_truth_findings(piece_copy_text({"script": raw}), featured="Ultra Blend")
     content = {
         "featured_product": "Ultra Blend",
-        "linkedin_post": {"brand_bridge": raw, "body": "Ultra Blend is 70% coffee and 30% chicory."},
+        "linkedin_post": {"brand_bridge": raw, "body": "Ultra Blend is 80% Arabica and 20% chicory."},
         "yt_short": {"script": raw, "hook": "Read the jar."},
         "facebook_post": {"body": raw},
         "threads_post": {"text": raw},
@@ -282,12 +282,12 @@ def test_ultra_pure_clause_is_rewritten_and_linkedin_skip_retries(tmp_path, monk
     assert product_truth_findings(fixed) == []
     assert "pure coffee" in fixed.lower()
     assert separate_ultra_from_pure("Never call Ultra Blend pure.") == "Never call Ultra Blend pure."
-    assert "70% coffee" in separate_ultra_from_pure("Ultra Blend is pure coffee.")
+    assert "80% Arabica" in separate_ultra_from_pure("Ultra Blend is pure coffee.")
 
     piece = {
         "asset_type": "linkedin_post",
         "hook": "The ratio is on the jar.",
-        "body": "Ultra Blend is 70% coffee and 30% chicory.",
+        "body": "Ultra Blend is 80% Arabica and 20% chicory.",
         "brand_bridge": raw,
         "editorial_score": {"overall": 8.8, "verdict": "PASS"},
     }
@@ -334,7 +334,7 @@ def test_publish_gate_repairs_ultra_clause_on_every_asset():
     )
     content = {
         "featured_product": "Ultra Blend",
-        "linkedin_post": {"brand_bridge": raw, "body": "Ultra Blend is 70% coffee and 30% chicory."},
+        "linkedin_post": {"brand_bridge": raw, "body": "Ultra Blend is 80% Arabica and 20% chicory."},
         "yt_short": {"script": raw, "hook": "Read the jar."},
         "facebook_post": {"body": raw},
         "threads_post": {"text": raw},

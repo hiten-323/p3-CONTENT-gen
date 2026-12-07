@@ -51,7 +51,7 @@ PSYCHOLOGY_FRAMES = [
             "share_trigger": "Tag the person who always asks which coffee to buy."
         },
         "governance": {
-            "allowed_claims": ["pure coffee on Bold, Purista, Purica, and Prima", "Ultra Blend is 70% coffee"],
+            "allowed_claims": ["pure coffee on Bold, Purista, Purica, and Prima", "Ultra Blend is 80% Arabica"],
             "prohibited_claims": ["competitors are toxic", "attacking chicory", "zero-chicory vs Ultra Blend comparisons", "chicory causes diseases", "fabricated percentages"]
         }
     },
@@ -199,13 +199,13 @@ PSYCHOLOGY_FRAMES = [
             "example_hooks": [
                 "The only claim that matters: nothing is hiding in this jar.",
                 "You should not need a chemistry degree to trust your coffee.",
-                "Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is 70% coffee. Written so you can verify it."
+                "Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is 80% Arabica. Written so you can verify it."
             ],
             "best_formats": ["carousel", "reel"],
             "share_trigger": "Save this if you are tired of guessing what is in your cup."
         },
         "governance": {
-            "allowed_claims": ["clear labeling", "pure coffee on Bold, Purista, Purica, and Prima", "Ultra Blend is 70% coffee"],
+            "allowed_claims": ["clear labeling", "pure coffee on Bold, Purista, Purica, and Prima", "Ultra Blend is 80% Arabica"],
             "prohibited_claims": ["non-labeled foods cause cancer", "other coffee brands are illegal or toxic"]
         }
     }

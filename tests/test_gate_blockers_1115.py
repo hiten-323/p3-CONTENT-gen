@@ -26,7 +26,7 @@ def test_links_inside_yt_short_scenes_and_script_lists_get_tagged():
 def test_story_gets_a_matching_fact_only_when_missing():
     story = {"headline": "Read the jar before you buy", "featured_product": "Ultra Blend"}
     out = _inject_brand_into_piece("stories", story)
-    assert "70% coffee" in out["sub"] and "pure" not in out["sub"].lower()
+    assert "80% Arabica" in out["sub"] and "pure" not in out["sub"].lower()
     assert validate_brand_facts(out["sub"])
 
     bold = _ensure_story_brand_fact({"headline": "Two jars, one swap", "featured_product": "Bold"})

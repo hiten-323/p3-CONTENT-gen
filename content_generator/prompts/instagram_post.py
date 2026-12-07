@@ -42,7 +42,7 @@ ABSOLUTE RULES:
 - comment_trigger, save_trigger, share_trigger, hashtags are MANDATORY
 
 {{
-  "caption": "HOOK LINE that names a specific coffee moment (max 12 words, no emoji).\\n\\nTeach the lesson first: the tension, the turn, then the payoff. A reader should be able to use the idea with any cup. Only after the payoff, one soft end card: Purity Beans, one true fact about today's jar (Ultra Blend is 70% coffee and 30% chicory; freeze-dried is only Purica and Purista; agglomerated is only Bold and Prima). Do not promote Prima.\\n\\nFollow @purepantryprovisions for the next check you can use tomorrow.\\n\\nThis caption must be 150-250 words. Paste-ready. Value first. No shop language.",
+  "caption": "HOOK LINE that names a specific coffee moment (max 12 words, no emoji).\\n\\nTeach the lesson first: the tension, the turn, then the payoff. A reader should be able to use the idea with any cup. Only after the payoff, one soft end card: Purity Beans, one true fact about today's jar (Ultra Blend is 80% Arabica and 20% chicory; freeze-dried is only Purica and Purista; agglomerated is only Bold and Prima). Do not promote Prima.\\n\\nFollow @purepantryprovisions for the next check you can use tomorrow.\\n\\nThis caption must be 150-250 words. Paste-ready. Value first. No shop language.",
   "cta": "Follow @purepantryprovisions for the next coffee lesson. {WEBSITE_URL}",
   "comment_trigger": "Comment LABEL if you want the next check for reading a coffee jar.",
   "save_trigger": "Save this post before your next grocery run.",

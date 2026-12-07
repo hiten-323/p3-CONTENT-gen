@@ -23,17 +23,17 @@ BLOG_TOPIC_CLUSTERS = [
     "how to read an instant coffee label in India — bean, process, and which Purity Beans jar fits your cup",
     f"coffee cost at home India — Ultra Blend makes at least {_PT.ultra('cups')} cups per 100g jar (about ₹{_PT.ultra('per_cup')} a cup); no per-cup figure for other jars",
     "work from home coffee India — a repeatable home cup, not a productivity study",
-    "caffeine on the label — Ultra Blend is 70% coffee and may be called lower caffeine; the pure coffee jars may not",
+    "caffeine on the label — Ultra Blend is 80% Arabica and may be called lower caffeine; the pure coffee jars may not",
     "instant coffee jars in India — Bold, Purista, Purica, Prima, and Ultra Blend, each described only as labeled",
     "which Purity Beans jar to take before a workout — name the jar, no jitter or fat-loss claims",
     "how Purity Beans labels its jars — Bold, Purista, Purica, Prima, and Ultra Blend",
     "arabica vs robusta instant coffee in India — Purica and Prima are pure Arabica; Purista is pure Robusta. Bold is pure coffee",
-    "coffee gifting India — variety box and duo jars, with the Ultra Blend jar called out as 70% coffee",
+    "coffee gifting India — variety box and duo jars, with the Ultra Blend jar called out as 80% Arabica",
     "glass jar instant coffee in India — what is printed on a Purity Beans jar",
-    "pure coffee jars vs Ultra Blend at 70% coffee — when a lower-caffeine description is allowed",
+    "pure coffee jars vs Ultra Blend at 80% Arabica — when a lower-caffeine description is allowed",
     "cold brew at home India — a method using a named Purity Beans jar",
     "coffee culture India — from filter kaapi to instant, without invented market statistics",
-    "Ultra Blend, 70% coffee and 30% chicory — the smooth milk-coffee tradition, told honestly",
+    "Ultra Blend, 80% Arabica and 20% chicory — the smooth milk-coffee tradition, told honestly",
 ]
 
 HOOK_ARCHETYPES = [
@@ -93,8 +93,8 @@ LINKEDIN_ANGLES = [
      "aroma solubility, and why office tap water produces bitter coffee regardless of the brand."),
 
     # ── Clean-Label Awareness & Industry Transparency ──
-    ("THE 70/30 MILK COFFEE TRADITION",
-     "Why a coffee-chicory blend like Ultra Blend (70% coffee, 30% chicory) suits the South Indian milk-coffee "
+    ("THE 80/20 MILK COFFEE TRADITION",
+     "Why a coffee-chicory blend like Ultra Blend (80% Arabica, 20% chicory) suits the South Indian milk-coffee "
      "cup: body, roundness, and honest labelling of the ratio."),
     ("LABEL LITERACY FOR EXECUTIVES",
      "How to read an Indian food label in 10 seconds: bean, process, net weight and storage. "
@@ -144,7 +144,7 @@ LINKEDIN_ANGLES = [
 FACEBOOK_ANGLES = [
     ("FAMILY KITCHEN TRUTH",
      "The family morning cup: how to match a Purity Beans jar to how your household drinks coffee, "
-     "strong and black, with milk, or the smooth 70/30 Ultra Blend milk coffee."),
+     "strong and black, with milk, or the smooth 80/20 Ultra Blend milk coffee."),
     ("MORNING HOME MATH",
      f"Ultra Blend at about ₹{_PT.ultra('per_cup')} a cup: what a milk-coffee family spends in a year, from one verified jar price."),
     ("THE FILTER KAAPI DEBATE",
@@ -216,7 +216,7 @@ PRODUCTS = [
 VIRAL_CONTENT_IDEAS = [
     "What is actually inside your instant coffee jar? (Ingredient label truth)",
     "I switched to pure coffee for 30 days. Here is what changed.",
-    "Arabica, Robusta or a 70/30 blend: which cup are you?",
+    "Arabica, Robusta or an 80/20 blend: which cup are you?",
     f"One 100g jar of Ultra Blend, at least {_PT.ultra('cups')} cups: the home milk-coffee math",
     "Purica vs Purista: a side-by-side taste test story",
     "Why freeze-dried coffee is different from regular instant coffee",
@@ -226,7 +226,7 @@ VIRAL_CONTENT_IDEAS = [
     "Why premium instant coffee is not an oxymoron",
     "The 30-second water pause that changes your cup",
     "3 things the back of a coffee jar tells you",
-    "Why South India loves a 70/30 coffee-chicory milk coffee",
+    "Why South India loves an 80/20 coffee-chicory milk coffee",
     "The real reason cafe coffee tastes different from home coffee",
     "How Purity Beans is built different: no preservatives, no artificial aroma",
     "Coffee gifting guide for people who actually care about quality",

@@ -64,7 +64,7 @@ def expand_section(spec: dict, llm_call, prompt: str, *, min_words: int = SECTIO
             extra = (
                 "\n\nThe previous section was under the word minimum. "
                 "Expand it with catalog facts only. Do not invent prices, percentages, certificates, "
-                "or a chicory figure other than 30% for Ultra Blend. "
+                "or a chicory figure other than 20% for Ultra Blend. "
                 'Return JSON {"body": "..."}.'
             )
         try:
@@ -94,7 +94,7 @@ def expand_section(spec: dict, llm_call, prompt: str, *, min_words: int = SECTIO
     return best, calls, failure
 
 
-_DISCLOSURE_RE = re.compile(r"[^.!?]*\b(?:70\s*%\s*coffee|30\s*%\s*chicory|70\s*/\s*30)\b[^.!?]*[.!?]", re.I)
+_DISCLOSURE_RE = re.compile(r"[^.!?]*\b(?:80\s*%\s*(?:coffee|arabica)|20\s*%\s*chicory|80\s*/\s*20)\b[^.!?]*[.!?]", re.I)
 
 
 def _norm(t: str) -> str:
@@ -103,7 +103,7 @@ def _norm(t: str) -> str:
 
 def dedupe_sections(sections: list[dict]) -> list[dict]:
     """No repeated H2/H3 headings, no repeated H3 body, and the Ultra Blend
-    70/30 disclosure stated once in the article, not in every section."""
+    80/20 disclosure stated once in the article, not in every section."""
     seen_h, seen_h3, seen_body = set(), set(), set()
     disclosed = False
     out = []
@@ -147,7 +147,7 @@ def _section_prompt(topic: dict, spec: dict, catalog: str) -> str:
         f"Write {SECTION_MIN_WORDS} to 170 words of warm, natural prose, like a coffee-loving friend "
         "explaining it over chai: vary sentence openings, give one concrete tip or example, no keyword "
         "lists, no product-manual tone. Mention Purity Beans once. "
-        "Ultra Blend is 70% coffee and 30% chicory. Never call Ultra Blend zero chicory or no chicory. "
+        "Ultra Blend is 80% Arabica and 20% chicory. Never call Ultra Blend zero chicory or no chicory. "
         "Prima / Premium Agglomerate is pure Arabica and is not freeze-dried. "
         "Use only catalog prices. No India's first, India's only, 100x purer, organic, lab certified, or single-origin."
     )

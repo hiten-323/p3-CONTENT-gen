@@ -47,7 +47,7 @@ _SKU_FACT = {
     "bold": "Pure coffee · lead-free glass jar",
     "purica": "Freeze-dried pure Arabica",
     "purista": "Freeze-dried pure Robusta",
-    "ultra_blend": "70% coffee · 30% chicory",
+    "ultra_blend": "80% Arabica · 20% chicory",
 }
 
 

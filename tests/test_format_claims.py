@@ -17,8 +17,8 @@ def test_ultra_blend_chrome_never_says_zero_chicory():
         text = _blob(badge, cta)
         assert "ZERO CHICORY" not in text
         assert "NO CHICORY" not in text
-        assert "70%" in text
-        assert "30%" in text
+        assert "80%" in text
+        assert "20%" in text
 
 
 def test_pure_jar_chrome_may_say_zero_chicory():
@@ -42,7 +42,7 @@ def test_empty_reel_fallback_is_claim_safe():
     ).upper()
     assert "NO CHICORY" not in ultra
     assert "ZERO CHICORY" not in ultra
-    assert "30%" in ultra
+    assert "20%" in ultra
 
     unknown = " ".join(
         f"{beat['on']} {beat['sub']}" for beat in _beats_from_reel({})
@@ -56,7 +56,7 @@ def test_empty_short_fallback_does_not_call_ultra_blend_pure():
     text = " ".join(f"{scene['on']} {scene['sub']}" for scene in scenes).upper()
     assert "100% PURE" not in text
     assert "ZERO CHICORY" not in text
-    assert "30%" in text
+    assert "20%" in text
 
 
 def test_gourmet_duo_mini_chrome_is_zero_chicory_and_ultra_is_not():
@@ -69,25 +69,25 @@ def test_gourmet_duo_mini_chrome_is_zero_chicory_and_ultra_is_not():
 
     badge, cta = onscreen_chrome("reel", "Gourmet Duo Mini")
     assert "ZERO CHICORY" in cta or "PURE COFFEE" in cta
-    assert "30%" not in cta
+    assert "20%" not in cta
     ultra_badge, ultra_cta = onscreen_chrome("reel", "Ultra Blend")
-    assert "30%" in ultra_cta
+    assert "20%" in ultra_cta
     assert "ZERO CHICORY" not in ultra_cta
     mixed = " ".join(onscreen_chrome("reel", "Gourmet Duo Mini vs Ultra Blend")).upper()
     assert "ZERO CHICORY" not in mixed
-    assert "30%" not in mixed
+    assert "20%" not in mixed
 
     duo = " ".join(
         f"{beat['on']} {beat['sub']}" for beat in _beats_from_reel({"product": "Gourmet Duo Mini"})
     ).upper()
     assert "ZERO CHICORY" in duo
-    assert "30%" not in duo
+    assert "20%" not in duo
     assert "ZERO CHICORY" in _claim_pill("Gourmet Duo Mini", "unlike Ultra Blend").upper()
-    assert "30%" not in _claim_pill("Gourmet Duo Mini", "unlike Ultra Blend")
+    assert "20%" not in _claim_pill("Gourmet Duo Mini", "unlike Ultra Blend")
 
 
 def test_feed_pill_follows_the_product():
-    assert "30%" in _claim_pill("Ultra Blend", "Morning coffee")
+    assert "20%" in _claim_pill("Ultra Blend", "Morning coffee")
     assert "ZERO CHICORY" not in _claim_pill("Ultra Blend", "Morning coffee").upper()
     assert "ZERO CHICORY" in _claim_pill("Purica", "Morning cup").upper()
     assert "ZERO CHICORY" not in _claim_pill(None, "Look at this jar").upper()

@@ -1,7 +1,7 @@
 """Persistent obstacle lessons, fed back into generation and regen prompts.
 
 Append a lesson whenever a draft is rejected or a publish is blocked.
-Repeated platform+gate+normalized_reason_code rows increment ``count`` instead of
+Repeated content-type (piece name)+gate+normalized_reason_code rows increment ``count`` instead of
 growing a new row. The lessons file is capped at 500 rows (LRU by last_seen).
 Prompt text is deduplicated and capped so history cannot blow the context window.
 """
@@ -35,6 +35,8 @@ _PLATFORM = {
     "reel_1": "instagram",
     "reel_2": "instagram",
     "growth_reel": "instagram",
+    "growth_reel_fb": "facebook",
+    "evening_yt_short": "youtube",
     "stories": "instagram_story",
     "sales_story": "instagram_campaign",
     "sales_reel": "instagram_campaign",
@@ -43,6 +45,43 @@ _PLATFORM = {
 
 def platform_for(label: str) -> str:
     return _PLATFORM.get(str(label or ""), str(label or "unknown"))
+
+
+def scope_for(label: str, platform: str = "") -> str:
+    """Lessons are keyed by content type (piece name), so each type learns on its own.
+
+    Several types share a platform (carousel, instagram_post, reel_1 and growth_reel
+    are all "instagram"); keying by platform let one type's hold drown another's.
+    Unknown labels fall back to the platform, as before.
+    """
+    label = str(label or "")
+    if label in _PLATFORM:
+        return label
+    return str(platform or platform_for(label))
+
+
+# A note that only says a later draft passed teaches the writer nothing.
+_NON_FIX = re.compile(r"later draft passed|passed the same gates", re.I)
+
+
+def is_real_fix(text: str) -> bool:
+    return bool(str(text or "").strip()) and not _NON_FIX.search(str(text))
+
+
+def fix_from_judge(judge: dict | None) -> str:
+    """A concrete fix from the viral judge: weakest dimensions, its feedback, and better_hook."""
+    if not isinstance(judge, dict):
+        return ""
+    weak = [str(w) for w in (judge.get("weakest") or []) if str(w).strip()]
+    feedback = scrub(judge.get("feedback") or "")
+    better = scrub(judge.get("better_hook") or "")
+    parts = []
+    if weak or feedback:
+        head = f"Lift {', '.join(weak[:3])}" if weak else "Judge"
+        parts.append(f"{head}: {feedback}" if feedback else head + ".")
+    if better:
+        parts.append(f"Stronger hook: {better}")
+    return scrub(" ".join(parts))
 
 
 def lessons_path() -> Path:
@@ -177,8 +216,13 @@ def _save(path: Path, data: dict) -> None:
 
 def record(platform: str, label: str, stage: str, gate: str, reason: str,
            feedback: str = "", *, fix: str = "", status: str = "",
-           count: int = 1, first_seen: str = "", last_seen: str = "") -> dict | None:
-    """Append or bump one lesson. Returns the stored row, or None when writes are off."""
+           count: int = 1, first_seen: str = "", last_seen: str = "",
+           judge: dict | None = None) -> dict | None:
+    """Append or bump one lesson. Returns the stored row, or None when writes are off.
+
+    An empty (or "later draft passed") fix is filled from the judge's weakest
+    dimensions / feedback / better_hook when the caller passes ``judge``.
+    """
     if not _writes_enabled():
         return None
     platform = str(platform or platform_for(label))
@@ -186,17 +230,14 @@ def record(platform: str, label: str, stage: str, gate: str, reason: str,
     gate = str(gate or classify(reason))
     reason = scrub(reason) or "unspecified"
     feedback = scrub(feedback)
-    fix = scrub(fix)
+    fix = scrub(fix) if is_real_fix(fix) else fix_from_judge(judge)
     today = date.today().isoformat()
     first_seen = first_seen or today
     last_seen = last_seen or today
-    try:
-        bump = max(1, int(count))
-    except (TypeError, ValueError):
-        bump = 1
+    bump = _clamp_count(count)
 
     code = normalized_reason_code(reason, gate, feedback)
-    key = _lesson_id(platform, gate, code)
+    key = _lesson_id(scope_for(label, platform), gate, code)
 
     path = lessons_path()
     data = _load(path)
@@ -225,7 +266,7 @@ def record(platform: str, label: str, stage: str, gate: str, reason: str,
         }
         lessons.append(found)
     else:
-        found["count"] = int(found.get("count") or 0) + bump
+        found["count"] = _clamp_count(int(found.get("count") or 0) + bump)
         found["last_seen"] = last_seen
         samples = list(found.get("recent_samples") or [])
         if sample and sample not in samples:
@@ -237,6 +278,8 @@ def record(platform: str, label: str, stage: str, gate: str, reason: str,
             found["feedback"] = feedback
         if fix:
             found["fix"] = fix
+        elif not is_real_fix(found.get("fix")):
+            found["fix"] = ""
         if status:
             found["status"] = status
         elif found.get("status") == "fixed":
@@ -251,8 +294,12 @@ def record(platform: str, label: str, stage: str, gate: str, reason: str,
     return found
 
 
-def mark_fixed(label: str, fix: str, gate: str = "") -> None:
-    """Note what cleared the latest open lesson for this asset."""
+def mark_fixed(label: str, fix: str, gate: str = "", judge: dict | None = None) -> None:
+    """Note what cleared the latest open lesson for this asset.
+
+    "later draft passed the same gates" is not a fix; the judge's critique of the
+    rejected draft (what the writer acted on) is recorded instead, when given.
+    """
     if not _writes_enabled():
         return
     path = lessons_path()
@@ -269,7 +316,8 @@ def mark_fixed(label: str, fix: str, gate: str = "") -> None:
         return
     row = candidates[-1]
     row["status"] = "fixed"
-    row["fix"] = scrub(fix) or row.get("fix") or ""
+    real = scrub(fix) if is_real_fix(fix) else fix_from_judge(judge)
+    row["fix"] = real or (row.get("fix") if is_real_fix(row.get("fix")) else "")
     row["last_seen"] = date.today().isoformat()
     data["lessons"] = lessons
     _save(path, data)
@@ -281,6 +329,27 @@ def _clamp_count(value: object) -> int:
     except (TypeError, ValueError):
         count = 1
     return max(1, min(count, _MAX_COUNT))
+
+
+def _days_seen(row: dict) -> int:
+    try:
+        first = date.fromisoformat(str(row.get("first_seen") or "")[:10])
+        last = date.fromisoformat(str(row.get("last_seen") or "")[:10])
+        return max(1, (last - first).days + 1)
+    except ValueError:
+        return 1
+
+
+def _rebase_saturated(row: dict) -> None:
+    """A count stuck at the cap is an artifact of the old summing merge, not a frequency.
+
+    217 of 500 rows sat at 9999 on 7 Dec 2026, so every lesson looked equally
+    urgent. Such a count is replaced by the number of days the lesson was seen
+    (an honest lower bound); live counts grow by one per occurrence again.
+    """
+    if _clamp_count(row.get("count")) >= _MAX_COUNT:
+        row["count"] = _days_seen(row)
+        row["count_rebased"] = True
 
 
 def compact_lessons(data: dict) -> dict:
@@ -306,7 +375,13 @@ def compact_lessons(data: dict) -> dict:
         gate = str(row.get("gate") or classify(row.get("reason", "")))
         code = row.get("code") or normalized_reason_code(
             str(row.get("reason") or ""), gate, str(row.get("feedback") or ""))
-        return _lesson_id(platform, gate, str(code)), platform, gate, str(code)
+        legacy_key = _lesson_id(platform, gate, str(code))
+        if str(row.get("id") or "") == legacy_key:
+            # A row keyed by platform before lessons were keyed by content type:
+            # keep it as is (still read as a platform-wide fallback).
+            return legacy_key, platform, gate, str(code)
+        scope = scope_for(str(row.get("label") or ""), platform)
+        return _lesson_id(scope, gate, str(code)), platform, gate, str(code)
 
     def _absorb(cur: dict, row: dict, *, add: bool) -> None:
         count = _clamp_count(row.get("count"))
@@ -369,6 +444,10 @@ def compact_lessons(data: dict) -> dict:
             _absorb(cur, row, add=True)
         by_key[key] = cur
 
+    for row in by_key.values():
+        _rebase_saturated(row)
+        if row.get("fix") and not is_real_fix(row.get("fix")):
+            row["fix"] = ""
     # Pinned banned claims stay on top, then newest, then most frequent.
     sorted_lessons = sorted(
         by_key.values(),
@@ -383,24 +462,35 @@ def compact_lessons(data: dict) -> dict:
 
 
 def prompt_block(label: str) -> str:
-    """Recent lessons for this platform, deduplicated and capped. External rows are omitted."""
+    """Recent lessons for this content type, deduplicated and capped. External rows are omitted.
+
+    Rows keyed by this piece name come first. Older rows keyed by platform (before
+    lessons were keyed by content type) are still read, after them, as a fallback.
+    """
+    scope = scope_for(label)
     platform = platform_for(label)
     data = _load(lessons_path())
-    rows = [
-        row for row in data.get("lessons") or []
-        if isinstance(row, dict)
-        and row.get("platform") == platform
-        and row.get("status") != "external"
-    ]
+    live = [row for row in data.get("lessons") or []
+            if isinstance(row, dict) and row.get("status") != "external"]
+    own = [row for row in live if str(row.get("id") or "").split("|")[0] == scope]
+    # Old rows were keyed by platform (any id not starting with a piece name).
+    legacy = [row for row in live if row not in own
+              and str(row.get("id") or "").split("|")[0] not in _PLATFORM
+              and row.get("platform") == platform]
+    rows = own + legacy
     if not rows:
         return ""
 
+    def newest(group):
+        return sorted(group, key=lambda row: (str(row.get("last_seen") or ""), int(row.get("count") or 0)),
+                      reverse=True)
+
     # Pinned claim bans stay in the prompt
     pinned = [row for row in rows if row.get("gate") == "banned_claim"]
-    # Top lessons sorted by occurrence count and recency (e.g. generic_hook, llm_viral, ladder_exhausted)
-    rest = [row for row in rows if row.get("gate") != "banned_claim"]
     # Newest first: a lesson last seen weeks ago must not outrank today's hold.
-    rest.sort(key=lambda row: (str(row.get("last_seen") or ""), int(row.get("count") or 0)), reverse=True)
+    # This type's own lessons rank above the old platform-wide ones.
+    rest = (newest([row for row in own if row.get("gate") != "banned_claim"])
+            + newest([row for row in legacy if row.get("gate") != "banned_claim"]))
 
     if len(pinned) >= _MAX_LINES:
         chosen = pinned[:_MAX_LINES]
@@ -412,7 +502,7 @@ def prompt_block(label: str) -> str:
 
     for row in chosen:
         reason = scrub(row.get("reason") or row.get("code") or "")
-        fix = scrub(row.get("fix") or "")
+        fix = scrub(row.get("fix") or "") if is_real_fix(row.get("fix")) else ""
         feedback = scrub(row.get("feedback") or "")
         bit = f"- {row.get('gate')}: {reason}"
         if feedback and feedback.lower() not in reason.lower():

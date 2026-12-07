@@ -77,7 +77,7 @@ def test_spoken_lines_and_prompt_hold_the_claim_rules():
     ):
         assert phrase not in spoken.lower()
         assert phrase not in block.lower()
-    assert "70% coffee and 30% chicory" in block
+    assert "80% Arabica and 20% chicory" in block
     assert "coffee-only jar" in block
     assert "Freeze-dried names Purica and Purista only." in block
     assert "Agglomerated names Bold and Prima only." in block

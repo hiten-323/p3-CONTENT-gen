@@ -23,7 +23,7 @@ LEAD_MAGNETS = [
             "1. Read the ingredient list. Chicory is named when it is in the jar.\n"
             "2. 'Coffee-chicory mix' means chicory is in that jar.\n"
             "3. Purity Beans — Bold, Purista, Purica, and Prima are pure coffee with zero chicory. "
-            "Ultra Blend is 70% coffee.\n"
+            "Ultra Blend is 80% Arabica.\n"
             "See the jars: p3online.in"
         ),
     },
@@ -36,7 +36,7 @@ LEAD_MAGNETS = [
             "- Look for chicory on the ingredient list. If it is named, it is in the jar.\n"
             "- 'pure coffee' has to name the jar. Purity Beans Bold, Purista, Purica, and Prima are pure coffee.\n"
             "- Purica is freeze-dried pure Arabica. Prima is Premium Agglomerate pure Arabica, not freeze-dried.\n"
-            "- Purista is pure Robusta. Bold is pure coffee. Ultra Blend is 70% coffee.\n"
+            "- Purista is pure Robusta. Bold is pure coffee. Ultra Blend is 80% Arabica.\n"
             "- Price is not proof of what is in the jar. The label is.\n"
             "Purity Beans prints the jar facts at p3online.in"
         ),
@@ -74,7 +74,7 @@ LEAD_MAGNETS = [
             "- pure coffee, agglomerated -> BOLD\n"
             "- Freeze-dried pure Arabica -> PURICA\n"
             "- Premium Agglomerate, pure Arabica -> PRIMA\n"
-            "- 70% coffee, the jar a lower-caffeine description fits -> ULTRA BLEND\n"
+            "- 80% Arabica, the jar a lower-caffeine description fits -> ULTRA BLEND\n"
             "Tell me how you drink it and I'll confirm. Shop: p3online.in"
         ),
     },
@@ -85,7 +85,7 @@ LEAD_MAGNETS = [
             "Your coffee math:\n"
             "- Cafe cup ~Rs 180 x 300 days = ~Rs 54,000/year\n"
             f"- Purity Beans Ultra Blend at home ~₹{_PT.ultra('per_cup')} a cup (100g = ₹309, at least {_PT.ultra('cups')} cups) = ~₹{300 * _PT.ultra('per_cup'):,}/year\n"
-            "- The per-cup figure is for Ultra Blend only (70% coffee, 30% chicory).\n"
+            "- The per-cup figure is for Ultra Blend only (80% Arabica, 20% chicory).\n"
             "Do the math on your own habit — then see p3online.in"
         ),
     },
@@ -109,7 +109,7 @@ LEAD_MAGNETS = [
             "Day 1-2: your usual, but half a spoon less.\n"
             "Day 3-4: half your usual + half Purity Beans in the same cup.\n"
             "Day 5-6: mostly a pure coffee Purity Beans jar (not Ultra Blend).\n"
-            "Day 7: a full cup of that jar. Ultra Blend is 70% coffee, so do not call it zero chicory.\n"
+            "Day 7: a full cup of that jar. Ultra Blend is 80% Arabica, so do not call it zero chicory.\n"
             "Start the swap: p3online.in"
         ),
     },

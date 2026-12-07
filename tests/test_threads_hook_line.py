@@ -3,7 +3,7 @@ from content_generator.core import scroller_psychology as sp
 from content_generator.core.piece_integrity import ensure_structural_fields
 
 PAYING = ("That exact moment when hot milk swallows your morning coffee? "
-          "Ultra Blend is 70% coffee and 30% chicory, so check the label: the ingredient "
+          "Ultra Blend is 80% Arabica and 20% chicory, so check the label: the ingredient "
           "list tells you why it holds up in milk. How do you take yours?")
 BAIT = ("Most people have no idea what is really inside their coffee jar every morning. "
         "You would be shocked honestly, it is wild. Follow us for more.")

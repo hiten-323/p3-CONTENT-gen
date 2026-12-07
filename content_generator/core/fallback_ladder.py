@@ -29,7 +29,7 @@ ALT_ANGLES = (
     "what today's jar label says: bean, process, lead-free glass jar, net weight",
     "a granule test: freeze-dried crystals vs spray-dried powder (Purica is freeze-dried)",
     f"on Ultra Blend days only: at least {_PT.ultra('cups')} cups per 100g jar, about ₹{_PT.ultra('per_cup')} a cup",
-    "matching a Purity Beans jar to how you drink coffee (black and strong, milk, the smooth 70/30 Ultra Blend)",
+    "matching a Purity Beans jar to how you drink coffee (black and strong, milk, the smooth 80/20 Ultra Blend)",
 )
 
 EVERGREEN_TYPES = {
@@ -246,7 +246,8 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
         "Per-cup price and cup count belong only to Ultra Blend, in a sentence "
         "that names Ultra Blend. If the featured jar is anything else, omit the figure.\n"
         f"Return ONE JSON object with these keys: {_json.dumps(keys)}.\n"
-        "Reel frames: at least 5 objects, each with on_screen and spoken. Captions at least 50 characters. "
+        "Reel frames: at least 5 objects, each with on_screen and spoken. on_screen is a NON-EMPTY 2-6 word "
+        "text overlay on every frame (never an empty string, never a link). Captions at least 50 characters. "
         f"Keep STOP, CURIOSITY, VALUE, TRUST, FOLLOW, BUY. {closer} Do not include an editorial_score.\n"
         "Return ONLY the JSON object."
     ) + craft + _lesson_suffix(label)

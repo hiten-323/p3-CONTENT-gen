@@ -41,7 +41,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
         "channel": "both",
         "body": (
             "Hi {name},\n\n"
-            "Thank you for your interest in Purity Beans. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 70% coffee.\n\n"
+            "Thank you for your interest in Purity Beans. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 80% Arabica.\n\n"
             "We're currently expanding our distribution network in {region} and your profile looks like a strong fit.\n\n"
             "Purity Beans is positioned between commodity instant coffee and premium cafes, "
             "which means high velocity AND healthy margins for our partners.\n\n"
@@ -136,7 +136,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
         "body": (
             "Dear {name},\n\n"
             "I'm reaching out regarding a listing opportunity for Purity Beans, "
-            "Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 70% coffee.\n\n"
+            "Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 80% Arabica.\n\n"
             "We believe Purity Beans can meaningfully grow your hot beverages category by capturing "
             "the consumer who has been choosing between commodity instant coffee and expensive cafe visits.\n\n"
             "I'd like to share our category deck and discuss a pilot listing in select stores.\n\n"
@@ -203,7 +203,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "Hi {name},\n\n"
             "Namaste! This is Purity Beans team.\n\n"
             "We noticed your inquiry about stocking pure instant coffee. "
-            "Purity Beans — Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 70% coffee.\n\n"
+            "Purity Beans — Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 80% Arabica.\n\n"
             "Your customers who ask for 'good coffee' will love it, and your margins will too.\n\n"
             "Can I send across a sample pack this week?"
         ),
@@ -230,7 +230,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "It's been 2 weeks since Purity Beans went on your shelf. "
             "How is it moving?\n\n"
             "Tip: Bold, Purista, Purica, and Prima are the zero-chicory jars. "
-            "Ultra Blend is 70% coffee and 30% chicory, so do not sell that jar as no chicory.\n\n"
+            "Ultra Blend is 80% Arabica and 20% chicory, so do not sell that jar as no chicory.\n\n"
             "Let me know if you need a top-up or want the 200g pack added."
         ),
         "cta": "Reply to place a reorder",
@@ -244,7 +244,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "The jars on the site are Bold, Purista, Purica, Prima, Ultra Blend, and the Variety Box. "
             "Reorder one of those. Do not offer a product that is not on p3online.in.\n\n"
             "Bold, Purista, Purica, and Prima are pure coffee with zero chicory. "
-            "Ultra Blend is 70% coffee and 30% chicory.\n\n"
+            "Ultra Blend is 80% Arabica and 20% chicory.\n\n"
             "Reply with the sizes you want reordered and I'll send the wholesale sheet."
         ),
         "cta": "Reply with the jars and sizes to reorder",
@@ -256,7 +256,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
         "channel": "whatsapp",
         "body": (
             "Hi {name}!\n\n"
-            "You recently showed interest in Purity Beans. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 70% coffee and 30% chicory.\n\n"
+            "You recently showed interest in Purity Beans. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. Ultra Blend is 80% Arabica and 20% chicory.\n\n"
             f"The 50g trial jar pack is the Variety Box: {_VARIETY_BOX_URL}\n\n"
             "Four 50g jars, so you can taste the range before a full-size order. Delivery is across India."
         ),
@@ -270,7 +270,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "Hi {name}!\n\n"
             "Hope you enjoyed your first cup of Purity Beans.\n\n"
             "The same jars are at {website}. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. "
-            "Ultra Blend is 70% coffee and 30% chicory."
+            "Ultra Blend is 80% Arabica and 20% chicory."
         ),
         "cta": "Reorder at p3online.in",
     },
@@ -282,7 +282,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "Hi {name}!\n\n"
             "You've now ordered Purity Beans 3 times.\n\n"
             "The shop is {website}. Bold, Purista, Purica, and Prima are pure coffee with zero chicory. "
-            "Ultra Blend is 70% coffee and 30% chicory."
+            "Ultra Blend is 80% Arabica and 20% chicory."
         ),
         "cta": "Reorder at p3online.in",
     },
@@ -295,7 +295,7 @@ TEMPLATES: dict[tuple[str, str], dict] = {
             "The range on the site is Bold, Purista, Purica, Prima, Ultra Blend, and the Variety Box. "
             f"The 50g set is {_VARIETY_BOX_URL}.\n\n"
             "Bold, Purista, Purica, and Prima are pure coffee with zero chicory. "
-            "Ultra Blend is 70% coffee and 30% chicory."
+            "Ultra Blend is 80% Arabica and 20% chicory."
         ),
         "cta": "Order a jar you have not tried yet",
     },

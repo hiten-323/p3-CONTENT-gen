@@ -7,7 +7,7 @@ Solves the unpolished floating-jar look:
 2. Instagram Safe Zones: Keeps all on-screen copy strictly within safe zones (top >= 260px,
    bottom <= 1660px) so Instagram header and reply bar never collide with copy.
 3. Distinct chrome: Shorts, Reels, and Stories each get their own badge and CTA.
-   Claims follow the jar — Ultra Blend is 70/30, pure jars may say zero chicory,
+   Claims follow the jar — Ultra Blend is 80/20, pure jars may say zero chicory,
    and an unknown jar stays on the slogan. No fake poll or sticker is drawn.
 4. Provenance Preserved: Authentic jar provenance tracked for every rendered asset.
 """
@@ -56,21 +56,21 @@ def onscreen_chrome(format_type: str, product=None) -> tuple[str, str]:
     if fmt == "short":
         badge = "YOUTUBE SHORTS"
         if kind == "ultra":
-            cta = "ULTRA BLEND  •  70% COFFEE  30% CHICORY"
+            cta = "ULTRA BLEND  •  80% ARABICA  20% CHICORY"
         elif kind == "pure":
             cta = "PURE COFFEE  •  ZERO CHICORY"
         else:
             cta = "INDIA'S CLEANEST INSTANT COFFEE"
     elif fmt == "story":
         if kind == "ultra":
-            badge, cta = "STORY  •  ULTRA BLEND", "70% COFFEE  •  30% CHICORY"
+            badge, cta = "STORY  •  ULTRA BLEND", "80% ARABICA  •  20% CHICORY"
         elif kind == "pure":
             badge, cta = "STORY  •  ONE INGREDIENT", "PURE COFFEE  •  TAP THE LINK"
         else:
             badge, cta = "STORY  •  READ THE LABEL", "INDIA'S CLEANEST INSTANT COFFEE"
     else:
         if kind == "ultra":
-            badge, cta = "REEL  •  ULTRA BLEND", "70% COFFEE  •  30% CHICORY"
+            badge, cta = "REEL  •  ULTRA BLEND", "80% ARABICA  •  20% CHICORY"
         elif kind == "pure":
             badge, cta = "REEL  •  PURITY BEANS", "PURE COFFEE  •  SAVE THIS"
         else:
@@ -239,6 +239,11 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
     Supports distinct visual styles for YouTube Shorts ('short'), Instagram Reels ('reel'),
     and Instagram Stories ('story').
     """
+    from content_generator.core.onscreen_text import strip_links
+    # On-screen copy never shows a URL; tracking links live in captions/descriptions.
+    headline, sub, badge = strip_links(headline), strip_links(sub), strip_links(badge)
+    if cta_text:
+        cta_text = strip_links(cta_text) or None
     try:
         from PIL import Image, ImageDraw
     except ImportError:

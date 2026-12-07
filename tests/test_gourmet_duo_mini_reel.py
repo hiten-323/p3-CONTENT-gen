@@ -97,7 +97,7 @@ def test_pipeline_selects_the_template_for_the_mini_sku_only():
             "hook_text": "TWO JARS",
             "caption": "Gourmet Duo Mini is Purista 50g and Purica 50g. Pure coffee, no chicory.",
         }],
-        "growth_reel": {"caption": "Ultra Blend is 70% coffee and 30% chicory."},
+        "growth_reel": {"caption": "Ultra Blend is 80% Arabica and 20% chicory."},
         "stories": {"story_1": {"headline": "GOURMET DUO MINI", "subtext": "pure coffee, no chicory."}},
     }
     attach_product_reels(content)
@@ -109,7 +109,7 @@ def test_pipeline_selects_the_template_for_the_mini_sku_only():
 
     stolen = {
         "product": "Ultra Blend",
-        "caption": "Ultra Blend is 70% coffee.",
+        "caption": "Ultra Blend is 80% Arabica.",
         "reference_reel_template_id": TEMPLATE_ID,
         "reference_reel_path": mini["path"],
         "product_slug": "gourmet_duo_mini",
@@ -163,13 +163,13 @@ def test_claims_allow_zero_chicory_on_the_duo_and_reject_it_on_ultra_blend():
     assert product_truth_findings("Gourmet Duo Mini is pure coffee with no chicory.") == []
     assert product_truth_findings("Gourmet Duo Mini is lower caffeine.")
     assert product_truth_findings("Gourmet Duo Mini is pure Arabica.")
-    assert product_truth_findings("Gourmet Duo Mini is 30% chicory.")
+    assert product_truth_findings("Gourmet Duo Mini is 20% chicory.")
     assert product_truth_findings("Purica is pure Arabica.") == []
 
     flagged = verify_claims("Ultra Blend is pure coffee with no chicory.")
     assert any(item["type"] == "product_truth" for item in flagged)
     assert product_truth_findings("Ultra Blend is zero-chicory.")
-    assert product_truth_findings("Ultra Blend is 70% coffee and 30% chicory.") == []
+    assert product_truth_findings("Ultra Blend is 80% Arabica and 20% chicory.") == []
 
     prompt = format_catalog_for_prompt()
     assert "Gourmet Duo Mini" in prompt
@@ -214,7 +214,7 @@ def test_daily_render_reuses_the_template_without_posting_or_consuming_it(tmp_pa
     assert source.stat().st_size == before
     assert os.path.abspath(rendered) != os.path.abspath(source)
 
-    assert resolve_reusable_reel({"product": "Ultra Blend", "hook_text": "70% coffee"}) is None
+    assert resolve_reusable_reel({"product": "Ultra Blend", "hook_text": "80% Arabica"}) is None
 
     story = build_story_video(
         headline="GOURMET DUO MINI",

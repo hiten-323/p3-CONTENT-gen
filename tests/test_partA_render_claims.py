@@ -93,13 +93,13 @@ def test_threads_waits_for_finished_then_retries_media_not_found():
 
 def test_blog_dedupes_headings_and_disclosure():
     from content_generator.core.blog_writer import dedupe_sections
-    d = "Ultra Blend is 70% coffee and 30% chicory."
+    d = "Ultra Blend is 80% Arabica and 20% chicory."
     secs = [{"heading": "Why?", "body": f"A. {d}", "h3": "Tip", "h3_body": "same"},
             {"heading": "Why?", "body": "dup", "h3": "Tip", "h3_body": "same"},
             {"heading": "How?", "body": f"B. {d}", "h3": "Tip", "h3_body": "same"}]
     out = dedupe_sections(secs)
     assert [s["heading"] for s in out] == ["Why?", "How?"]
-    assert sum(s["body"].count("70% coffee") for s in out) == 1
+    assert sum(s["body"].count("80% Arabica") for s in out) == 1
     assert out[1]["h3"] == ""
 
 

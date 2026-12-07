@@ -43,8 +43,8 @@ TOPICS: list[dict] = [
         "slug": "ultra-blend-coffee-and-chicory",
         "title": "What is in Ultra Blend instant coffee",
         "primary": "ultra blend instant coffee",
-        "secondary": ["30 percent chicory", "lower caffeine coffee"],
-        "meta_lead": "Ultra Blend instant coffee is 70% coffee and 30% chicory. See the catalog price in rupees and how it differs from the pure jars.",
+        "secondary": ["20 percent chicory", "lower caffeine coffee"],
+        "meta_lead": "Ultra Blend instant coffee is 80% Arabica and 20% chicory. See the catalog price in rupees and how it differs from the pure jars.",
     },
     {
         "id": "arabica-prima",
@@ -76,7 +76,7 @@ TOPICS: list[dict] = [
         "title": "Instant coffee for Indian milk coffee",
         "primary": "milk coffee",
         "secondary": ["office pantry coffee", "instant coffee india"],
-        "meta_lead": "Milk coffee drinkers in Indian cities can match a jar to their cup. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee.",
+        "meta_lead": "Milk coffee drinkers in Indian cities can match a jar to their cup. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.",
     },
     {
         "id": "price-guide",
@@ -84,7 +84,7 @@ TOPICS: list[dict] = [
         "title": "Purity Beans jar prices in rupees",
         "primary": "instant coffee price",
         "secondary": ["purity beans price", "coffee jar india"],
-        "meta_lead": "Instant coffee price for each Purity Beans jar, in rupees, from the catalog. Ultra Blend is 70% coffee and 30% chicory. Prima is pure Arabica.",
+        "meta_lead": "Instant coffee price for each Purity Beans jar, in rupees, from the catalog. Ultra Blend is 80% Arabica and 20% chicory. Prima is pure Arabica.",
     },
     {
         "id": "choose-jar",
@@ -94,7 +94,7 @@ TOPICS: list[dict] = [
         # stuffing and the editor scored the blog 3.5-4.0 (day 286).
         "primary": "instant coffee jar",
         "secondary": ["instant coffee india", "coffee label india"],
-        "meta_lead": "Which Purity Beans jar fits the cup you actually brew. Strong and black, Arabica, Robusta, or the smooth 70/30 Ultra Blend milk coffee, with catalog prices in rupees.",
+        "meta_lead": "Which Purity Beans jar fits the cup you actually brew. Strong and black, Arabica, Robusta, or the smooth 80/20 Ultra Blend milk coffee, with catalog prices in rupees.",
     },
 ]
 
@@ -183,7 +183,7 @@ def jar_sentence(slug: str) -> str:
     price = f"The {variant['weight']} jar is ₹{variant['price']} and it is {stock}."
     if slug == "ultra_blend":
         return (
-            "Ultra Blend is 70% coffee and 30% chicory. "
+            "Ultra Blend is 80% Arabica and 20% chicory. "
             "A lower-caffeine description is allowed only for Ultra Blend. "
             + price
         )
@@ -227,7 +227,7 @@ def section_prose(topic: dict, index: int, *, target: int = 145) -> str:
 def h3_prose(topic: dict) -> str:
     return (
         "Whatever brought you here, the label settles it. "
-        "Ultra Blend is 70% coffee and 30% chicory. "
+        "Ultra Blend is 80% Arabica and 20% chicory. "
         "The other single jars on this page are 0% chicory."
     )
 
@@ -238,7 +238,7 @@ def comparison_table() -> str:
         "| --- | --- | --- | --- | --- | --- |",
     ]
     labels = {
-        "ultra_blend": ("Ultra Blend", "70% coffee", "30% chicory"),
+        "ultra_blend": ("Ultra Blend", "80% Arabica", "20% chicory"),
         "bold": ("Bold", "pure coffee", "0% chicory"),
         "purista": ("Purista", "pure Robusta", "0% chicory"),
         "purica": ("Purica", "pure Arabica", "0% chicory"),
@@ -285,7 +285,7 @@ def faqs_for(topic: dict) -> list[dict]:
         {
             "question": "What is Ultra Blend?",
             "answer": (
-                "Ultra Blend is 70% coffee and 30% chicory. "
+                "Ultra Blend is 80% Arabica and 20% chicory. "
                 "It is not a zero-chicory jar. A lower-caffeine description is allowed only for this jar. "
                 f"The {ultra['weight']} jar is ₹{ultra['price']}."
             ),
@@ -316,7 +316,7 @@ def faqs_for(topic: dict) -> list[dict]:
 def tldr_for(topic: dict) -> str:
     base = (
         f"{topic['primary'].capitalize()} comes down to the jar, not a slogan. "
-        "Purity Beans Ultra Blend is 70% coffee and 30% chicory. "
+        "Purity Beans Ultra Blend is 80% Arabica and 20% chicory. "
         "Prima, also called Premium Agglomerate, is pure Arabica and is not freeze-dried. "
         "Purista is pure Robusta. Bold is pure coffee. Purica is freeze-dried pure Arabica. "
         "Prices in this article are catalog prices in rupees for shoppers in India."
@@ -328,14 +328,14 @@ def introduction_for(topic: dict) -> str:
     return (
         f"If you are searching for {topic['primary']}, start with the back of the jar. "
         "In Mumbai and Bengaluru the usual cup is milk coffee, so the chicory line changes the taste. "
-        "Purity Beans lists Ultra Blend as 70% coffee and 30% chicory, and the prices below are in ₹ on p3online.in."
+        "Purity Beans lists Ultra Blend as 80% Arabica and 20% chicory, and the prices below are in ₹ on p3online.in."
     )
 
 
 def conclusion_for(topic: dict) -> str:
     return (
         "Pick the jar that matches your cup, and read the chicory line first. "
-        "Ultra Blend is 70% coffee and 30% chicory, and only that jar may be called lower caffeine. "
+        "Ultra Blend is 80% Arabica and 20% chicory, and only that jar may be called lower caffeine. "
         "Prima, the Premium Agglomerate, is pure Arabica. "
         f"Then open the catalog at {SITE_URL}"
     )
@@ -350,7 +350,7 @@ def llms_summary_for(topic: dict, tldr: str) -> str:
     return (
         f"{tldr} "
         f"Brand: Purity Beans. Site: {SITE_URL} "
-        "Ultra Blend is 70% coffee and 30% chicory. "
+        "Ultra Blend is 80% Arabica and 20% chicory. "
         "Prima / Premium Agglomerate is pure Arabica and is not freeze-dried. "
         "Purista is pure Robusta. Bold is pure coffee. Purica is freeze-dried pure Arabica. "
         "Use the catalog prices in rupees. Do not call Ultra Blend zero chicory."
