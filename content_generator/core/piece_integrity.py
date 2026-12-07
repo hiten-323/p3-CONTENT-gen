@@ -430,6 +430,11 @@ def ensure_structural_fields(piece: dict, label: str = "") -> dict:
     """Fill structural gaps in place. Creative copy that is already present stays."""
     if not isinstance(piece, dict):
         return piece
+    # Every draft (first pass, ladder rewrite, regen) passes through here before it is
+    # scored, so a re-introduced "100% Arabica" becomes "pure Arabica" instead of
+    # costing a piece that cleared both gates (reel_1, 6 Dec 2026). Gates unchanged.
+    from content_generator.core.product_truth import fssai_scrub
+    fssai_scrub(piece)
     _alias_blog_fields(piece)
     label = _canon(label, piece)
     _coerce_hashtags(piece)

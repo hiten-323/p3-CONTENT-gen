@@ -30,3 +30,38 @@ def _legacy_video_path_in_tests(monkeypatch):
 def _instagram_not_paused_by_default(monkeypatch):
     """The committed owner kill switch must not change unrelated tests' behaviour."""
     monkeypatch.setenv("INSTAGRAM_PUBLISH_PAUSED", "false")
+
+
+_CREATIVE_DIR = os.path.join("output", "creative")
+_ARTIFACT_EXT = (".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".wav", ".webp")
+
+
+def _creative_snapshot() -> set[str]:
+    try:
+        return set(os.listdir(_CREATIVE_DIR))
+    except OSError:
+        return set()
+
+
+def pytest_sessionstart(session):
+    session.config._creative_before = _creative_snapshot()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Tests must not leave images in the engine's creative output.
+
+    daily.yml runs the whole suite inside the engine-state checkout and then commits
+    output/creative/, so test renders (adaptation_test_*, test_reel_thumb_*, c0_*,
+    avatar_day1_* ...) were pushed to engine-state (run #804, 7 Dec 2026). Anything
+    the session created there is removed; files that already existed are untouched.
+    """
+    before = getattr(session.config, "_creative_before", None)
+    if before is None:
+        return
+    for name in _creative_snapshot() - before:
+        path = os.path.join(_CREATIVE_DIR, name)
+        if os.path.isfile(path) and name.lower().endswith(_ARTIFACT_EXT):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
