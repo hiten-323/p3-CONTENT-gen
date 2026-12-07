@@ -254,7 +254,7 @@ def build_prompt(label: str, piece: dict) -> str:
         f"Platform/format: {label} ({fmt}). FORMAT RULES: {FORMAT_RULES.get(fmt, 'platform-native pacing')}\n"
         f"Score each dimension 0-10:\n{dims}\n"
         "Honesty overrides virality: never reward or suggest fake urgency, invented reviews/metrics/follower counts, "
-        "health claims, '100%', anti-chicory wording, bean varieties for Bold, or prices not already in the piece.\n"
+        "health claims, percent-purity claims, anti-chicory wording, bean varieties for Bold, or prices not already in the piece.\n"
         f"PIECE JSON:\n{body}\n\n"
         'Return ONLY JSON: {"scores": {<each dimension>: number}, "overall": number, '
         '"weakest": [dimension names], "feedback": "concrete fixes", "better_hook": "one stronger honest opening line"}'
@@ -358,13 +358,15 @@ def feedback_for(label: str, result: dict, attempt: int = 0) -> str:
     breakdown = dimension_breakdown(result)
     if breakdown:
         parts.append("Dimension scores: " + breakdown + ".")
-    parts.append(str(result.get("feedback") or "").strip())
+    from content_generator.core.product_truth import fssai_rewrite
+    # The judge sometimes suggests a "100%" hook; never feed that back to the writer.
+    parts.append(fssai_rewrite(str(result.get("feedback") or "").strip()))
     if result.get("better_hook"):
-        parts.append(f"Suggested hook: {result['better_hook']}")
+        parts.append(f"Suggested hook: {fssai_rewrite(str(result['better_hook']))}")
     parts.append(f"Use a DIFFERENT hook and angle from the last draft. Starting point: \"{tmpl}\". "
                  f"Format rules: {FORMAT_RULES.get(fmt, '')}. {native_cta_instruction(label)} "
                  "Never invent urgency, reviews, metrics, health "
-                 "claims, '100%', or prices; never knock chicory.")
+                 "claims, percent-purity figures, or prices; never knock chicory.")
     return " ".join(p for p in parts if p)
 
 

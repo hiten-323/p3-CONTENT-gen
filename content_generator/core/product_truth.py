@@ -396,6 +396,30 @@ def fssai_rewrite(text: str) -> str:
 
 
 
+def fssai_scrub(node):
+    """Rewrite every '100%' claim in a draft (dict/list/str tree) in place, before any gate.
+
+    The ban itself is unchanged: the gates still hard-fail any literal 100% that
+    survives. This only turns the common slip ("100% Arabica", "100% pure") into the
+    compliant "pure ..." wording, so a draft is not lost to a phrase the writer
+    (or the judge's suggested hook) re-introduced on a later rewrite. The result is
+    still checked by product truth, so "pure" on the wrong jar is still caught.
+    """
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(value, str):
+                node[key] = fssai_rewrite(value)
+            else:
+                fssai_scrub(value)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            if isinstance(value, str):
+                node[index] = fssai_rewrite(value)
+            else:
+                fssai_scrub(value)
+    return node
+
+
 def separate_ultra_from_pure(text: str) -> str:
     """Keep the word pure off the same clause as Ultra Blend.
 

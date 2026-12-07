@@ -1078,20 +1078,8 @@ def _drop_unmeasured_score(piece: dict) -> None:
 
 def _fssai_scrub(node):
     """FSSAI: rewrite any '100%' claim in generated copy to 'pure' before gates."""
-    from content_generator.core.product_truth import fssai_rewrite
-    if isinstance(node, dict):
-        for k, v in node.items():
-            if isinstance(v, str):
-                node[k] = fssai_rewrite(v)
-            else:
-                _fssai_scrub(v)
-    elif isinstance(node, list):
-        for i, v in enumerate(node):
-            if isinstance(v, str):
-                node[i] = fssai_rewrite(v)
-            else:
-                _fssai_scrub(v)
-    return node
+    from content_generator.core.product_truth import fssai_scrub
+    return fssai_scrub(node)
 
 
 # Set by run_daily: monotonic time after which _do_editorial stops starting new

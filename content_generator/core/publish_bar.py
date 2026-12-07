@@ -41,6 +41,9 @@ def viral_block(piece: dict | None) -> str:
         score = float(overall)
     except (TypeError, ValueError):
         return "viral readiness gate: LLM viral score missing"
+    if "passed" not in vp:
+        # A score the writer put in its own JSON (no judge verdict): never trusted.
+        return f"viral readiness gate: LLM viral score missing (unverified {score:.1f})"
     if not vp.get("passed") or score < PASS_MARK:
         return f"viral readiness gate ({score:.1f}/10 < {PASS_MARK:.1f})"
     return ""
