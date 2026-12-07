@@ -196,7 +196,7 @@
       "gate": "metrics_gap",
       "id": "instagram_story|metrics_gap|metrics_gap",
       "label": "instagram_story_measurement",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "platform": "instagram_story",
       "reason": "Story insights also need instagram_manage_insights and must be read within 24h.",
       "recent_samples": [
@@ -214,13 +214,133 @@
       "gate": "metrics_gap",
       "id": "linkedin|metrics_gap|metrics_gap",
       "label": "linkedin_measurement",
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-07",
       "platform": "linkedin",
       "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
       "recent_samples": [
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 9999,
+      "feedback": "viral: score 8.29 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The reel is strong but loses points on 'follow_cta' because the CTA ('daily coffee truth') is generic and lacks a specific value proposition for *why*",
+      "first_seen": "2026-10-24",
+      "fix": "later draft passed the same gates",
+      "gate": "generic_hook",
+      "id": "instagram|generic_hook|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "viral: score 8.29 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The reel is strong but loses points on 'follow_cta'",
+      "recent_samples": [
+        "The opening line is a generic statement that could fit any brand; it doesn\u2019t create an immediate shock or betrayal that forces a scroll stop. Replace it with a clear betrayal hook such as \u2018You\u2019ve been drinking chicory in your Arabica all this time\u2019 or a curiosity gap like \u2018What\u2019s really listed first",
+        "The hook \"ingredient_order_test\" is too generic and does not immediately grab attention; it could apply to any brand. Replace it with a betrayal or curiosity hook such as \"You have been drinking chicory your whole life\" or \"What is actually inside your instant coffee jar?\" to create an instant stop.",
+        "viral: score 8.29 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The reel is strong but loses points on 'follow_cta'"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "other",
+      "count": 9999,
+      "feedback": "The hook is clear and specific to office coffee, but the opening line could be tightened to drop the 9:40 AM time and focus more on the shocking revelation (\u201cYour office cup actually tastes like pure Arabica\u201d). The caption\u2019s long URL and multiple call\u2011to\u2011action sentences dilute urgency. Shorten the caption to a single, punchy line, keep the comment trigger, and end with a single CTA. This will red",
+      "first_seen": "2026-10-12",
+      "fix": "External auth, quota, or platform API. Do not treat it as a copy failure.",
+      "gate": "other",
+      "id": "instagram|other|other",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "The hook is clear and specific to office coffee, but the opening line could be tightened to drop the 9:40 AM time and focus more on the shocking revelation (\u201cYour office cup actually tastes like pure Arabica\u201d). The caption\u2019s long URL and multiple call\u2011to\u2011action sentences dilute urgency. Shorten the",
+      "recent_samples": [
+        "The carousel structure is solid and educational, which drives saves. Hook starts strong but drops slightly at Myth 3 where the transition to Ultra Blend could feel like a sales pitch. The slide on Myth 4 with the price breakdown is the strongest value moment. Ensure the CTA on slide 7 feels like a n",
+        "Facebook post structure fails the mandatory review. It reads like a blog intro rather than a carousel caption, violating the 'not a blog' rule. The jar reveal is too late in the copy; Facebook users scroll fast and need immediate product association. The closing follow line is generic ('Explore pure",
+        "The hook is clear and specific to office coffee, but the opening line could be tightened to drop the 9:40 AM time and focus more on the shocking revelation (\u201cYour office cup actually tastes like pure Arabica\u201d). The caption\u2019s long URL and multiple call\u2011to\u2011action sentences dilute urgency. Shorten the "
+      ],
+      "stage": "generation",
+      "status": "external"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 9999,
+      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "first_seen": "2026-10-23",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "instagram|product_truth|banned_claim:100%",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "recent_samples": [
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: bean-based wording is prohibited; describe the product as instant coffee']",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure c"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "payoff",
+      "count": 9999,
+      "feedback": "The hook is descriptive but not punchy enough to stop the scroll. It reads like a statement of fact rather than a betrayal or curiosity shock. Indian coffee consumers often see similar claims from competitors; the line does not create an immediate emotional reaction. To rewrite, start with a stark betrayal claim that instantly tells the viewer they have been misled\u2014e.g., \"You\u2019ve been sipping chico",
+      "first_seen": "2026-11-09",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "instagram|product_truth|payoff",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "The hook is descriptive but not punchy enough to stop the scroll. It reads like a statement of fact rather than a betrayal or curiosity shock. Indian coffee consumers often see similar claims from competitors; the line does not create an immediate emotional reaction. To rewrite, start with a stark b",
+      "recent_samples": [
+        "The opening hook is a long explanatory sentence that requires reading to understand. It won\u2019t stop the scroll in the first 2 seconds \u2013 a short, punchy, curiosity\u2011gap or betrayal hook is needed (e.g., \"You\u2019ve been drinking coffee sludge all this time\"). Trim the hook to 5\u20117 words that spark anger or ",
+        "The hook 'burnt toast' is a relatable sensory cue but lacks the betrayal/curiosity gap that drives shares \u2014 it reads as roast education, not a revelation about what the consumer has been drinking. The middle paragraphs explain the 'why' well but the transition to Purica feels like a product pitch ra",
+        "The hook is descriptive but not punchy enough to stop the scroll. It reads like a statement of fact rather than a betrayal or curiosity shock. Indian coffee consumers often see similar claims from competitors; the line does not create an immediate emotional reaction. To rewrite, start with a stark b"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 9999,
+      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "first_seen": "2026-10-23",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "instagram|ladder_exhausted|banned_claim:100%",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
+      "recent_samples": [
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Bold is agglomerated pure coffee, not freeze-dried; do not call Bold freeze-dried or a granule process']",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"] \u2014 best draft kept (editorial 6.8, viral not scored)",
+        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 9806,
+      "feedback": "The hook is factual but not visceral\u2014it doesn\u2019t create an immediate pause or curiosity gap. Use a betrayal or curiosity hook (e.g., \"You've been drinking the wrong bean your whole life\"). The frames repeat the same message without a strong visual or emotional contrast, reducing share and save potential. Highlight the pure\u2011coffee advantage with a clear, bold claim and a visual shock (e.g., show a c",
+      "first_seen": "2026-10-24",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "instagram|product_truth|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-07",
+      "platform": "instagram",
+      "reason": "The hook is factual but not visceral\u2014it doesn\u2019t create an immediate pause or curiosity gap. Use a betrayal or curiosity hook (e.g., \"You've been drinking the wrong bean your whole life\"). The frames repeat the same message without a strong visual or emotional contrast, reducing share and save potent",
+      "recent_samples": [
+        "Solid educational carousel that breaks down coffee species clearly. The hook is specific enough to stop scrolling. Slide 6 effectively introduces the product without violating transparency rules. The caption and CTA are functional and place the website early. Minor suggestion: emphasize the 'Pure' a",
+        "The reel capitalizes on a clear betrayal hook and a direct ingredient\u2011order test, which are highly shareable among Indian coffee lovers who value transparency. To sharpen hook_strength, consider tightening the opening line to a punchier visual cue\u2014e.g., a quick split\u2011screen of the two jars\u2014before th",
+        "The hook is factual but not visceral\u2014it doesn\u2019t create an immediate pause or curiosity gap. Use a betrayal or curiosity hook (e.g., \"You've been drinking the wrong bean your whole life\"). The frames repeat the same message without a strong visual or emotional contrast, reducing share and save potent"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -748,26 +868,6 @@
     {
       "code": "generic_hook",
       "count": 9999,
-      "feedback": "viral: score 7.57 < 9.0 (weakest: follow_cta, shareability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Follow CTA is generic ('Follow @purepantryprovisions for daily coffee truth') \u2014 no specific value promise or",
-      "first_seen": "2026-10-24",
-      "fix": "later draft passed the same gates",
-      "gate": "generic_hook",
-      "id": "instagram|generic_hook|generic_hook",
-      "label": "instagram_post",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "viral: score 7.57 < 9.0 (weakest: follow_cta, shareability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Follow C",
-      "recent_samples": [
-        "viral: score 7.71 < 9.0 (weakest: shareability, comment_trigger, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. 1) Share",
-        "viral: score 7.0 < 9.0 (weakest: follow_cta, shareability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Follow CT",
-        "viral: score 7.57 < 9.0 (weakest: follow_cta, shareability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Follow C"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 9999,
       "feedback": "viral: score 4.0 < 9.0 (weakest: hook, follow_cta, shareability). Dimension scores: hook: 3 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. Hook is too generic ('tap your jar' feels like a generic life-hack, not a Purity Beans-specific reveal). Follow CT",
       "first_seen": "2026-10-23",
       "fix": "later draft passed the same gates",
@@ -998,26 +1098,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "other",
-      "count": 9999,
-      "feedback": "Facebook post structure fails the mandatory review. It reads like a blog intro rather than a carousel caption, violating the 'not a blog' rule. The jar reveal is too late in the copy; Facebook users scroll fast and need immediate product association. The closing follow line is generic ('Explore pure coffee at...') and lacks the urgency or directive needed for social engagement. The disclosure abou",
-      "first_seen": "2026-10-12",
-      "fix": "External auth, quota, or platform API. Do not treat it as a copy failure.",
-      "gate": "other",
-      "id": "instagram|other|other",
-      "label": "carousel",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "Facebook post structure fails the mandatory review. It reads like a blog intro rather than a carousel caption, violating the 'not a blog' rule. The jar reveal is too late in the copy; Facebook users scroll fast and need immediate product association. The closing follow line is generic ('Explore pure",
-      "recent_samples": [
-        "Content is well-structured and educational. The headline promises value and the myth-busting format works for an office-aware audience. The disclosure about Ultra Blend being 70/30 is handled honestly, which builds trust. The ending CTA is clear and actionable.",
-        "The carousel structure is solid and educational, which drives saves. Hook starts strong but drops slightly at Myth 3 where the transition to Ultra Blend could feel like a sales pitch. The slide on Myth 4 with the price breakdown is the strongest value moment. Ensure the CTA on slide 7 feels like a n",
-        "Facebook post structure fails the mandatory review. It reads like a blog intro rather than a carousel caption, violating the 'not a blog' rule. The jar reveal is too late in the copy; Facebook users scroll fast and need immediate product association. The closing follow line is generic ('Explore pure"
-      ],
-      "stage": "generation",
-      "status": "external"
     },
     {
       "code": "banned_claim:100%",
@@ -1520,26 +1600,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "banned_claim:100%",
-      "count": 9999,
-      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
-      "first_seen": "2026-10-23",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "instagram|product_truth|banned_claim:100%",
-      "label": "reel_1",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure c",
-      "recent_samples": [
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: bean-based wording is prohibited; describe the product as instant coffee']",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", \"product truth: FSSAI: never use '100%' in marketing copy; say 'pure c"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "brand",
       "count": 9999,
       "feedback": "The hook effectively stops the scroll by questioning a common label, but the content feels like a product pitch rather than a genuine curiosity gap. The narrative jumps too quickly from label inspection to a brand endorsement, causing an attention drop for viewers who are looking for a real reveal. To increase shareability and saveability, frame the reel as a quick investigative story: show the ge",
@@ -1755,26 +1815,6 @@
         "viral: score 6.0 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The sister-in-law",
         "viral: score 6.29 < 9.0 (weakest: curiosity_gap, shareability, format_fit, follow_cta). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 6 [LIFT ",
         "viral: score 6.0 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. Hook is a solid ane"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "payoff",
-      "count": 9999,
-      "feedback": "The hook 'burnt toast' is a relatable sensory cue but lacks the betrayal/curiosity gap that drives shares \u2014 it reads as roast education, not a revelation about what the consumer has been drinking. The middle paragraphs explain the 'why' well but the transition to Purica feels like a product pitch rather than a earned solution. The CTA stack (Save, Share, Comment, Follow, Link) dilutes each individ",
-      "first_seen": "2026-11-09",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "instagram|product_truth|payoff",
-      "label": "instagram_post",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "The hook 'burnt toast' is a relatable sensory cue but lacks the betrayal/curiosity gap that drives shares \u2014 it reads as roast education, not a revelation about what the consumer has been drinking. The middle paragraphs explain the 'why' well but the transition to Purica feels like a product pitch ra",
-      "recent_samples": [
-        "The carousel is educationally strong and highly saveable, but fails the shareability and emotion thresholds for a REEL-worthy asset. The hook (Slide 1) is a solid curiosity gap but lacks the 'Betrayal' or 'Identity Challenge' punch needed to trigger a forward/share \u2014 it reads as a money-saving tip, ",
-        "The opening hook is a long explanatory sentence that requires reading to understand. It won\u2019t stop the scroll in the first 2 seconds \u2013 a short, punchy, curiosity\u2011gap or betrayal hook is needed (e.g., \"You\u2019ve been drinking coffee sludge all this time\"). Trim the hook to 5\u20117 words that spark anger or ",
-        "The hook 'burnt toast' is a relatable sensory cue but lacks the betrayal/curiosity gap that drives shares \u2014 it reads as roast education, not a revelation about what the consumer has been drinking. The middle paragraphs explain the 'why' well but the transition to Purica feels like a product pitch ra"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -2175,26 +2215,6 @@
         "The hook is a strong relatability anchor (husband's coffee, reading the label) \u2014 it stops the scroll. But the body loses momentum at 'The 100g jar at \u20b9369 lasts us weeks...' because price + duration feels like a spec sheet, not a story. That line is an attention drop. The pivot to Ultra Blend transp",
         "The hook 'I picked up our Purity Beans Bold jar this morning' sounds like a brand broadcast, not a consumer discovery \u2014 it fails the identity trigger test. The father anecdote is the strongest emotional asset but sits too late; move it to sentence 2. The price + free-shipping block reads like a cata",
         "Hook is strong and brand clarity is solid, but the body drags after the uncle anecdote. The transition from story to product facts ('That is the Purica difference...') feels like a sales pivot that kills share momentum. Price mention (\u20b9559) without context feels transactional, not educational \u2014 repl"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 9805,
-      "feedback": "The reel capitalizes on a clear betrayal hook and a direct ingredient\u2011order test, which are highly shareable among Indian coffee lovers who value transparency. To sharpen hook_strength, consider tightening the opening line to a punchier visual cue\u2014e.g., a quick split\u2011screen of the two jars\u2014before the spoken text. The body copy is strong but can be trimmed for brevity; focus on the most compelling",
-      "first_seen": "2026-10-24",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "instagram|product_truth|aesthetic",
-      "label": "reel_1",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "The reel capitalizes on a clear betrayal hook and a direct ingredient\u2011order test, which are highly shareable among Indian coffee lovers who value transparency. To sharpen hook_strength, consider tightening the opening line to a punchier visual cue\u2014e.g., a quick split\u2011screen of the two jars\u2014before th",
-      "recent_samples": [
-        "Overall 7.7 fails the 8.0 threshold. Brand clarity is the weakest dimension (7.0) \u2014 the Purity Beans jar appears visually but the brand name is only in the follow CTA and caption, not in the first 3 seconds or the end-card copy. Viewers who watch without sound or stop early will not encode the brand",
-        "Solid educational carousel that breaks down coffee species clearly. The hook is specific enough to stop scrolling. Slide 6 effectively introduces the product without violating transparency rules. The caption and CTA are functional and place the website early. Minor suggestion: emphasize the 'Pure' a",
-        "The reel capitalizes on a clear betrayal hook and a direct ingredient\u2011order test, which are highly shareable among Indian coffee lovers who value transparency. To sharpen hook_strength, consider tightening the opening line to a punchier visual cue\u2014e.g., a quick split\u2011screen of the two jars\u2014before th"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -3355,26 +3375,6 @@
         "The hook is strong enough to stop scrolling and the brand is clearly highlighted. However, the post reads like a product pitch rather than a storytelling or educational piece, which reduces shareability for a broader audience. To improve, start with a curiosity\u2011gap hook that asks a question about wh",
         "The opening hook is vague and could apply to any coffee brand, so it doesn\u2019t stop the scroll. Replace it with a betrayal or curiosity hook like \u201cYou\u2019ve been brewing with the wrong temperature your whole life.\u201d Highlight the unique benefit (pure freeze\u2011dried coffee, zero filler) early. Add a clear ca",
         "The hook works well for the target audience, but the opening line could be sharper to guarantee an instant stop. The brand clarity is strong, and the product mention is clear. Consider front-loading the most provocative claim to reduce scroll past speed."
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "banned_claim:100%",
-      "count": 9999,
-      "feedback": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"] \u2014 best draft kept (editorial 6.8, viral not scored)",
-      "first_seen": "2026-10-23",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "instagram|ladder_exhausted|banned_claim:100%",
-      "label": "instagram_post",
-      "last_seen": "2026-12-05",
-      "platform": "instagram",
-      "reason": "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"] \u2014 best draft kept (editorial 6.8, viral not scored)",
-      "recent_samples": [
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"]",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\", 'product truth: Bold is agglomerated pure coffee, not freeze-dried; do not call Bold freeze-dried or a granule process']",
-        "brand: [\"product truth: FSSAI: never use '100%' in marketing copy; say 'pure coffee', 'pure Arabica', 'pure Robusta'\"] \u2014 best draft kept (editorial 6.8, viral not scored)"
       ],
       "stage": "generation",
       "status": "gate_holding"
