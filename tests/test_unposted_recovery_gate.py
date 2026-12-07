@@ -37,7 +37,7 @@ def test_content_balance_ignores_non_commercial_order():
 
 def test_fallback_ultra_blend_carousel_hook():
     carousels = [p for p in _EVERGREEN if p.get("type") == "carousel"]
-    ultra_carousels = [c for c in carousels if "70/30" in c.get("hook", "")]
+    ultra_carousels = [c for c in carousels if "80/20" in c.get("hook", "")]
     assert len(ultra_carousels) > 0
     for c in ultra_carousels:
-        assert c["hook"] == "Why your milk coffee actually needs a 70/30 ratio"
+        assert c["hook"] == "Why your milk coffee actually needs an 80/20 ratio"

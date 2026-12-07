@@ -1,4 +1,4 @@
-"""Chicory-filler attacks fail on an Ultra Blend day and repair to 70/30."""
+"""Chicory-filler attacks fail on an Ultra Blend day and repair to 80/20."""
 from __future__ import annotations
 
 import json
@@ -22,11 +22,11 @@ def test_hidden_chicory_fillers_fail_product_truth_on_ultra_blend_day():
         "hidden chicory roots",
     ):
         assert product_truth_findings(phrase, featured="Ultra Blend"), phrase
-    assert product_truth_findings("Ultra Blend is 70% coffee and 30% chicory.") == []
+    assert product_truth_findings("Ultra Blend is 80% Arabica and 20% chicory.") == []
     assert product_truth_findings(spoken, featured="Bold") == []
     joined = (
         "You might be drinking hidden chicory fillers. "
-        "Ultra Blend is 70% coffee and 30% chicory."
+        "Ultra Blend is 80% Arabica and 20% chicory."
     )
     assert product_truth_findings(joined)
 
@@ -36,7 +36,7 @@ def test_yt_short_hidden_chicory_fillers_are_repaired_to_seventy_thirty():
     from scripts.repair_chicory_day import remaining_findings
 
     reveal = (
-        "Purity Beans Ultra Blend combines 70% rich coffee with 30% chicory "
+        "Purity Beans Ultra Blend combines 80% Arabica with 20% chicory "
         "for a smooth everyday cup."
     )
     payload = {
@@ -62,8 +62,8 @@ def test_yt_short_hidden_chicory_fillers_are_repaired_to_seventy_thirty():
     scene0 = repaired["yt_short"]["scenes"][0]["spoken"]
     assert "hidden chicory" not in scene0.lower()
     assert "filler" not in scene0.lower()
-    assert "70% coffee" in scene0
-    assert "30% chicory" in scene0
+    assert "80% Arabica" in scene0
+    assert "20% chicory" in scene0
     assert repaired["yt_short"]["scenes"][2]["spoken"] == reveal
 
 
@@ -76,7 +76,7 @@ def test_negated_zero_chicory_is_not_rewritten_to_the_blend_ratio():
     assert repair_text(never, chicory_scope=True) == never
     assert (
         repair_text("Ultra Blend is zero chicory.", chicory_scope=True)
-        == "Ultra Blend is 30% chicory."
+        == "Ultra Blend is 20% chicory."
     )
 
 
@@ -104,6 +104,9 @@ def test_committed_2026_10_12_yt_short_scene_is_honest():
         "published links require utm_source", "fresh/freshly made", "bean-based wording",
         # "hides chicory" / "chicory disguised" / "30% filler" detectors postdate this pack.
         "anti-chicory attack is not allowed when Ultra Blend",
+        # Ultra Blend became 80:20 Arabica:chicory on 2026-12-07; this pack states the old 70/30.
+        "Ultra Blend is 80% Arabica and 20% chicory", "Ultra Blend is 20% chicory",
+        "chicory is 0% on the pure jars and 20% only in Ultra Blend",
     )
     assert [f for f in remaining_findings(data)
             if not any(r in str(f) for r in later_rules)] == []

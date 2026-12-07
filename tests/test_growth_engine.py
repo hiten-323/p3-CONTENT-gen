@@ -33,13 +33,13 @@ def test_prompt_modules_are_native_and_keep_the_journey():
     assert "hello everyone" in preface.lower()
     assert ultra_positive_story("Bold") == ""
     story = ultra_positive_story("Ultra Blend")
-    assert "70% coffee and 30% chicory" in story
+    assert "80% Arabica and 20% chicory" in story
     assert "zero chicory" in story.lower()
     block = prompt_block("threads_post", "Bold", 285)
     assert "PLATFORM MODULE (threads)" in block
     assert "Primary objective:" in block
     reel = prompt_block("reel_1", "Ultra Blend", 285)
-    assert "70% coffee" in reel
+    assert "80% Arabica" in reel
     assert prompt_block("reel_2", "Bold", 285) != prompt_block("reel_1", "Bold", 285)
 
 
@@ -80,8 +80,8 @@ def test_ultra_day_requires_the_ratio_on_every_scanned_field():
     assert review["decision"] != "PASS"
     assert any("ultra_ratio" in item or "claim_or_brand" in item for item in review["hard_fails"])
     honest = {
-        "hook": "Why the 70/30 cup is a milk coffee",
-        "body": "Ultra Blend is 70% coffee and 30% chicory, a smooth milk coffee.",
+        "hook": "Why the 80/20 cup is a milk coffee",
+        "body": "Ultra Blend is 80% Arabica and 20% chicory, a smooth milk coffee.",
         "cta": "Follow @purepantryprovisions for the next blend check.",
         "comment_trigger": "Do you read the chicory line?",
     }

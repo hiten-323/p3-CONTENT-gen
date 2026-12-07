@@ -47,9 +47,9 @@ def build(reel_id: str, arch: tuple, time_slot: str,
 
     if name_contains_chicory(featured):
 
-        follow_spoken = "Save this for your next brew. Ultra Blend is 70% coffee and 30% chicory."
+        follow_spoken = "Save this for your next brew. Ultra Blend is 80% Arabica and 20% chicory."
 
-        villain_spoken = "Ultra Blend is 70% coffee and 30% chicory, a smooth milk coffee."
+        villain_spoken = "Ultra Blend is 80% Arabica and 20% chicory, a smooth milk coffee."
 
         featured_rule = (
 
@@ -59,7 +59,7 @@ def build(reel_id: str, arch: tuple, time_slot: str,
 
             "Do not say zero chicory, no chicory, or never drink roasted root. "
 
-            "Ultra Blend is 70% coffee and 30% chicory. Smooth milk coffee and lower caffeine are allowed."
+            "Ultra Blend is 80% Arabica and 20% chicory. Smooth milk coffee and lower caffeine are allowed."
 
         )
 
@@ -120,7 +120,7 @@ Pick ONE primary frame from the PSYCHOLOGY FRAMES list above.
 
 Put its id in "psychology_frame". The frame must drive the hook, the spoken arc, and the share/save triggers.
 
-Jar facts support the frame — they are not the frame. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is 70% coffee and 30% chicory. Never apply the pure coffee line to Ultra Blend. Per-cup price: only for Ultra Blend, {_PT.cup_phrase()}. Give no per-cup figure for other jars.
+Jar facts support the frame — they are not the frame. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is 80% Arabica and 20% chicory. Never apply the pure coffee line to Ultra Blend. Per-cup price: only for Ultra Blend, {_PT.cup_phrase()}. Give no per-cup figure for other jars.
 
 {featured_rule}
 
@@ -184,7 +184,7 @@ ABSOLUTE RULES:
 
     {{"on_screen": "THE PAYOFF", "spoken": "Settle the hook BEFORE the product line. {villain_spoken}"}},
 
-    {{"on_screen": "PURITY BEANS FIX", "spoken": "Payoff, then the jar: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee."}},
+    {{"on_screen": "PURITY BEANS FIX", "spoken": "Payoff, then the jar: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee."}},
 
     {{"on_screen": "SAVE THIS", "spoken": "{follow_spoken}"}}
 
@@ -194,7 +194,7 @@ ABSOLUTE RULES:
 
   "alt_hook": "A/B option — 4 words, completely different archetype",
 
-  "caption": "HOOK LINE (stops scroll, max 12 words).\\n\\nShort story or insight that coffee lovers relate to. Introduce Purity Beans naturally — not as an ad. Explain why real coffee drinkers should care. Mention: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. Available at {WEBSITE_URL}\\n\\nSave this for your next brew. Shop {WEBSITE_URL}",
+  "caption": "HOOK LINE (stops scroll, max 12 words).\\n\\nShort story or insight that coffee lovers relate to. Introduce Purity Beans naturally — not as an ad. Explain why real coffee drinkers should care. Mention: Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. Available at {WEBSITE_URL}\\n\\nSave this for your next brew. Shop {WEBSITE_URL}",
 
   "cta": "Save this for your next brew. Explore the jars at {WEBSITE_URL}",
 
@@ -227,4 +227,4 @@ ABSOLUTE RULES:
 }}"""
 
     from content_generator.prompts.piece_craft import craft_block
-    return prompt + "\n\n" + craft_block("reel")
+    return prompt + "\n\n" + craft_block("reel_1")

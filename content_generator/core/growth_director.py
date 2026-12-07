@@ -249,9 +249,9 @@ def get_strategy_brief(day: int) -> str:
     featured = str(pick(PRODUCTS, day))
     if name_contains_chicory(featured):
         chicory_line = (
-            f"FEATURED JAR: {featured} contains chicory. Ultra Blend is 70% coffee and 30% chicory. "
+            f"FEATURED JAR: {featured} contains chicory. Ultra Blend is 80% Arabica and 20% chicory. "
             "Do not attack chicory or roasted root. Do not write zero chicory, no chicory, or "
-            "'never drink roasted root' while this jar is featured. Honest 70/30, smooth milk coffee, "
+            "'never drink roasted root' while this jar is featured. Honest 80/20, smooth milk coffee, "
             "and lower caffeine are correct."
         )
     else:
@@ -320,7 +320,7 @@ time, cut it — shorter with full retention beats longer with drop-off.
 CROSS-PLATFORM VIRALITY & MAX FOLLOWER ENGINE:
 Views alone are vanity. A viral post that gains 0 followers is a failed post.
 Every single platform must pair high viral reach with an explicit FOLLOWER CONVERSION BRIDGE:
-1. REELS & SHORTS: Ranked by SHARES (Send to DM) and Completion/Loop Rate. Give a selfish reason to follow. On a pure-jar day: "Follow @purepantryprovisions for one better-cup fix a day." On an Ultra Blend day: "Follow @purepantryprovisions for Ultra Blend: a smooth 70/30 milk coffee."
+1. REELS & SHORTS: Ranked by SHARES (Send to DM) and Completion/Loop Rate. Give a selfish reason to follow. On a pure-jar day: "Follow @purepantryprovisions for one better-cup fix a day." On an Ultra Blend day: "Follow @purepantryprovisions for Ultra Blend: a smooth 80/20 milk coffee."
 2. CAROUSELS: Ranked by SAVES. Slide 1 must have an impossible-to-ignore curiosity gap; Slides 2-6 must be screenshot-worthy utility; Final Slide MUST command: "Save this guide + Follow @purepantryprovisions for daily coffee know-how. Shop p3online.in."
 3. LINKEDIN: Ranked by COMMENTS & DWELL TIME. Hook must provoke in the first 2 lines (before "see more"); end with a debate-igniting question; CTA must invite following Hiten Jain for unfiltered beverage science.
 4. THREADS: Ranked by REPLIES & QUOTES. Short, punchy truth-bombs (<480 chars); share a specific brewing or taste insight; prompt quick replies; end with "Follow @purepantryprovisions for daily coffee know-how."

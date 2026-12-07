@@ -33,7 +33,7 @@ _NON_FIX = re.compile(r"later draft passed|passed the same gates", re.I)
 _DEFAULT_FIX = {
     "generic_hook": "Open on one concrete jar, clock time or label line the viewer can check; no 'most people' openers.",
     "llm_viral": "Give one save/share reason and a specific comment question tied to the payoff.",
-    "product_truth": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima; Ultra Blend 70/30 is never 'pure'.",
+    "product_truth": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima; Ultra Blend 80/20 is never 'pure'.",
     "brand": "Name Purity Beans in the copy and keep the text field non-empty.",
     "editorial": "Hook, tension, payoff, one CTA; cut filler.",
     "aesthetic": "Real product photo or cinematic real footage; one focal point, high contrast, little text.",
@@ -132,22 +132,47 @@ def _performance_lines(posts: list[dict], plat: str, today: dt.date) -> list[str
     return [f"MEASURED RESULTS on {plat}: no reliable metrics yet — use gate feedback below (no audience signal in 90 days)"]
 
 
-def _gate_lines(lessons: list, plat: str, today: dt.date) -> list[str]:
-    """Most recent recurring gate holds (last 3 days), each with its fix. No raw counts."""
+# The content types that each learn on their own (lessons keyed by piece name).
+PIECE_TYPES = (
+    "instagram_post", "carousel", "reel_1", "growth_reel", "stories",
+    "facebook_post", "growth_reel_fb", "threads_post", "linkedin_post",
+    "yt_short", "evening_yt_short",
+)
+
+
+def _row_scope(row: dict) -> str:
+    return str(row.get("id") or "").split("|")[0].lower()
+
+
+def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> list[str]:
+    """Most recent recurring gate holds (last 3 days), each with its fix. No raw counts.
+
+    With a piece ``label`` only that content type's lessons are used, followed by
+    old platform-keyed rows (written before lessons were keyed by type).
+    """
     cutoff = (today - dt.timedelta(days=3)).isoformat()
-    recent = []
+    own, legacy = [], []
     for row in lessons if isinstance(lessons, list) else []:
         if not isinstance(row, dict):
             continue
-        r_plat = str(row.get("platform") or "").lower()
-        if not (r_plat == plat or (plat == "instagram" and r_plat.startswith("instagram"))):
-            continue
         if str(row.get("last_seen") or "") < cutoff or row.get("status") == "external":
             continue
-        recent.append(row)
+        r_plat = str(row.get("platform") or "").lower()
+        if label:
+            scope = _row_scope(row)
+            if scope == label:
+                own.append(row)
+            elif scope not in PIECE_TYPES and (r_plat == plat or (plat == "instagram" and r_plat.startswith("instagram"))):
+                legacy.append(row)
+            continue
+        if r_plat == plat or (plat == "instagram" and r_plat.startswith("instagram")):
+            own.append(row)
+
+    def newest(rows):
+        return sorted(rows, key=lambda r: (str(r.get("last_seen") or ""), int(r.get("count") or 0)), reverse=True)
+    recent = newest(own) + newest(legacy)
     if not recent:
         return []
-    recent.sort(key=lambda r: (str(r.get("last_seen") or ""), int(r.get("count") or 0)), reverse=True)
     lines = ["GATE HOLDS IN THE LAST 3 DAYS (fix these first):"]
     seen = set()
     for row in recent:
@@ -166,9 +191,17 @@ def _gate_lines(lessons: list, plat: str, today: dt.date) -> list[str]:
 
 
 def build_feedback_block(platform: str, today: str | None = None) -> str:
-    """Build a concise platform-tailored feedback block (<= 900 chars)."""
-    plat = str(platform or "").strip().lower()
-    if plat.endswith("_post"):
+    """Build a concise feedback block (<= 900 chars) for a platform or a piece name.
+
+    A piece name (e.g. "carousel", "growth_reel_fb") gets that content type's own
+    gate lessons; measured results still come from its platform's posts.
+    """
+    raw = str(platform or "").strip().lower()
+    label = raw if raw in PIECE_TYPES else ""
+    plat = raw
+    if label in ("growth_reel_fb",):
+        plat = "facebook"
+    elif plat.endswith("_post"):
         plat = plat.replace("_post", "")
     elif plat in ("reel_1", "reel_2", "growth_reel", "stories"):
         plat = "instagram"
@@ -177,13 +210,14 @@ def build_feedback_block(platform: str, today: str | None = None) -> str:
 
     today_str = today or dt.date.today().isoformat()
     today_date = dt.date.fromisoformat(today_str)
-    lines = [f"### ADAPTATION & PERFORMANCE FEEDBACK ({plat.upper()}):"]
+    title = f"{plat.upper()} · {label}" if label else plat.upper()
+    lines = [f"### ADAPTATION & PERFORMANCE FEEDBACK ({title}):"]
 
     posts = _platform_posts(_read_json(_POSTS_PATH, []), plat)
     lines.extend(_performance_lines(posts, plat, today_date))
 
     lessons_data = _read_json(_LESSONS_PATH, {})
-    lines.extend(_gate_lines((lessons_data or {}).get("lessons") or [], plat, today_date))
+    lines.extend(_gate_lines((lessons_data or {}).get("lessons") or [], plat, today_date, label))
 
     cutoff = (today_date - dt.timedelta(days=7)).isoformat()
     recent_hooks: list[str] = []

@@ -513,7 +513,7 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
             if not validate_brand_facts(caption_and_cta):
                 feat = str(piece.get("featured_product") or "").lower()
                 if "ultra" in feat:
-                    line = "Purity Beans — Ultra Blend is 70% coffee."
+                    line = "Purity Beans — Ultra Blend is 80% Arabica."
                 else:
                     line = "Bold, Purista, Purica, and Prima are pure coffee."
                 if piece.get("caption"):
@@ -583,9 +583,9 @@ def _tag_links_everywhere(node, label: str, _depth: int = 0):
 
 
 # One true, product-matched brand fact per featured jar. Ultra Blend is the
-# 70/30 chicory blend and is never called pure.
+# 80/20 chicory blend and is never called pure.
 _STORY_FACTS = (
-    ("ultra", "Ultra Blend: 70% coffee, 30% chicory."),
+    ("ultra", "Ultra Blend: 80% Arabica, 20% chicory."),
     ("purista", "Purista is pure Robusta."),
     ("purica", "Purica is pure Arabica."),
     ("prima", "Prima is pure Arabica."),
@@ -624,19 +624,19 @@ def _ensure_story_brand_fact(piece: dict) -> dict:
 # Framing still varies, and only 2 of 6 mention chicory (no daily sermon).
 _BRAND_TAGLINES = (
     "Bold, Purista, Purica, and Prima are pure coffee.",
-    "Purity Beans — Ultra Blend is 70% coffee.",
+    "Purity Beans — Ultra Blend is 80% Arabica.",
     "Purity Beans — pure Arabica in Purica and Prima.",
     "Try Purity Beans — zero chicory on the pure coffee jars.",
     "Purity Beans — Purista is pure Robusta. Bold is pure coffee.",
-    "Purity Beans — read the label: 70% coffee in Ultra Blend.",
+    "Purity Beans — read the label: 80% Arabica in Ultra Blend.",
 )
 
 def _brand_tagline(seed_text: str, featured_product: str = "") -> str:
     feat = (featured_product or "").lower()
     if "ultra" in feat:
         ultra_taglines = (
-            "Purity Beans — Ultra Blend is 70% coffee.",
-            "Purity Beans — read the label: 70% coffee in Ultra Blend.",
+            "Purity Beans — Ultra Blend is 80% Arabica.",
+            "Purity Beans — read the label: 80% Arabica in Ultra Blend.",
         )
         return ultra_taglines[hash(seed_text) % len(ultra_taglines)]
     pure_taglines = (
@@ -659,7 +659,7 @@ _ALLOWED_NUMERIC = re.compile(
     r"\b100\s*%\s*(pure\s+)?coffee|\b100\s*percent\s+coffee|zero\s+chicory|"
     r"\b0\s*%\s*chicory|\b100\s*%\s*pure|"
     r"\b100\s*(?:%|percent)\s*(?:pure\s+)?(?:arabica|robusta)|"
-    r"\b70\s*(?:%|percent)\s*coffee|"
+    r"\b80\s*(?:%|percent)\s*(?:coffee|arabica)|"
     r"\brs\.?\s*\d+\s*(/-)?\s*(per\s+cup|a\s+cup)?",
     re.I,
 )
@@ -668,11 +668,11 @@ _ALLOWED_PERCENT_SPAN = re.compile(
     r"^(?:100\s*(?:%|percent)\s*(?:pure\s+)?(?:coffee|arabica|robusta)"
     r"|100\s*%\s*pure"
     r"|0\s*(?:%|percent)\s*chicory"
-    r"|70\s*(?:%|percent)\s*coffee"
-    r"|30\s*(?:%|percent)\s*chicory)\b",
+    r"|80\s*(?:%|percent)\s*(?:coffee|arabica)"
+    r"|20\s*(?:%|percent)\s*chicory)\b",
     re.I,
 )
-_THIRTY_CHICORY = re.compile(r"^30\s*(?:%|percent)\s*chicory\b", re.I)
+_THIRTY_CHICORY = re.compile(r"^20\s*(?:%|percent)\s*chicory\b", re.I)  # Ultra Blend's chicory share
 
 
 def _percent_claims_allowed(sentence: str) -> bool:
@@ -684,7 +684,7 @@ def _percent_claims_allowed(sentence: str) -> bool:
         span = sentence[match.start(): match.end() + 40]
         if not _ALLOWED_PERCENT_SPAN.match(span):
             return False
-        # 30% chicory is a fact about Ultra Blend only. The same number
+        # 20% chicory is a fact about Ultra Blend only. The same number
         # attached to another jar, or to no jar, is not a verified fact.
         if _THIRTY_CHICORY.match(span) and not re.search(r"ultra[\s-]?blend", sentence, re.I):
             return False
@@ -1205,7 +1205,8 @@ def _build_native_with_platform_prompt(label: str, content: dict, day_no: int,
             from content_generator.prompts import yt_short
             prompt = yt_short.build(product, day_no)
             tokens = 1500
-        result = llm_call(prompt + "\n\n" + prompt_block(label, product, day_no), label, tokens)
+        from content_generator.prompts.piece_craft import dedupe_paragraphs
+        result = llm_call(dedupe_paragraphs(prompt + "\n\n" + prompt_block(label, product, day_no)), label, tokens)
         return result if isinstance(result, dict) and result else None
     except Exception as e:
         logger.warning("[editorial] native builder failed for %s: %s", label, e)
@@ -1324,6 +1325,10 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
             piece["featured_product"] = featured
 
         viral_score_misses = 0
+        last_judge: dict = {}  # the viral judge's critique of the last rejected draft
+        from content_generator.core import first_pass as _first_pass
+        # A draft that already cleared every gate at the first pass, copy unchanged.
+        first_pass_clear = _first_pass.cleared_unchanged(piece)
         _piece_budget = max(45, int(os.getenv("EDITORIAL_PIECE_TIMEOUT_S", "180")))
         _piece_deadline = _time.monotonic() + _piece_budget
         from content_generator.core.best_draft import BestDraft, held_summary
@@ -1391,6 +1396,7 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                 # The measured score belonged to the non-compliant draft.
                 piece.pop("editorial_score", None)
                 piece.pop("viral_potential", None)
+                first_pass_clear = False
             if label == "threads_post":
                 # Fill an empty hook from the first line and cap leftover
                 # hashtags before the piece is judged unscoreable.
@@ -1406,6 +1412,19 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
             schema_issues = _schema_issues(label, piece)
             is_copy_ok, copy_issues = _validate_piece_copy(label, piece)
             feedback = ""
+            if (attempt == 0 and first_pass_clear and not schema_issues and is_copy_ok
+                    and _first_pass.keep_cleared(piece, featured)):
+                if not _growth_gate_reason(content, label, piece):
+                    # Do not re-roll the scorers on a draft that already cleared
+                    # 8.0/9.0 and every gate; truth checks were re-run above.
+                    piece.pop("editorial_error", None)
+                    piece.pop("needs_regen", None)
+                    best.offer(piece, attempt)
+                    logger.info("[editorial] %s kept — cleared every gate at the first pass (%s)",
+                                label, held_summary(piece))
+                    break
+                piece.pop("editorial_score", None)
+                piece.pop("viral_potential", None)
 
             if schema_issues or not is_copy_ok:
                 parts = []
@@ -1481,7 +1500,8 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                         piece.pop("held", None)
                     piece.pop("needs_regen", None)
                     if attempt > 0:
-                        _remember_fixed(label, "later draft passed the same gates")
+                        # Record the critique the writer acted on, not "a later draft passed".
+                        _remember_fixed(label, "", judge=last_judge.get(label))
                     logger.info("[editorial] %s PASS — score %.1f (threshold %.1f)", label, score, threshold)
                     break
                 if verdict not in ("VIRAL_REJECT", "GATE_REJECT"):
@@ -1497,7 +1517,10 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                 )
 
             if attempt + 1 < attempts_allowed:
-                _remember_obstacle(label, feedback, "generation")
+                judge = piece.get("viral_potential") if isinstance(piece.get("viral_potential"), dict) else None
+                if judge:
+                    last_judge[label] = judge
+                _remember_obstacle(label, feedback, "generation", judge=judge)
                 if best.close() and best.better_than(piece):
                     # Never trade a close 8.x draft for a weaker later attempt:
                     # the next rewrite starts from the best measured draft.
@@ -1593,21 +1616,22 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
         _score_sales_push(content)
 
 
-def _remember_obstacle(label: str, feedback: str, stage: str, gate: str = "") -> None:
+def _remember_obstacle(label: str, feedback: str, stage: str, gate: str = "",
+                       judge: dict | None = None) -> None:
     try:
         from content_generator.core.obstacle_lessons import classify, platform_for, record
         text = str(feedback or "").strip()
         if not text:
             return
-        record(platform_for(label), label, stage, gate or classify(text), text[:300], text[:400])
+        record(platform_for(label), label, stage, gate or classify(text), text[:300], text[:400], judge=judge)
     except Exception as exc:
         logger.debug("[lessons] record skipped for %s: %s", label, exc)
 
 
-def _remember_fixed(label: str, fix: str) -> None:
+def _remember_fixed(label: str, fix: str, judge: dict | None = None) -> None:
     try:
         from content_generator.core.obstacle_lessons import mark_fixed
-        mark_fixed(label, fix)
+        mark_fixed(label, fix, judge=judge)
     except Exception as exc:
         logger.debug("[lessons] mark_fixed skipped for %s: %s", label, exc)
 
@@ -1830,7 +1854,8 @@ def _regenerate_piece(label: str, piece: dict, feedback: str, content: dict,
             f"REJECTION:\n{feedback}\n\n"
             f"REQUIREMENTS:\n"
             f"- Fix the rejection. Do not answer with a shorter stub.\n"
-            f"- Reel frames: at least 5 objects, each with on_screen and spoken.\n"
+            f"- Reel frames: at least 5 objects, each with on_screen and spoken. on_screen is a NON-EMPTY "
+            f"2-6 word text overlay on every frame (never an empty string, never a link).\n"
             f"- Carousel and Instagram: caption at least 50 characters, plus comment_trigger, save_trigger, share_trigger, and hashtags.\n"
             f"- Blog: introduction, body of at least 800 words, and conclusion. Do not rename them to intro or body_html.\n"
             f"- Return the FULL object. Do not drop caption, hashtags, triggers, "

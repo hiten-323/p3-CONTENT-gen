@@ -205,11 +205,11 @@ def rubric_block(label: str) -> str:
         f"FORMAT RULES for {label} ({fmt}): {viral_gate.FORMAT_RULES.get(fmt, 'platform-native pacing')}\n"
         "Automatic fails (no score can rescue them): " + "; ".join(honesty) + ". Also never: "
         "'fresh', 'lab tested', 'single-origin', bean or variety wording, 'fully', zero-acidity, "
-        "knocking competitors or chicory, calling Ultra Blend pure (it is 70% coffee / 30% chicory), "
+        "knocking competitors or chicory, calling Ultra Blend pure (it is 80% Arabica / 20% chicory), "
         "freeze-dried for anything but Purica/Purista, agglomerated for anything but Bold/Prima, "
         "or any price that is not the live Shopify price already given to you."
         + ("\nOn-canvas word cap: keep each frame's on-screen text concise (<= 12 words per frame) to avoid visual clutter." if label == "stories" else "")
-        + ("\nReel 1 brand facts: MUST include at least one verifiable brand fact (e.g. Bold is pure agglomerated coffee, Purista/Purica is pure freeze-dried coffee, Ultra Blend is 70% coffee / 30% chicory) in the caption or cta." if label == "reel_1" else "")
+        + ("\nReel 1 brand facts: MUST include at least one verifiable brand fact (e.g. Bold is pure agglomerated coffee. Purista and Purica are pure freeze-dried coffee. Ultra Blend is 80% Arabica and 20% chicory.) in the caption or cta." if label == "reel_1" else "")
         + ("\nThreads anti-hedging: Forbid competitor-knocking ('might be', 'other brands cut', 'secretly'). State only Purity Beans' own verifiable processes." if label == "threads_post" else "")
         + _story_price_block(label)
     )
@@ -417,7 +417,8 @@ def evaluate(label: str, result) -> dict:
     vg = viral_gate.evaluate(label, piece)
     v = _num(vg.get("overall"))
     if vg.get("passed"):
-        return {"passed": True, "stage": "viral", "editorial": e, "viral": v, "feedback": ""}
+        return {"passed": True, "stage": "viral", "editorial": e, "viral": v, "feedback": "",
+                "review": review, "vg": vg}
     fb = viral_gate.feedback_for(label, vg, 0) if v is not None else str(vg.get("feedback") or "")
     return {"passed": False, "stage": "viral", "editorial": e, "viral": v, "feedback": fb,
             "scores": vg.get("scores") or {}}
@@ -511,4 +512,64 @@ def generate(label: str, prompt: str, tokens: int, *, call=None, evaluator=None,
         current = candidate
     record["passed"] = bool(best_ev and best_ev.get("passed"))
     record["best"] = {k: (best_ev or {}).get(k) for k in ("stage", "editorial", "viral")}
+    stamp_cleared(best, best_ev)
     return best, record
+
+
+# ── keep a draft that already cleared every gate at the first pass ──────────
+# 4 Dec 2026: a Threads draft scored 9.0/9.0 here, then the editorial loop
+# re-rolled the scorers, got 7.6 and dropped it. A draft that cleared copy,
+# editorial (>= pass score) and viral (>= 9.0) here is kept as the best
+# candidate. Its copy must be unchanged, and the honesty screen (including the
+# blanket percent-purity ban), prohibited claims and product truth are re-run.
+# No threshold changes.
+_MARK = "_first_pass_cleared"
+
+
+def _fingerprint(piece) -> str:
+    import hashlib
+    from content_generator.core.product_truth import piece_copy_text
+    clean = {k: v for k, v in piece.items()
+             if not str(k).startswith("_") and k not in ("editorial_score", "viral_potential")}
+    return hashlib.sha256(piece_copy_text(clean).encode("utf-8")).hexdigest()
+
+
+def stamp_cleared(draft, ev) -> None:
+    """Mark a draft that passed every first-pass gate with the scores it was measured at."""
+    if not (isinstance(draft, dict) and isinstance(ev, dict) and ev.get("passed")):
+        return
+    review, vg = ev.get("review"), ev.get("vg")
+    if not (isinstance(review, dict) and isinstance(vg, dict)):
+        return
+    draft[_MARK] = {"editorial_score": copy.deepcopy(review), "viral_potential": copy.deepcopy(vg),
+                    "fingerprint": _fingerprint(draft)}
+
+
+def cleared_unchanged(piece) -> bool:
+    """True when the piece carries a first-pass clear mark and its copy is unchanged."""
+    mark = piece.get(_MARK) if isinstance(piece, dict) else None
+    return isinstance(mark, dict) and mark.get("fingerprint") == _fingerprint(piece)
+
+
+def keep_cleared(piece, featured: str = "") -> bool:
+    """Apply the first-pass scores when they still clear the unchanged bars and truth checks."""
+    mark = piece.get(_MARK) if isinstance(piece, dict) else None
+    if not isinstance(mark, dict):
+        return False
+    review, vg = mark.get("editorial_score"), mark.get("viral_potential")
+    from content_generator.core import viral_gate
+    from content_generator.core.editorial_engine import get_current_pass_score
+    e, v = _num((review or {}).get("overall")), _num((vg or {}).get("overall"))
+    if e is None or v is None or e < max(8.0, float(get_current_pass_score())) or v < viral_gate.PASS_MARK:
+        return False
+    if viral_gate.honesty_issues(piece):
+        return False
+    from content_generator.core.brand_validator import validate_no_prohibited_claims
+    from content_generator.core.product_truth import asset_product_truth_findings, piece_copy_text
+    if not validate_no_prohibited_claims(piece_copy_text(piece)):
+        return False
+    if asset_product_truth_findings(piece, featured=featured or None):
+        return False
+    piece["editorial_score"] = copy.deepcopy(review)
+    piece["viral_potential"] = copy.deepcopy(vg)
+    return True

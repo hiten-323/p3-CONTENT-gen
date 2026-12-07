@@ -13,7 +13,7 @@ Import from anywhere in the engine:
 BRAND = {
     "name":        "Purity Beans",
     "company":     "Pure Pantry Provisions",
-    "tagline":     "Read the jar. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee.",
+    "tagline":     "Read the jar. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.",
     "category":    "Premium Instant Coffee",
     "origin":      "India",
     "website":     "https://p3online.in",
@@ -29,11 +29,11 @@ BRAND = {
 # ── Market positioning ────────────────────────────────────────────────────────
 
 POSITIONING = {
-    "usp":              "Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee.",
+    "usp":              "Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.",
     "price_per_cup":    18,            # Rs
     "cafe_price":       180,           # Rs (average cafe latte)
     "price_ratio":      "10x cheaper than cafes",
-    "purity_claim":     "Bold, Purista, Purica and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee.",
+    "purity_claim":     "Bold, Purista, Purica and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.",
     "target_segments": {
         "consumer":     "urban Indians 25-45 who care about what they drink",
         "distributor":  "FMCG distributors in Tier-1 and Tier-2 cities",
@@ -49,7 +49,7 @@ POSITIONING = {
     ],
     "proof_points": [
         "Purista is freeze-dried pure Robusta. Bold is agglomerated pure coffee, not freeze-dried. Purica is freeze-dried pure Arabica. Prima is pure Arabica Premium Agglomerate. Ultra Blend has no process claim.",
-        "Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. A lower-caffeine description is allowed only for that jar.",
+        "Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. A lower-caffeine description is allowed only for that jar.",
         "Ultra Blend 100g makes at least 50 cups, about ₹6 a cup",
     ],
 }

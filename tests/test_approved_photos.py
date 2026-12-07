@@ -132,7 +132,7 @@ def test_label_sharpness_qa_fails_closed(tmp_path, monkeypatch):
 
 def test_subline_never_repeats_shop_cta():
     assert "p3online" not in ap._strip_shop("Bold • 100% coffee • Shop p3online.in")
-    assert ap.SKU_COPY["ultra_blend"][1].startswith("70% coffee")
+    assert ap.SKU_COPY["ultra_blend"][1].startswith("80% Arabica")
     for head, sub in ap.SKU_COPY.values():
         assert "no chicory" not in (head + sub).lower() and "zero chicory" not in (head + sub).lower()
 

@@ -4,7 +4,7 @@ from content_generator.prompts.brand import brand_block
 from content_generator.rotation import WEBSITE_URL, get_todays_viral_idea
 
 
-def build(day: int = 0) -> str:
+def _build_base(day: int = 0) -> str:
     # Story + YouTube Short share ONE companion concept (same video is reused
     # for both). Offset keeps it DISTINCT from today's reels.
     companion = get_todays_viral_idea(day + 15)
@@ -66,3 +66,11 @@ Do not reuse the reels' hooks or angles.
 
 # Instagram-native V2 rules (shared growth/creative contract)
 from content_generator.prompts.instagram_native import INSTAGRAM_NATIVE_RULES
+
+
+def build(day: int = 0) -> str:
+    """Native prompt plus this piece's obstacle lessons and measured post outcomes."""
+    from content_generator.prompts.piece_craft import lessons_block
+    prompt = _build_base(day)
+    extra = lessons_block("stories")
+    return prompt + ("\n\n" + extra if extra else "")

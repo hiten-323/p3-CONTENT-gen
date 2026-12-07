@@ -441,11 +441,11 @@ def _claim_pill(product, headline: str) -> str:
     hl = (headline or "").lower()
     kind = _product_class(product)
     # A headline can name Ultra Blend when the frame has no product yet.
-    # It must not relabel a pure jar, including Gourmet Duo Mini, as 30% chicory.
+    # It must not relabel a pure jar, including Gourmet Duo Mini, as 20% chicory.
     if kind == "unknown" and "ultra blend" in hl:
         kind = "ultra"
     if kind == "ultra":
-        return "ULTRA BLEND  |  70% COFFEE  30% CHICORY"
+        return "ULTRA BLEND  |  80% ARABICA  20% CHICORY"
     if kind == "pure":
         if "label" in hl or "ingredient" in hl:
             return "LABEL TRUTH  |  PURE COFFEE"
@@ -1114,7 +1114,7 @@ def _compose_carousel_slide_impl(
         if "chicory" in content_full or "filler" in content_full:
             exp_text = "Read the ingredients panel. It tells you exactly what is in the jar, so you can pick the cup you actually want."
         elif "blend" in content_full:
-            exp_text = "A blend lists its ratio on the label. Ultra Blend is 70% coffee and 30% chicory: smooth, mellow and made for milk coffee."
+            exp_text = "A blend lists its ratio on the label. Ultra Blend is 80% Arabica and 20% chicory: smooth, mellow and made for milk coffee."
         elif "freeze" in content_full:
             exp_text = "Freeze-drying operates under gentle vacuum freezing, locking in delicate natural coffee oils that commercial high-heat spray drying completely destroys."
         else:
@@ -1144,7 +1144,7 @@ def _compose_carousel_slide_impl(
             steps = [
                 ("1.", "Read the back panel: the ingredients list tells the real story."),
                 ("2.", "Check the ratio: a blend states its coffee and chicory split on the pack."),
-                ("3.", "Pick your cup: Bold, Purista and Purica are pure coffee; Ultra Blend is a 70/30 blend."),
+                ("3.", "Pick your cup: Bold, Purista and Purica are pure coffee; Ultra Blend is an 80/20 blend."),
             ]
             cy = box2_y0 + 48
             for num, stext in steps:

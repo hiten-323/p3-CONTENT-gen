@@ -27,7 +27,7 @@ def _passing_story(**overrides):
         "hook": HOOK,
         "subtext": (
             "How much are you spending on daily milk coffee versus brewing a smooth "
-            "Purity Beans Ultra Blend at home? Ultra Blend: 70% coffee, 30% chicory."
+            "Purity Beans Ultra Blend at home? Ultra Blend: 80% Arabica, 20% chicory."
         ),
         "editorial_score": {
             "shareability": 8.5,
@@ -130,7 +130,7 @@ def test_hard_gates_and_pass_mark_untouched():
 def _assert_ultra_prompt(text: str, *, featured: bool):
     if featured:
         assert "ULTRA BLEND FEATURE DAY" in text
-        assert "70% coffee and 30% chicory" in text
+        assert "80% Arabica and 20% chicory" in text
         assert "Do NOT attack chicory" in text or "do NOT attack chicory" in text
         assert "Never call Ultra Blend pure" in text
     else:
@@ -182,7 +182,7 @@ def test_ultra_blend_day_rejects_todays_anti_chicory_hooks_but_keeps_honest_rati
     also_bad = "an ingredient panel that hides chicory behind chicory root extract."
     assert product_truth_findings(also_bad, featured="Ultra Blend")
 
-    good = "Ultra Blend is 70% coffee and 30% chicory for a traditional milk-coffee cup."
+    good = "Ultra Blend is 80% Arabica and 20% chicory for a traditional milk-coffee cup."
     assert product_truth_findings(good, featured="Ultra Blend") == []
     # Pure-SKU days may still talk about chicory in other jars.
     assert product_truth_findings(

@@ -5,6 +5,8 @@ attempt what the judge already rejected.
 """
 from __future__ import annotations
 
+import re
+
 ARC_RULES = """HOOK AND ARC (required):
 - Hook: specific, surprising, and awe-inspiring. Name a concrete object, clock time, or contradiction a coffee drinker has actually seen.
 - Banned openers: "Most people never", "Most people don't", "Did you know", "You won't believe", "Stop scrolling".
@@ -41,3 +43,41 @@ def craft_block(label: str) -> str:
     except Exception:
         pass
     return "\n\n".join(part for part in parts if part)
+
+
+def lessons_block(label: str) -> str:
+    """Per-piece obstacle lessons plus this platform's measured post outcomes."""
+    parts: list[str] = []
+    try:
+        from content_generator.core.obstacle_lessons import prompt_block
+        parts.append(prompt_block(label))
+    except Exception:
+        pass
+    try:
+        from content_generator.analytics.post_outcomes import prompt_block as outcomes
+        parts.append(outcomes(label))
+    except Exception:
+        pass
+    return "\n\n".join(part for part in parts if part)
+
+
+def dedupe_paragraphs(text: str, min_len: int = 60) -> str:
+    """Drop a repeat of a long block (e.g. a lessons block appended twice).
+
+    The growth-engine module joins its parts with single newlines, so a repeated
+    block may sit inside a larger paragraph; it is cut out of later text too.
+    """
+    seen: list[str] = []
+    out: list[str] = []
+    for para in str(text or "").split("\n\n"):
+        key = para.strip()
+        if len(key) >= min_len and key in seen:
+            continue
+        for block in seen:
+            if block in para and block != para.strip():
+                para = re.sub(r"\n{2,}", "\n", para.replace(block, "")).strip("\n")
+        if len(key) >= min_len:
+            seen.append(key)
+        if para.strip():
+            out.append(para)
+    return "\n\n".join(out)

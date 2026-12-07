@@ -286,16 +286,16 @@ def generate_daily_content(
     try:
         from content_generator.core.learning_engine import get_learning_block
         from content_generator.analytics.instagram_growth import get_instagram_growth_block
-        from content_generator.core.daily_feedback import build_feedback_block, persist_daily_feedback
+        from content_generator.core.daily_feedback import PIECE_TYPES, build_feedback_block, persist_daily_feedback
         learning = get_learning_block()
         if learning:
             ctx += "\n\n" + learning
         ig_growth = get_instagram_growth_block()
         if ig_growth:
             ctx += "\n\n" + ig_growth
-        # Build platform feedback blocks
-        for pf in ("linkedin", "instagram", "threads", "facebook", "youtube"):
-            injected_daily_feedback[pf] = build_feedback_block(pf, todays_date)
+        # One feedback block per content type, so the 11 types learn separately.
+        for piece in PIECE_TYPES:
+            injected_daily_feedback[piece] = build_feedback_block(piece, todays_date)
         persist_daily_feedback(injected_daily_feedback, todays_date)
         # Post-generation visual QA becomes an input to the NEXT generation.
         # This is deliberately separate from measured performance learning:
@@ -394,11 +394,13 @@ def generate_daily_content(
 
     with ThreadPoolExecutor(max_workers=_workers) as pool:
         from content_generator.prompts.growth_engine import prompt_block
+        from content_generator.prompts.piece_craft import dedupe_paragraphs
         futures = {
             pool.submit(
                 first_pass.generate,
                 label,
-                _first_pass_prompt(label, fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx),
+                _first_pass_prompt(label, dedupe_paragraphs(
+                    fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx)),
                 tokens,
                 call=llm_call,
             ): label

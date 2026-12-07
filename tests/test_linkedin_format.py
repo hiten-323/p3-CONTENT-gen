@@ -156,8 +156,10 @@ def test_first_comment_link_satisfies_brand_validator():
 def test_b2b_8020_and_factory_rules():
     from content_generator.core.product_truth import product_truth_findings as findings
     assert findings("Our B2B Ultra Blend 1kg catalogue pack is 80% Arabica and 20% chicory.", featured="Ultra Blend") == []
-    assert findings("Ultra Blend is 80% coffee and 20% chicory.", featured="Ultra Blend")
-    assert findings("Retail Ultra Blend is 70% coffee and 30% chicory.", featured="Ultra Blend") == []
+    # Since 2026-12-07 retail and B2B Ultra Blend are both 80:20; the old 70/30 is now wrong.
+    assert findings("Ultra Blend is 80% Arabica and 20% chicory.", featured="Ultra Blend") == []
+    assert findings("Ultra Blend is 70% coffee and 30% chicory.", featured="Ultra Blend")
+    assert findings("Retail Ultra Blend is 80% Arabica and 20% chicory.", featured="Ultra Blend") == []
     assert findings("Bulk office supply at factory rates.") == []
     assert findings("Shipped from our factory in Punjab.")
     assert findings("100% pure Arabica for your office.")

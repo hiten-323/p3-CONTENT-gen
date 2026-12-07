@@ -44,7 +44,8 @@ def test_legacy_rows_fold_once_and_counts_are_clamped():
     folded = compact_lessons({"lessons": [_legacy(i, 2) for i in range(4)]})
     assert folded["lessons"][0]["count"] == 8
     huge = compact_lessons({"lessons": [_canon(2_865_642)]})
-    assert huge["lessons"][0]["count"] == _MAX_COUNT
+    # A count at the cap is rebased to the days the lesson was seen, not kept at 9999.
+    assert huge["lessons"][0]["count"] < _MAX_COUNT
 
 
 def _post(platform, published_at, hook, metrics):

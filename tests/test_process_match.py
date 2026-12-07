@@ -20,7 +20,7 @@ def test_freeze_dried_jars_and_ultra_blend_process_silence():
     assert _reasons("Gourmet Duo Mini is freeze-dried pure coffee.") == []
     assert any("no process" in reason for reason in _reasons("Ultra Blend is agglomerated."))
     assert any("no process" in reason for reason in _reasons("Ultra Blend is freeze-dried."))
-    assert _reasons("Ultra Blend is 70% coffee and 30% chicory.") == []
+    assert _reasons("Ultra Blend is 80% Arabica and 20% chicory.") == []
     assert _reasons("Premium Agglomerate is pure Arabica.") == []
     assert _reasons("Prima is agglomerated, not freeze-dried.") == []
 
@@ -71,7 +71,7 @@ def test_rewrite_fixes_a_direct_mislable_and_leaves_the_gate_clear():
     assert rewritten == "Bold is agglomerated pure coffee."
     assert _reasons(rewritten) == []
     ultra = rewrite_process_text("Ultra Blend is agglomerated.")
-    assert "70% coffee" in ultra
+    assert "80% Arabica" in ultra
     assert _reasons(ultra) == []
 
     piece = {

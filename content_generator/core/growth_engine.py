@@ -205,7 +205,7 @@ def review_asset(platform: str, piece: dict, content: dict | None = None, *, lab
         hard.append("claim_or_brand:" + str(findings[0].get("message") or findings[0])[:180])
     from content_generator.prompts.growth_engine.platforms import ultra_positive_story
     if ultra_positive_story(featured) and (
-        not re.search(r"70\s*%\s*coffee", blob, re.I) or not re.search(r"30\s*%\s*chicory", blob, re.I)
+        not re.search(r"80\s*%\s*(?:arabica|coffee)", blob, re.I) or not re.search(r"20\s*%\s*chicory", blob, re.I)
     ):
         hard.append("ultra_ratio_missing")
 
@@ -240,7 +240,7 @@ def review_asset(platform: str, piece: dict, content: dict | None = None, *, lab
             break
 
     specific = len(hook.split()) >= 3 and not banned
-    fact = bool(re.search(r"\bpure\b|70%|30%|chicory|robusta|arabica|label|freeze|agglomerat|rs\s*\d", blob, re.I))
+    fact = bool(re.search(r"\bpure\b|80%|20%|chicory|robusta|arabica|label|freeze|agglomerat|rs\s*\d", blob, re.I))
     dims = [
         _dim("platform_fit", 9 if hook and body else 4, "Hook and body are both present." if hook and body else "The platform asset is missing a hook or a body."),
         _dim("hook", 2 if banned else (9 if specific else 4), f"Banned opener '{banned}'." if banned else ("The hook names a specific subject." if specific else "The hook is too thin to stop a scroll.")),

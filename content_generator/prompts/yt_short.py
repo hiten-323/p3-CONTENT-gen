@@ -128,7 +128,7 @@ ABSOLUTE RULES:
 
 - visual_direction is cinematic: a real camera move on a real jar, pour, steam, or label in hand — not a typography card, poster, or talking-head stock clip
 
-- Bold is agglomerated pure coffee. You must not call Bold freeze-dried. Purica and Purista are freeze-dried. Prima is agglomerated. Do not name a process for Ultra Blend. Ultra Blend is a 70/30 coffee and chicory milk coffee — never call it pure. Never write the word fully.
+- Bold is agglomerated pure coffee. You must not call Bold freeze-dried. Purica and Purista are freeze-dried. Prima is agglomerated. Do not name a process for Ultra Blend. Ultra Blend is an 80/20 coffee and chicory milk coffee — never call it pure. Never write the word fully.
 
 
 
@@ -154,7 +154,7 @@ ABSOLUTE RULES:
 
     {{"scene": 3, "type": "turn",      "duration_s": 6, "on_screen": "4 WORDS MAX — the unexpected turn", "spoken": "8-12 words — the fact they did not expect", "visual_direction": "The turn: label, spoon, or cup, still tense"}},
 
-    {{"scene": 4, "type": "payoff",    "duration_s": 7, "on_screen": "4 WORDS MAX — the hook settles", "spoken": "Pay off the hook before any CTA. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee.", "visual_direction": "The payoff, then the jar only after the answer is clear"}},
+    {{"scene": 4, "type": "payoff",    "duration_s": 7, "on_screen": "4 WORDS MAX — the hook settles", "spoken": "Pay off the hook before any CTA. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.", "visual_direction": "The payoff, then the jar only after the answer is clear"}},
 
     {{"scene": 5, "type": "cta",       "duration_s": 5, "on_screen": "SUBSCRIBE FOR THE NEXT", "spoken": "Subscribe for the next coffee truth. p3online.in.", "visual_direction": "Hold the payoff image, subscribe cue last"}}
 
@@ -164,7 +164,7 @@ ABSOLUTE RULES:
 
   "title": "YouTube Shorts title — max 60 chars, includes SEO keyword",
 
-  "description": "Purity Beans. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. Purica is freeze-dried. Prima is Premium Agglomerate. Shop now: {WEBSITE_URL} #PurityBeans #InstantCoffee #PureCoffee #CoffeeIndia",
+  "description": "Purity Beans. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. Purica is freeze-dried. Prima is Premium Agglomerate. Shop now: {WEBSITE_URL} #PurityBeans #InstantCoffee #PureCoffee #CoffeeIndia",
 
   "tags": ["purity beans", "premium instant coffee", "freeze dried coffee", "agglomerated coffee", "coffee without preservatives", "instant coffee india", "Purity Beans instant coffee", "gourmet instant coffee", "indian coffee brand"],
 

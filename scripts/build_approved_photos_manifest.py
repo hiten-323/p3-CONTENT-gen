@@ -49,7 +49,7 @@ for k,sku,size,t,n,bb,baked,tz,blk in L:
     it['blocked']=True;it['allowed_surfaces']=[];it['blocked_reason']='Superseded: soft label. Use bold_100g_cutout_hires (from Hiten approved card).'
   if sku=='bold' and size=='50g' and t=='cutout':
     it['blocked']=True;it['allowed_surfaces']=[];it['blocked_reason']='Superseded: soft, oversaturated label. Use bold_100g_cutout_wide_hires.'
-  if blk: it['blocked_reason']="Copy says 'Purica isn't just instant coffee' and 'Agglomerated' on an Ultra Blend (70/30 chicory) creative - wrong SKU copy."
+  if blk: it['blocked_reason']="Copy says 'Purica isn't just instant coffee' and 'Agglomerated' on an Ultra Blend (80/20 chicory) creative - wrong SKU copy."
   items.append(it)
 # Hiten's own approved Bold story card (2026-10-14) + hi-res cutout extracted from it
 items.insert(0, dict(file='bold/bold_100g_cutout_hires.png', alpha_file='bold/bold_100g_cutout_hires_alpha.png',

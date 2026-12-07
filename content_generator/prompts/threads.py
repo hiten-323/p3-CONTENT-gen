@@ -2,7 +2,7 @@
 from content_generator.prompts.brand import brand_block
 
 
-def build(angle: tuple, avoid: str = "", day: int = 0) -> str:
+def _build_base(angle: tuple, avoid: str = "", day: int = 0) -> str:
     from content_generator.core.product_truth import ultra_blend_feature_prompt
     from content_generator.rotation import PRODUCTS, pick
     featured_rule = ultra_blend_feature_prompt(str(pick(PRODUCTS, day)))
@@ -25,7 +25,7 @@ NATIVE THREADS ARCHITECTURE (OPTIMIZED FOR REPLIES, QUOTES & FOLLOWS):
 PLATFORM RULES (STRICT):
 - Total length MUST BE UNDER 480 CHARACTERS.
 - FORBID COMPETITOR-KNOCKING: Do not use speculative competitor attacks or hedging phrases ('might be', 'other brands cut', 'most brands secretly'). Speak only about Purity Beans' own processes and verifiable label facts.
-- ULTRA BLEND DISCLOSURE: Ultra Blend is 70% coffee and 30% chicory (never call it pure). Disclose this honestly for traditional South Indian filter-style coffee lovers; never attack chicory or treat it as a filler attack.
+- ULTRA BLEND DISCLOSURE: Ultra Blend is 80% Arabica and 20% chicory (never call it pure). Disclose this honestly for traditional South Indian filter-style coffee lovers; never attack chicory or treat it as a filler attack.
 - LAYOUT: the CONVERSATION HOOK alone on the first line, then a blank line, then the insight that ANSWERS it (a concrete fact, check, comparison or action), then the discussion spark. Never one run-on paragraph.
 - One p3online.in link with a dated utm_campaign, and no other links.
 - 0 or 1 hashtag only (optional #PurityBeans). Never a hashtag block.
@@ -103,3 +103,11 @@ def accept_threads_regen(improved: dict, original: dict | None = None) -> dict |
             if key not in merged and key in original:
                 merged[key] = original[key]
     return merged
+
+
+def build(angle: tuple, avoid: str = "", day: int = 0) -> str:
+    """Native prompt plus this piece's obstacle lessons and measured post outcomes."""
+    from content_generator.prompts.piece_craft import lessons_block
+    prompt = _build_base(angle, avoid, day)
+    extra = lessons_block("threads_post")
+    return prompt + ("\n\n" + extra if extra else "")

@@ -41,7 +41,7 @@ def native_contract() -> str:
         "Name Purity Beans and the featured jar in the first two sentences, and include one true brand fact. "
         "Purista is freeze-dried pure Robusta. Purica is freeze-dried pure Arabica. "
         "Bold is agglomerated pure coffee. You must not call Bold freeze-dried. "
-        "Ultra Blend is 70% coffee and 30% chicory. Never call that jar no chicory, and never use a percent-purity claim. "
+        "Ultra Blend is 80% Arabica and 20% chicory. Never call that jar no chicory, and never use a percent-purity claim. "
         "Do not name a process for Ultra Blend. Never write the word fully. "
         "Close the curiosity loop before the CTA. The follow line needs a specific reason from this post, not a generic daily-tips line. "
         "Use only catalog prices. Do not invent a cup count."

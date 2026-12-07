@@ -159,7 +159,7 @@ def test_youtube_does_not_call_google_when_the_script_is_false(monkeypatch):
         "featured_product": "Ultra Blend",
         "yt_short": {
             "title": "Read the jar",
-            "description": "Ultra Blend is 70% coffee and 30% chicory.",
+            "description": "Ultra Blend is 80% Arabica and 20% chicory.",
             "script": (
                 "Whether you choose our pure coffee variants or our balanced Ultra Blend, "
                 "you always know the exact ingredients."
@@ -208,7 +208,7 @@ def test_youtube_does_not_call_google_when_the_script_is_false(monkeypatch):
         "featured_product": "Ultra Blend",
         "yt_short": {
             "title": "What the label says",
-            "description": "Ultra Blend is 70% coffee and 30% chicory.",
+            "description": "Ultra Blend is 80% Arabica and 20% chicory.",
             "hook": "Read the jar before you brew.",
             "script": "Ultra Blend is organic single-origin coffee.",
             "cta": "Shop at p3online.in",

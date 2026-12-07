@@ -51,6 +51,25 @@ def validate_brand_facts(text: str) -> bool:
                 
     return False
 
+def brand_facts_prompt(product: str = "") -> str:
+    """Prompt block naming the brand facts ``validate_brand_facts`` accepts.
+
+    growth_reel_fb failed "brand: Missing required brand facts" on every attempt
+    because its prompt never told the writer a fact was required. Facts are
+    jar-true: Ultra Blend is never called pure or chicory-free.
+    """
+    ultra = "ultra" in str(product or "").lower()
+    if ultra:
+        facts = ['"Ultra Blend is 80% Arabica and 20% chicory"',
+                 '"Bold, Purista, Purica and Prima are pure coffee"']
+    else:
+        facts = ['"pure coffee"', '"zero chicory"', '"no fillers"',
+                 '"Bold, Purista, Purica and Prima are pure coffee"']
+    return ("REQUIRED BRAND FACT (validator hard fail without it): the caption must name "
+            "Purity Beans and include, word for word, at least one of: " + ", ".join(facts)
+            + ". Use only a fact that is true for the jar you name.")
+
+
 def validate_brand_mention(text: str) -> bool:
     """Check if 'purity beans' is in text."""
     return "purity beans" in text.lower()

@@ -29,8 +29,8 @@ def _fallback_beats(reel: dict) -> list[dict]:
     hook = str(reel.get("hook_text") or reel.get("hook") or "").strip()
     if kind == "ultra":
         return [
-            {"on": hook or "ULTRA BLEND", "sub": "70% coffee. 30% chicory."},
-            {"on": "30% CHICORY", "sub": "The blend is on the label."},
+            {"on": hook or "ULTRA BLEND", "sub": "80% Arabica. 20% chicory."},
+            {"on": "20% CHICORY", "sub": "The blend is on the label."},
             {"on": "PURITY BEANS", "sub": "Shop at p3online.in"},
         ]
     if kind == "pure":
@@ -57,6 +57,9 @@ def _beats_from_reel(reel: dict) -> list[dict]:
                 beats.append({"on": on or (sub[:32] + "…"), "sub": sub})
     if not beats:
         beats = _fallback_beats(reel)
+    from content_generator.core.onscreen_text import strip_links
+    # On-screen text never shows a link (UTM links stay in the caption).
+    beats = [{**b, "on": strip_links(b.get("on")), "sub": strip_links(b.get("sub"))} for b in beats]
     return beats[:_MAX_BEATS]
 
 

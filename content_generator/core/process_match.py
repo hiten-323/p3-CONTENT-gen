@@ -70,9 +70,9 @@ _REWRITES = (
     (re.compile(r"\bBold is freeze[\s-]?dried\b", re.I), "Bold is agglomerated"),
     (re.compile(r"\bfreeze[\s-]?dried Bold\b", re.I), "agglomerated Bold"),
     (re.compile(r"\bUltra Blend is freeze[\s-]?dried\b", re.I),
-     "Ultra Blend is 70% coffee and 30% chicory"),
+     "Ultra Blend is 80% Arabica and 20% chicory"),
     (re.compile(r"\bUltra Blend is agglomerat\w*\b", re.I),
-     "Ultra Blend is 70% coffee and 30% chicory"),
+     "Ultra Blend is 80% Arabica and 20% chicory"),
     (re.compile(r"\bPurica is agglomerat\w*\b", re.I), "Purica is freeze-dried"),
     (re.compile(r"\bPurista is agglomerat\w*\b", re.I), "Purista is freeze-dried"),
 )
@@ -381,7 +381,7 @@ _PROCESS_WORD = re.compile(
 _DEST_LINE = {
     "bold": "Bold is agglomerated pure coffee.",
     "prima": "Prima is agglomerated pure Arabica, not freeze-dried.",
-    "ultra_blend": "Ultra Blend is 70% coffee and 30% chicory.",
+    "ultra_blend": "Ultra Blend is 80% Arabica and 20% chicory.",
     "purica": "Purica is freeze-dried pure Arabica.",
     "purista": "Purista is freeze-dried pure Robusta.",
     "gourmet_duo": "Gourmet Duo is freeze-dried Purica and Purista.",
@@ -452,7 +452,7 @@ def comply_process_text(text: str, featured: str | None = None) -> str:
         return updated
     if dest == "ultra_blend":
         updated = " ".join(part for part in _sentences(updated) if not _spans(part)).strip()
-        return _with_line(updated, _DEST_LINE["ultra_blend"]) if "70% coffee" not in updated else updated
+        return _with_line(updated, _DEST_LINE["ultra_blend"]) if "80% Arabica" not in updated else updated
     if dest in _AGGLO_SLUGS:
         updated = polish(_with_line(updated, _DEST_LINE[dest]))
         if not _bad(updated, featured):

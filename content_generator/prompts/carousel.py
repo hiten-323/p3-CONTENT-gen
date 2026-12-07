@@ -55,7 +55,7 @@ If yes → proceed. If no → reframe until it passes. The best carousel design 
 PSYCHOLOGY REQUIREMENT:
 Pick ONE primary frame from the PSYCHOLOGY FRAMES list above.
 Put its id in "psychology_frame". The frame must drive the cover hook, the emotional arc, and the share/save triggers.
-Jar facts support the frame — they are not the frame. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 70% coffee, 30% chicory milk coffee. Never apply the pure coffee line to Ultra Blend.
+Jar facts support the frame — they are not the frame. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. Never apply the pure coffee line to Ultra Blend.
 
 ABSOLUTE RULES:
 - NEVER invent statistics or percentages
@@ -77,10 +77,10 @@ ABSOLUTE RULES:
     {{"slide": 3, "heading": "Myth Busted", "body": "The assumption everyone holds that is actually wrong. Contrarian and surprising.", "visual": "Ingredient or product detail close-up"}},
     {{"slide": 4, "heading": "The Revelation", "body": "The I-did-not-know-this moment. Specific, verified fact about today's jar, its bean or its process.", "visual": "Before/after or label close-up"}},
     {{"slide": 5, "heading": "Why It Matters", "body": "Specific Indian scenario — what this means for a real coffee lover in India.", "visual": "Indian person + coffee, natural light"}},
-    {{"slide": 6, "heading": "Purity Beans Difference", "body": "Bold is agglomerated pure coffee, not freeze-dried. Purista is freeze-dried pure Robusta. Purica is freeze-dried pure Arabica. Prima is Premium Agglomerate and is not promoted while out of stock. Ultra Blend is 70% coffee and 30% chicory — do not name a process for it. Shop {WEBSITE_URL}", "visual": "Product hero — full Purity Beans jar, cinematic, gold accent"}},
+    {{"slide": 6, "heading": "Purity Beans Difference", "body": "Bold is agglomerated pure coffee, not freeze-dried. Purista is freeze-dried pure Robusta. Purica is freeze-dried pure Arabica. Prima is Premium Agglomerate and is not promoted while out of stock. Ultra Blend is 80% Arabica and 20% chicory — do not name a process for it. Shop {WEBSITE_URL}", "visual": "Product hero — full Purity Beans jar, cinematic, gold accent"}},
     {{"slide": 7, "heading": "Save & Follow", "body": "Save this guide for your next coffee run. Follow @purepantryprovisions for one buying check you can save. Visit {WEBSITE_URL}", "visual": "Brand CTA — dark bg, Purity Beans logo, minimal gold"}}
   ],
-  "caption": "HOOK LINE that stops the scroll.\\n\\nWhat you will learn in this carousel (preview the value). Teach the tension, the turn, and the payoff before any jar. Mention Purity Beans only in the soft end card. Ultra Blend is 70% coffee and 30% chicory. Freeze-dried is only Purica and Purista. Agglomerated is only Bold and Prima. Do not promote Prima.\\n\\nThis is a 200-300 word paste-ready caption. Value first. No shop, price, or offer language.\\n\\nSave this post and Follow @purepantryprovisions for the next lesson. {WEBSITE_URL}",
+  "caption": "HOOK LINE that stops the scroll.\\n\\nWhat you will learn in this carousel (preview the value). Teach the tension, the turn, and the payoff before any jar. Mention Purity Beans only in the soft end card. Ultra Blend is 80% Arabica and 20% chicory. Freeze-dried is only Purica and Purista. Agglomerated is only Bold and Prima. Do not promote Prima.\\n\\nThis is a 200-300 word paste-ready caption. Value first. No shop, price, or offer language.\\n\\nSave this post and Follow @purepantryprovisions for the next lesson. {WEBSITE_URL}",
   "cta": "Save this post + Follow @purepantryprovisions. Explore pure coffee at {WEBSITE_URL}",
   "comment_trigger": "Comment SAVE if you are switching to real coffee this week.",
   "save_trigger": "Save this carousel — it will change how you buy coffee forever.",

@@ -6,7 +6,7 @@ from content_generator.rotation import WEBSITE_URL, LINKEDIN_SEO_KEYWORDS
 HASHTAG_SET = "#OfficeCoffee #OfficePantry #PurityBeans"
 
 
-def build(angle: tuple, avoid: str, day: int = 0) -> str:
+def _build_base(angle: tuple, avoid: str, day: int = 0) -> str:
     return f"""{brand_block()}
 
 Generate ONE complete, high-authority, educational LinkedIn post for Purity Beans (Pure Pantry Provisions). Return a single JSON object.
@@ -30,7 +30,7 @@ B2B PANTRY & OFFICE COFFEE PILLARS:
    - Brewing: water just off the boil and the right dose for a consistent desk cup. No health, energy, focus, or crash claims.
 3. Clean-Label Transparency:
    - Label literacy: what the ingredient line and process on a jar tell a buyer.
-   - Ultra Blend ratios: the retail jar on p3online.in is 70% coffee and 30% chicory; the B2B Ultra Blend 1kg / catalogue pack is 80% Arabica and 20% chicory. Always name which pack you mean. Never call Ultra Blend pure.
+   - Ultra Blend ratios: the retail jar on p3online.in is 80% Arabica and 20% chicory; the B2B Ultra Blend 1kg / catalogue pack is 80% Arabica and 20% chicory. Always name which pack you mean. Never call Ultra Blend pure.
 4. Executive Routine & Corporate Gifting:
    - Office desk rituals and corporate hampers featuring lead-free glass jars.
 
@@ -56,3 +56,11 @@ Return a single JSON object matching this schema:
   "hashtags": "{HASHTAG_SET}",
   "image_prompt": "Clean executive office pantry counter, glass jar of Purity Beans coffee, ceramic cup, premium minimalist workplace aesthetic, 1200x628."
 }}"""
+
+
+def build(angle: tuple, avoid: str, day: int = 0) -> str:
+    """Native prompt plus this piece's obstacle lessons and measured post outcomes."""
+    from content_generator.prompts.piece_craft import lessons_block
+    prompt = _build_base(angle, avoid, day)
+    extra = lessons_block("linkedin_post")
+    return prompt + ("\n\n" + extra if extra else "")

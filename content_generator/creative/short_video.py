@@ -39,7 +39,7 @@ def _scenes_from_short(yt_short: dict) -> list[dict]:
         from content_generator.creative.cinematic_frame import _product_class
         kind = _product_class(product)
         if kind == "ultra":
-            third_on, third_sub = "ULTRA BLEND", "70% coffee. 30% chicory."
+            third_on, third_sub = "ULTRA BLEND", "80% Arabica. 20% chicory."
         elif kind == "pure":
             third_on, third_sub = (product or "PURE COFFEE").upper(), "pure coffee. Zero chicory."
         else:
@@ -51,6 +51,9 @@ def _scenes_from_short(yt_short: dict) -> list[dict]:
             {"on": "PURITY BEANS", "sub": "Order at p3online.in"},
         ]
 
+    from content_generator.core.onscreen_text import strip_links
+    # On-screen text never shows a link (UTM links stay in the description).
+    scenes = [{**sc, "on": strip_links(sc.get("on")), "sub": strip_links(sc.get("sub"))} for sc in scenes]
     return scenes[:_MAX_SCENES]
 
 

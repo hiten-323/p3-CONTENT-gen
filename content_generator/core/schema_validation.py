@@ -18,6 +18,14 @@ class ReelFrame(BaseModel):
     on_screen: str = Field(..., min_length=1)
     spoken: str = Field(..., min_length=1)
 
+    @field_validator("on_screen", "spoken")
+    @classmethod
+    def _not_blank(cls, value: str) -> str:
+        # A whitespace-only overlay is an empty overlay (reel_1 rewrites, Dec 2026).
+        if not str(value or "").strip():
+            raise ValueError("must be non-empty text")
+        return value
+
 class ReelSchema(BaseModel):
     id: Optional[str] = None
     hook_archetype: Optional[str] = None
