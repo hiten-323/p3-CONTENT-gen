@@ -47,10 +47,9 @@ def _frames(*_a, **_k):
 
 
 def test_provider_order_and_gates_unchanged():
-    assert ai_backgrounds.PROVIDER_ORDER[:7] == (
-        "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
-    )
-    assert ai_backgrounds.PROVIDER_ORDER[7:] == ("hf_cogvideo", "hf_hunyuan", "hf_wan_i2v")
+    assert ai_backgrounds.PROVIDER_ORDER == ("pexels", "pixabay")
+    assert ai_backgrounds._order(None) == ["pexels", "pixabay"]
+    assert set(ai_backgrounds._providers()) == {"pexels", "pixabay"}
     assert PASS_MARK == 9.0
     assert PASS_FLOOR == 8.0
     assert EDITORIAL_THRESHOLD == 8.0
@@ -62,7 +61,6 @@ def test_provider_order_and_gates_unchanged():
     assert "variety_check" in motion and "official_jar_asset" in motion and "commit_usage" in motion
     stock = (ROOT / "content_generator/creative/stock_video.py").read_text(encoding="utf-8")
     assert "load_jar" not in stock and "CUTOUTS" not in stock
-
 
 def test_queries_cover_concepts():
     assert stock_video.query_for("steam_backlight") == "coffee steam"
@@ -214,52 +212,42 @@ def test_video_provider_quota_failure_is_logged_and_skipped_without_retry(tmp_pa
     assert ("kaggle_bank", "http_402") in lessons
 
 
-def test_chain_stops_at_first_plate_and_splits_same_day(tmp_path, monkeypatch):
+def test_chain_stops_at_first_free_stock_plate_and_splits_same_day(tmp_path, monkeypatch):
     ai_backgrounds.reset_session()
-    for name in SECRET_NAMES:
-        monkeypatch.setenv(name, "present")
+    monkeypatch.setenv("PEXELS_API_KEY", "pexels-present")
+    monkeypatch.setenv("PIXABAY_API_KEY", "pixabay-present")
     monkeypatch.setattr(ai_backgrounds, "load_frames", _frames)
-    monkeypatch.setattr(kaggle_bank, "available", lambda: True)
     calls = []
-    kaggle = _plate(tmp_path, "kaggle.mp4")
-    hf = _plate(tmp_path, "hf.mp4")
-
-    def take(*_a, **_k):
-        calls.append("kaggle_bank")
-        return {"path": str(kaggle), "id": "kaggle:steam_backlight"}
-
-    def ltx(*_a, **_k):
-        calls.append("hf_ltx")
-        return str(hf)
-
-    monkeypatch.setattr(kaggle_bank, "take", take)
-    monkeypatch.setattr(hf_video, "ltx", ltx)
-    monkeypatch.setattr(hf_video, "wan", lambda *a, **k: calls.append("hf_wan"))
+    pexels = _plate(tmp_path, "pexels.mp4")
+    pixabay = _plate(tmp_path, "pixabay.mp4")
+    def pexels_clip(*_a, **_k):
+        calls.append("pexels")
+        return {"path": str(pexels), "id": "pexels:steam"}
+    def pixabay_clip(*_a, **_k):
+        calls.append("pixabay")
+        return {"path": str(pixabay), "id": "pixabay:steam"}
+    monkeypatch.setattr(stock_video, "pexels", pexels_clip)
+    monkeypatch.setattr(stock_video, "pixabay", pixabay_clip)
     frames, source = ai_backgrounds.fetch_background(_choice(), "lab", (8, 8), 5)
-    assert source == "kaggle_bank" and frames
+    assert source == "pexels" and frames
     reel, reel_source = ai_backgrounds.fetch_background(_choice(format="reel"), "lab2", (8, 8), 5)
-    assert reel_source == "hf_ltx" and reel
-    assert calls == ["kaggle_bank", "hf_ltx"]
-
+    assert reel_source == "pixabay" and reel
+    assert calls == ["pexels", "pixabay"]
 
 def test_same_source_reused_when_it_is_the_only_one(tmp_path, monkeypatch):
     ai_backgrounds.reset_session()
-    for name in SECRET_NAMES:
-        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("PEXELS_API_KEY", "pexels-present")
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
     monkeypatch.setattr(ai_backgrounds, "load_frames", _frames)
-    monkeypatch.setattr(kaggle_bank, "available", lambda: True)
     plate = _plate(tmp_path, "only.mp4")
     calls = []
-
     def take(*_a, **_k):
-        calls.append("kaggle")
-        return {"path": str(plate), "id": "kaggle:steam_backlight"}
-
-    monkeypatch.setattr(kaggle_bank, "take", take)
-    assert ai_backgrounds.fetch_background(_choice(), "a", (8, 8), 5)[1] == "kaggle_bank"
-    assert ai_backgrounds.fetch_background(_choice(format="reel"), "b", (8, 8), 5)[1] == "kaggle_bank"
-    assert calls == ["kaggle", "kaggle"]
-
+        calls.append("pexels")
+        return {"path": str(plate), "id": "pexels:steam_backlight"}
+    monkeypatch.setattr(stock_video, "pexels", take)
+    assert ai_backgrounds.fetch_background(_choice(), "a", (8, 8), 5)[1] == "pexels"
+    assert ai_backgrounds.fetch_background(_choice(format="reel"), "b", (8, 8), 5)[1] == "pexels"
+    assert calls == ["pexels", "pexels"]
 
 def test_commit_records_stock_attribution(tmp_path, monkeypatch):
     ai_backgrounds.reset_session()
