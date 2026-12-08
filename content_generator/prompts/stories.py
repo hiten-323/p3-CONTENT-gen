@@ -4,6 +4,13 @@ from content_generator.prompts.brand import brand_block
 from content_generator.rotation import WEBSITE_URL, get_todays_viral_idea
 
 
+# Total words allowed across every on-screen field of one Story frame. The
+# Instagram-native gate (creative/instagram_quality_gate.inspect_copy, story
+# surface) holds a frame above 34 words / 220 characters; 24 leaves room for the
+# brand-fact line that daily._ensure_story_brand_fact may append.
+STORY_TOTAL_ONSCREEN_WORDS = 24
+
+
 def _build_base(day: int = 0) -> str:
     # Story + YouTube Short share ONE companion concept (same video is reused
     # for both). Offset keeps it DISTINCT from today's reels.
@@ -28,6 +35,8 @@ Generate ONE 4-story Instagram Story sequence for Purity Beans. Return a single 
 COMPANION CONCEPT (shared with today's YouTube Short — the same vertical video
 is posted to both): {companion}
 ON-CANVAS WORD CAP: Every frame headline, subtext, body or question on-screen must be concise (<= 12 words per frame) to fit vertical mobile screens without clutter.
+TOTAL ON-SCREEN WORD CAP: Add up ALL text that appears on one Story frame (headline + subtext + poll question + option_a + option_b + body). The total must be at most {STORY_TOTAL_ONSCREEN_WORDS} words. The mobile gate holds a Story above 34 words or 220 characters on canvas, so count every field before you answer. Prefer omitting prices on the frame.
+STORY PRICES: If a price appears, it must be one of the LIVE SHOPIFY PRICES listed above and below. Struck-through / compare-at / old MRP figures are not live prices. Never copy a ₹ amount from obstacle lessons or older feedback.
 IMPORTANT: This concept is deliberately DIFFERENT from today's Instagram Reels.
 Do not reuse the reels' hooks or angles.
 
@@ -73,4 +82,16 @@ def build(day: int = 0) -> str:
     from content_generator.prompts.piece_craft import lessons_block
     prompt = _build_base(day)
     extra = lessons_block("stories")
-    return prompt + ("\n\n" + extra if extra else "")
+    if extra:
+        # Lessons quote older judge feedback that can contain retired prices
+        # (e.g. the Bold compare-at figures). Scrub any ₹ amount that is not a
+        # live Shopify price before it reaches the Story writer.
+        try:
+            extra = _PT.repair_unverified_prices(extra)
+        except Exception:
+            pass
+        prompt += "\n\n" + extra
+    # Live prices again at the end, after the lessons, so the last price list
+    # the writer reads is the live one.
+    prompt += "\n\n" + _PT.prompt_block()
+    return prompt

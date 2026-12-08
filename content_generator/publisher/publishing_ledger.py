@@ -441,8 +441,15 @@ def finish_attempt(ticket: dict, result: dict) -> dict:
 
 
 def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int, publish: Callable[[], dict],
-                        asset: str = "") -> dict:
-    """Run one publisher with durable duplicate prevention and outcome recording."""
+                        asset: str = "", posted_text: str | None = None,
+                        snapshot_label: str = "") -> dict:
+    """Run one publisher with durable duplicate prevention and outcome recording.
+
+    posted_text: the exact text this call will send (e.g. the Facebook mirror
+    message). snapshot_label: the piece that text came from, so the recorded
+    posted_snapshot is the piece that was posted. Both feed the final truth
+    check (core/publish_truth_gate) that runs before the platform call.
+    """
     if asset and isinstance(content, dict):
         content = dict(content)
         content["_publish_asset"] = asset
@@ -479,6 +486,19 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
                     "error": "" if claim_ref == "already_published_remote" else claim_ref}
         finish_attempt(ticket, dict(released, success=False))
         return released
+    # Final truth check on the exact outbound text and the posted_snapshot piece
+    # (nightly review 8 Dec 2026). Hard block; the viral score is not consulted.
+    truth = _posted_truth_check(content, platform, slot, named, posted_text, snapshot_label)
+    if not truth.get("allowed"):
+        import logging
+        logging.getLogger(__name__).warning(
+            "[publish-ledger] %s %s blocked before the platform call: posted-text truth %s",
+            platform, slot, truth.get("issues"))
+        abandon_attempt(ticket)
+        publish_claim.release(claim_ref)
+        return {"success": False, "attempted": False, "skipped": True, "held": True,
+                "error": "prepublish_gate:posted_text_truth_failed",
+                "truth_issues": truth.get("issues") or []}
     try:
         result = publish() or {"success": False, "error": "publisher_returned_no_result"}
     except Exception as exc:
@@ -486,7 +506,9 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
     if result.get("success") or result.get("uncertain"):
         try:
             from content_generator.core.live_piece_guard import capture_posted_snapshot
-            snap = capture_posted_snapshot(content, platform, asset=named, slot=slot)
+            snap = capture_posted_snapshot(content, platform, asset=snapshot_label or named, slot=slot)
+            if snap and posted_text is not None and str(posted_text).strip():
+                snap = dict(snap, posted_text=str(posted_text))
             if snap:
                 result = dict(result)
                 result["posted_snapshot"] = snap
@@ -506,6 +528,15 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
     if result.get("success"):
         record_publish_outputs(platform, slot, day_number, named, result, str(ticket.get("key", "")))
     return result
+
+
+def _posted_truth_check(content: dict, platform: str, slot: str, named: str,
+                        posted_text: str | None, snapshot_label: str) -> dict:
+    try:
+        from content_generator.core.publish_truth_gate import check
+        return check(content, platform, slot, asset=snapshot_label or named, posted_text=posted_text)
+    except Exception as exc:
+        return {"allowed": False, "issues": [f"truth_check_error:{type(exc).__name__}"]}
 
 
 def publish_log_path() -> Path:

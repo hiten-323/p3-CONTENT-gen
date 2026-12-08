@@ -709,7 +709,7 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
             result = publish_with_ledger(
                 "instagram_video", content, slot, day,
                 lambda: _post_reel_direct_binary(video_path, caption),
-                asset=chosen,
+                asset=chosen, posted_text=caption,
             )
             if result.get("success"):
                 logger.info("[slots] %s published %s as %s REEL VIDEO", slot, chosen,
@@ -755,7 +755,7 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
             from content_generator.publisher.publishing_ledger import publish_with_ledger
             result = paused_result() if ig_paused else publish_with_ledger(
                 "instagram", content, slot, day,
-                lambda: _post_single_image(feed, caption), asset=chosen)
+                lambda: _post_single_image(feed, caption), asset=chosen, posted_text=caption)
             fb_result = _mirror_to_facebook(
                 content, day, slot, image=feed, message=caption,
                 mirror_piece=reel, mirror_label=chosen,
@@ -859,6 +859,10 @@ def _mirror_to_facebook(content: dict, day: int, slot: str,
                 mirror_piece=mirror_piece, mirror_label=mirror_label,
                 video_path=video_path,
             ),
+            # The exact text this mirror sends, and the piece it came from, for
+            # the final truth check and the recorded posted_snapshot.
+            posted_text=message if message else None,
+            snapshot_label=mirror_label or "",
         ) or {}
         if r.get("success"):
             logger.info("[slots] facebook mirror (%s): published", slot)
