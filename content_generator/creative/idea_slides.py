@@ -91,6 +91,7 @@ def support_candidates(body) -> list[str]:
 
 
 # ── planning: one idea per slide, nothing dropped silently ───────────────────
+_CTA_ONLY = re.compile(r"^\s*(?:explore|shop|visit|order|discover)\b.*\bp3online\.in\b\.?\s*$", re.I)
 IG_MAX_SLIDES = 10            # Instagram carousel limit
 MAX_CONTINUATIONS_PER_SLIDE = 2
 _RATIO = re.compile(r"\b(\d+)\s*(?:%|percent)\s*(coffee|arabica|robusta|chicory)\b", re.I)
@@ -150,8 +151,8 @@ def plan_middle(heading, body, sku=None) -> list[dict]:
     usable, overflow = units_for(body, sku)
     if _guard_changes(head, sku):
         overflow = usable + overflow
-        return [{"heading": "", "kicker": "", "support": [], "continuation": False, "overflow": overflow,
-                 "skip": True}]
+        return [{"heading": "", "kicker": "", "support": [], "continuation": False,
+                 "overflow": [head] + overflow, "skip": True}]
     chunks = [usable[i:i + MAX_SUPPORT_LINES] for i in range(0, len(usable), MAX_SUPPORT_LINES)] or [[]]
     if len(chunks) > 1 + MAX_CONTINUATIONS_PER_SLIDE:
         for extra in chunks[1 + MAX_CONTINUATIONS_PER_SLIDE:]:
@@ -536,22 +537,34 @@ def plan_carousel(slides, sku: str | None = None, max_slides: int = IG_MAX_SLIDE
     budget = max_slides - 2
     # Trim continuations from the end until the deck fits Instagram's 10 slides.
     overflow = []
-    while sum(len(p) for p in plans) > budget:
+    live = lambda: sum(1 for p in plans for idea in p if not idea.get("skip"))
+    while live() > budget:
         trimmed = False
         for p in reversed(plans):
-            if len(p) > 1:
-                extra = p.pop()
+            conts = [i for i, idea in enumerate(p) if idea.get("continuation")]
+            if conts:
+                extra = p.pop(conts[-1])
                 overflow = list(extra["support"]) + overflow
                 trimmed = True
                 break
         if not trimmed:
-            break
+            for p in reversed(plans):
+                idx = [i for i, idea in enumerate(p) if not idea.get("skip")]
+                if idx and live() > budget:
+                    idea = p[idx[-1]]
+                    idea["skip"] = True
+                    overflow = [idea["heading"]] + list(idea["support"]) + overflow
+                    trimmed = True
+            if not trimmed:
+                break
     out = [dict(cover, kind="cover")]
     for m, p in zip(middles, plans):
         for j, idea in enumerate(p):
             overflow.extend(idea.get("overflow", []))
             if idea.get("skip"):
                 continue
+            if idea.get("continuation") and idea["support"] and all(_CTA_ONLY.search(x) for x in idea["support"]):
+                continue  # a repeated headline over a bare "explore the range" line adds nothing
             out.append({"kind": "idea", "heading": idea["heading"], "kicker": idea["kicker"],
                         "support": idea["support"], "body": m["body"], "src": m["src"],
                         "continuation": idea["continuation"]})

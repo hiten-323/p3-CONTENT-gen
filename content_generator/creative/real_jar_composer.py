@@ -211,6 +211,8 @@ def _compose_slides(slides, day, total_slides, paths, product):
             if p:
                 paths.append(p)
         _carousel_overflow.set(overflow)
+        if len(paths) != len(planned):
+            paths = _close_slide_gaps(paths, day)
         return paths
     for i, slide in enumerate(slides):
         if isinstance(slide, str):
@@ -234,6 +236,35 @@ def _compose_slides(slides, day, total_slides, paths, product):
         if p:
             paths.append(p)
     return paths
+
+
+def _close_slide_gaps(paths, day):
+    """Rename rendered slides to consecutive numbers when an idea slide was skipped.
+
+    The publisher groups files by the number in ``carousel_slide_N``; a gap is harmless
+    but a CTA numbered higher than the deck is confusing. Provenance is inherited.
+    """
+    import shutil
+    out = []
+    for new_pos, path in enumerate(paths, start=1):
+        base = os.path.basename(path)
+        m = re.search(r"carousel_slide_(\d+)", base)
+        if not m or int(m.group(1)) == new_pos:
+            out.append(path)
+            continue
+        new_path = os.path.join(os.path.dirname(path), base[:m.start(1)] + str(new_pos) + base[m.end(1):])
+        shutil.copyfile(path, new_path)
+        try:
+            from content_generator.creative.jar_provenance import inherit_provenance
+            inherit_provenance(new_path, path)
+        except Exception as e:
+            logger.debug("[idea] provenance inherit skipped: %s", e)
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+        out.append(new_path)
+    return out
 
 
 
