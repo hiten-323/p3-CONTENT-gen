@@ -205,6 +205,9 @@ def record_jar_provenance(
     image_path: str,
     jar_asset_id: str,
     render_source: str,
+    on_image_text: str = "",
+    expected_product: str = "",
+    jar_visible: bool = True,
 ) -> dict:
     """
     Record verified provenance for a generated image.
@@ -237,6 +240,12 @@ def record_jar_provenance(
         "render_source": render_source,
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
+    if on_image_text:
+        entry["on_image_text"] = str(on_image_text)[:600]
+    if expected_product:
+        entry["expected_product"] = str(expected_product)
+    if not jar_visible:
+        entry["jar_visible"] = False   # text card: the registered jar is not drawn on it
 
     can_key = _canonical_key(image_path)
     _MEMORY_REGISTRY[can_key] = entry
@@ -275,10 +284,14 @@ def inherit_provenance(derived_path: str, source_path: str) -> dict | None:
         logger.warning("[provenance] Cannot inherit unverified provenance from %s", source_path)
         return None
 
+    parent_entry = _find_entry(_load_registry(), source_path) or {}
     return record_jar_provenance(
         image_path=derived_path,
         jar_asset_id=parent["jar_asset_id"],
         render_source=parent["render_source"],
+        on_image_text=str(parent_entry.get("on_image_text") or ""),
+        expected_product=str(parent_entry.get("expected_product") or ""),
+        jar_visible=parent_entry.get("jar_visible", True),
     )
 
 
@@ -344,6 +357,20 @@ def verify_jar_provenance(image_path: str) -> dict:
     if not current_jar_hash or current_jar_hash != recorded_jar_hash:
         return {"verified": False, "jar_asset_id": jar_asset,
                 "render_source": source, "reason": "source_jar_content_tampered"}
+
+    # On-image text and packshot checks (DCG-25). Entries recorded before these
+    # fields existed carry no text and are unaffected.
+    from content_generator.creative import onscreen_guard as _og
+    drawn = str(entry.get("on_image_text") or "")
+    url_bad = _og.url_findings(drawn)
+    if url_bad:
+        return {"verified": False, "jar_asset_id": jar_asset, "render_source": source,
+                "reason": "on_image_url:" + "+".join(url_bad)}
+    mismatch = (_og.product_mismatch(drawn, jar_asset, entry.get("expected_product"))
+                if entry.get("jar_visible", True) else [])
+    if mismatch:
+        return {"verified": False, "jar_asset_id": jar_asset, "render_source": source,
+                "reason": "packshot_product_mismatch:" + ";".join(mismatch)}
 
     return {
         "verified": True,
