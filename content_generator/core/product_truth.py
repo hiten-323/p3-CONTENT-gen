@@ -169,6 +169,7 @@ _COPY_KEYS = (
     "brand_bridge", "closing_question", "script",
 )
 _REPAIR_SUBS = (
+    (re.compile(r"70%[ ]*Robusta[ ]*(and|,)[ ]*30%[ ]*chicory", re.I), _HONEST_BLEND),
     (re.compile(r"You might be drinking hidden chicory fillers\.?", re.I),
      f"Ultra Blend is {_HONEST_BLEND}."),
     (re.compile(
