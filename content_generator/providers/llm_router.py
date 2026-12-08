@@ -399,8 +399,8 @@ def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = N
     if prefer and prefer in routed:
         routed = [prefer] + [n for n in routed if n != prefer]
     fns = dict(_PROVIDERS)
-    active_providers = [(n, fns[n]) for n in routed]
     routed = route_for_size(routed, full_prompt, max_tokens, label, prefer=prefer)
+    active_providers = [(n, fns[n]) for n in routed]
     logger.info("[llm-route] %s start=%s order=%s", label, routed[0] if routed else "-", ",".join(routed))
     if ollama.is_available() and _STATES["ollama"].is_available():
         active_providers = [("ollama", ollama.call)] + [p for p in active_providers if p[0] != "ollama"]
