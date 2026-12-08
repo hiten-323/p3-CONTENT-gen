@@ -8,7 +8,7 @@ Each asset: ONE primary + at most ONE secondary objective from: reach new releva
 Before generating decide: who must see it; what problem/curiosity/desire/objection/trigger; why a stranger watches to the end; why share/save; why FOLLOW not just like; the commercially sensible next action; the best platform. Never optimize for likes alone.
 
 ## 2 Product truth
-- Ultra Blend: 80% Arabica + 20% chicory; position positively/honestly. Never "pure", "pure coffee", zero chicory or chicory-free on Ultra Blend. Never anti-chicory rhetoric ("roasted root filler", "never drink roasted root again") in Ultra Blend content.
+- Ultra Blend: 70% Robusta + 30% chicory; position positively/honestly. Never "pure", "pure coffee", zero chicory or chicory-free on Ultra Blend. Never anti-chicory rhetoric ("roasted root filler", "never drink roasted root again") in Ultra Blend content.
 - Bold: pure coffee, zero chicory. Never name a bean variety (Robusta/Arabica) for Bold. Purista: freeze-dried pure Robusta. Purica: freeze-dried pure Arabica. Prima: pure Arabica, AGGLOMERATED (not freeze-dried); currently out of stock.
 - FSSAI: never write "100%" in any copy; say "pure".
 - Handle: @purepantryprovisions. Commercial CTA: p3online.in.
