@@ -501,7 +501,8 @@ def _compose_post_image_impl(
     # DCG-26: the thumb-stop hero card before the old text-heavy poster.
     from content_generator.creative.hero_cards import render_fallback as _hero
     _p = _hero(headline, day=day, idx=idx, width=width, height=height, product=product, label=label,
-               cta=("FOLLOW @PUREPANTRYPROVISIONS" if height > width * 1.5 else None), out_dir=_OUT_DIR)
+               cta=("FOLLOW @PUREPANTRYPROVISIONS" if height > width * 1.5 else None), out_dir=_OUT_DIR,
+               context_text=str(body or ""))
     if _p:
         return _p
 
@@ -1159,6 +1160,8 @@ def _compose_carousel_slide_impl(
             box_header = "THE PURITY AROMA DIFFERENCE"
         elif "standard" in content_full:
             box_header = "WHY PURE ARABICA & ROBUSTA WINS"
+        from content_generator.creative import render_claims as _rc_hdr
+        box_header = _rc_hdr.guard(box_header)  # never "PURE" under an Ultra Blend scope
         draw.text((card_x0 + 64, box1_y0 + 22), box_header, font=q_font, fill=card_accent_gold)
 
         exp_font = _font("body", 22)
@@ -1485,21 +1488,25 @@ def compose_post_image(*args, **kwargs):
 
 
 def compose_carousel_slide(*args, product=None, **kwargs):
-    """Carousel slide; SKU comes from the caller or the cover jar for this day."""
+    """Carousel slide; SKU comes from the caller, else the day's jar (DCG-26).
+
+    The resolved SKU scopes both the claim guard and every renderer below, so
+    the jar drawn and the claims allowed are always the same product.
+    """
     from content_generator.creative import render_claims as _rc
     if product is None and _carousel_product.get():
         product = _carousel_product.get()
     if product is None:
         day = kwargs.get("day", args[2] if len(args) > 2 else 0)
-        idx = kwargs.get("idx", args[3] if len(args) > 3 else 0)
         try:
-            product = _get_studio_front_jar(day, idx) or ""
-            import os as _os
-            product = _os.path.basename(product)
+            from content_generator.creative.sku_rotation import sku_for_render
+            product = sku_for_render(day)
         except Exception:
             product = None
     tok = _rc.set_sku(product)
+    ptok = _carousel_product.set(str(product or ""))
     try:
         return _compose_carousel_slide_impl(*args, **kwargs)
     finally:
+        _carousel_product.reset(ptok)
         _rc.reset_sku(tok)

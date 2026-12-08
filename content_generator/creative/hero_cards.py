@@ -319,7 +319,8 @@ def is_grid_tile(label) -> bool:
 
 def render_fallback(headline: str, *, day: int, idx: int, width: int, height: int, product=None,
                     label: str = "hero", cta: str | None = None, swipe: bool = False,
-                    out_dir: str | None = None, date_str: str | None = None) -> str | None:
+                    out_dir: str | None = None, date_str: str | None = None,
+                    context_text: str = "") -> str | None:
     """Hero card for the legacy composer path (vision scorer held or down).
 
     The legacy poster had no visual check at all here; this one must clear
@@ -333,7 +334,7 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
     from content_generator.creative.sku_rotation import norm, sku_for_render
     from content_generator.creative import onscreen_guard as og
     headline = og.strip_urls(headline)
-    if not product and og.named_skus(headline):
+    if not product and og.named_skus(f"{headline} {context_text}"):
         return None  # copy names a jar but the caller passed none: DCG-25 holds this, no guessing
     sku = norm(product) or sku_for_render(day)
     if sku not in pc.CUTOUTS or og.product_mismatch(headline, sku, product):
