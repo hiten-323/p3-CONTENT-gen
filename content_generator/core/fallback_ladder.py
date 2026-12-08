@@ -29,7 +29,7 @@ ALT_ANGLES = (
     "what today's jar label says: bean, process, lead-free glass jar, net weight",
     "a granule test: freeze-dried crystals vs spray-dried powder (Purica is freeze-dried)",
     f"on Ultra Blend days only: at least {_PT.ultra('cups')} cups per 100g jar, about ₹{_PT.ultra('per_cup')} a cup",
-    "matching a Purity Beans jar to how you drink coffee (black and strong, milk, the smooth 80/20 Ultra Blend)",
+    "matching a Purity Beans jar to how you drink coffee (black and strong, milk, the smooth 70/30 Ultra Blend)",
 )
 
 EVERGREEN_TYPES = {
