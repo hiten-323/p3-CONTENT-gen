@@ -37,10 +37,20 @@ _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])")
 _EMOJI = re.compile(r"[\U0001F000-\U0001FFFF\u2600-\u27BF#]+")
 
 
+def _positive_distrust(text: str) -> str:
+    """DCG-28: "You cannot trust an Indian jar" -> "Read the label, then trust the jar"."""
+    try:
+        from content_generator.core.product_truth import rewrite_blanket_distrust
+        return rewrite_blanket_distrust(text)
+    except Exception:
+        return text
+
+
 def _clean(text) -> str:
     from content_generator.core.onscreen_text import strip_links
     t = strip_links(str(text or ""))
     t = _EMOJI.sub("", t)
+    t = _positive_distrust(t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -158,12 +168,50 @@ def plan_middle(heading, body, sku=None) -> list[dict]:
         for extra in chunks[1 + MAX_CONTINUATIONS_PER_SLIDE:]:
             overflow.extend(extra)
         chunks = chunks[:1 + MAX_CONTINUATIONS_PER_SLIDE]
-    out = []
-    for i, chunk in enumerate(chunks):
-        out.append({"heading": head, "kicker": kicker if i == 0 else "", "support": list(chunk),
-                    "continuation": i > 0})
+    out = [{"heading": head, "kicker": kicker, "support": list(chunks[0]), "continuation": False}]
+    for chunk in chunks[1:]:
+        prev = out[-1]
+        merged = list(prev["support"]) + list(chunk)
+        if len(merged) <= MAX_SUPPORT_LINES:
+            prev["support"] = merged  # fits back on the parent within 2 support lines
+            continue
+        derived = continuation_headline(chunk, sku, avoid=[x["heading"] for x in out] + [head])
+        if derived is None:
+            overflow.extend(chunk)  # no headline of its own and no room on the parent: caption
+            continue
+        new_head, rest = derived
+        out.append({"heading": new_head, "kicker": "", "support": rest, "continuation": True})
     out[0]["overflow"] = overflow
     return out
+
+
+
+
+def continuation_headline(chunk, sku=None, avoid=()) -> tuple[str, list[str]] | None:
+    """A continuation's own short headline, taken from its first support line.
+
+    Returns (headline, remaining support lines) or None when no whole phrase of the
+    chunk works (then the caller merges or moves the chunk to the caption). The
+    headline is never a cut fragment, a bare CTA, or one of the ``avoid`` headlines.
+    """
+    chunk = [c for c in chunk if c]
+    if not chunk:
+        return None
+    avoid_keys = {_norm_key(a) for a in avoid if a}
+    first, others = chunk[0], list(chunk[1:])
+    cands: list[tuple[str, list[str]]] = []
+    if 2 <= len(hc._words(first)) <= MAX_HEADLINE_WORDS:
+        cands.append((first, others))
+    for j, line in enumerate(others):
+        if 2 <= len(hc._words(line)) <= MAX_HEADLINE_WORDS:
+            cands.append((line, [first] + others[:j] + others[j + 1:]))
+    for head, rest in cands:
+        if _CTA_ONLY.search(head) or _norm_key(head) in avoid_keys:
+            continue
+        if _guard_changes(head, sku) or _banned(head) or wrong_ratio(head):
+            continue
+        return re.sub(r"[.]+$", "", head), rest[:MAX_SUPPORT_LINES]
+    return None
 
 
 # ── rendering ────────────────────────────────────────────────────────────────
@@ -569,7 +617,44 @@ def plan_carousel(slides, sku: str | None = None, max_slides: int = IG_MAX_SLIDE
                         "support": idea["support"], "body": m["body"], "src": m["src"],
                         "continuation": idea["continuation"]})
     out.append(dict(cta, kind="cta"))
-    return out, overflow
+    out, dropped = _dedupe_consecutive_headlines(out)
+    return out, overflow + dropped
+
+
+def _slide_headline_key(item: dict) -> str:
+    return _norm_key(f"{item.get('kicker') or ''} {item.get('heading') or ''}")
+
+
+def _dedupe_consecutive_headlines(out: list[dict]) -> tuple[list[dict], list[str]]:
+    """DCG-28: no two consecutive slides may show the same headline.
+
+    A repeated idea slide is merged back into the previous idea slide when both fit in
+    2 support lines; otherwise it is removed and its copy goes to the caption. Cover and
+    CTA slides are never removed here (they are rendered as given).
+    """
+    kept: list[dict] = []
+    overflow: list[str] = []
+    for item in out:
+        key = _slide_headline_key(item)
+        if kept and key and key == _slide_headline_key(kept[-1]):
+            prev = kept[-1]
+            copy = [item["heading"]] + list(item.get("support") or [])
+            if item.get("kind") == "idea" and prev.get("kind") == "idea":
+                merged = list(prev.get("support") or []) + list(item.get("support") or [])
+                if len(merged) <= MAX_SUPPORT_LINES:
+                    prev["support"] = merged
+                    continue
+                overflow.extend(copy)
+                continue
+            if item.get("kind") == "idea":
+                overflow.extend(copy)
+                continue
+            if prev.get("kind") == "idea" and len(out) > 3:
+                # The repeat is the cover/CTA: drop the idea slide before it instead.
+                gone = kept.pop()
+                overflow.extend([gone["heading"]] + list(gone.get("support") or []))
+        kept.append(item)
+    return kept, overflow
 
 
 def append_overflow_to_caption(caption: str, overflow: list[str]) -> str:

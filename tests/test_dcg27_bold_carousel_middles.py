@@ -82,11 +82,13 @@ def test_plan_splits_extra_sentences_and_keeps_cover_and_cta():
     for m in middles:
         assert len(_words(m["heading"])) <= 8
         assert len(m["support"]) <= 2
-    placed = {s for m in middles for s in m["support"]} | set(overflow)
+    # DCG-28: a continuation may carry its own support line as its headline.
+    placed = {I._norm_key(s) for m in middles for s in m["support"]} | {I._norm_key(s) for s in overflow}
+    placed |= {I._norm_key(m["heading"]) for m in middles if m.get("continuation")}
     for s in DEC8[1:-1]:
         for sent in I.sentences(s["body"]):
             if len(_words(sent)) <= I.MAX_SUPPORT_WORDS:
-                assert sent in placed, sent
+                assert I._norm_key(sent) in placed, sent
 
 
 def test_plan_never_exceeds_instagram_limit_and_overflows_to_caption():
