@@ -61,16 +61,14 @@ BASE = ["gemini", "groq", "cerebras", "openrouter", "github_models",
         "mistral", "cloudflare", "huggingface", "deepseek", "nvidia"]
 
 
-def test_each_platform_starts_on_its_own_provider():
-    assert provider_budget.order_for("reel_1", BASE)[0] == "groq"
-    assert provider_budget.order_for("stories", BASE)[0] == "gemini"
-    assert provider_budget.order_for("carousel", BASE)[0] == "cerebras"
-    # GitHub Models was retired on 30 Jul 2026; LinkedIn's free start is Gemini.
-    assert provider_budget.order_for("linkedin_post", BASE)[0] == "gemini"
-    assert provider_budget.order_for("threads_post", BASE)[0] == "openrouter"
-    assert provider_budget.order_for("facebook_post", BASE)[0] == "mistral"
-    for label in ("reel_1", "blog_post", "yt_short"):
-        assert sorted(provider_budget.order_for(label, BASE)) == sorted(BASE)  # full chain kept
+def test_every_platform_starts_with_deepseek_and_keeps_full_fallback_chain():
+    # DeepSeek is now the single preferred writer across platforms. Platform
+    # fallbacks remain available after the primary and are still budget-aware.
+    for label in ("reel_1", "stories", "carousel", "linkedin_post",
+                  "threads_post", "facebook_post", "blog_post", "yt_short"):
+        order = provider_budget.order_for(label, BASE)
+        assert order[0] == "deepseek"
+        assert sorted(order) == sorted(BASE)  # full chain kept
 
 
 def test_429_rotates_this_and_later_pieces_and_persists(tmp_path):
