@@ -348,6 +348,8 @@ def test_ultra_blend_is_twenty_percent_chicory():
     assert product_truth_findings("Bold is 20% chicory.")
     assert SHOPIFY_PRODUCTS["ultra_blend"]["chicory_percent"] == 20
     assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 80
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["arabica_percent"] == 80
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["robusta_percent"] == 0
     assert SHOPIFY_PRODUCTS["prima"]["bean_type"] == "pure Arabica"
     prompt = format_catalog_for_prompt()
     assert "20% chicory" in prompt
