@@ -107,6 +107,9 @@ def test_committed_2026_10_12_yt_short_scene_is_honest():
         # Ultra Blend became 80:20 Arabica:chicory on 2026-12-07; this pack states the old 70/30.
         "Ultra Blend is 80% Arabica and 20% chicory", "Ultra Blend is 20% chicory",
         "chicory is 0% on the pure jars and 20% only in Ultra Blend",
+        # Only the live selling price counts as a price (9 Dec 2026); this old pack states Shopify
+        # compare-at figures (e.g. 319), which are no longer allowed amounts.
+        "Shopify price truth",
     )
     assert [f for f in remaining_findings(data)
             if not any(r in str(f) for r in later_rules)] == []

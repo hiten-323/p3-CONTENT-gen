@@ -702,6 +702,27 @@ def _preserve_live_assets_from_disk(content: dict, date: str) -> None:
             place_piece(content, label, disk_piece)
 
 
+def release_viral_only_holds(content: dict) -> list[str]:
+    """Free pieces a saved pack holds ONLY for the 9.0 viral score (advisory flag on).
+
+    Owner instruction 8 Dec 2026: "keep posting daily for all platforms and all
+    types". A ladder exhaustion whose sole reason is a viral score under 9.0 no
+    longer makes a piece unpublishable; editorial 8.0, the honesty screen and every
+    truth gate still apply. Returns the labels released (the caller saves the pack).
+    """
+    from content_generator.core import viral_advisory
+    from content_generator.core.live_piece_guard import KNOWN_LABELS
+    if not viral_advisory.enabled() or not isinstance(content, dict):
+        return []
+    released = []
+    for label in KNOWN_LABELS:
+        piece = _piece_slot(content, label)[2]
+        if piece and viral_advisory.release_stale_holds(piece, label, content.get("day_number")):
+            log.warning("[retry] %s was held only by the 9.0 viral score; released on advisory", label)
+            released.append(label)
+    return released
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     try:
@@ -755,6 +776,11 @@ def main() -> int:
         log.info("Nothing unposted (or all in backoff) for %s.", date)
         return 0
     log.warning("Unposted today: %s", todo)
+
+    # 0. A piece held only by the 9.0 viral score is publishable (advisory flag).
+    if release_viral_only_holds(content):
+        from content_generator.pipeline.generator import save_content as _save_released
+        _save_released(content)
 
     # 1. Ladder-regenerate blocked pieces for those targets (gate unchanged).
     approved = _approved(content)

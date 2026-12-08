@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import inspect
 
+import pytest
+
 from content_generator.core.publish_bar import clears_quality_bar
 from content_generator.core.utm import dated_campaign
 from content_generator.prompts.evening_growth_reels import build_youtube_evening_growth
@@ -80,6 +82,7 @@ def test_shop_url_uses_dated_campaign():
     assert dated_campaign("youtube", date="2026-11-28") == "yt_20261128"
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_clears_quality_bar_never_lowers_gates():
     assert clears_quality_bar(_passing_piece())
     # 8.0 editorial is not enough without a 9.0 viral pass

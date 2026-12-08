@@ -9,8 +9,16 @@ from __future__ import annotations
 
 
 def ladder_block(piece: dict | None) -> str:
-    """Non-empty when the fallback ladder gave up on this piece."""
+    """Non-empty when the fallback ladder gave up on this piece.
+
+    With the viral advisory flag on (core/viral_advisory, owner instruction 8 Dec
+    2026), a ladder that gave up ONLY because the viral score stayed under 9.0 does
+    not block; a ladder exhausted on any truth / schema / gate reason still does.
+    """
     if not isinstance(piece, dict):
+        return ""
+    from content_generator.core import viral_advisory
+    if viral_advisory.enabled() and viral_advisory.ladder_exhaustion_is_viral_only(piece):
         return ""
     if piece.get("ladder_exhausted") or piece.get("publish_blocked") == "ladder_exhausted":
         return "FALLBACK LADDER EXHAUSTED"
@@ -21,6 +29,26 @@ def ladder_block(piece: dict | None) -> str:
 
 
 def viral_block(piece: dict | None) -> str:
+    """LLM viral readiness (the 9.0 bar), or only its honesty screen when advisory.
+
+    With VIRAL_SCORE_ADVISORY_FOR_PUBLISH on (default; owner instruction 8 Dec 2026
+    "keep posting daily for all platforms and all types") a score below 9.0, or a
+    missing score, does not block: only the honesty screen (fabricated urgency /
+    reviews / metrics, percent-purity ban) does. The miss is logged by
+    core/viral_advisory. Flag off = strict_viral_block exactly as before.
+    """
+    from content_generator.core import viral_advisory
+    from content_generator.core.viral_gate import enabled as _viral_enabled
+    if viral_advisory.enabled():
+        if not _viral_enabled():
+            return ""
+        if not isinstance(piece, dict):
+            return "viral readiness gate: no LLM viral score"
+        return viral_advisory.honesty_block(piece)
+    return strict_viral_block(piece)
+
+
+def strict_viral_block(piece: dict | None) -> str:
     """LLM viral readiness. Missing scores fail closed while the gate is on."""
     from content_generator.core.viral_gate import PASS_MARK, enabled
 

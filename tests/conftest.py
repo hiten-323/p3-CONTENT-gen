@@ -65,3 +65,14 @@ def pytest_sessionfinish(session, exitstatus):
                 os.remove(path)
             except OSError:
                 pass
+
+
+@pytest.fixture
+def strict_viral_bar(monkeypatch):
+    """The legacy strict "9.0 viral or held" behaviour (VIRAL_SCORE_ADVISORY_FOR_PUBLISH=0).
+
+    Since the owner's 8 Dec 2026 instruction ("keep posting daily for all platforms and all
+    types") the viral score is advisory by default. Tests that assert the strict gate itself
+    (the flag-off path, which must keep working) opt in with this fixture.
+    """
+    monkeypatch.setenv("VIRAL_SCORE_ADVISORY_FOR_PUBLISH", "0")
