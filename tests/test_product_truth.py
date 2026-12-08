@@ -132,7 +132,7 @@ def test_ultra_blend_seventy_thirty_passes():
     assert verify_claims(stated) == []
     positive = (
         "Ultra Blend is a smooth milk coffee: 70% Robusta 30% chicory, "
-        "and lower caffeine is fair."
+        "and a smooth milk-coffee cup is fair."
     )
     assert product_truth_findings(positive) == []
     assert verify_claims(positive) == []
