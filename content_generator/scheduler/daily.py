@@ -2195,8 +2195,16 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
                     or ig_post.get("hook")
                     or (ig_post.get("caption", "").split("\n")[0][:60] if ig_post.get("caption") else "")
                     or "PURE COFFEE")
-        body = (ig_post.get("caption", "").split("\n")[-1][:120]
-                if ig_post.get("caption") and "\n" in ig_post.get("caption") else "")
+        # The caption's last line is usually the "Restock Bold: <UTM link>" CTA. Links
+        # belong in the caption only, never on the image, so URL lines are dropped
+        # before the on-image subtext is chosen (DCG-25).
+        from content_generator.creative.onscreen_guard import drop_url_lines
+        _caption_text = drop_url_lines(str(ig_post.get("caption") or ""))
+        body = (_caption_text.split("\n")[-1][:120]
+                if _caption_text and "\n" in _caption_text else "")
+        # The packshot is the SKU the copy is about, not the day's jar rotation.
+        from content_generator.core.product_truth import featured_product_name
+        ig_product = str(ig_post.get("featured_product") or featured_product_name(content) or "")
         try:
             from content_generator.creative.gemini_scene import generate_scene_with_real_jar
             scene_prompt = (ig_post.get("image_prompt")
@@ -2204,6 +2212,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
                                "pure coffee granules scattered, deep shadows, premium editorial FMCG photography")
             ig_img = generate_scene_with_real_jar(
                 str(scene_prompt)[:400], day=day_number, idx=1,
+                product=ig_product or None,
                 label=f"instagram_post_day{day_number}",
             )
         except Exception as e:
@@ -2216,6 +2225,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
                 idx=1,
                 width=1080,
                 height=1080,
+                product=ig_product or None,
                 label=f"instagram_post_day{day_number}",
             )
         results["instagram_post"] = ig_img
@@ -2233,6 +2243,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
             idx=2,
             width=1080,
             height=1080,
+            product=str(fb_post.get("featured_product") or featured_product_name(content) or "") or None,
             label=f"facebook_post_day{day_number}",
         )
         results["facebook_post"] = fb_img

@@ -183,6 +183,12 @@ def _wrap(draw, text, font, max_w, max_lines=4):
             cur = t
         else:
             lines.append(cur); cur = wd
+        if draw.textlength(cur, font=font) > max_w:
+            # an unbroken word wider than the canvas would be clipped at both edges
+            from content_generator.creative import onscreen_guard as _og
+            chunks = _og.split_long_word(lambda x: draw.textlength(x, font=font), cur, max_w)
+            lines.extend(chunks[:-1])
+            cur = chunks[-1] if chunks else ""
     if cur:
         lines.append(cur)
     return lines[:max_lines]
@@ -193,7 +199,8 @@ def _clean(text):
         from content_generator.creative.real_jar_composer import _sanitize_text
         return _sanitize_text(text)
     except Exception:
-        return str(text or "").strip()
+        from content_generator.creative import onscreen_guard as _og
+        return _og.strip_urls(str(text or "").strip())
 
 
 def _text_block(img, zone_box, headline, body, scrim=True, dark_text=False):
@@ -535,9 +542,16 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
     if not enabled():
         return None
     try:
+        from content_generator.creative import onscreen_guard as _og
+        # Full / UTM URLs never go on an image; the footer already carries p3online.in.
+        headline, body = _og.strip_urls(headline), _og.strip_urls(body)
         if not product:
             product = _norm_sku(f"{headline} {body}")
         sku = _norm_sku(product)
+        _bad = _og.product_mismatch(f"{headline} {body}", sku, product) if sku else []
+        if _bad:
+            logger.error("[approved_photos] %s held: packshot does not match the copy: %s", label, _bad)
+            return None
         if sku and height > width * 1.6 and surface in ("ig_story", "reel_thumb"):
             cards = [c for c in items(surface, sku, ("approved_card",)) if c.get("use_as_is")]
             if cards:
@@ -577,7 +591,8 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
             from content_generator.creative.jar_provenance import record_jar_provenance
             entry = record_jar_provenance(
                 meta["path"], render_source="approved_photo",
-                jar_asset_id=os.path.join(premium_cards._DIR, premium_cards.CUTOUTS[sku]))
+                jar_asset_id=os.path.join(premium_cards._DIR, premium_cards.CUTOUTS[sku]),
+                on_image_text=f"{headline} {body}", expected_product=sku)
             if not entry.get("asset_real_jar_verified"):
                 _discard_render(meta.get("path"))
                 return None

@@ -185,16 +185,23 @@ def pick_jar_photo(day: int, idx: int = 0, product: str | None = None,
     prefer_front=False opts back into the rear label — the only slide that wants
     it is one arguing the ingredient panel ("read the label, no chicory").
     """
+    from content_generator.creative import onscreen_guard as _og
     everything = _all_jar_photos()
     pool = everything
+    sku = _og.resolve_sku(product)
+    matched = False
     if product:
-        pool = [p for p in pool if f"_{product}_" in p] or everything
+        slug = sku or str(product)
+        own = [p for p in pool if f"_{slug}_" in os.path.basename(p)]
+        matched = bool(own) and bool(sku)
+        pool = own or everything
 
     if overlay_safe:
         safe = [p for p in pool if is_overlay_safe(p)]
-        if not safe:
+        if not safe and not matched:
             # Widen before giving up: a different product still beats overlaying
-            # a headline onto a finished creative.
+            # a headline onto a finished creative. Never when the copy names a
+            # SKU we have photos for: that jar must stay that SKU's jar.
             safe = [p for p in everything if is_overlay_safe(p)]
         # Prefer front-facing hero presentations (front shots or clean lifestyle hero photos).
         # Exclude rear label side shots (barcode, batch number, directions for use).
@@ -392,7 +399,8 @@ def _sanitize_text(text: str) -> str:
     Last line of defence before pixels: no 'Slide 1:' labels, no unrenderable
     glyphs. Render path only — Instagram captions keep their emoji.
     """
-    t = str(text or "").strip()
+    from content_generator.creative import onscreen_guard as _og
+    t = _og.strip_urls(str(text or "").strip())   # full/UTM URLs never go on an image
 
     for _ in range(3):                       # handles "Slide 1: Hook: ..."
         new = _SCAFFOLD_STRICT.sub("", _SCAFFOLD_LOOSE.sub("", t)).strip()
@@ -410,6 +418,7 @@ def _sanitize_text(text: str) -> str:
 
 
 def _wrap(draw, text: str, font, max_w: int) -> list[str]:
+    from content_generator.creative import onscreen_guard as _og
     text = _sanitize_text(text)
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -420,6 +429,11 @@ def _wrap(draw, text: str, font, max_w: int) -> list[str]:
             if cur:
                 lines.append(cur)
             cur = w
+        if draw.textlength(cur, font=font) > max_w:
+            # One unbroken word wider than the canvas would be clipped at both edges.
+            chunks = _og.split_long_word(lambda s: draw.textlength(s, font=font), cur, max_w)
+            lines.extend(chunks[:-1])
+            cur = chunks[-1] if chunks else ""
     if cur:
         lines.append(cur)
     return lines[:4]
@@ -489,6 +503,12 @@ def _compose_post_image_impl(
     needs_clean_substrate = bool(str(headline or "").strip() or str(body or "").strip())
     jar_path = pick_jar_photo(day, idx, product, overlay_safe=needs_clean_substrate)
     if not jar_path:
+        return None
+    # The packshot must be the product the copy is about (DCG-25).
+    from content_generator.creative import onscreen_guard as _og
+    _mismatch = _og.product_mismatch(f"{headline} {body}", jar_path, product)
+    if _mismatch:
+        logger.error("[real_jar] %s held: packshot does not match the copy: %s", label, _mismatch)
         return None
 
     # Cover mode only applies to full-bleed photos. A white studio sweep is
@@ -733,7 +753,8 @@ def _compose_post_image_impl(
     # Record verified real-jar provenance
     try:
         from content_generator.creative.jar_provenance import record_jar_provenance
-        record_jar_provenance(path, jar_asset_id=jar_path, render_source="real_jar")
+        record_jar_provenance(path, jar_asset_id=jar_path, render_source="real_jar",
+                              on_image_text=f"{_sanitize_text(headline.upper())} {_sanitize_text(body)}", expected_product=_og.resolve_sku(product) or "")
     except Exception as e:
         logger.debug("[real_jar] Provenance recording skipped: %s", e)
 
@@ -751,6 +772,11 @@ def _wrap_lines(draw, text: str, font, max_w: int, max_lines: int = 8) -> list[s
             if cur:
                 lines.append(cur)
             cur = w
+        if draw.textlength(cur, font=font) > max_w:
+            from content_generator.creative import onscreen_guard as _og
+            chunks = _og.split_long_word(lambda s: draw.textlength(s, font=font), cur, max_w)
+            lines.extend(chunks[:-1])
+            cur = chunks[-1] if chunks else ""
     if cur:
         lines.append(cur)
     return lines[:max_lines]
@@ -1356,7 +1382,9 @@ def _compose_carousel_slide_impl(
         from content_generator.creative.jar_provenance import record_jar_provenance
         jar_p = _get_studio_front_jar(day, idx)
         if jar_p:
-            record_jar_provenance(path, jar_asset_id=jar_p, render_source="real_jar")
+            record_jar_provenance(path, jar_asset_id=jar_p, render_source="real_jar",
+                                  on_image_text=f"{_sanitize_text(heading)} {_sanitize_text(body)}",
+                                  jar_visible=not is_middle)   # middle slides are text cards
     except Exception as e:
         logger.debug("[real_jar] Provenance recording skipped: %s", e)
 
