@@ -60,7 +60,7 @@ def brand_facts_prompt(product: str = "") -> str:
     """
     ultra = "ultra" in str(product or "").lower()
     if ultra:
-        facts = ['"Ultra Blend is 80% Arabica and 20% chicory"',
+        facts = ['"Ultra Blend is 70% Robusta and 30% chicory"',
                  '"Bold, Purista, Purica and Prima are pure coffee"']
     else:
         facts = ['"pure coffee"', '"zero chicory"', '"no fillers"',
