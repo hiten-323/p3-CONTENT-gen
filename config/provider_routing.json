@@ -1,5 +1,5 @@
 {
-  "_doc": "Starting LLM provider per platform/format. DeepSeek is the first-choice writer; xAI (Grok) is retained as the paid fallback/secondary provider, followed by the existing platform-specific providers. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback.",
+  "_doc": "Starting LLM provider per platform/format. DeepSeek is the first-choice writer; xAI (Grok) is retained as the paid fallback/secondary provider, followed by the existing platform-specific providers. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback. DeepSeek is the preferred primary; xAI and platform-specific providers are fallbacks.",
   "routes": {
     "ig_reel": [
       "deepseek",
@@ -81,6 +81,6 @@
     }
   },
   "primary_providers": [
-    "xai"
+    "deepseek"
   ]
 }
