@@ -326,7 +326,7 @@ def test_repair_script_cli_write_from_repo_root(tmp_path):
     assert "20% chicory" in saved
 
 
-def test_ultra_blend_is_thirty_percent_chicory():
+def test_ultra_blend_is_twenty_percent_chicory():
     from content_generator.core.claim_verifier import verify_claims
     from content_generator.core.product_truth import product_truth_findings
     from content_generator.core.shopify_catalog import SHOPIFY_PRODUCTS, format_catalog_for_prompt
@@ -337,6 +337,10 @@ def test_ultra_blend_is_thirty_percent_chicory():
     assert product_truth_findings("Ultra Blend is zero chicory.")
     assert product_truth_findings("Ultra Blend is no chicory.")
     assert product_truth_findings("Ultra Blend is 40% chicory.")
+    assert product_truth_findings("Ultra Blend is 70% Robusta and 30% chicory.")
+    assert product_truth_findings("Ultra Blend is 70% coffee and 30% chicory.")
+    assert product_truth_findings("Ultra Blend is 80% Robusta and 20% chicory.")
+    assert product_truth_findings("Ultra Blend is 80% Arabica and 30% chicory.")
     assert product_truth_findings("Bold is 20% chicory.")
     assert SHOPIFY_PRODUCTS["ultra_blend"]["chicory_percent"] == 20
     assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 80
