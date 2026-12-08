@@ -309,58 +309,28 @@ def test_hf_video_busy_response_retries_but_quota_does_not(monkeypatch):
     assert hf_video.interpret(*result)[0] == "quota"
 
 
-def test_hf_wan_i2v_receives_only_procedural_steam_still(monkeypatch):
-    import base64
-    import io
-    from PIL import Image
+def test_unverified_wavespeed_i2v_is_blocked_before_network(monkeypatch):
     from content_generator.creative import video_fallbacks, hf_video
-
     monkeypatch.setenv("HF_TOKEN", "test-hf-token")
-    monkeypatch.setattr(hf_video, "_AUTH_DEAD", False)
-    monkeypatch.setattr(video_fallbacks, "_lesson", lambda *a, **k: None)
-    seen = {}
-
-    def request(url, payload, headers, timeout):
-        seen["payload"] = payload
-        return 402, b'{"error":"credits exhausted"}', "application/json"
-
-    monkeypatch.setattr(hf_video, "_request", request)
-    monkeypatch.setattr(hf_video, "_router_url", lambda provider, model: "https://router.invalid/test")
+    seen = []
+    def forbidden(*args, **kwargs):
+        seen.append(args)
+        raise AssertionError("unverified remote video request must not run")
+    monkeypatch.setattr(hf_video, "_request", forbidden)
     assert video_fallbacks.wan_i2v({"ai_prompt": "steam rising", "format": "reel"}, "growth_reel") is None
-    image_data = seen["payload"]["parameters"]["image"].split(",", 1)[1]
-    image = Image.open(io.BytesIO(base64.b64decode(image_data)))
-    assert image.format == "JPEG"
-    assert image.size == (256, 384)
-    assert "no jar" in seen["payload"]["inputs"].lower()
-def test_hf_quota_busy_and_timeout_skip_cleanly(tmp_path, monkeypatch):
+    assert seen == []
+def test_unverified_huggingface_video_routes_are_blocked_before_network(tmp_path, monkeypatch):
     hf_video.reset_session()
-    monkeypatch.setattr(hf_video, "_OUT", str(tmp_path))
     monkeypatch.setenv("HF_TOKEN", "hf-secret-token")
     calls = []
-
-    def inference(target, prompt, token, timeout):
-        calls.append(target[1])
-        assert token == "hf-secret-token"
-        if "ltx" in target[1]:
-            return 429, b'{"error":"quota exceeded"}', "application/json"
-        return 200, b"\x00\x00\x00\x18ftyp" + b"\x00" * 40, "video/mp4"
-
-    def space(*_a, **_k):
-        calls.append("space")
-        return 503, b'{"error":"currently loading","estimated_time":30}', "application/json"
-
-    monkeypatch.setattr(hf_video, "_inference", inference)
-    monkeypatch.setattr(hf_video, "_space", space)
+    monkeypatch.setattr(hf_video, "_inference", lambda *a, **k: calls.append("router"))
+    monkeypatch.setattr(hf_video, "_space", lambda *a, **k: calls.append("space"))
     assert hf_video.ltx(_choice(), "lab", 5) is None
-    saved = hf_video.wan(_choice(), "lab", 5)
-    assert saved and saved.endswith("hf_wan_bg.mp4")
-    assert calls[0] == "space"
-    assert "fal-ai/ltx-video-13b-distilled" in calls
+    assert hf_video.wan(_choice(), "lab", 5) is None
+    assert calls == []
     assert hf_video.interpret("timeout", b"", "")[0] == "timeout"
     assert hf_video.interpret(503, b'{"estimated_time": 4}', "application/json")[0] == "busy"
     assert hf_video.interpret(401, b"unauthorized", "application/json")[0] == "auth"
-
-
 def test_hf_auth_failure_does_not_call_wan(monkeypatch):
     hf_video.reset_session()
     monkeypatch.setenv("HF_TOKEN", "hf-secret-token")
