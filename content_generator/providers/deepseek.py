@@ -1,4 +1,4 @@
-"""DeepSeek API provider — free tier, strong content generation."""
+"""DeepSeek API provider — paid/account-billed text generation."""
 import os
 import logging
 import requests as _http
