@@ -61,14 +61,14 @@ BASE = ["gemini", "groq", "cerebras", "openrouter", "github_models",
         "mistral", "cloudflare", "huggingface", "deepseek", "nvidia"]
 
 
-def test_each_platform_starts_on_its_own_provider():
-    assert provider_budget.order_for("reel_1", BASE)[0] == "groq"
-    assert provider_budget.order_for("stories", BASE)[0] == "gemini"
-    assert provider_budget.order_for("carousel", BASE)[0] == "cerebras"
+def test_each_platform_starts_on_deepseek_then_its_own_free_provider():
+    assert provider_budget.order_for("reel_1", BASE)[:2] == ["deepseek", "groq"]
+    assert provider_budget.order_for("stories", BASE)[:2] == ["deepseek", "gemini"]
+    assert provider_budget.order_for("carousel", BASE)[:2] == ["deepseek", "cerebras"]
     # GitHub Models was retired on 30 Jul 2026; LinkedIn's free start is Gemini.
-    assert provider_budget.order_for("linkedin_post", BASE)[0] == "gemini"
-    assert provider_budget.order_for("threads_post", BASE)[0] == "openrouter"
-    assert provider_budget.order_for("facebook_post", BASE)[0] == "mistral"
+    assert provider_budget.order_for("linkedin_post", BASE)[:2] == ["deepseek", "gemini"]
+    assert provider_budget.order_for("threads_post", BASE)[:2] == ["deepseek", "openrouter"]
+    assert provider_budget.order_for("facebook_post", BASE)[:2] == ["deepseek", "mistral"]
     for label in ("reel_1", "blog_post", "yt_short"):
         assert sorted(provider_budget.order_for(label, BASE)) == sorted(BASE)  # full chain kept
 

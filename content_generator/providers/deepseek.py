@@ -1,7 +1,14 @@
-"""DeepSeek API provider — free tier, strong content generation."""
+"""DeepSeek API provider (OpenAI-compatible, api.deepseek.com): main text writer.
+
+Key from DEEPSEEK_API_KEY (never logged). No key -> (None, {}) and the router
+skips it. Timeouts and transient errors are reported with a retryable status
+(504 timeout, 503 connection) so the router's backoff retries them before the
+fallback chain takes over.
+"""
 import os
 import logging
 import requests as _http
+from requests import exceptions as _rx
 
 logger = logging.getLogger(__name__)
 
@@ -9,8 +16,21 @@ _URL = "https://api.deepseek.com/chat/completions"
 
 MODELS: list[str] = os.getenv(
     "DEEPSEEK_MODELS",
-    "deepseek-chat",
+    "deepseek-flash,deepseek-chat",
 ).split(",")
+
+# (connect, read) seconds. Env override: DEEPSEEK_TIMEOUT_S = read timeout.
+def _timeout() -> tuple[float, float]:
+    try:
+        read = float(os.getenv("DEEPSEEK_TIMEOUT_S", "90"))
+    except ValueError:
+        read = 90.0
+    return (10.0, max(5.0, read))
+
+
+def _thinking_off() -> bool:
+    """Writer calls want fast JSON, not chain-of-thought (DEEPSEEK_THINKING=on re-enables)."""
+    return os.getenv("DEEPSEEK_THINKING", "off").strip().lower() not in ("1", "true", "on", "yes")
 
 
 def get_key() -> str:
@@ -27,20 +47,24 @@ def call(prompt: str, max_tokens: int) -> tuple[str | None, dict]:
 
     for model in (m.strip() for m in MODELS if m.strip()):
         try:
-            resp = _http.post(
-                _URL,
-                headers=headers,
-                json={
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.92,
-                    "max_tokens": max_tokens,
-                },
-                timeout=120,
-            )
+            payload = {
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.92,
+                "max_tokens": max_tokens,
+            }
+            if _thinking_off():
+                payload["thinking"] = {"type": "disabled"}
+            resp = _http.post(_URL, headers=headers, json=payload, timeout=_timeout())
         except Exception as e:
-            logger.error("DeepSeek %s request exception: %s", model, e)
-            last_failure = {"status_code": 0, "model": model, "error": str(e)}
+            if isinstance(e, _rx.Timeout):
+                status = 504
+            elif isinstance(e, _rx.ConnectionError):
+                status = 503
+            else:
+                status = 0
+            logger.warning("DeepSeek %s request failed (%s): %s", model, type(e).__name__, str(e)[:200])
+            last_failure = {"status_code": status, "model": model, "error": f"{type(e).__name__}: {str(e)[:200]}"}
             continue
 
         if resp.status_code == 200:
