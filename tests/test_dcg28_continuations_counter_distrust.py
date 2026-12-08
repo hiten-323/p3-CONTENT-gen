@@ -177,7 +177,8 @@ def test_positive_or_neutral_lines_are_not_flagged(text):
 
 def test_blanket_distrust_is_rewritten_positively():
     assert PT.rewrite_blanket_distrust("You cannot trust an Indian jar.") == "Read the label, then trust the jar."
-    assert PT.rewrite_blanket_distrust("MYTH 5: YOU CANNOT TRUST AN INDIAN JAR") == "MYTH 5: Read the label, then trust the jar"
+    # DCG-28b: a "MYTH N" label becomes "FACT" so the positive line never sits under MYTH.
+    assert PT.rewrite_blanket_distrust("MYTH 5: YOU CANNOT TRUST AN INDIAN JAR") == "FACT: Read the label, then trust the jar"
     assert PT.repair_text("Don't trust other brands. Read the back panel.", chicory_scope=False) == \
         "Read the label, then trust the jar. Read the back panel."
     # The gate is not lowered: unrewritten text is still flagged.
@@ -194,4 +195,26 @@ def test_idea_slide_plan_shows_positive_myth_headline():
     plan, _ = I.plan_carousel(MYTHS, "purica")
     heads = [f"{p.get('kicker') or ''} {p['heading']}".strip() for p in plan]
     assert not any(PT.is_blanket_distrust(h) for h in heads)
-    assert any(p.get("kicker") == "MYTH 5" and "trust the jar" in p["heading"].lower() for p in plan)
+    assert any(p.get("kicker") == "FACT" and "trust the jar" in p["heading"].lower() for p in plan)
+
+
+# ── DCG-28b: MYTH kicker becomes FACT on a rewritten distrust line ───────────
+@pytest.mark.parametrize("text,expected", [
+    ("MYTH 5: YOU CANNOT TRUST AN INDIAN JAR", "FACT: Read the label, then trust the jar"),
+    ("myth 2: you can't trust indian brands.", "fact: Read the label, then trust the jar."),
+    ("Myth: Indian jars cannot be trusted", "FACT: Read the label, then trust the jar"),
+    ("You cannot trust an Indian jar.", "Read the label, then trust the jar."),
+])
+def test_myth_label_becomes_fact_when_distrust_is_rewritten(text, expected):
+    assert PT.rewrite_blanket_distrust(text) == expected
+    assert "myth" not in PT.rewrite_blanket_distrust(text).lower()
+
+
+def test_idea_slide_kicker_is_fact_after_distrust_rewrite():
+    plan, _ = I.plan_carousel(MYTHS, "purica")
+    rewritten = [p for p in plan if "trust the jar" in p["heading"].lower()]
+    assert rewritten
+    for p in rewritten:
+        assert (p.get("kicker") or "").upper() == "FACT"
+    assert not any("myth" in f"{p.get('kicker') or ''}".lower() and "trust the jar" in p["heading"].lower()
+                   for p in plan)

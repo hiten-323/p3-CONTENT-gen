@@ -89,7 +89,8 @@ def is_blanket_distrust(text: str) -> bool:
 def rewrite_blanket_distrust(text: str) -> str:
     """Replace each sentence that disparages a group of brands with the positive line.
 
-    A short "MYTH 5:" style label in front of the sentence is kept. Sentences without
+    A short "MYTH 5:" label in front of the sentence becomes "FACT:" (DCG-28b); other
+    short labels ("FACT:", "TIP:") are kept. Sentences without
     the pattern are returned unchanged, so the detector still flags anything left.
     """
     if not isinstance(text, str) or not DISTRUST_GROUP.search(text):
@@ -104,7 +105,12 @@ def rewrite_blanket_distrust(text: str) -> str:
         label = re.match(r"^\s*((?:myth|fact|tip|truth)\s*\d*\s*[:\-]\s*)", sent, re.I)
         tail = " " if sent.endswith(" ") else ""
         end = "." if re.search(r"[.!?]\s*$", sent) and not DISTRUST_REWRITE.endswith(".") else ""
-        rep = (label.group(1) if label else "") + DISTRUST_REWRITE + end
+        lab = label.group(1) if label else ""
+        if re.match(r"^\s*myth\b", lab, re.I):
+            # A positive statement never sits under "MYTH": "MYTH 5:" becomes "FACT:".
+            lab = re.sub(r"myth(?:\s*\d+)?", lambda mm: "fact" if mm.group(0).islower() else "FACT",
+                         lab, count=1, flags=re.I)
+        rep = lab + DISTRUST_REWRITE + end
         out.append(lead + rep + tail)
     return "".join(out)
 
