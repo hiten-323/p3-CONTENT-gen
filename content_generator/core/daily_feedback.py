@@ -140,6 +140,30 @@ PIECE_TYPES = (
 )
 
 
+# A stored fix that is only the judge's note on a draft ("Judge: The piece is strong...")
+# teaches the writer nothing actionable about the hold.
+_JUDGE_NOTE = re.compile(r"^judge\s*:", re.I)
+
+
+def _first_sentence(text) -> str:
+    clean = " ".join(str(text or "").split())
+    if not clean:
+        return ""
+    first = clean
+    for m in re.finditer(r"[.!?](?=\s+[A-Z0-9\"'(])", clean):
+        head = clean[: m.end()]
+        if re.search(r"\b(?:rs|mr|mrs|ms|dr|e\.g|i\.e|vs)\.$", head, re.I):
+            continue
+        first = head
+        break
+    first = first.strip()
+    return "" if _BANNED.search(first) else first
+
+
+def _fix_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
 def _row_scope(row: dict) -> str:
     return str(row.get("id") or "").split("|")[0].lower()
 
@@ -173,17 +197,25 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
     recent = newest(own) + newest(legacy)
     if not recent:
         return []
+    seen_fixes: set[str] = set()
     lines = ["GATE HOLDS IN THE LAST 3 DAYS (fix these first):"]
     seen = set()
     for row in recent:
         code = str(row.get("code") or row.get("gate") or "")
         if not code or code in seen:
             continue
-        seen.add(code)
         fix = " ".join(str(row.get("fix") or "").split())
-        if not fix or _NON_FIX.search(fix):
-            fix = _DEFAULT_FIX.get(code, "")
+        if not fix or _NON_FIX.search(fix) or _JUDGE_NOTE.match(fix):
+            # The judge's own critique of the held draft beats the stock line.
+            judged = _first_sentence(row.get("feedback"))
+            fix = judged if judged and not _NON_FIX.search(judged) and not _JUDGE_NOTE.match(judged) \
+                else _DEFAULT_FIX.get(code, "")
         fix = fix[:140]
+        if fix and _fix_key(fix) in seen_fixes:
+            continue
+        if fix:
+            seen_fixes.add(_fix_key(fix))
+        seen.add(code)
         lines.append(f"- {code}" + (f": {fix}" if fix else ""))
         if len(seen) >= 3:
             break

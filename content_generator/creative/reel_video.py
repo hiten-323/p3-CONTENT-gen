@@ -63,6 +63,19 @@ def _beats_from_reel(reel: dict) -> list[dict]:
     return beats[:_MAX_BEATS]
 
 
+_NO_PRODUCT = {"none", "null", "n/a", "na", "nil", "-"}
+
+
+def _named_product(value) -> str:
+    """The SKU text, or "" when it is blank or a placeholder such as 'none'.
+
+    The 7 Dec 2026 pack stored featured_product='none'; it was truthy, so the reel
+    never fell through to growth_plan.sku and the video could not build.
+    """
+    text = value.strip() if isinstance(value, str) else ""
+    return "" if text.lower() in _NO_PRODUCT else text
+
+
 def resolve_reel_product(reel: dict):
     """The featured SKU for a reel/short dict.
 
@@ -74,17 +87,20 @@ def resolve_reel_product(reel: dict):
     if not isinstance(reel, dict):
         return None
     for key in ("product", "featured_product", "sku"):
-        v = reel.get(key)
-        if isinstance(v, str) and v.strip():
-            return v.strip()
+        named = _named_product(reel.get(key))
+        if named:
+            return named
     for parent in ("growth_plan", "growth_review"):
         node = reel.get(parent)
         if isinstance(node, dict):
-            if isinstance(node.get("sku"), str) and node["sku"].strip():
-                return node["sku"].strip()
+            named = _named_product(node.get("sku"))
+            if named:
+                return named
             plan = node.get("plan")
-            if isinstance(plan, dict) and isinstance(plan.get("sku"), str) and plan["sku"].strip():
-                return plan["sku"].strip()
+            if isinstance(plan, dict):
+                named = _named_product(plan.get("sku"))
+                if named:
+                    return named
     return None
 
 
