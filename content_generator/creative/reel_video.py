@@ -30,7 +30,7 @@ def _fallback_beats(reel: dict) -> list[dict]:
     if kind == "ultra":
         return [
             {"on": hook or "ULTRA BLEND", "sub": "70% Robusta. 30% chicory."},
-            {"on": "20% CHICORY", "sub": "The blend is on the label."},
+            {"on": "30% CHICORY", "sub": "The blend is on the label."},
             {"on": "PURITY BEANS", "sub": "Shop at p3online.in"},
         ]
     if kind == "pure":
