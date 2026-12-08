@@ -754,7 +754,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 64,
+      "count": 65,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -773,7 +773,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 64,
+      "count": 65,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -2385,6 +2385,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "ladder_exhausted",
+      "count": 4,
+      "feedback": "The hook is too long and gets lost before the point. The follow CTA is an Instagram handle, which violates Threads native format. The angle 'instant coffee snobbery' is vague and doesn't stop the scroll on Threads where users scroll fast. The comment trigger is good but buried in a passive text block. The piece reads like a caption pasted from Instagram, not a native Threads post.",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "threads_post|ladder_exhausted|ladder_exhausted",
+      "label": "threads_post",
+      "last_seen": "2026-12-08",
+      "platform": "threads",
+      "reason": "FALLBACK LADDER EXHAUSTED",
+      "recent_samples": [
+        "The opening hot take is strong and fits Threads well, but the transition into product specifics in the middle feels a bit like a standard ad rather than a native, conversational hot take. Tighten the curiosity gap by focusing on what other brands hide on their back panels, and make the follow CTA fe",
+        "The hook is too long and gets lost before the point. The follow CTA is an Instagram handle, which violates Threads native format. The angle 'instant coffee snobbery' is vague and doesn't stop the scroll on Threads where users scroll fast. The comment trigger is good but buried in a passive text bloc",
+        "1) Hook: 'Your coffee label is hiding something' is a familiar conspiracy trope and slightly overstates what follows \u2014 the payoff is just 'pure coffee, zero chicory,' which is not a hidden secret. Replace with a concrete, specific, non-accusatory first line that creates a genuine knowledge gap (e.g."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "tension",
       "count": 3,
       "feedback": "The piece reads like a product description, not a social post. The hook is flat \u2014 it states a fact ('ingredient list is just one word') without tension or stakes. Body copy is feature-heavy (granules dissolve, aroma jumps, 100g \u20b9369) with zero story, zero confrontation, zero identity hook. No betrayal, curiosity gap, or identity challenge. The CTA asks 'Which one would you choose?' but only one pr",
@@ -2781,26 +2801,6 @@
         "brand: ['reel overlay/copy too dense', 'product truth: never describe the instant coffee as fresh/freshly made']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "ladder_exhausted",
-      "count": 3,
-      "feedback": "1) Hook: 'Your coffee label is hiding something' is a familiar conspiracy trope and slightly overstates what follows \u2014 the payoff is just 'pure coffee, zero chicory,' which is not a hidden secret. Replace with a concrete, specific, non-accusatory first line that creates a genuine knowledge gap (e.g., 'Most coffee jars list more than coffee. This one lists one word.'). 2) Follow CTA is absent: Threads rewards a reason to follow that is native to the platform (e.g., 'Follow for more label-reading ",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "threads_post|ladder_exhausted|ladder_exhausted",
-      "label": "threads_post",
-      "last_seen": "2026-12-08",
-      "platform": "threads",
-      "reason": "FALLBACK LADDER EXHAUSTED",
-      "recent_samples": [
-        "The opening hot take is strong and fits Threads well, but the transition into product specifics in the middle feels a bit like a standard ad rather than a native, conversational hot take. Tighten the curiosity gap by focusing on what other brands hide on their back panels, and make the follow CTA fe",
-        "The hook is too long and gets lost before the point. The follow CTA is an Instagram handle, which violates Threads native format. The angle 'instant coffee snobbery' is vague and doesn't stop the scroll on Threads where users scroll fast. The comment trigger is good but buried in a passive text bloc",
-        "1) Hook: 'Your coffee label is hiding something' is a familiar conspiracy trope and slightly overstates what follows \u2014 the payoff is just 'pure coffee, zero chicory,' which is not a hidden secret. Replace with a concrete, specific, non-accusatory first line that creates a genuine knowledge gap (e.g."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -5343,6 +5343,24 @@
         "The hook 'Your coffee has three ingredients. You only know one of them.' is strong and curiosity-driven, but it creates a false premise for Bold, which is 100% pure coffee \u2014 no third ingredient. This mismatch causes an immediate attention drop when the next line reveals '0% chicory' and 'nothing hid"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 1,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "aesthetic",
+      "id": "ig_story|aesthetic|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-08",
+      "platform": "ig_story",
+      "reason": "aesthetic_below_8.0:4.0; A massive, broken UTM tracking URL is awkwardly displayed right in the middle of the creative as sub-headline text, severely hurting professional polish and legibility.; The background feels generic and flat with repetitive purple bokeh circles, lacking rich atmospheric dept",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -9674,27 +9692,6 @@
         "viral: score 6.8 < 9.0 (weakest: curiosity_gap, shareability). The opening line is a decent hot take, but it pivots to a direct brand pitch a bit too early for a Threads post. To drive higher engagement and saves on Threads, lead with a sharper contrast about what's actually hiding in commercial ins",
         "viral: score 6.0 < 9.0 (weakest: shareability, follow_cta, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening li",
         "viral: score 7.2 < 9.0 (weakest: hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook is a factual statement that applies t"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 43,
-      "count_rebased": true,
-      "feedback": "The hook 'chicory tolerance building' is clever but abstract \u2014 it frames the problem as a biological adaptation rather than a deception, which weakens the betrayal trigger that drives shares. The caption never names 'Bold' explicitly; a reader who saves this cannot search for the product. The CTA asks for a comment but the promised reply ('I'll tell you which cup fits your morning') is vague \u2014 STR",
-      "first_seen": "2026-10-24",
-      "fix": "",
-      "gate": "llm_viral",
-      "id": "instagram|llm_viral|product_truth",
-      "label": "carousel",
-      "last_seen": "2026-12-05",
-      "platform": "instagram",
-      "reason": "The hook 'chicory tolerance building' is clever but abstract \u2014 it frames the problem as a biological adaptation rather than a deception, which weakens the betrayal trigger that drives shares. The caption never names 'Bold' explicitly; a reader who saves this cannot search for the product. The CTA as",
-      "recent_samples": [
-        "The content is honest and transparent \u2014 a strong differentiator \u2014 but it reads like a blog post condensed into a caption, not a native social asset. The hook 'Your office mug deserves better than a cloud of chicory dust' frames Ultra Blend (30% chicory) as the villain in the first sentence, then piv",
-        "The hook 'Your caf\u00e9 latte is 70% coffee, 30% chicory' is a strong pattern interrupt but loses momentum by immediately equating the cafe experience with the product ('So is our Ultra Blend'). This neutralizes the betrayal/curiosity trigger \u2014 the reader thinks 'okay, same thing' and scrolls. The body ",
-        "The hook 'chicory tolerance building' is clever but abstract \u2014 it frames the problem as a biological adaptation rather than a deception, which weakens the betrayal trigger that drives shares. The caption never names 'Bold' explicitly; a reader who saves this cannot search for the product. The CTA as"
       ],
       "stage": "generation",
       "status": "gate_holding"
