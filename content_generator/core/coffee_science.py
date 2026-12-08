@@ -265,9 +265,12 @@ def findings(piece: dict, label: str, on_date=None, content: dict | None = None,
     if not isinstance(piece, dict) or not is_science_piece(label, on_date, piece, content):
         return []
     issues: list[str] = []
-    caption = _caption_text(piece)
+    # When the caller hands over the exact outbound text, that text is what goes
+    # live, so the citation must be in it (not only in a stored caption).
     if posted_text is not None and str(posted_text).strip():
-        caption = caption + "\n" + str(posted_text)
+        caption = str(posted_text)
+    else:
+        caption = _caption_text(piece)
     from content_generator.core.product_truth import piece_copy_text
     full = piece_copy_text(piece) + ("\n" + str(posted_text) if posted_text else "")
 

@@ -159,3 +159,13 @@ def test_publish_gate_holds_unsourced_science_on_instagram_post(monkeypatch):
 def test_pillar_can_be_switched_off(monkeypatch):
     monkeypatch.setenv("COFFEE_SCIENCE_PILLAR", "0")
     assert cs.findings(UNSOURCED, "instagram_post", TUE) == []
+
+
+def test_publish_gate_checks_exact_outbound_text_for_source():
+    from content_generator.core import publish_truth_gate
+    stored = dict(SOURCED)
+    sent_without_source = SOURCED["caption"].replace(SVILAAS, "")
+    res = publish_truth_gate.check({"date": TUE, "instagram_post": stored}, "instagram", "morning",
+                                   asset="instagram_post", posted_text=sent_without_source)
+    assert not res["allowed"]
+    assert any("coffee science: missing source" in i for i in res["issues"])
