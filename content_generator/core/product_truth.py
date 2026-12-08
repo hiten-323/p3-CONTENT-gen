@@ -3,12 +3,12 @@
 Owner guardrails for Purity Beans copy:
 - Prima / Premium Agglomerate is pure Arabica and agglomerated, not freeze-dried.
 - Bold is agglomerated pure coffee, not freeze-dried. Ultra Blend has no process claim.
-- Ultra Blend is 80% Arabica and 20% chicory. A lower-caffeine description is allowed for that jar.
+- Ultra Blend is 70% Robusta and 30% chicory. Do not make unverified caffeine comparisons.
 - Never call Ultra Blend no-chicory, zero-chicory, or 0% chicory.
 - When Ultra Blend or any other chicory blend is featured or named as the solution,
   do not attack chicory or roasted root (filler, muddy, poison, "never drink roasted root",
   "hidden chicory fillers", "chicory fillers").
-  Honest 80/20 disclosure, smooth milk coffee, and lower caffeine are allowed.
+  Honest 70/30 disclosure, smooth milk coffee, and unverified caffeine comparisons are not allowed.
 - Gourmet Duo and Gourmet Duo Mini are pure coffee and zero chicory. Do not apply Ultra Blend's chicory rules to either duo, and do not call either duo only Arabica or only Robusta.
 - Purista is freeze-dried pure Robusta. Bold is agglomerated pure coffee. Purica is freeze-dried pure Arabica.
 - FSSAI: never write '100%' / '100 percent' in marketing copy (hard fail). Use 'pure'.
@@ -106,13 +106,13 @@ _PERCENT = re.compile(
 )
 _ROBUSTA_100 = re.compile(r"\b(?:100\s*(?:%|percent)\s*(?:pure\s+)?|pure\s+)robusta\b", re.I)
 _ARABICA_100 = re.compile(r"\b(?:100\s*(?:%|percent)\s*(?:pure\s+)?|pure\s+)arabica\b", re.I)
-# Filler / concealment attacks. Honest ratio copy ("20% chicory") does not match:
+# Filler / concealment attacks. Honest ratio copy ("30% chicory") does not match:
 # the filler form requires the word filler, and the hidden form requires "hidden chicory".
 _HIDDEN_CHICORY = r"\bhidden[\s-]+chicory(?:[\s-]+roots?)?(?:[\s-]+fillers?)?\b"
 _CHICORY_FILLER = r"\b(?:roasted[\s-]+)?chicory(?:[\s-]+root)?[\s-]+fillers?\b"
 _CHICORY_BULK = r"\bbulk(?:ed|ing)?\s+up\s+with\s+(?:roasted[\s-]+)?chicory(?:[\s-]+roots?)?\b"
-_HONEST_BLEND = "80% Arabica and 20% chicory"
-# Attacks on chicory itself. Honest ratio copy ("20% chicory", "smooth milk coffee")
+_HONEST_BLEND = "70% Robusta and 30% chicory"
+# Attacks on chicory itself. Honest ratio copy ("30% chicory", "smooth milk coffee")
 # does not match. These fail only when a chicory blend is in scope.
 _ANTI_CHICORY = re.compile(
     r"roasted[\s-]+root[\s-]+filler"
@@ -144,11 +144,11 @@ _ULTRA_FALSE_PURITY = re.compile(
     rf"ultra[\s-]?blend[^,.!?\n]{{0,140}}?(?:{_FALSE_PURITY_TOKEN})",
     re.I,
 )
-HONEST_FOLLOW_CTA = "Follow @purepantryprovisions for Ultra Blend: 80% Arabica and 20% chicory."
+HONEST_FOLLOW_CTA = "Follow @purepantryprovisions for Ultra Blend: 70% Robusta and 30% chicory."
 PURE_JAR_FOLLOW_CTA = "Follow @purepantryprovisions for one buying check you can save"
 _ANTI_CHICORY_REASON = (
     "anti-chicory attack is not allowed when Ultra Blend or another chicory blend "
-    "is featured or named as the solution; disclose 80% Arabica and 20% chicory"
+    "is featured or named as the solution; disclose 70% Robusta and 30% chicory"
 )
 _SLUG_TOKENS = (
     ("gourmet_duo_mini", ("gourmet duo mini", "gourmet_duo_mini", "gourmet-duo-mini")),
@@ -201,23 +201,23 @@ _REPAIR_SUBS = (
     (re.compile(r"Follow @(?:puritybeans|purepantryprovisions) so you never drink roasted root again\.?", re.I),
      HONEST_FOLLOW_CTA),
     (re.compile(r"so you never drink roasted root again", re.I),
-     "for the honest 80% Arabica, 20% chicory cup"),
+     "for the honest 70% Robusta, 30% chicory cup"),
     (re.compile(r"never drink roasted root", re.I),
-     "read the 80% Arabica, 20% chicory label"),
+     "read the 70% Robusta, 30% chicory label"),
     (re.compile(
         r"That muddy taste[^.!?\n]{0,160}?roasted root filler\.?",
         re.I,
-    ), "Ultra Blend is 80% Arabica and 20% chicory, a smooth milk coffee."),
+    ), "Ultra Blend is 70% Robusta and 30% chicory, a smooth milk coffee."),
     (re.compile(r"\bit is roasted root filler\.?", re.I),
-     "Ultra Blend is 80% Arabica and 20% chicory."),
+     "Ultra Blend is 70% Robusta and 30% chicory."),
     (re.compile(r"roasted[\s-]+root[\s-]+filler", re.I),
      "the blend printed on the label"),
     (re.compile(r"You are paying cafe prices for roasted chicory root\.?", re.I),
-     "You are paying cafe prices. Ultra Blend is 80% Arabica and 20% chicory."),
+     "You are paying cafe prices. Ultra Blend is 70% Robusta and 30% chicory."),
     (re.compile(r"paying\s+.{0,48}?roasted\s+chicory(?:\s+root)?", re.I),
      "paying cafe prices for a home cup"),
     (re.compile(r"chicory is (?:bad|muddy|a filler|filler|poison)", re.I),
-     "chicory is 20% of Ultra Blend and is printed on the label"),
+     "chicory is 30% of Ultra Blend and is printed on the label"),
 )
 
 
@@ -304,7 +304,7 @@ def ultra_blend_feature_prompt(featured: str | None = None) -> str:
         return ""
     return (
         "ULTRA BLEND FEATURE DAY (mandatory): the featured jar contains chicory. "
-        "Ultra Blend is 80% Arabica and 20% chicory (retail and the B2B 1kg pack alike). "
+        "Ultra Blend is 70% Robusta and 30% chicory (retail and the B2B 1kg pack alike). "
         "Tell that ratio honestly and positively "
         "as a traditional milk-coffee cup. Do NOT attack chicory, roasted root, "
         "root filler, hidden chicory, '20% filler', or 'chicory disguised as coffee'. "
@@ -341,7 +341,7 @@ def chicory_in_scope(text: str, featured: str | None = None) -> bool:
 
 
 def follow_cta_for(featured: str | None = None, text: str = "") -> str:
-    """Follower CTA. Chicory blends get the honest 80/20 line."""
+    """Follower CTA. Chicory blends get the honest 70/30 line."""
     if chicory_in_scope(text, featured):
         return HONEST_FOLLOW_CTA
     return PURE_JAR_FOLLOW_CTA
@@ -425,7 +425,7 @@ def separate_ultra_from_pure(text: str) -> str:
 
     "pure coffee variants or our balanced Ultra Blend" is one clause, so the
     blend is called pure. A comma leaves the pure jars in their own clause.
-    A clause that calls Ultra Blend itself pure becomes the 80/20 line.
+    A clause that calls Ultra Blend itself pure becomes the 70/30 line.
     "Never call Ultra Blend pure" stays, because the pure word is negated.
     """
     if not isinstance(text, str) or not text or not _ULTRA.search(text):
@@ -453,7 +453,7 @@ def separate_ultra_from_pure(text: str) -> str:
             updated = f"{left}, {conj} {right}"
             if not mixes(left) and not mixes(right):
                 return updated
-        return "Ultra Blend is 80% Arabica and 20% chicory" if mixes(updated) else updated
+        return "Ultra Blend is 70% Robusta and 30% chicory" if mixes(updated) else updated
 
     chunks = re.split(r"((?<=[.!?])\s+|\n+)", text)
     out = []
@@ -470,7 +470,7 @@ def separate_ultra_from_pure(text: str) -> str:
 
 
 def repair_text(text: str, *, chicory_scope: bool) -> str:
-    """Replace anti-chicory attacks with honest 80/20 wording, then apply the
+    """Replace anti-chicory attacks with honest 70/30 wording, then apply the
     FSSAI '100%' rewrite."""
     return separate_ultra_from_pure(fssai_rewrite(_repair_chicory(text, chicory_scope=chicory_scope)))
 
@@ -496,13 +496,13 @@ def _repair_chicory(text: str, *, chicory_scope: bool) -> str:
         span = re.sub(
             r"zero[\s-]+chicory|(?<!\d)0\s*%\s*chicory|\bno[\s-]+chicory\b|"
             r"\bchicory[-\s]?free\b",
-            "20% chicory",
+            "30% chicory",
             span,
             flags=re.I,
         )
         span = re.sub(
             r"100\s*%\s*(?:pure\s+)?coffee|100\s*percent\s+(?:pure\s+)?coffee|\bpure\s+coffee\b",
-            "80% Arabica",
+            "70% Robusta",
             span,
             flags=re.I,
         )
@@ -698,7 +698,7 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
         if _RANGE_WIDE_PURE.search(s):
             findings.append(_finding(
                 s,
-                "Ultra Blend contains 20% chicory; never make range-wide 'pure instant coffee' claims",
+                "Ultra Blend contains 30% chicory; never make range-wide 'pure instant coffee' claims",
             ))
         for clause in _CLAUSE.split(s):
             clause = clause.strip()
@@ -708,20 +708,19 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                 if _ULTRA.search(segment):
                     pure = re.search(r"\bpure\b", segment, re.I)
                     if pure and not _locally_negated(segment, pure.start()):
-                        findings.append(_finding(segment, "Never call Ultra Blend 'pure' (80% Arabica, 20% chicory)"))
+                        findings.append(_finding(segment, "Never call Ultra Blend 'pure' (70% Robusta, 30% chicory)"))
                     for match in _PURE_CLAIM.finditer(segment):
                         if not _locally_negated(segment, match.start()):
                             findings.append(_finding(
                                 segment,
-                                "Ultra Blend is 80% Arabica and 20% chicory and is not a zero-chicory jar",
+                                "Ultra Blend is 70% Robusta and 30% chicory and is not a zero-chicory jar",
                             ))
                             break
-                if (_LOW_CAFFEINE.search(segment) and _OTHER_THAN_ULTRA.search(segment)
-                        and not _ULTRA.search(segment)
-                        and not _locally_negated(segment, _LOW_CAFFEINE.search(segment).start())):
+                caffeine = _LOW_CAFFEINE.search(segment)
+                if caffeine and not _locally_negated(segment, caffeine.start()):
                     findings.append(_finding(
                         segment,
-                        "a lower-caffeine description is allowed only for Ultra Blend",
+                        "unverified caffeine comparison; do not claim low or lower caffeine",
                     ))
                 freeze = _FREEZE.search(segment)
                 if _PRIMA.search(segment) and freeze and not _locally_negated(segment, freeze.start()):
@@ -749,35 +748,40 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                         continue
                     number = int(match.group(1))
                     kind = match.group(2).lower()
-                    # Owner, 7 Dec 2026: Ultra Blend is 80% Arabica and 20% chicory
+                    # Owner, 7 Dec 2026: Ultra Blend is 70% Robusta and 30% chicory
                     # everywhere (retail p3online.in and the B2B 1kg pack alike).
-                    if _ULTRA.search(segment) and kind in {"coffee", "arabica"} and number != 80:
+                    if _ULTRA.search(segment) and kind in {"coffee", "arabica"} and number != 70:
                         findings.append(_finding(
                             segment,
-                            "Ultra Blend is 80% Arabica and 20% chicory; do not invent a different coffee percentage",
+                            "Ultra Blend is 70% Robusta and 30% chicory; do not invent a different coffee percentage",
                         ))
-                    if _ULTRA.search(segment) and kind == "robusta":
+                    if _ULTRA.search(segment) and kind == "robusta" and number != 70:
                         findings.append(_finding(
                             segment,
-                            "Ultra Blend is 80% Arabica and 20% chicory, not a Robusta jar",
+                            "Ultra Blend is 70% Robusta and 30% chicory; do not invent a different Robusta percentage",
                         ))
-                    if _ULTRA.search(segment) and kind == "chicory" and number != 20:
+                    if _ULTRA.search(segment) and kind == "arabica" and number != 0:
                         findings.append(_finding(
                             segment,
-                            "Ultra Blend is 20% chicory; do not invent a different chicory percentage",
+                            "Ultra Blend is 70% Robusta and 30% chicory, not an Arabica blend",
                         ))
-                    if (kind == "chicory" and number not in (0, 20)
+                    if _ULTRA.search(segment) and kind == "chicory" and number != 30:
+                        findings.append(_finding(
+                            segment,
+                            "Ultra Blend is 30% chicory; do not invent a different chicory percentage",
+                        ))
+                    if (kind == "chicory" and number not in (0, 30)
                             and not _ULTRA.search(segment)):
                         findings.append(_finding(
                             segment,
-                            "chicory is 0% on the pure jars and 20% only in Ultra Blend",
+                            "chicory is 0% on the pure jars and 30% only in Ultra Blend",
                         ))
-                    if (kind == "chicory" and number == 20
+                    if (kind == "chicory" and number == 30
                             and _OTHER_THAN_ULTRA.search(segment)
                             and not _ULTRA.search(segment)):
                         findings.append(_finding(
                             segment,
-                            "only Ultra Blend is 20% chicory",
+                            "only Ultra Blend is 30% chicory",
                         ))
                     if _PRIMA.search(segment) and kind == "arabica" and number != 100:
                         findings.append(_finding(segment, "Prima / Premium Agglomerate is pure Arabica"))
