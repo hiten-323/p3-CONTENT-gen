@@ -370,7 +370,13 @@ def route_for_size(order: list[str], full_prompt: str, max_tokens: int, label: s
         fits = True
     if fits:
         return order
-    front = [n for n in order if n == "deepseek" or (prefer and n == prefer and n != "groq")]
+    # Preserve the configured first provider (DeepSeek by default) ahead of
+    # large-context fallbacks. This also keeps explicit environment ordering
+    # meaningful when DeepSeek is not present in that order.
+    primary = order[0] if order and order[0] != "groq" else None
+    front = ([primary] if primary else [])
+    if prefer and prefer in order and prefer != "groq" and prefer not in front:
+        front.insert(0, prefer)
     big = [n for n in _BIG_PROMPT_PROVIDERS if n in order and n not in front]
     rest = [n for n in order if n not in front and n not in big and n != "groq"]
     logger.warning(
