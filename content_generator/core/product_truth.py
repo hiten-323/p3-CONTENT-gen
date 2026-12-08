@@ -764,7 +764,7 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                     if _ULTRA.search(segment) and kind == "arabica" and number != 80:
                         findings.append(_finding(
                             segment,
-                            "Ultra Blend is 80% Arabica and 20% chicory, not an Arabica blend",
+                            "Ultra Blend is 80% Arabica and 20% chicory; do not invent a different Arabica percentage",
                         ))
                     if _ULTRA.search(segment) and kind == "chicory" and number != 20:
                         findings.append(_finding(
