@@ -217,7 +217,7 @@ _REPAIR_SUBS = (
     (re.compile(r"paying\s+.{0,48}?roasted\s+chicory(?:\s+root)?", re.I),
      "paying cafe prices for a home cup"),
     (re.compile(r"chicory is (?:bad|muddy|a filler|filler|poison)", re.I),
-     "chicory is 30% of Ultra Blend and is printed on the label"),
+     "chicory is 20% of Ultra Blend and is printed on the label"),
 )
 
 
