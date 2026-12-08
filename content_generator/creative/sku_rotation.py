@@ -83,6 +83,8 @@ def feed_history(before: str | None = None, *, ledger_path: str | None = None,
     day's content pack ``featured_product``.
     """
     days: dict[str, str] = {}
+    if ledger_path is None and os.getenv("SKU_ROTATION_HISTORY", "1") == "0":
+        return []  # tests: no dependence on the repo's real run history or the date
     try:
         with open(ledger_path or _ledger_path(), encoding="utf-8") as f:
             records = (json.load(f) or {}).get("records") or {}
@@ -122,7 +124,8 @@ def choose(day_number: int, *, preferred=None, history: list[tuple[str, str]] | 
     counts = Counter(s for _, s in history[-BALANCE_WINDOW:])
     fewest = min(counts.get(s, 0) for s in cand)
     want = norm(preferred)
-    if want in cand and counts.get(want, 0) <= fewest:
+    # The plan pick stands unless it repeats yesterday or is clearly over-used.
+    if want in cand and counts.get(want, 0) <= fewest + 1:
         return want
     offset = int(day_number or 0) % len(ROTATION)
     order = {s: (ROTATION.index(s) - offset) % len(ROTATION) for s in ROTATION}

@@ -132,7 +132,16 @@ def test_rotation_run_has_no_repeats_and_covers_every_jar():
         hist.append((f"2026-12-{day + 1:02d}", s))
         seen.append(s)
     assert set(seen) == set(pool)
-    assert max(seen.count(s) for s in pool) - min(seen.count(s) for s in pool) <= 2
+    assert seen.count("bold") <= len(seen) // 2      # a Bold-heavy plan can no longer fill the grid
+
+
+def test_balanced_plan_is_kept_as_is():
+    pool = ["ultra_blend", "bold", "purista", "purica"]
+    hist = []
+    for day in range(12):
+        plan = pool[day % 4]
+        assert sr.choose(day, preferred=plan, history=hist, pool=pool) == plan
+        hist.append((f"2026-12-{day + 1:02d}", plan))
 
 
 def test_prima_only_when_packshot_and_stock(monkeypatch):
