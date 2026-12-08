@@ -15,7 +15,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def run_research() -> dict:
+def run_research(day_number: int | None = None) -> dict:
     """
     Execute all research tasks and return a unified context dict.
 
@@ -47,11 +47,20 @@ def run_research() -> dict:
     except Exception as e:
         logger.warning("[research] Trends failed: %s", e)
 
-    # ── Competitor intelligence ───────────────────────────────────────────────
+    # ── Competitor & Meta Ad Library intelligence ─────────────────────────────
     try:
-        from content_generator.intelligence.competitors import format_competitor_context
-        ctx["competitor_prompt_block"] = format_competitor_context(limit=3)
-        logger.info("[research] Competitor context loaded")
+        from content_generator.intelligence.competitors import (
+            format_competitor_context,
+            refresh_meta_ad_library,
+        )
+        refreshed = refresh_meta_ad_library()
+        if refreshed:
+            logger.info("[research] Refreshed %d Meta Ad Library entries", refreshed)
+        ctx["competitor_prompt_block"] = format_competitor_context(
+            limit=3,
+            day_number=day_number,
+        )
+        logger.info("[research] Competitor & Meta Ad Library context loaded")
     except Exception as e:
         logger.warning("[research] Competitor intel failed: %s", e)
 

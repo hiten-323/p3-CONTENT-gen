@@ -135,7 +135,7 @@ def _run_generate_slot(day_number: int = None) -> dict:
     research: dict = {}
     with timed_step("research", timeout_s=120):
         step = rm.run(
-            fn=lambda: _do_research(),
+            fn=lambda: _do_research(day_number=day_number),
             label="research",
             max_retries=1,
         )
@@ -455,9 +455,9 @@ def _log_daily_summary(content: dict, publish_result: dict, elapsed: float, fail
 
 # ── Step implementations ──────────────────────────────────────────────────────
 
-def _do_research() -> dict:
+def _do_research(day_number: int | None = None) -> dict:
     from content_generator.agents.research import run_research
-    return run_research()
+    return run_research(day_number=day_number)
 
 
 def _max_regen() -> int:
