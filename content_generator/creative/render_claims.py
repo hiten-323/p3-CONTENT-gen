@@ -1,6 +1,6 @@
 """On-image claim guard: every string drawn into a template passes here.
 
-FSSAI: never "100%". Ultra Blend (80% Arabica / 20% chicory) never "pure",
+FSSAI: never "100%". Ultra Blend (70% Robusta / 30% chicory) never "pure",
 "zero chicory", "no chicory" or "chicory-free". Unknown / range-level frames
 never claim the whole range is pure coffee or zero chicory.
 """
@@ -50,7 +50,7 @@ def strip_for(product=None) -> str:
 
 def footer_for(product=None) -> str:
     k = sku_class(product) if product is not None else current()
-    mid = {"ultra": "80% ARABICA + 20% CHICORY", "pure": "PURE COFFEE"}.get(k, "INSTANT COFFEE")
+    mid = {"ultra": "70% ROBUSTA + 30% CHICORY", "pure": "PURE COFFEE"}.get(k, "INSTANT COFFEE")
     return f"PURITY BEANS  |  {mid}  |  p3online.in"
 
 

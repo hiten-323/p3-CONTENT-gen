@@ -13,7 +13,7 @@ def test_ultra_blend_cannot_inherit_pure_jar_claims():
     assert any(item["type"] == "product_truth" for item in flagged)
     assert any("20% chicory" in item["reason"] for item in flagged)
 
-    clean = verify_claims("Ultra Blend is 80% Arabica, so a lower-caffeine cup is fair.")
+    clean = verify_claims("Ultra Blend is 80% Arabica and 20% chicory.")
     assert clean == []
 
 
@@ -127,12 +127,16 @@ def test_ultra_blend_seventy_thirty_passes():
     from content_generator.core.claim_verifier import verify_claims
     from content_generator.core.product_truth import product_truth_findings
 
+    from content_generator.core.product_truth import repair_text
+
     stated = "Ultra Blend is 80% Arabica and 20% chicory."
     assert product_truth_findings(stated) == []
     assert verify_claims(stated) == []
+    assert repair_text("Ultra Blend is 70% Robusta and 30% chicory.", chicory_scope=True) == stated
+    assert repair_text("Ultra Blend is 70% Robusta and 30% chicory.", chicory_scope=True) == stated
     positive = (
         "Ultra Blend is a smooth milk coffee: 80% Arabica 20% chicory, "
-        "and lower caffeine is fair."
+        "and a smooth milk-coffee cup is fair."
     )
     assert product_truth_findings(positive) == []
     assert verify_claims(positive) == []
@@ -337,20 +341,26 @@ def test_ultra_blend_is_twenty_percent_chicory():
     assert product_truth_findings("Ultra Blend is zero chicory.")
     assert product_truth_findings("Ultra Blend is no chicory.")
     assert product_truth_findings("Ultra Blend is 40% chicory.")
+    assert product_truth_findings("Ultra Blend is 70% Robusta and 30% chicory.")
+    assert product_truth_findings("Ultra Blend is 70% coffee and 30% chicory.")
+    assert product_truth_findings("Ultra Blend is 80% Robusta and 20% chicory.")
+    assert product_truth_findings("Ultra Blend is 80% Arabica and 30% chicory.")
     assert product_truth_findings("Bold is 20% chicory.")
     assert SHOPIFY_PRODUCTS["ultra_blend"]["chicory_percent"] == 20
     assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 80
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["arabica_percent"] == 80
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["robusta_percent"] == 0
     assert SHOPIFY_PRODUCTS["prima"]["bean_type"] == "pure Arabica"
     prompt = format_catalog_for_prompt()
     assert "20% chicory" in prompt
     assert "pure Arabica" in prompt
 
 
-def test_low_caffeine_is_only_for_ultra_blend():
+def test_unverified_caffeine_claims_are_rejected_for_all_products():
     from content_generator.core.product_truth import product_truth_findings
 
     assert product_truth_findings("Bold is a lower caffeine coffee.")
-    assert product_truth_findings("Ultra Blend is lower caffeine.") == []
+    assert product_truth_findings("Ultra Blend is lower caffeine.")
 
 
 def test_negation_does_not_hide_a_later_pure_claim():

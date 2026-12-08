@@ -115,9 +115,11 @@ SHOPIFY_PRODUCTS: dict[str, dict[str, Any]] = {
         "chicory": "20% chicory",
         "pure_coffee": False,
         "coffee_percent": 80,
+        "arabica_percent": 80,
+        "robusta_percent": 0,
         "serving_g": "1–1.5g per cup (confirmed by founder); per-cup math uses 1.5g",
         "chicory_percent": 20,
-        "flavor_profile": "Smooth everyday cup; a lower-caffeine description is allowed",
+        "flavor_profile": "Smooth everyday milk-coffee cup",
         "packaging": "Certified Lead-free Food Grade Glass Jar",
         "status": "ACTIVE",
         "in_stock": True,
@@ -130,7 +132,7 @@ SHOPIFY_PRODUCTS: dict[str, dict[str, Any]] = {
         "highlights": [
             "80% Arabica and 20% chicory",
             "Not a zero-chicory or no-chicory jar",
-            "A lower-caffeine description is allowed for this jar only",
+            "Do not make unverified caffeine comparisons for this jar",
             "Do not call it pure coffee, zero chicory, or no chicory",
         ],
     },
@@ -337,7 +339,7 @@ def format_catalog_for_prompt() -> str:
         "Do not feature Prima or tell people to buy it.\n"
         "3b. Do not name a process for Ultra Blend. Do not call it freeze-dried or agglomerated.\n"
         "3c. " + _process_match_rule() + "\n"
-        "4. Ultra Blend is 80% Arabica and 20% chicory. A lower-caffeine description is allowed for Ultra Blend only. "
+        "4. Ultra Blend is 80% Arabica and 20% chicory. Do not make unverified caffeine comparisons. "
         "Never call Ultra Blend pure coffee, zero chicory, no chicory, no-chicory, zero-chicory, chicory-free, or 0% chicory.\n"
         "5. Variety Box is three pure coffee jars plus Ultra Blend. Do not call the box zero chicory.\n"
         "6. \"India's Cleanest Instant Coffee\" is approved. Never use it alongside a zero-chicory or no-chicory claim about Ultra Blend.\n"
@@ -349,7 +351,7 @@ def format_catalog_for_prompt() -> str:
         " Do not feature Prima or tell people to buy it. Never mention stock status, availability, "
         "waitlists, restocks, or 'out of stock' in any copy.\n"
         "9. Gourmet Duo Mini (Purista 50g + Purica 50g) and Gourmet Duo (100g + 100g) are pure coffee "
-        "and zero chicory. Do not describe either duo as 20% chicory, lower caffeine, only Arabica, or only Robusta. "
+        "and zero chicory. Do not describe either duo as 20% chicory, only Arabica, or only Robusta. "
         "Do not describe Ultra Blend as zero chicory, no chicory, or pure coffee."
     )
     return "\n".join(lines)

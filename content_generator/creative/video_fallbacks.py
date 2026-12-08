@@ -1,12 +1,9 @@
-"""Text-to-video and image-to-video fallbacks after the primary providers.
+"""Legacy remote video fallbacks, disabled until zero-cost access is verified.
 
-Order: CogVideoX-2B Space, HunyuanVideo on the Hugging Face router (fal-ai,
-then wavespeed), then Wan 2.1 image-to-video on wavespeed. Each one is
-skipped when HF_TOKEN is unset. Failures are obstacle lessons. The image
-sent to image-to-video is a generated steam still, never a product photo.
-
-These calls use the monthly Hugging Face inference allowance on HF_TOKEN.
-They do not read any other secret.
+The former routes used Hugging Face Spaces and Inference Providers mapped to
+fal.ai/WaveSpeed. HF_TOKEN alone does not prove those jobs are free. The
+production background dispatcher no longer exposes these providers; all
+public entry points below fail closed without making a remote request.
 """
 from __future__ import annotations
 
@@ -123,6 +120,8 @@ def _save_from(name: str, status, body: bytes, ctype: str, label: str, choice) -
 
 
 def cogvideo(choice: dict, label: str, seconds: int = 5) -> str | None:
+    logger.warning("[video_fallback] Hugging Face CogVideoX Space disabled: zero-cost entitlement not verified")
+    return None
     from content_generator.creative import hf_video
     if not _token():
         logger.info("[video_fallback] hf_cogvideo skipped (HF_TOKEN unset)")
@@ -140,6 +139,8 @@ def cogvideo(choice: dict, label: str, seconds: int = 5) -> str | None:
 
 
 def hunyuan(choice: dict, label: str, seconds: int = 5) -> str | None:
+    logger.warning("[video_fallback] Hugging Face Inference Provider (fal.ai/WaveSpeed) disabled: zero-cost entitlement not verified")
+    return None
     from content_generator.creative import hf_video
     if not _token():
         logger.info("[video_fallback] hf_hunyuan skipped (HF_TOKEN unset)")
@@ -175,6 +176,8 @@ def hunyuan(choice: dict, label: str, seconds: int = 5) -> str | None:
 
 
 def wan_i2v(choice: dict, label: str, seconds: int = 5) -> str | None:
+    logger.warning("[video_fallback] WaveSpeed Wan image-to-video disabled: zero-cost entitlement not verified")
+    return None
     """Image-to-video from an ambience still. Product photos are never the input."""
     from content_generator.creative import hf_video
     if not _token():

@@ -51,7 +51,7 @@ def brand_block() -> str:
         f"Prima / Premium Agglomerate is pure Arabica and agglomerated, not freeze-dried. "
         f"Purica is freeze-dried pure Arabica. Purista is freeze-dried pure Robusta. "
         f"Bold is agglomerated pure coffee, not freeze-dried. Do not name a process for Ultra Blend.\n"
-        f"4. Ultra Blend is 80% Arabica and 20% chicory. You may describe only that jar as lower caffeine or as a smooth milk coffee. "
+        f"4. Ultra Blend is 80% Arabica and 20% chicory. You may describe it as a labeled Robusta/chicory blend or a smooth milk coffee. "
         f"Never call Ultra Blend pure coffee, zero chicory, no chicory, no-chicory, zero-chicory, chicory-free, or 0% chicory. "
         f"On every day, whichever jar is featured, do not attack chicory or roasted root "
         f"(filler, muddy, poison, or 'never drink roasted root'), and never compare zero-chicory jars with Ultra Blend. Tell Ultra Blend's 80/20 story positively and honestly.\n"

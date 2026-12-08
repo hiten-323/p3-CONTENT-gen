@@ -1,10 +1,9 @@
 """
 LLM router — circuit breaker, rate limiter, retry, cost tracking.
 
-Call order: xAI (Grok, main writer and scorer since 17 Nov 2026) → Gemini → Groq →
-SambaNova → Cerebras → OpenRouter(:free) → Mistral → Cloudflare Workers AI → Hugging Face →
-DeepSeek → NVIDIA (last). GitHub Models was retired on 30 Jul 2026 and is not in
-the chain (only reachable by naming it in LLM_PROVIDER_ORDER).
+Call order: DeepSeek (preferred primary) → xAI (Grok) → platform/provider fallbacks →
+NVIDIA. GitHub Models was retired on 30 Jul 2026 and is not in the default
+chain (only reachable by naming it in LLM_PROVIDER_ORDER).
 LLM_PROVIDER_ORDER overrides. Missing keys are skipped; failover is quick.
 Each provider has an independent circuit breaker: after 3 consecutive failures
 it is disabled for 15 minutes before being retried.
@@ -179,16 +178,13 @@ _ALL_PROVIDERS = {
     "huggingface": huggingface.call,
     "openrouter": openrouter.call,
 }
-# Free providers first (Hiten: any free provider is fine), Gemini leading; it
-# answered in ~3s on day 286 while NVIDIA timed out or returned empty. NVIDIA is
-# last. Providers without a key return (None, {}) and are skipped instantly.
-# LLM_PROVIDER_ORDER="a,b,..." overrides; unnamed providers keep this order after it.
-# xAI first (owner, 17 Nov 2026): the paid Grok key is the main writer and
-# scorer; on 429/5xx the router falls through to the free chain below.
+# DeepSeek is the preferred writer; xAI and the existing providers remain
+# available as fallbacks. Providers without a key are skipped instantly.
+# LLM_PROVIDER_ORDER="a,b,..." can explicitly override this order.
 # GitHub Models is left out: it was retired on 30 Jul 2026 (HTTP 200 "OK").
 _DEFAULT_ORDER = (
-    "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
-    "mistral", "cloudflare", "huggingface", "deepseek", "nvidia",
+    "deepseek", "xai", "gemini", "groq", "sambanova", "cerebras",
+    "openrouter", "mistral", "cloudflare", "huggingface", "nvidia",
 )
 
 
@@ -363,7 +359,7 @@ def route_for_size(order: list[str], full_prompt: str, max_tokens: int, label: s
 
     A ~21k-token request used to be offered to Groq, skipped as "413", counted as
     a Groq failure and, after three of those, opened Groq's circuit for 15 min.
-    Paid primaries (xai, or an explicit prefer) keep their place in front.
+    The configured primary (DeepSeek) or an explicit prefer keeps its place in front.
     """
     order = list(order or [])
     if "groq" not in order:
@@ -374,7 +370,13 @@ def route_for_size(order: list[str], full_prompt: str, max_tokens: int, label: s
         fits = True
     if fits:
         return order
-    front = [n for n in order if n == "xai" or (prefer and n == prefer and n != "groq")]
+    # Preserve the configured first provider (DeepSeek by default) ahead of
+    # large-context fallbacks. This also keeps explicit environment ordering
+    # meaningful when DeepSeek is not present in that order.
+    primary = order[0] if order and order[0] != "groq" else None
+    front = ([primary] if primary else [])
+    if prefer and prefer in order and prefer != "groq" and prefer not in front:
+        front.insert(0, prefer)
     big = [n for n in _BIG_PROMPT_PROVIDERS if n in order and n not in front]
     rest = [n for n in order if n not in front and n not in big and n != "groq"]
     logger.warning(
@@ -403,8 +405,8 @@ def call(prompt: str, label: str, max_tokens: int = 3000, prefer: str | None = N
     if prefer and prefer in routed:
         routed = [prefer] + [n for n in routed if n != prefer]
     fns = dict(_PROVIDERS)
-    active_providers = [(n, fns[n]) for n in routed]
     routed = route_for_size(routed, full_prompt, max_tokens, label, prefer=prefer)
+    active_providers = [(n, fns[n]) for n in routed]
     logger.info("[llm-route] %s start=%s order=%s", label, routed[0] if routed else "-", ",".join(routed))
     if ollama.is_available() and _STATES["ollama"].is_available():
         active_providers = [("ollama", ollama.call)] + [p for p in active_providers if p[0] != "ollama"]

@@ -164,7 +164,7 @@ PRODUCT_CATALOG = {
     },
     "ultra_blend": {
         "name":     "Purity Beans Ultra Blend",
-        "tagline":  "80% Arabica — lower caffeine is allowed; not a zero-chicory jar",
+        "tagline":  "80% Arabica + 20% chicory — not a zero-chicory jar",
         "skus":     ["ultra_blend_50g", "ultra_blend_100g"],
         "best_for": ["corporate offices", "everyday drinkers", "first-time buyers"],
     },

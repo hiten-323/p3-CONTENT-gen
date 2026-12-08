@@ -1,12 +1,12 @@
-"""Per-platform starting provider + per-day provider usage budget.
+"""Preferred LLM provider + per-day provider usage budget.
 
-Hiten (2026-10-15): spread free LLM quotas across platforms. Each platform
-starts on its own provider (config/provider_routing.json). Usage per provider
-(calls, tokens, 429s, remaining-quota headers) is persisted for the IST day in
-output/state/provider_usage_<date>.json. A provider over `rotate_at_fraction`
-of its known free quota, or that returned a 429 today, is moved behind the
-providers with headroom: for this piece and every later one. It is never
-removed, so the full failover chain is still the fallback.
+DeepSeek is the configured first-choice writer across platforms; each route
+retains its own fallback list in config/provider_routing.json. Usage per
+provider (calls, tokens, 429s, remaining-quota headers) is persisted for the
+IST day in output/state/provider_usage_<date>.json. A provider over
+`rotate_at_fraction` of its known free quota, or one that returned a 429
+today, is moved behind providers with headroom. It remains in the chain as a
+last-resort fallback unless its circuit breaker is open.
 """
 from __future__ import annotations
 
@@ -184,12 +184,10 @@ def order_for(label: str, base_order: list[str]) -> list[str]:
     start = routes.get(platform_for_label(label), routes.get("default", "auto"))
     starts = [start] if isinstance(start, str) else list(start or [])
     starts = [s for s in starts if s != "auto" and s in base_order]
-    # Primary providers (paid xAI, owner 17 Nov 2026) keep their place at the
-    # front even after a 429: a paid per-minute limit is not a spent free daily
-    # quota. The router's circuit breaker still skips them for a cooldown after
-    # repeated 429s, and each call falls through to the next provider on 429/5xx.
-    primary = [p for p in (cfg.get("primary_providers") or []) if p in base_order]
-    healthy = [n for n in base_order if n in primary or not near_limit(n, cfg)]
+    # Primary identifies the preferred provider, not an exemption from rate
+    # limits. Any provider (including paid DeepSeek) that returned HTTP 429 is
+    # moved behind healthy fallbacks for the rest of the IST day.
+    healthy = [n for n in base_order if not near_limit(n, cfg)]
     tired = [n for n in base_order if n not in healthy]
     rest = sorted((n for n in healthy if n not in starts),
                   key=lambda n: (-round(headroom(n, cfg), 2), base_order.index(n)))

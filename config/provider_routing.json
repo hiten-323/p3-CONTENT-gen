@@ -1,44 +1,53 @@
 {
-  "_doc": "Starting LLM provider per platform/format. xAI (Grok) leads every route as the main writer and scorer (owner, 17 Nov 2026); the per-platform free provider follows so no single free quota runs out when xAI 429s. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback.",
+  "_doc": "Starting LLM provider per platform/format. DeepSeek is the first-choice writer; xAI (Grok) is retained as the paid fallback/secondary provider, followed by the existing platform-specific providers. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback. DeepSeek is the preferred primary; xAI and platform-specific providers are fallbacks.",
   "routes": {
     "ig_reel": [
+      "deepseek",
       "xai",
       "groq"
     ],
     "stories": [
+      "deepseek",
       "xai",
       "gemini"
     ],
     "ig_post": [
+      "deepseek",
       "xai",
       "cerebras"
     ],
     "linkedin": [
+      "deepseek",
       "xai",
       "gemini"
     ],
     "threads": [
+      "deepseek",
       "xai",
       "openrouter"
     ],
     "facebook": [
+      "deepseek",
       "xai",
       "mistral",
       "gemini"
     ],
     "yt_short": [
+      "deepseek",
       "xai"
     ],
     "blog": [
+      "deepseek",
       "xai"
     ],
     "default": [
+      "deepseek",
       "xai"
     ]
   },
   "rotate_at_fraction": 0.8,
   "daily_free_quota": {
-    "_doc": "Conservative known free-tier daily request limits; unknown = no % gate (429s still rotate).",
+    "_doc": "Conservative known free-tier daily request limits; unknown = no percentage gate (429s still rotate). Paid providers are intentionally not labelled as free or assigned guessed quotas.",
     "gemini": {
       "requests": 1000
     },
@@ -64,10 +73,14 @@
     },
     "xai": {
       "paid": true,
-      "_doc": "Paid tier, not percent-gated; 429s fall through to free chain"
+      "_doc": "Paid tier; not percent-gated; 429s fall through to the remaining chain."
+    },
+    "deepseek": {
+      "paid": true,
+      "_doc": "API billing/limits depend on the account; do not assume a free quota. 402/429 responses rotate to fallback providers."
     }
   },
   "primary_providers": [
-    "xai"
+    "deepseek"
   ]
 }

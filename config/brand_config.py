@@ -49,8 +49,8 @@ POSITIONING = {
     ],
     "proof_points": [
         "Purista is freeze-dried pure Robusta. Bold is agglomerated pure coffee, not freeze-dried. Purica is freeze-dried pure Arabica. Prima is pure Arabica Premium Agglomerate. Ultra Blend has no process claim.",
-        "Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. A lower-caffeine description is allowed only for that jar.",
-        "Ultra Blend 100g makes at least 50 cups, about ₹6 a cup",
+        "Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.",
+        "Ultra Blend 100g makes at least 66 cups, about ₹5 a cup",
     ],
 }
 

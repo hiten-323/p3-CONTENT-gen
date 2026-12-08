@@ -37,26 +37,29 @@ policy. The editorial engine consumes the policy value at runtime.
 | Generation | `pipeline/generator.py` + `prompts/*` | Two-phase parallel LLM generation, context assembly |
 | Quality | `core/editorial_engine.py`, `core/schema_validation.py`, `core/brand_validator.py` | Score gate, Pydantic schemas, brand compliance |
 | Creative | `creative/jar_composer.py`, `ugc_generator.py`, `flux_generator.py` | Avatar/UGC/hook prompts with real jar refs; image provider cascade |
-| Distribution | `publisher/dispatcher.py`, `instagram.py`, `linkedin.py`, … | Multi-platform posting; slot-aware Instagram hold |
+| Distribution | `publisher/dispatcher.py`, `instagram.py`, `linkedin.py`, … | Multi-platform posting, slot-aware Instagram hold, publish ledger |
 | Scheduling | `scheduler/daily.py`, `slots.py`, `run_lock.py`, `watchdog.py`, `retry_manager.py` | Orchestration, slot routing, locks, timeouts, retries |
 | Intelligence | `analytics/insights_fetcher.py`, `revenue_attribution.py`, `hashtag_bank.py`, `hook_selector.py`, `optimizer.py` | Measurement + attribution + selection |
 | Memory | `core/learning_engine.py` + `output/learning/*.json` | Viral memory, scores, snapshots — committed each run |
 
-## External dependencies
+## External dependencies and provider policy
 
-- **LLM**: Groq → Cerebras → Gemini → DeepSeek → OpenRouter (free-tier cascade)
-- **Images**: HuggingFace FLUX → Pollinations → fal.ai → Pillow placeholder
-- **Instagram**: Meta Graph API v24.0 (publish + insights; long-lived token renewal ritual documented)
-- **Shopify**: Admin API 2026-07, read_orders only
-- **Runtime**: GitHub Actions ubuntu-latest, stateless; state persists via repo commits
+- **Text LLM:** DeepSeek is the configured first-choice writer (paid/account-billed). xAI and the existing configured providers remain fallbacks. The runtime router has circuit breakers, per-provider retry rules, quota rotation and a large-prompt route. Missing provider keys are skipped. Do not describe DeepSeek as a free-tier provider.
+- **Image generation:** Hugging Face, configured Pixazo / self-hosted image endpoints, Pollinations and the local Pillow placeholder are available in the image cascade. A configured fal.ai key can enable a paid image fallback; this is distinct from the video policy and must be treated as billable.
+- **Video generation:** Remote Hugging Face video and legacy remote fallback adapters are intentionally fail-closed because a Hugging Face token or model listing does not prove zero-cost entitlement. The supported production fallback is local/procedural rendering with approved product photos. Do not enable fal.ai, Higgsfield, WaveSpeed or another paid remote video provider without explicit owner approval and verified pricing/licensing.
+- **Instagram:** Meta Graph API (publishing + insights; long-lived token health and permissions are external prerequisites).
+- **Shopify:** Admin API (read-only order access for attribution).
+- **Runtime:** GitHub Actions ubuntu-latest; runners are stateless and required state is persisted through repository artifacts/commits.
 
 ## Key architectural decisions (rationale)
 
 1. **State in the repo, not a database** — CI runners are stateless; JSON files
-   in `output/learning/` committed each run are simple, diffable, and free.
+   in `output/learning/` committed each run are simple, diffable and free.
 2. **Deterministic heuristics where LLM calls are avoidable** (hook scoring,
-   hashtag selection) — free-tier TPM budget is the binding constraint.
+   hashtag selection) — provider quotas and cost are operational constraints.
 3. **Three-slot publishing over a scheduler service** — cron granularity is
    sufficient; a queue/scheduler would add infrastructure for marginal gain.
 4. **Day-level revenue attribution** — Instagram captions can't carry links;
    pretending per-post precision would violate the honesty principle.
+
+See `docs/PRODUCTION_READINESS.md` for release gates and unresolved owner decisions.

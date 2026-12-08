@@ -3,12 +3,12 @@
 Owner guardrails for Purity Beans copy:
 - Prima / Premium Agglomerate is pure Arabica and agglomerated, not freeze-dried.
 - Bold is agglomerated pure coffee, not freeze-dried. Ultra Blend has no process claim.
-- Ultra Blend is 80% Arabica and 20% chicory. A lower-caffeine description is allowed for that jar.
+- Ultra Blend is 80% Arabica and 20% chicory. Do not make unverified caffeine comparisons.
 - Never call Ultra Blend no-chicory, zero-chicory, or 0% chicory.
 - When Ultra Blend or any other chicory blend is featured or named as the solution,
   do not attack chicory or roasted root (filler, muddy, poison, "never drink roasted root",
   "hidden chicory fillers", "chicory fillers").
-  Honest 80/20 disclosure, smooth milk coffee, and lower caffeine are allowed.
+  Honest 80/20 disclosure and smooth milk coffee are allowed; unverified caffeine comparisons are not.
 - Gourmet Duo and Gourmet Duo Mini are pure coffee and zero chicory. Do not apply Ultra Blend's chicory rules to either duo, and do not call either duo only Arabica or only Robusta.
 - Purista is freeze-dried pure Robusta. Bold is agglomerated pure coffee. Purica is freeze-dried pure Arabica.
 - FSSAI: never write '100%' / '100 percent' in marketing copy (hard fail). Use 'pure'.
@@ -169,6 +169,7 @@ _COPY_KEYS = (
     "brand_bridge", "closing_question", "script",
 )
 _REPAIR_SUBS = (
+    (re.compile(r"70%[ ]*Robusta[ ]*(and|,)[ ]*30%[ ]*chicory", re.I), _HONEST_BLEND),
     (re.compile(r"You might be drinking hidden chicory fillers\.?", re.I),
      f"Ultra Blend is {_HONEST_BLEND}."),
     (re.compile(
@@ -716,12 +717,11 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                                 "Ultra Blend is 80% Arabica and 20% chicory and is not a zero-chicory jar",
                             ))
                             break
-                if (_LOW_CAFFEINE.search(segment) and _OTHER_THAN_ULTRA.search(segment)
-                        and not _ULTRA.search(segment)
-                        and not _locally_negated(segment, _LOW_CAFFEINE.search(segment).start())):
+                caffeine = _LOW_CAFFEINE.search(segment)
+                if caffeine and not _locally_negated(segment, caffeine.start()):
                     findings.append(_finding(
                         segment,
-                        "a lower-caffeine description is allowed only for Ultra Blend",
+                        "unverified caffeine comparison; do not claim low or lower caffeine",
                     ))
                 freeze = _FREEZE.search(segment)
                 if _PRIMA.search(segment) and freeze and not _locally_negated(segment, freeze.start()):
@@ -749,17 +749,22 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                         continue
                     number = int(match.group(1))
                     kind = match.group(2).lower()
-                    # Owner, 7 Dec 2026: Ultra Blend is 80% Arabica and 20% chicory
+                    # Founder-confirmed product fact: Ultra Blend is 80% Arabica and 20% chicory
                     # everywhere (retail p3online.in and the B2B 1kg pack alike).
-                    if _ULTRA.search(segment) and kind in {"coffee", "arabica"} and number != 80:
+                    if _ULTRA.search(segment) and kind == "coffee" and number != 80:
                         findings.append(_finding(
                             segment,
                             "Ultra Blend is 80% Arabica and 20% chicory; do not invent a different coffee percentage",
                         ))
-                    if _ULTRA.search(segment) and kind == "robusta":
+                    if _ULTRA.search(segment) and kind == "robusta" and number != 0:
                         findings.append(_finding(
                             segment,
-                            "Ultra Blend is 80% Arabica and 20% chicory, not a Robusta jar",
+                            "Ultra Blend is 80% Arabica and 20% chicory; do not invent a different Robusta percentage",
+                        ))
+                    if _ULTRA.search(segment) and kind == "arabica" and number != 80:
+                        findings.append(_finding(
+                            segment,
+                            "Ultra Blend is 80% Arabica and 20% chicory; do not invent a different Arabica percentage",
                         ))
                     if _ULTRA.search(segment) and kind == "chicory" and number != 20:
                         findings.append(_finding(

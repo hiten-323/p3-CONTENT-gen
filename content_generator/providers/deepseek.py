@@ -1,4 +1,4 @@
-"""DeepSeek API provider — free tier, strong content generation."""
+"""DeepSeek API provider — paid/account-billed text generation."""
 import os
 import logging
 import requests as _http
@@ -7,10 +7,28 @@ logger = logging.getLogger(__name__)
 
 _URL = "https://api.deepseek.com/chat/completions"
 
-MODELS: list[str] = os.getenv(
-    "DEEPSEEK_MODELS",
-    "deepseek-chat",
-).split(",")
+_RETIRED_MODEL_ALIASES = {
+    "deepseek-chat": "deepseek-flash",
+    "deepseek-reasoner": "deepseek-flash",
+    "deepseek-v4-flash": "deepseek-flash",
+    "deepseek-v4-flash-vision-exp": "deepseek-flash",
+}
+
+
+def _configured_models() -> list[str]:
+    raw = os.getenv("DEEPSEEK_MODELS", "deepseek-flash")
+    names = []
+    for item in raw.split(","):
+        name = item.strip()
+        if not name:
+            continue
+        name = _RETIRED_MODEL_ALIASES.get(name, name)
+        if name not in names:
+            names.append(name)
+    return names or ["deepseek-flash"]
+
+
+MODELS: list[str] = _configured_models()
 
 
 def get_key() -> str:

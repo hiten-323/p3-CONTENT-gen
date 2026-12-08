@@ -1,12 +1,9 @@
-"""Hugging Face background clips: LTX-Video, then Wan.
+"""Legacy Hugging Face AI-video adapter, intentionally fail-closed.
 
-The free hf-inference router does not serve these video models. LTX uses the
-running ZeroGPU Space Lightricks/ltx-video-distilled (Gradio `/text_to_video`).
-Wan uses Wan-AI/Wan2.1 (`/t2v_generation_async`). If a Space does not return a
-video, the same prompt is sent through the Hugging Face router to the fal-ai
-provider mapped on the model card. Timeouts, quota and busy responses are
-logged and skipped. A missing HF_TOKEN skips both models. Nothing here draws
-a jar.
+Hugging Face Spaces and Inference Provider routes do not establish a guaranteed
+zero-cost entitlement. In particular, the old router fallback mapped to fal.ai.
+The production background dispatcher no longer uses this adapter, and its
+public entry points return without making a remote generation request.
 """
 from __future__ import annotations
 
@@ -327,6 +324,9 @@ def _retry_request(call, source: str, label: str, phase: str):
 
 
 def _run(source: str, space: str, router: tuple[str, str], prompt: str, label: str) -> str | None:
+    # Fail closed: an HF token is authentication, not evidence of free inference.
+    logger.warning("[hf_bg] %s disabled: zero-cost video entitlement not verified", source)
+    return None
     global _AUTH_DEAD
     token = _token()
     if not token:
