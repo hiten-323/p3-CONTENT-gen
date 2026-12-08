@@ -37,6 +37,11 @@ def test_default_model_is_current_supported_flash_not_retired_chat_alias():
     assert deepseek.MODELS == ["deepseek-flash"]
 
 
+def test_retired_model_aliases_are_normalized_to_supported_flash(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_MODELS", "deepseek-chat,deepseek-v4-flash,deepseek-flash")
+    assert deepseek._configured_models() == ["deepseek-flash"]
+
+
 def test_deepseek_is_not_misrepresented_as_a_free_tier():
     config = json.loads((ROOT / "config" / "provider_routing.json").read_text(encoding="utf-8"))
     quota = config["daily_free_quota"]
