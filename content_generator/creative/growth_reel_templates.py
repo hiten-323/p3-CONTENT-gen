@@ -90,7 +90,7 @@ AUDIO: spoken voice is primary. A quiet lo-fi bed plays under it from the first 
 COPY: teach one coffee-craft point before any ask. The only ask is the last 3 seconds: "{SPOKEN['cta']}"
 The link you send after that comment is {link}
 Do not speak a price. If a price is required, read it from the live Shopify catalog.
-Ultra Blend is 80% Arabica and 20% chicory. Do not call that jar a coffee-only jar.
+Ultra Blend is 70% Robusta and 30% chicory. Do not call that jar a coffee-only jar.
 Freeze-dried names Purica and Purista only. Agglomerated names Bold and Prima only.
 Do not write a health claim, a fake deadline, a hidden offer, or a giveaway sample.
 Do not claim a cafe is hiding a method, and do not cross out a machine or another brand.
