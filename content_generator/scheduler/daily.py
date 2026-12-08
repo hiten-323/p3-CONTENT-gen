@@ -2065,6 +2065,20 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
         except Exception as e:
             logger.error("[images] Carousel real jar composer fallback failed: %s", e)
 
+    # DCG-27: middle-slide sentences that did not fit a bold idea slide go to the caption.
+    if slides and results["carousel"]:
+        try:
+            from content_generator.creative.real_jar_composer import carousel_caption_overflow
+            from content_generator.creative.idea_slides import append_overflow_to_caption
+            _overflow = carousel_caption_overflow()
+            if _overflow:
+                _new_caption = append_overflow_to_caption(str(carousel.get("caption") or ""), _overflow)
+                if _new_caption != str(carousel.get("caption") or ""):
+                    carousel["caption"] = _new_caption
+                    logger.info("[images] Moved %d middle-slide sentence(s) to the carousel caption", len(_overflow))
+        except Exception as e:
+            logger.debug("[images] caption overflow skipped: %s", e)
+
     # Reel thumbnail — Gemini scene with real jar first, card composer fallback
     reel = content.get("reels", [{}])[0] if content.get("reels") else {}
     if reel:
