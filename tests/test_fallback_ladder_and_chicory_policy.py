@@ -92,7 +92,7 @@ def test_policy_in_every_generation_preface():
     for sku in ("Bold", "Purista", "Purica", "Prima", "Ultra Blend"):
         pre = generation_preface(sku, 286)
         assert CHICORY_POLICY in pre
-    assert "70% Robusta and 30% chicory" in CHICORY_POLICY
+    assert "80% Arabica and 20% chicory" in CHICORY_POLICY
 
 
 def test_native_modules_have_follow_and_shop():
