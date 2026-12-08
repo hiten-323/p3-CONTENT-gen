@@ -106,6 +106,14 @@ jobs:
           print("::notice::Failure alert channel configuration present: " + ", ".join(channels))
           PY
 
+      - name: Refresh live Shopify prices before any regeneration
+        id: price_refresh
+        if: ${{ success() }}
+        env:
+          SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+        run: python -m content_generator.core.price_truth --refresh --strict
+
       - name: Retry unposted platforms/types
         # Fail closed: scheduled recovery must not publish until explicitly enabled by an owner.
         if: ${{ success() }}
@@ -186,7 +194,7 @@ jobs:
 
       - name: Self-resume if today still has unposted pieces (cron backstop)
         # The owner pause (config/publishing_pause.json) makes --pending report nothing due, ending the chain.
-        if: always() && steps.meta_preflight.conclusion == 'success' && steps.alert_preflight.conclusion == 'success'
+        if: always() && steps.meta_preflight.conclusion == 'success' && steps.alert_preflight.conclusion == 'success' && steps.price_refresh.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONIOENCODING: utf-8
