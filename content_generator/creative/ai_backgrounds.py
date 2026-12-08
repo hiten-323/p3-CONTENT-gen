@@ -1,10 +1,11 @@
-"""Background plates for Shorts and Reels. The official jar is never generated.
+"""Zero-surprise-cost background plates for Shorts and Reels.
 
-Provider order: Kaggle clip bank, Hugging Face LTX-Video, Hugging Face Wan,
-Pixazo, Runway, Pexels, Pixabay, then CogVideoX, HunyuanVideo, and Wan
-image-to-video. A missing secret skips that source. The reel renderer
-still has a local photo fallback after this plate chain. The Short and the Reel on the same day use different
-sources when another configured source can supply a plate.
+Only Pexels and Pixabay stock-footage APIs are eligible remote sources. Paid or
+unverified AI-video routes (Pixazo, Runway, Hugging Face Inference Providers,
+fal.ai, WaveSpeed and Kaggle-hosted assets) are deliberately excluded until
+their zero-cost entitlement and commercial-use licence are independently
+verified. If stock footage is unavailable, the caller uses the local procedural
+renderer and gated local FFmpeg path; it never starts a billable AI-video job.
 
 Every prompt comes from the concept library and forbids jars, packaging, text
 and logos. cinematic_motion composites the real jar cutout on top and the
@@ -26,10 +27,10 @@ logger = logging.getLogger(__name__)
 _OUT = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
 
 
-PROVIDER_ORDER = (
-    "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
-    "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v",
-)
+# Strict allowlist: only free stock sources with explicit commercial-use terms.
+# AI video providers are not eligible until zero-cost access is verified.
+PROVIDER_ORDER = ("pexels", "pixabay")
+VERIFIED_FREE_VIDEO_SOURCES = frozenset({"pexels", "pixabay"})
 
 _SESSION: dict[tuple[str, str], str] = {}
 _REJECTED: dict[tuple[str, str], set[str]] = {}
@@ -45,9 +46,7 @@ def reset_session() -> None:
     _SESSION.clear()
     _REJECTED.clear()
     _PENDING = None
-    from content_generator.creative import hf_video, kaggle_bank, stock_video
-    hf_video.reset_session()
-    kaggle_bank.reset_session()
+    from content_generator.creative import stock_video
     stock_video.reset_session()
 
 
@@ -56,15 +55,8 @@ def enabled() -> bool:
 
 
 def _configured(name: str) -> bool:
-    from content_generator.creative import kaggle_bank
-    if name == "kaggle_bank":
-        return kaggle_bank.available()
-    env = {
-        "hf_ltx": "HF_TOKEN", "hf_wan": "HF_TOKEN", "pixazo": "PIXAZO_API_KEY",
-        "runway": "RUNWAY_API_KEY", "pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY",
-        "hf_cogvideo": "HF_TOKEN", "hf_hunyuan": "HF_TOKEN", "hf_wan_i2v": "HF_TOKEN",
-    }.get(name)
-    return bool(env and os.getenv(env, "").strip())
+    env = {"pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY"}.get(name)
+    return bool(name in VERIFIED_FREE_VIDEO_SOURCES and env and os.getenv(env, "").strip())
 
 
 def _sibling_source(choice: dict) -> str | None:
@@ -85,9 +77,11 @@ def _sibling_source(choice: dict) -> str | None:
 
 
 def _order(avoid: str | None) -> list[str]:
-    names = list(PROVIDER_ORDER)
+    # Intersect with the immutable allowlist even if a future edit accidentally
+    # adds a paid/unverified provider to PROVIDER_ORDER.
+    names = [name for name in PROVIDER_ORDER if name in VERIFIED_FREE_VIDEO_SOURCES]
     # Preserve the documented order exactly; only skip the sibling's source
-    # when another provider is configured, rather than moving it to the tail.
+    # when another eligible provider is configured, rather than moving it to the tail.
     if avoid and avoid in names and any(_configured(name) and name != avoid for name in names):
         names = [name for name in names if name != avoid]
     return names
@@ -140,9 +134,9 @@ def _pixazo_duration(seconds: int) -> int:
 
 
 def _pixazo(prompt: str, label: str, seconds: int) -> str | None:
-    key = os.getenv("PIXAZO_API_KEY")
-    if not key:
-        return None
+    # Explicitly blocked: an API key is not proof of a zero-cost video allowance.
+    logger.warning("[ai_bg] Pixazo video disabled until zero-cost entitlement is verified")
+    return None
     url = os.getenv("PIXAZO_VIDEO_URL", PIXAZO_TEXT_TO_VIDEO)
     hdr = {"Ocp-Apim-Subscription-Key": key, "Authorization": f"Bearer {key}"}
     body = {
@@ -191,6 +185,9 @@ def _pixazo(prompt: str, label: str, seconds: int) -> str | None:
 
 
 def _runway(prompt: str, label: str, seconds: int) -> str | None:
+    # Explicitly blocked: Runway is a paid/unknown-cost generation route.
+    logger.warning("[ai_bg] Runway video disabled until zero-cost entitlement is verified")
+    return None
     try:
         from content_generator.creative import runway_generator as rg
         if not rg.is_configured():
@@ -225,19 +222,9 @@ def load_frames(path: str, size, max_frames: int = 240):
 
 
 def _providers() -> dict:
-    from content_generator.creative import hf_video, kaggle_bank, stock_video, video_fallbacks
-    return {
-        "kaggle_bank": kaggle_bank.take,
-        "hf_ltx": hf_video.ltx,
-        "hf_wan": hf_video.wan,
-        "pixazo": lambda choice, label, seconds: _pixazo(choice.get("ai_prompt") or "", label, seconds),
-        "runway": lambda choice, label, seconds: _runway(choice.get("ai_prompt") or "", label, seconds),
-        "pexels": stock_video.pexels,
-        "pixabay": stock_video.pixabay,
-        "hf_cogvideo": video_fallbacks.cogvideo,
-        "hf_hunyuan": video_fallbacks.hunyuan,
-        "hf_wan_i2v": video_fallbacks.wan_i2v,
-    }
+    from content_generator.creative import stock_video
+    # Keep the active dispatch map as narrow as the allowlist.
+    return {"pexels": stock_video.pexels, "pixabay": stock_video.pixabay}
 
 
 def _as_pending(name: str, result, choice: dict) -> dict | None:
@@ -264,11 +251,9 @@ def commit_usage() -> None:
     if not pending:
         return
     try:
-        from content_generator.creative import kaggle_bank, stock_video
-        if pending.get("source") in {"pexels", "pixabay"} and pending.get("id"):
+        from content_generator.creative import stock_video
+        if pending.get("source") in VERIFIED_FREE_VIDEO_SOURCES and pending.get("id"):
             stock_video.remember(pending)
-        elif pending.get("source") == "kaggle_bank" and pending.get("id"):
-            kaggle_bank.remember(pending)
         _append_attribution(pending)
     except Exception as exc:
         logger.info("[ai_bg] usage record failed: %s", type(exc).__name__)
@@ -299,11 +284,9 @@ def _append_attribution(pending: dict) -> None:
 def _release(pending: dict | None) -> None:
     if not pending or not pending.get("id"):
         return
-    from content_generator.creative import kaggle_bank, stock_video
-    if pending.get("source") in {"pexels", "pixabay"}:
+    from content_generator.creative import stock_video
+    if pending.get("source") in VERIFIED_FREE_VIDEO_SOURCES:
         stock_video.release(pending["id"])
-    elif pending.get("source") == "kaggle_bank":
-        kaggle_bank.release(pending["id"])
 
 
 def reject_source(choice: dict, source: str) -> None:
