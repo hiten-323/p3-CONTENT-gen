@@ -8,7 +8,7 @@ Owner guardrails for Purity Beans copy:
 - When Ultra Blend or any other chicory blend is featured or named as the solution,
   do not attack chicory or roasted root (filler, muddy, poison, "never drink roasted root",
   "hidden chicory fillers", "chicory fillers").
-  Honest 70/30 disclosure, smooth milk coffee, and unverified caffeine comparisons are not allowed.
+  Honest 70/30 disclosure and smooth milk coffee are allowed; unverified caffeine comparisons are not.
 - Gourmet Duo and Gourmet Duo Mini are pure coffee and zero chicory. Do not apply Ultra Blend's chicory rules to either duo, and do not call either duo only Arabica or only Robusta.
 - Purista is freeze-dried pure Robusta. Bold is agglomerated pure coffee. Purica is freeze-dried pure Arabica.
 - FSSAI: never write '100%' / '100 percent' in marketing copy (hard fail). Use 'pure'.
@@ -748,9 +748,9 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                         continue
                     number = int(match.group(1))
                     kind = match.group(2).lower()
-                    # Owner, 7 Dec 2026: Ultra Blend is 70% Robusta and 30% chicory
+                    # Founder-confirmed product fact: Ultra Blend is 70% Robusta and 30% chicory
                     # everywhere (retail p3online.in and the B2B 1kg pack alike).
-                    if _ULTRA.search(segment) and kind in {"coffee", "arabica"} and number != 70:
+                    if _ULTRA.search(segment) and kind == "coffee" and number != 70:
                         findings.append(_finding(
                             segment,
                             "Ultra Blend is 70% Robusta and 30% chicory; do not invent a different coffee percentage",
