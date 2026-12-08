@@ -50,7 +50,7 @@ def strip_for(product=None) -> str:
 
 def footer_for(product=None) -> str:
     k = sku_class(product) if product is not None else current()
-    mid = {"ultra": "80% ARABICA + 20% CHICORY", "pure": "PURE COFFEE"}.get(k, "INSTANT COFFEE")
+    mid = {"ultra": "70% ROBUSTA + 30% CHICORY", "pure": "PURE COFFEE"}.get(k, "INSTANT COFFEE")
     return f"PURITY BEANS  |  {mid}  |  p3online.in"
 
 
