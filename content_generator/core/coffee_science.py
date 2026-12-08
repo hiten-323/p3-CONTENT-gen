@@ -183,6 +183,11 @@ def is_science_piece(label: str, on_date=None, piece: dict | None = None, conten
         return False
     if str(label or "").strip() not in carrier_assets():
         return False
+    # Pre-vetted evergreen / emergency fallback pieces are never science pieces:
+    # they are the safety net for days when every LLM provider fails, and holding
+    # them for a missing source would silence the fallback (fallback safety suite).
+    if isinstance(piece, dict) and "evergreen" in str(piece.get("source") or "").lower():
+        return False
     d = _as_date(on_date) or pack_date(content)
     if d is None and isinstance(piece, dict):
         d = pack_date(piece)

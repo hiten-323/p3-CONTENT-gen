@@ -169,3 +169,12 @@ def test_publish_gate_checks_exact_outbound_text_for_source():
                                    asset="instagram_post", posted_text=sent_without_source)
     assert not res["allowed"]
     assert any("coffee science: missing source" in i for i in res["issues"])
+
+
+def test_evergreen_fallback_instagram_post_is_not_a_science_piece():
+    evergreen = dict(UNSOURCED, source="evergreen_template")
+    assert cs.findings(evergreen, "instagram_post", TUE) == []
+    from content_generator.core import publish_truth_gate
+    res = publish_truth_gate.check({"date": TUE, "instagram_post": evergreen}, "instagram", "morning",
+                                   asset="instagram_post")
+    assert not any("coffee science" in i for i in res["issues"])
