@@ -29,6 +29,7 @@ def _piece(editorial=8.6, viral=9.2, passed=True, honesty=None):
 @pytest.mark.parametrize("label", [
     "facebook_post", "threads_post", "linkedin_post", "yt_short", "carousel", "reel_1",
 ])
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_quality_block_rejects_viral_seven(label):
     piece = _piece(editorial=8.6, viral=7.0, passed=False)
     block = publish_bar.quality_block(piece, label)
@@ -42,6 +43,7 @@ def test_editorial_below_threshold_fails_before_viral():
     assert publish_bar.reason_code(block) == "editorial_below_8"
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_missing_viral_score_fails_closed(monkeypatch):
     monkeypatch.delenv("VIRAL_GATE", raising=False)
     piece = _piece()
@@ -56,6 +58,7 @@ def test_viral_gate_off_allows_editorial_only(monkeypatch):
     assert publish_bar.quality_block(piece, "threads_post") == ""
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_exhausted_ladder_blocks_even_with_passing_scores():
     piece = _piece()
     publish_bar.hold_exhausted(piece, "viral 7.0")
@@ -67,6 +70,7 @@ def test_exhausted_ladder_blocks_even_with_passing_scores():
     assert "ladder_exhausted" not in piece
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_authorize_publish_blocks_viral_seven(monkeypatch):
     from tests.test_universal_pre_publish_gate import _passing_native_gates
     from content_generator.publisher.prepublish_gate import authorize_publish
@@ -94,6 +98,7 @@ def test_facebook_morning_does_not_post_a_rejected_piece(monkeypatch):
     assert calls == []
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_evening_mirror_requires_the_source_piece(monkeypatch):
     from content_generator.publisher import facebook
 

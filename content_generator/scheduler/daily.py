@@ -1365,10 +1365,14 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                                    "attempt %d (%s)", label, (best.attempt or 0) + 1,
                                    held_summary(piece))
                 if clears_quality_bar(piece):
-                    # Already measured at 8.0 editorial and 9.0 viral. Do not
-                    # stamp a time-budget hold that would leave a passing
-                    # Short (or any other piece) unapproved. Gates stay as-is.
+                    # Already measured at 8.0 editorial and 9.0 viral (or, with
+                    # the viral advisory flag on, 8.0 editorial and every other
+                    # gate). Do not stamp a time-budget hold that would leave a
+                    # passing Short (or any other piece) unapproved.
                     piece.pop("editorial_error", None)
+                    if not piece.get("gate_rejection"):
+                        from content_generator.core import viral_advisory
+                        viral_advisory.record_miss(label, piece, day_no)
                     logger.info(
                         "[editorial] time budget reached — %s already clears the 8.0/9.0 bar; keeping it",
                         label,
@@ -1609,6 +1613,18 @@ def _do_editorial(content: dict, only: set | None = None) -> None:
                     reason = f"{reason} — best draft kept ({held_summary(piece)})"
                     logger.warning("[editorial] %s ladder exhausted — holding best draft from attempt %d",
                                    label, (best.attempt or 0) + 1)
+                from content_generator.core import viral_advisory
+                if viral_advisory.accept(label, piece, day_no):
+                    # Owner instruction 8 Dec 2026 ("keep posting daily for all
+                    # platforms and all types"): the best draft of the ladder that
+                    # clears every gate except the 9.0 viral score publishes, and
+                    # the miss goes to the learning files.
+                    logger.warning(
+                        "[editorial] %s ladder exhausted on the 9.0 viral score only — publishing the best "
+                        "draft on advisory (%s)", label, held_summary(piece))
+                    ladder_log.setdefault(label, []).append(
+                        {"status": "advisory_publish", "reason": held_summary(piece)})
+                    continue
                 from content_generator.core.publish_bar import hold_exhausted
                 hold_exhausted(piece, str(reason))
                 _remember_obstacle(label, str(reason), "generation", gate="ladder_exhausted")

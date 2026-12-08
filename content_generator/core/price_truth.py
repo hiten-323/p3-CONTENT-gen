@@ -221,15 +221,38 @@ def ultra(field: str, grams: float = 100) -> int:
 
 
 def allowed_amounts() -> set[int]:
+    """Amounts copy may state as a price: current selling prices and per-cup figures only.
+
+    Shopify compare-at (struck-through MRP) is deliberately NOT here: "Bold 100g
+    ₹369" would otherwise pass although 100g sells at ₹329. A compare-at figure is
+    only accepted by `price_findings` when it is shown as the old/MRP price next to
+    the real selling price (see `_mrp_pair_ok`).
+    """
     vals: set[int] = set()
     for r in table():
         vals.add(int(round(r["price"])))
-        if r["compare_at"]:
-            vals.add(int(round(r["compare_at"])))
-            vals.add(int(round(r["compare_at"] - r["price"])))  # Shopify-derived bundle saving
         if r["per_cup"]:
             vals.add(r["per_cup"])
     return vals
+
+
+# "was ₹369", "MRP ₹369", "~~₹369~~", "instead of ₹369": the amount is labelled as
+# the old / struck-through price, not offered as the price to pay.
+_MRP_LABEL = re.compile(
+    r"(?:\bwas|\bmrp|\bm\.r\.p\.?|\busual(?:ly)?|\binstead\s+of|\bregular(?:ly)?|\blist\s+price|~~)\s*[:\-]?\s*$",
+    re.I)
+
+
+def _mrp_pair_ok(text: str, match: re.Match, n: int, rows: list[dict]) -> bool:
+    """True when `n` is a SKU's compare-at, labelled as old/MRP, beside that SKU's live price."""
+    before = text[max(0, match.start() - 24): match.start()]
+    if not _MRP_LABEL.search(before):
+        return False
+    stated = {_num(m.group(1)) for m in _AMOUNT.finditer(text)}
+    for r in rows:
+        if r["compare_at"] and int(round(r["compare_at"])) == n and int(round(r["price"])) in stated:
+            return True
+    return False
 
 
 def _num(s: str) -> int:
@@ -264,7 +287,7 @@ def price_findings(text: str) -> list[str]:
             if any(a <= m.start() < b for a, b in per_cup_spans):
                 continue
             n = _num(m.group(1))
-            if n not in amounts_ok:
+            if n not in amounts_ok and not _mrp_pair_ok(text, m, n, rows):
                 issues.append(f"price ₹{n} is not a live Shopify price")
     return issues
 
@@ -320,7 +343,7 @@ def only_unverified_price_issues(issues) -> bool:
 
 def _replace_unverified_amount(match: re.Match) -> str:
     n = _num(match.group(1))
-    if n in allowed_amounts():
+    if n in allowed_amounts() or _mrp_pair_ok(match.string, match, n, table()):
         return match.group(0)
     return "more than you'd expect"
 

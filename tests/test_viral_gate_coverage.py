@@ -101,6 +101,7 @@ def test_retry_approval_fails_closed_when_shared_gate_raises(monkeypatch):
     assert retry_unposted._approved({}) == {}
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_generated_story_below_the_viral_bar_is_not_published(monkeypatch):
     from content_generator.publisher import instagram
 

@@ -44,6 +44,7 @@ def test_empty_targets_parse_to_nothing_and_runner_is_a_noop(monkeypatch, capsys
     assert "nothing to do" in capsys.readouterr().out
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_viral_hold_still_blocks_without_override():
     from content_generator.core.publish_bar import quality_block
     assert "viral" in quality_block(_piece(), "linkedin_post").lower()
@@ -62,6 +63,7 @@ def test_thresholds_and_ban_unchanged_while_active():
 
 
 # --- the waiver is narrow ----------------------------------------------------
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_waiver_is_scoped_to_named_labels_and_needs_activation():
     from content_generator.core.publish_bar import quality_block
     oo.activate(["linkedin_post"], "2026-12-04", "owner said so")

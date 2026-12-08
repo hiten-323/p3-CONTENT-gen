@@ -45,6 +45,7 @@ def test_judge_and_rewrite_prompts_carry_no_literal_hundred_percent():
     assert "100%" not in viral_gate.feedback_for("reel_1", {"overall": 7, "weakest": [], "scores": {}})
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_self_reported_viral_score_is_not_trusted():
     from content_generator.core.publish_bar import viral_block
     piece = {"viral_potential": {"overall": 9.2, "weakest": ["hook"]}}

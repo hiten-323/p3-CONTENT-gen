@@ -42,6 +42,7 @@ def test_gates_unchanged():
 
 # ── Fix 1: keep close drafts ────────────────────────────────────────────────
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_best_draft_keeps_the_higher_scored_draft_and_its_true_scores():
     tracker = best_draft.BestDraft()
     close = _scored("CLOSE", 8.9, 8.29)
@@ -171,6 +172,7 @@ def _editorial_harness(monkeypatch, scores, *, deadline_after=None, grace=False)
     return content, reviewed, regen_inputs
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_ladder_exhaustion_holds_the_best_draft_not_the_last(monkeypatch):
     # 4 Dec LinkedIn: 9.0 editorial / 7.71 viral, then weaker rewrites.
     content, reviewed, regen_inputs = _editorial_harness(
@@ -193,6 +195,7 @@ def test_close_draft_rewrites_start_from_the_best_draft(monkeypatch):
     assert content["linkedin_post"]["viral_potential"]["overall"] == 8.29
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_time_budget_restores_best_draft_with_true_scores(monkeypatch):
     content, reviewed, _ = _editorial_harness(
         monkeypatch, [(8.5, 7.0), (6.0, 5.0), (6.1, 5.0)], deadline_after=2)
@@ -252,6 +255,7 @@ def test_held_evening_slot_does_not_mark_already_ran(tmp_path, monkeypatch):
     assert third.get("reason") == "already_ran"
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_cleared_story_publishes_while_feed_is_held(monkeypatch):
     from content_generator.scheduler import slots
     from content_generator.publisher import publishing_ledger, instagram
@@ -269,6 +273,7 @@ def test_cleared_story_publishes_while_feed_is_held(monkeypatch):
     assert calls == []  # a held Story never writes a prepublish row here
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_evening_fb_piece_publishes_when_reel_is_held(monkeypatch):
     from content_generator.scheduler import slots
     sent = []
@@ -293,6 +298,7 @@ def test_retry_counts_a_cleared_story_as_approved_and_runs_morning(monkeypatch):
     assert "carousel" in ru.labels_to_regen(["carousel"], approved, [])
 
 
+@pytest.mark.usefixtures("strict_viral_bar")
 def test_cleared_story_carries_over_midnight(monkeypatch):
     from content_generator.scheduler import retry_unposted as ru
     assert ru.STORY_CARRYOVER_UNTIL_IST == 6
