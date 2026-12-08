@@ -1,12 +1,12 @@
-"""Per-platform starting provider + per-day provider usage budget.
+"""Preferred LLM provider + per-day provider usage budget.
 
-Hiten (2026-10-15): spread free LLM quotas across platforms. Each platform
-starts on its own provider (config/provider_routing.json). Usage per provider
-(calls, tokens, 429s, remaining-quota headers) is persisted for the IST day in
-output/state/provider_usage_<date>.json. A provider over `rotate_at_fraction`
-of its known free quota, or that returned a 429 today, is moved behind the
-providers with headroom: for this piece and every later one. It is never
-removed, so the full failover chain is still the fallback.
+DeepSeek is the configured first-choice writer across platforms; each route
+retains its own fallback list in config/provider_routing.json. Usage per
+provider (calls, tokens, 429s, remaining-quota headers) is persisted for the
+IST day in output/state/provider_usage_<date>.json. A provider over
+`rotate_at_fraction` of its known free quota, or one that returned a 429
+today, is moved behind providers with headroom. It remains in the chain as a
+last-resort fallback unless its circuit breaker is open.
 """
 from __future__ import annotations
 
