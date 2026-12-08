@@ -106,6 +106,137 @@ _SIZES    = ["100g", "50g"]
 _ANGLES   = ["front", "lifestyle", "side", "variant"]
 
 
+
+import contextvars as _cv
+
+# The day's featured jar for every slide of one carousel (DCG-26). Unset means
+# each renderer falls back to the day's rotation, never a fixed jar.
+_carousel_product: _cv.ContextVar = _cv.ContextVar("carousel_product", default="")
+# DCG-27: the planned idea card for the middle slide being rendered (None = cover/CTA).
+_idea_spec: _cv.ContextVar = _cv.ContextVar("idea_spec", default=None)
+_prev_idea_layout: _cv.ContextVar = _cv.ContextVar("prev_idea_layout", default=None)
+_idea_result: _cv.ContextVar = _cv.ContextVar("idea_result", default=None)
+_carousel_overflow: _cv.ContextVar = _cv.ContextVar("carousel_overflow", default=[])
+
+
+def carousel_caption_overflow() -> list[str]:
+    """Sentences from middle slides that did not make it onto a slide (DCG-27)."""
+    return list(_carousel_overflow.get() or [])
+
+
+def compose_carousel_slides(slides: list[dict], day: int, product: str | None = None) -> list[str]:
+    """
+    Renders high-converting, professional 1080x1080 carousel slides:
+      - Slide 1: Hero Cover with hook badge, headline, authentic jar, and 'SWIPE ->' cue.
+      - Middle Slides: Editorial informational & comparison cards with slide numbers and progress tracking.
+      - Final Slide: Outro CTA with Save & Share prompts and product staging.
+    """
+    paths = []
+    total_slides = len(slides)
+    _tok = _carousel_product.set(str(product or ""))
+    try:
+        return _compose_slides(slides, day, total_slides, paths, product)
+    finally:
+        _carousel_product.reset(_tok)
+
+
+def _render_idea_slide(idea, day, idx, total_slides, width, height, label):
+    from content_generator.creative import idea_slides as _is
+    from content_generator.creative.sku_rotation import norm as _norm, sku_for_render as _sfr
+    from content_generator.core.ist_dates import today_ist
+    sku = _norm(_carousel_product.get()) or _sfr(day)
+    date_str = (os.getenv("CREATIVE_ASSET_DATE") or "").strip()[:10] or today_ist().isoformat()
+    out_dir = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"{label}_{date_str}.jpg")
+    prev = _prev_idea_layout.get()
+    meta = _is.choose_and_render(sku, idea["heading"], idea.get("support") or [], kicker=idea.get("kicker") or "",
+                                 width=width, height=height, seed=day * 3 + idx, previous_layout=prev,
+                                 counter=f"{idx + 1:02d} / {total_slides:02d}", out_path=path)
+    if not meta:
+        return None
+    _prev_idea_layout.set(meta["layout"])
+    _idea_result.set(meta)
+    try:
+        from content_generator.creative.jar_provenance import record_jar_provenance
+        from content_generator.creative import premium_cards as _pc
+        jar_asset = _pc.official_jar_asset(sku) if sku in _pc.CUTOUTS else None
+        if jar_asset:
+            record_jar_provenance(path, jar_asset_id=jar_asset, render_source="approved_photo",
+                                  on_image_text=meta.get("drawn_text", ""), expected_product=sku,
+                                  jar_visible=bool(meta.get("jar_drawn")))
+    except Exception as e:
+        logger.debug("[idea] provenance skipped: %s", e)
+    return path
+
+
+def _compose_slides(slides, day, total_slides, paths, product):
+    from content_generator.creative import idea_slides as _is
+    from content_generator.creative.sku_rotation import norm as _norm
+    planned = None
+    if os.getenv("IDEA_SLIDES", "1") != "0" and len([x for x in slides if (x if isinstance(x, str) else (x.get("heading") or x.get("title")))]) >= 3:
+        try:
+            planned, overflow = _is.plan_carousel(slides, _norm(product) or None)
+            _carousel_overflow.set(list(overflow))
+        except Exception as e:
+            logger.warning("[idea] planning failed, rendering slides as given: %s", e)
+            planned = None
+    if planned:
+        _prev_idea_layout.set(None)
+        total_slides = len(planned)
+        overflow = list(_carousel_overflow.get())
+        for i, item in enumerate(planned):
+            idea = item if item["kind"] == "idea" else None
+            if idea is not None:
+                idea = dict(idea)
+            tok = _idea_spec.set(idea)
+            rtok = _idea_result.set(None)
+            try:
+                p = compose_carousel_slide(
+                    product=product or None, heading=item["heading"],
+                    body=item["body"], day=day, idx=i, total_slides=total_slides, width=1080, height=1080,
+                    label=f"carousel_slide_{i+1}_day{day}")
+                res = _idea_result.get()
+            finally:
+                _idea_spec.reset(tok)
+                _idea_result.reset(rtok)
+            if idea is not None:
+                if p and res:
+                    overflow.extend(res.get("dropped_support") or [])
+                elif not p:
+                    # No idea layout passed: keep the copy for the caption rather than
+                    # falling back to the old document-style middle card.
+                    overflow.extend([idea["heading"]] + list(idea.get("support") or []))
+                    continue
+            if p:
+                paths.append(p)
+        _carousel_overflow.set(overflow)
+        return paths
+    for i, slide in enumerate(slides):
+        if isinstance(slide, str):
+            heading, body = slide, ""
+        else:
+            heading = str(slide.get("heading") or slide.get("title") or "")
+            body = str(slide.get("body") or "")
+        if not heading:
+            continue
+        p = compose_carousel_slide(
+            product=product or None,
+            heading=heading,
+            body=body,
+            day=day,
+            idx=i,
+            total_slides=total_slides,
+            width=1080,
+            height=1080,
+            label=f"carousel_slide_{i+1}_day{day}",
+        )
+        if p:
+            paths.append(p)
+    return paths
+
+
+
 def _all_jar_photos() -> list[str]:
     paths = []
     for p in _PRODUCTS:
@@ -836,6 +967,11 @@ def _compose_carousel_slide_impl(
         logger.warning("[real_jar] Pillow not installed")
         return None
 
+    _idea = _idea_spec.get()
+    if _idea is not None:  # DCG-27: bold idea card for carousel middle slides
+        # Never fall back to the old document-style middle card: the caller moves
+        # this slide's copy to the caption instead.
+        return _render_idea_slide(_idea, day, idx, total_slides, width, height, label)
     from content_generator.creative import approved_photos as _ap
     if _ap.enabled():
         _last = idx == max(1, total_slides) - 1
@@ -1417,54 +1553,6 @@ def _compose_carousel_slide_impl(
         logger.debug("[real_jar] Provenance recording skipped: %s", e)
 
     return path
-
-
-import contextvars as _cv
-
-# The day's featured jar for every slide of one carousel (DCG-26). Unset means
-# each renderer falls back to the day's rotation, never a fixed jar.
-_carousel_product: _cv.ContextVar = _cv.ContextVar("carousel_product", default="")
-
-
-def compose_carousel_slides(slides: list[dict], day: int, product: str | None = None) -> list[str]:
-    """
-    Renders high-converting, professional 1080x1080 carousel slides:
-      - Slide 1: Hero Cover with hook badge, headline, authentic jar, and 'SWIPE ->' cue.
-      - Middle Slides: Editorial informational & comparison cards with slide numbers and progress tracking.
-      - Final Slide: Outro CTA with Save & Share prompts and product staging.
-    """
-    paths = []
-    total_slides = len(slides)
-    _tok = _carousel_product.set(str(product or ""))
-    try:
-        return _compose_slides(slides, day, total_slides, paths, product)
-    finally:
-        _carousel_product.reset(_tok)
-
-
-def _compose_slides(slides, day, total_slides, paths, product):
-    for i, slide in enumerate(slides):
-        if isinstance(slide, str):
-            heading, body = slide, ""
-        else:
-            heading = str(slide.get("heading") or slide.get("title") or "")
-            body = str(slide.get("body") or "")
-        if not heading:
-            continue
-        p = compose_carousel_slide(
-            product=product or None,
-            heading=heading,
-            body=body,
-            day=day,
-            idx=i,
-            total_slides=total_slides,
-            width=1080,
-            height=1080,
-            label=f"carousel_slide_{i+1}_day{day}",
-        )
-        if p:
-            paths.append(p)
-    return paths
 
 
 def compose_reel_thumbnail(reel: dict, day: int, label: str = "reel_1") -> str | None:

@@ -140,6 +140,8 @@ def heuristic_checks(img, meta: dict, recent_layouts=()) -> tuple[list[str], dic
         reasons.append("no_jar_box")
     if meta.get("thumb_stop_card"):
         reasons.extend(thumb_stop_checks(meta, (W, H)))
+    if meta.get("idea_card"):
+        reasons.extend(idea_slide_checks(meta, (W, H)))
     recent = list(recent_layouts)[-RECENT_WINDOW:]
     lay = meta.get("layout")
     if lay and recent:
@@ -153,6 +155,36 @@ def heuristic_checks(img, meta: dict, recent_layouts=()) -> tuple[list[str], dic
 MIN_HERO_FRAC = 0.40       # jar + its stage share of the frame
 MIN_HERO_JAR_H = 0.50      # the jar alone, as a share of frame height
 MAX_HOOK_WORDS = 7
+
+
+MAX_IDEA_HEADLINE_WORDS = 8
+MAX_IDEA_SUPPORT_LINES = 2
+MIN_IDEA_HEADLINE_PX = 0.070   # big Anton headline on a 1080 slide
+MIN_IDEA_SUPPORT_PX = 0.044    # supporting lines readable on a phone (~17px at 390 wide)
+
+
+def idea_slide_checks(meta: dict, size) -> list[str]:
+    """Deterministic checks for bold carousel middle slides (DCG-27): one idea, big
+    headline of 8 words or fewer, at most two short supporting lines, phone-readable."""
+    W, _H = size
+    out = []
+    words = meta.get("headline_words")
+    if words is not None and int(words) > MAX_IDEA_HEADLINE_WORDS:
+        out.append(f"idea_headline_too_long:{words}_words")
+    n = meta.get("support_lines")
+    if n is not None and int(n) > MAX_IDEA_SUPPORT_LINES:
+        out.append(f"idea_too_many_support_lines:{n}")
+    hp = meta.get("headline_px")
+    if hp and hp < MIN_IDEA_HEADLINE_PX * W:
+        out.append(f"idea_headline_too_small:{hp}")
+    bp = meta.get("body_px")
+    if bp and bp < MIN_IDEA_SUPPORT_PX * W:
+        out.append(f"idea_support_too_small:{bp}")
+    jb = meta.get("jar_box")
+    for i, box in enumerate(meta.get("text_boxes") or []):
+        if jb and _overlap(jb, box, pad=0):
+            out.append(f"idea_text_overlaps_jar_{i}")
+    return out
 
 
 def thumb_stop_checks(meta: dict, size) -> list[str]:
