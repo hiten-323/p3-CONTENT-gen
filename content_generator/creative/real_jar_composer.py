@@ -498,6 +498,12 @@ def _compose_post_image_impl(
         _p = _ap.render(_surf, width, height, headline, body, day, idx, product, label)
         if _p:
             return _p
+    # DCG-26: the thumb-stop hero card before the old text-heavy poster.
+    from content_generator.creative.hero_cards import render_fallback as _hero
+    _p = _hero(headline, day=day, idx=idx, width=width, height=height, product=product, label=label,
+               cta=("FOLLOW @PUREPANTRYPROVISIONS" if height > width * 1.5 else None), out_dir=_OUT_DIR)
+    if _p:
+        return _p
 
     # Any on-screen copy means we need a substrate with no copy of its own.
     needs_clean_substrate = bool(str(headline or "").strip() or str(body or "").strip())
@@ -823,12 +829,22 @@ def _compose_carousel_slide_impl(
     from content_generator.creative import approved_photos as _ap
     if _ap.enabled():
         _last = idx == max(1, total_slides) - 1
+        _prod = _carousel_product.get() or None
         if idx == 0 or _last:
             _p = _ap.render("carousel_cta" if _last and idx else "carousel_cover", width, height,
-                            heading, body, day, idx, None, label)
+                            heading, body, day, idx, _prod, label)
         else:
             _p = _ap.render("carousel_middle", width, height, heading, body, day, idx,
-                            None, label, prefer="studio")
+                            _prod, label, prefer="studio")
+        if _p:
+            return _p
+    _last_slide = idx == max(1, total_slides) - 1 and total_slides > 1
+    if idx == 0 or _last_slide:  # DCG-26: hero cover / CTA before the old poster
+        from content_generator.creative.hero_cards import render_fallback as _hero
+        _p = _hero(heading, day=day, idx=idx, width=width, height=height,
+                   product=_carousel_product.get() or None, label=label,
+                   cta=("FOLLOW @PUREPANTRYPROVISIONS" if _last_slide else None), swipe=idx == 0,
+                   out_dir=_OUT_DIR)
         if _p:
             return _p
 
@@ -1391,7 +1407,14 @@ def _compose_carousel_slide_impl(
     return path
 
 
-def compose_carousel_slides(slides: list[dict], day: int) -> list[str]:
+import contextvars as _cv
+
+# The day's featured jar for every slide of one carousel (DCG-26). Unset means
+# each renderer falls back to the day's rotation, never a fixed jar.
+_carousel_product: _cv.ContextVar = _cv.ContextVar("carousel_product", default="")
+
+
+def compose_carousel_slides(slides: list[dict], day: int, product: str | None = None) -> list[str]:
     """
     Renders high-converting, professional 1080x1080 carousel slides:
       - Slide 1: Hero Cover with hook badge, headline, authentic jar, and 'SWIPE ->' cue.
@@ -1400,6 +1423,14 @@ def compose_carousel_slides(slides: list[dict], day: int) -> list[str]:
     """
     paths = []
     total_slides = len(slides)
+    _tok = _carousel_product.set(str(product or ""))
+    try:
+        return _compose_slides(slides, day, total_slides, paths, product)
+    finally:
+        _carousel_product.reset(_tok)
+
+
+def _compose_slides(slides, day, total_slides, paths, product):
     for i, slide in enumerate(slides):
         if isinstance(slide, str):
             heading, body = slide, ""
@@ -1409,6 +1440,7 @@ def compose_carousel_slides(slides: list[dict], day: int) -> list[str]:
         if not heading:
             continue
         p = compose_carousel_slide(
+            product=product or None,
             heading=heading,
             body=body,
             day=day,
@@ -1446,6 +1478,8 @@ def compose_post_image(*args, **kwargs):
 def compose_carousel_slide(*args, product=None, **kwargs):
     """Carousel slide; SKU comes from the caller or the cover jar for this day."""
     from content_generator.creative import render_claims as _rc
+    if product is None and _carousel_product.get():
+        product = _carousel_product.get()
     if product is None:
         day = kwargs.get("day", args[2] if len(args) > 2 else 0)
         idx = kwargs.get("idx", args[3] if len(args) > 3 else 0)

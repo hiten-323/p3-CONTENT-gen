@@ -548,6 +548,12 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
         if not product:
             product = _norm_sku(f"{headline} {body}")
         sku = _norm_sku(product)
+        if not sku:
+            # DCG-26: with no SKU the pool below collapsed to the one "primary"
+            # cutout (Bold's), so the grid went almost all Bold. Use the day's jar.
+            from content_generator.creative.sku_rotation import sku_for_render
+            sku = _norm_sku(sku_for_render(day))
+            product = product or sku
         _bad = _og.product_mismatch(f"{headline} {body}", sku, product) if sku else []
         if _bad:
             logger.error("[approved_photos] %s held: packshot does not match the copy: %s", label, _bad)
@@ -574,10 +580,12 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
             from content_generator.creative import premium_cards, visual_gate
             recent = visual_gate.recent_layouts()
             final = surface in ("ig_story", "reel_thumb") or "cta" in str(label).lower() or "final" in str(label).lower()
+            hero = surface != "carousel_middle" and os.getenv("HERO_CARDS", "1") != "0"
             meta = premium_cards.render_until_pass(
                 sku, headline or SKU_COPY.get(sku, ("", ""))[0], _strip_shop(body) or SKU_COPY.get(sku, ("", ""))[1],
                 width=width, height=height, seed=day * 3 + idx, recent_layouts=recent,
                 cta=(f"FOLLOW {HANDLE.upper()}" if final else None),
+                family="hero" if hero else "editorial", swipe=surface == "carousel_cover",
                 out_path=os.path.join(_OUT_DIR, creative_filename(f"{label}_premium", "jpg")))
             if meta.get("held"):
                 logger.error("[visual-gate] %s held after re-renders: %s", label,

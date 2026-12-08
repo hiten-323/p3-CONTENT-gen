@@ -291,8 +291,12 @@ def _price_line(sku):
 
 # ── layouts ───────────────────────────────────────────────────────────────
 def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, layout=None,
-           palette_idx=0, cta: str | None = None, seed=0, out_path=None, show_price=True) -> dict:
+           palette_idx=0, cta: str | None = None, seed=0, out_path=None, show_price=True, swipe=False) -> dict:
     """Render one card. Returns {path, layout, palette, jar_box, text_boxes, headline_px, body_px}."""
+    from content_generator.creative import hero_cards
+    if layout in hero_cards.LAYOUTS:  # DCG-26 thumb-stop family
+        return hero_cards.render(sku, headline, sub, width=width, height=height, layout=layout,
+                                 palette_idx=palette_idx, cta=cta, seed=seed, out_path=out_path, swipe=swipe)
     tok = rc.set_sku(sku)
     try:
         pal = PALETTES[sku][palette_idx % len(PALETTES[sku])]
@@ -406,17 +410,22 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
 
 
 def render_until_pass(sku, headline, sub="", *, width=1080, height=1350, cta=None, seed=0,
-                      recent_layouts=(), max_tries=8, gate=None, out_path=None) -> dict:
-    """Render, run the visual gate, re-render with a different template/palette on failure."""
-    from content_generator.creative import visual_gate
+                      recent_layouts=(), max_tries=8, gate=None, out_path=None, family="editorial",
+                      swipe=False) -> dict:
+    """Render, run the visual gate, re-render with a different template/palette on failure.
+
+    ``family="hero"`` uses the thumb-stop hero cards (feed post, covers, CTA,
+    Story, FB); ``"editorial"`` keeps the text-led cards for carousel middles.
+    """
+    from content_generator.creative import hero_cards, visual_gate
     gate = gate or visual_gate.evaluate
-    order = [l for l in LAYOUTS if l not in list(recent_layouts)[-2:]] + [l for l in LAYOUTS if l in list(recent_layouts)[-2:]]
+    pool = hero_cards.LAYOUTS if family == "hero" else LAYOUTS
+    order = [l for l in pool if l not in list(recent_layouts)[-2:]] + [l for l in pool if l in list(recent_layouts)[-2:]]
     last = None
     for i in range(max_tries):
         layout = order[(seed + i) % len(order)]
         meta = render(sku, headline, sub, width=width, height=height, layout=layout, palette_idx=seed + i + i // len(order),  # decorrelate palette from layout so retries cover every combo
-                     
-                      cta=cta, seed=seed + i, out_path=out_path)
+                      cta=cta, seed=seed + i, out_path=out_path, swipe=swipe)
         verdict = gate(meta, recent_layouts=recent_layouts)
         meta["visual_gate"] = verdict
         if verdict.get("passed"):
