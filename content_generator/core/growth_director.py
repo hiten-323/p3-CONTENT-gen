@@ -252,7 +252,7 @@ def get_strategy_brief(day: int) -> str:
             f"FEATURED JAR: {featured} contains chicory. Ultra Blend is 80% Arabica and 20% chicory. "
             "Do not attack chicory or roasted root. Do not write zero chicory, no chicory, or "
             "'never drink roasted root' while this jar is featured. Honest 80/20, smooth milk coffee, "
-            "and lower caffeine are correct."
+            "and no caffeine-level or health-benefit claim is allowed without verified product-specific evidence."
         )
     else:
         chicory_line = (
