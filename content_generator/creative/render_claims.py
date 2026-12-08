@@ -1,6 +1,6 @@
 """On-image claim guard: every string drawn into a template passes here.
 
-FSSAI: never "100%". Ultra Blend (80% Arabica / 20% chicory) never "pure",
+FSSAI: never "100%". Ultra Blend (70% Robusta / 30% chicory) never "pure",
 "zero chicory", "no chicory" or "chicory-free". Unknown / range-level frames
 never claim the whole range is pure coffee or zero chicory.
 """
