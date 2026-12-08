@@ -1,70 +1,5 @@
 [
   {
-    "date": "2026-10-14",
-    "day_number": 285,
-    "results": {
-      "linkedin": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "linkedin_post",
-        "gate": "held",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "yt_short",
-        "gate": "held",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "threads": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "retry_limit_reached",
-        "ledger_status": "FAILED",
-        "post_id": "",
-        "media_id": "",
-        "video_id": "",
-        "permalink": "",
-        "url": "",
-        "duration_ms": 0
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "blog_post",
-        "gate": "rejected",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
-      "published_platforms": [],
-      "timestamp": "2026-10-14T17:40:09"
-    }
-  },
-  {
     "date": "2026-10-15",
     "day_number": 287,
     "results": {
@@ -5702,6 +5637,106 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-08T15:13:36"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "day_number": 341,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "held",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 4,
+        "duration_ms": 44541
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 4,
+        "duration_ms": 3425
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-08T17:08:04"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "day_number": 341,
+    "slot": "evening",
+    "platform": "instagram",
+    "asset": "reel_1",
+    "source": "publish_with_ledger",
+    "published_at": "2026-12-08T17:18:52+00:00",
+    "results": {
+      "instagram": {
+        "success": true,
+        "media_id": "18471370855191227",
+        "url": "https://www.instagram.com/p/Dgshf8aj6Fa/",
+        "ledger_status": "VERIFIED_LIVE"
+      }
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "day_number": 341,
+    "slot": "evening",
+    "platform": "facebook",
+    "asset": "",
+    "source": "publish_with_ledger",
+    "published_at": "2026-12-08T17:18:59+00:00",
+    "results": {
+      "facebook": {
+        "success": true,
+        "media_id": "494003270464484_122172775508655685",
+        "url": "https://www.facebook.com/494003270464484/posts/122172775508655685",
+        "ledger_status": "VERIFIED_LIVE"
+      }
     }
   }
 ]
