@@ -74,8 +74,8 @@ CHICORY_POLICY = (
     "frame chicory as a trick, adulterant, scam or villain. Never compare 'zero chicory' or '0% chicory' jars "
     "against Ultra Blend, and never contrast our jars with chicory mixtures. Praise Bold, Purista, Purica and "
     "Prima on their own merits (bean, process, taste, lead-free glass jar). "
-    "Ultra Blend gets a positive, honest story: 70% Robusta and 30% chicory, a smooth, rounded milk coffee in the "
-    "South Indian tradition. State the 70/30 ratio plainly and proudly."
+    "Ultra Blend gets a positive, honest story: 80% Arabica and 20% chicory, a smooth, rounded milk coffee in the "
+    "South Indian tradition. State the 80/20 ratio plainly and proudly."
 )
 
 
@@ -87,10 +87,10 @@ def ultra_positive_story(sku: str) -> str:
         return ""
     return (
         "ULTRA BLEND STORY, REQUIRED BEFORE YOU WRITE: "
-        "Ultra Blend is 70% Robusta and 30% chicory, a smooth milk coffee. "
+        "Ultra Blend is 80% Arabica and 20% chicory, a smooth milk coffee. "
         "Say that ratio accurately. Never call it pure, pure coffee, zero chicory, chicory-free, or no chicory. "
         "Do not attack chicory, roasted root, or filler. Do not make this jar the problem another jar solves. "
-        "Tell it positively: a smooth, rounded milk coffee, 70/30, honestly labelled."
+        "Tell it positively: a smooth, rounded milk coffee, 80/20, honestly labelled."
     )
 
 
