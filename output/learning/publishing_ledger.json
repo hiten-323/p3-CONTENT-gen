@@ -25108,7 +25108,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 05:25:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ArQV8qPL2EMJgs7_iS4Ba6k\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 06:17:39 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AXm69xyN7A2kVeILUW1B9ZZ\"}}",
       "history": [
         {
           "at": "2026-12-07T21:48:05+00:00",
@@ -25174,25 +25174,30 @@
           "at": "2026-12-08T13:25:01+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 05:25:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ArQV8qPL2EMJgs7_iS4Ba6k\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-08T14:17:39+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 06:17:39 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AXm69xyN7A2kVeILUW1B9ZZ\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-08T13:25:01+00:00",
-      "next_retry_at": "2026-12-08T13:25:01+00:00",
+      "last_attempt_at": "2026-12-08T14:17:39+00:00",
+      "next_retry_at": "2026-12-08T14:17:39+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-08T13:25:01+00:00",
+      "updated_at": "2026-12-08T14:17:39+00:00",
       "url": ""
     },
     "2026-12-08|generate|threads|pb_9259c6b352": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-08",
       "content_id": "pb_9259c6b352",
       "day_number": 341,
-      "error": "prepublish_gate:ladder_exhausted",
+      "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
       "history": [
         {
           "at": "2026-12-08T13:34:28+00:00",
@@ -25208,27 +25213,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-08T14:22:50+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-08T14:22:53+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-08T13:34:28+00:00",
+      "last_attempt_at": "2026-12-08T14:22:50+00:00",
       "last_result": {
-        "error": "prepublish_gate:ladder_exhausted",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-08T13:34:32+00:00",
+      "next_retry_at": "2026-12-08T14:22:53+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-08T13:34:32+00:00",
+      "updated_at": "2026-12-08T14:22:53+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-08|generate|youtube|pb_9259c6b352": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-08",
       "content_id": "pb_9259c6b352",
       "day_number": 341,
@@ -25248,9 +25268,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-08T14:22:18+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-08T14:22:50+00:00",
+          "attempt": 2,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-08T13:34:16+00:00",
+      "last_attempt_at": "2026-12-08T14:22:18+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -25261,10 +25296,251 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-08T13:34:28+00:00",
+      "updated_at": "2026-12-08T14:22:50+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
+    },
+    "2026-12-08|morning|facebook|pb_9259c6b352": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-08",
+      "content_id": "pb_9259c6b352",
+      "creative": {
+        "char_count": 997,
+        "cta": "Drop BLACK or MILK in the comments and tell us who wins at home, or ask us anything about the Bold jar. You can read the",
+        "format": "facebook",
+        "hashtag_count": 4,
+        "hook": "If nobody at home has ever checked the coffee label, scroll past this.",
+        "product": "Bold",
+        "topic": "Reverse-qualifier household challenge: if nobody in your house has ever turned the coffee jar around, skip this. Bold is"
+      },
+      "day_number": 341,
+      "error": "",
+      "history": [
+        {
+          "at": "2026-12-08T14:22:56+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-08T14:23:04+00:00",
+          "attempt": 1,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "494003270464484_122172764000655685",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.facebook.com/494003270464484/posts/122172764000655685",
+          "verification_method": "meta_graph_readback"
+        }
+      ],
+      "last_attempt_at": "2026-12-08T14:22:56+00:00",
+      "last_result": {
+        "error": "",
+        "success": true
+      },
+      "last_verification_at": "2026-12-08T14:23:04+00:00",
+      "next_retry_at": null,
+      "platform": "facebook",
+      "posted_snapshot": {
+        "featured_product": "Bold",
+        "label": "facebook_post",
+        "piece": {
+          "angle": "Reverse-qualifier household challenge: if nobody in your house has ever turned the coffee jar around, skip this. Bold is for the house where someone finally asked, and the answer fits in one word.",
+          "body": "Purity Beans Bold Pure Coffee is for the house where someone finally did. The one where a parent, a partner, or a roommate turned the jar around and asked what is actually in there.\n\nBold is pure coffee with 0% chicory. That is the whole ingredient list. One line. Nothing to decode, nothing to skip past. It is made for black coffee drinkers and moka pot loyalists who want the cup to taste like the thing they bought, not like something that was padded out.\n\nThe first sip tells you if the jar is honest. The second tells you if you are buying it again. That is the whole test, and it takes less time than reading the back of your current jar.\n\nSo tonight, do one small thing. Turn your coffee jar around. If the ingredients list is longer than the coffee part, you already have tomorrow's answer. If it says pure coffee, you are already drinking the way Bold is built.\n\nA 100g glass jar of Bold is \u20b9329. A 50g jar is \u20b9215. Single jars ship in food-grade glass. Bold is agglomerated pure coffee.",
+          "chosen_hook": "If nobody at home has ever checked the coffee label, scroll past this.",
+          "comment_trigger": "Who is the label-checker in your house \u2014 you, or someone else?",
+          "community_question": "Who is the label-checker in your house \u2014 you, or someone else?",
+          "cta": "Drop BLACK or MILK in the comments and tell us who wins at home, or ask us anything about the Bold jar. You can read the full label at https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610 before you decide.",
+          "editorial_score": {
+            "brand_clarity": 9.0,
+            "emotion_pull": 8.0,
+            "feedback": "The reverse-qualifier hook is strong and specific enough to stop the scroll \u2014 'if nobody at home has ever checked the coffee label' is concrete and identity-charged. The body earns its length by moving from household scene \u2192 product truth \u2192 simple test \u2192 price transparency. Slight attention dip in the middle paragraph ('The first sip tells you... The second tells you...') \u2014 tighten to one sentence to keep pace. The ingredient-list payoff lands well. However, the post risks reading like a blog because it explains process ('agglomerated pure coffee') late and the CTA is buried after pricing. Move the label-flip invitation earlier (after the second paragraph) so the reader is pulled into the next line by curiosity, not by patience. Pricing is a trust builder \u2014 keep it, but frame it as 'no decoding needed, no premium markup' to tie back to the hook. The community question is strong and should be repeated in the CTA more sharply: 'Who is the label-checker in your house \u2014 tag them.' Overall, this is a solid engagement asset.",
+            "hook_strength": 8.5,
+            "overall": 8.4,
+            "retention_audit": "Line 1 (hook): Strong. Line 2-3: Good scene-setting, but 'turned the jar around and asked what is actually in there' could be sharper \u2014 cut 'actually' to tighten. Line 4-5: 'Bold is pure coffee with 0% chicory' \u2014 good, but 'That is the whole ingredient list' is a claim worth holding; keep. Line 6: 'made for black coffee drinkers and moka pot loyalists' \u2014 niche, may lose milk drinkers; consider 'anyone who wants the cup to taste like what they bought.' Line 7: 'The first sip... The second...' \u2014 weak, merge to one line. Line 8: 'So tonight, do one small thing' \u2014 good pivot, but 'you already have tomorrow's answer' is vague; replace with 'you already know what to do.' Line 9: Pricing \u2014 good, but jar sizes and shipping detail feel like a spec sheet; compress to one line. Line 10: 'Bold is agglomerated pure coffee' \u2014 process mention feels tacked on; either integrate earlier or drop to avoid blog tone. CTA: Strong question, but 'Drop BLACK or MILK' is a binary that doesn't map to the label-checker story; reframe as 'Comment YES if you're the label-checker' to align with reverse-qualifier.",
+            "saveability": 8.4,
+            "shareability": 8.2,
+            "verdict": "PASS"
+          },
+          "featured_product": "Bold",
+          "growth_plan": {
+            "angle": "a situation the reader has already had this week",
+            "audience": "households who talk about the morning cup with someone else",
+            "day": 341,
+            "follow_promise": "Follow for the coffee conversation without the pitch.",
+            "platform": "facebook",
+            "primary_objective": "reach new relevant coffee drinkers",
+            "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+            "secondary_objective": "drive product-page visits/purchases",
+            "sku": "Bold"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "facebook_post",
+            "overall": 8.67,
+            "plan": {
+              "angle": "a situation the reader has already had this week",
+              "audience": "households who talk about the morning cup with someone else",
+              "day": 341,
+              "follow_promise": "Follow for the coffee conversation without the pitch.",
+              "platform": "facebook",
+              "primary_objective": "reach new relevant coffee drinkers",
+              "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+              "secondary_objective": "drive product-page visits/purchases",
+              "sku": "Bold"
+            },
+            "platform": "facebook",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#PurityBeans #BoldPureCoffee #IndianCoffee #CoffeeLovers",
+          "hook": "If nobody at home has ever checked the coffee label, scroll past this.",
+          "hook_text": "If nobody at home has ever checked the coffee label, scroll past this.",
+          "objective": "Engagement Growth",
+          "primary_cta": "Which one would you choose? Comment below",
+          "save_trigger": "Save this before your next grocery run \u2014 real coffee matters.",
+          "share_trigger": "Share with someone who starts every morning with coffee.",
+          "success_metric": "comments",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 6.86,
+            "weakest": [
+              "follow_cta",
+              "curiosity_gap"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "If nobody in your house has ever turned the coffee jar around, this post is not for you.",
+            "feedback": "Strong household angle and the reverse-qualifier works on Facebook. Main gaps: (1) The hook is good but slightly abstract \u2014 'checked the coffee label' needs a concrete image (a jar being turned around on the kitchen counter) to land harder in line one. (2) The curiosity gap is soft: you reveal 0% chicory in paragraph two, so there is nothing left to pay off. Move the reveal later or replace it with a specific 'what most jars hide' tease that resolves at the end. (3) follow_cta is the weakest: the CTA asks for a comment and a site visit but gives no reason to follow the page. Add one line like ",
+            "honesty": [],
+            "overall": 6.86,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 7.0,
+              "curiosity_gap": 6.0,
+              "follow_cta": 6.0,
+              "format_fit": 7.0,
+              "hook": 7.0,
+              "relatability": 8.0,
+              "shareability": 7.0
+            },
+            "weakest": [
+              "follow_cta",
+              "curiosity_gap"
+            ]
+          },
+          "viral_readiness_score": 85.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "494003270464484_122172764000655685",
+      "slot": "morning",
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-08T14:23:04+00:00",
+      "url": "https://www.facebook.com/494003270464484/posts/122172764000655685",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-08T14:23:04+00:00"
     },
     "2026-12-08|morning|instagram|pb_9259c6b352|carousel": {
       "asset": "carousel",
