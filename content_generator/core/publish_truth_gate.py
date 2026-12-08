@@ -76,6 +76,37 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
     except Exception as exc:
         logger.exception("[publish-truth] check failed closed for %s/%s", platform, slot)
         return {"allowed": False, "issues": [f"truth_check_error:{type(exc).__name__}"], "checked": checked}
+    try:
+        issues += _coffee_science_issues(content, platform, asset, slot, posted_text, checked)
+    except Exception as exc:
+        logger.exception("[publish-truth] coffee-science check failed closed for %s/%s", platform, slot)
+        issues.append(f"coffee science: check error ({type(exc).__name__}) — failing closed")
     # de-duplicate while keeping order
     issues = list(dict.fromkeys(issues))
     return {"allowed": not issues, "issues": issues, "checked": checked}
+
+
+def _coffee_science_issues(content: dict, platform: str, asset: str, slot: str,
+                           posted_text: str | None, checked: list[str]) -> list[str]:
+    """Sourced coffee-science pillar at publish time, on every path.
+
+    The piece is the posted_snapshot piece this call records (the mirror's
+    source piece when the caller named it). A piece is science when it is the
+    pillar's carrier asset (default instagram_post) on a pillar weekday
+    (default Tue/Fri). The exact outbound text is checked with it.
+    """
+    from content_generator.core import coffee_science
+    from content_generator.core.live_piece_guard import snapshot_from_content
+    if not isinstance(content, dict):
+        return []
+    snap = snapshot_from_content(content, platform, asset, slot) or {}
+    label = str(snap.get("label") or asset or "")
+    piece = snap.get("piece") if isinstance(snap.get("piece"), dict) else None
+    if piece is None and label:
+        cand = content.get(label)
+        piece = cand if isinstance(cand, dict) else None
+    if not coffee_science.is_science_piece(label, content=content, piece=piece):
+        return []
+    checked.append(f"coffee_science:{label}")
+    base = dict(piece or {})
+    return coffee_science.findings(base, label, content=content, posted_text=posted_text)
