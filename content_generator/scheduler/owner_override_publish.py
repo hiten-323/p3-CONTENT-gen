@@ -3,7 +3,8 @@
 Run by `.github/workflows/owner-override-publish.yml` (workflow_dispatch only).
 With empty ``OWNER_OVERRIDE_TARGETS`` this does nothing and exits 0.
 
-For each named label (reel_1, linkedin_post, yt_short) it publishes the STORED
+For each named label (reel_1, growth_reel, growth_reel_fb, instagram_post, carousel,
+facebook_post, linkedin_post, yt_short, evening_yt_short) it publishes the STORED
 piece for the given content date through the normal publisher and ledger path.
 Only the viral-side holds are skipped (see content_generator/core/owner_override).
 Nothing is regenerated or rewritten. The only edit is adding the pipeline's own
@@ -68,7 +69,10 @@ def load_pack(date: str, pack_ref: str = "") -> dict:
 def add_dated_utm(piece, label: str, date: str) -> int:
     """Add the pipeline's own dated UTM tags to store links that carry none. Returns links changed."""
     from content_generator.core import utm
-    platform = {"linkedin_post": "linkedin", "yt_short": "youtube", "reel_1": "instagram"}.get(label, "social")
+    platform = {"linkedin_post": "linkedin", "yt_short": "youtube", "evening_yt_short": "youtube",
+                "reel_1": "instagram", "growth_reel": "instagram", "instagram_post": "instagram",
+                "carousel": "instagram", "facebook_post": "facebook",
+                "growth_reel_fb": "facebook"}.get(label, "social")
     changed = 0
 
     def fix(text: str) -> str:
@@ -120,7 +124,126 @@ def _row(res: dict) -> dict:
     }
 
 
-def _publish_text_or_video(label: str, content: dict, day: int) -> dict:
+def _approved(content: dict, label: str):
+    """The piece the canonical gates approved for `label` (override active), or (None, reason)."""
+    from content_generator.core.editorial_engine import approved_assets
+    approved = approved_assets(content)
+    if label not in approved:
+        return approved, None, (f"{label} did not pass the canonical gate "
+                                "(editorial floor, product truth, claims or brand checks)")
+    return approved, approved[label], ""
+
+
+def _publish_instagram_feed(label: str, content: dict, day: int) -> dict:
+    """instagram_post or carousel through the same morning feed path the scheduler uses."""
+    from content_generator.core.instagram_pause import instagram_paused, paused_result
+    approved, piece, why = _approved(content, label)
+    if piece is None:
+        return {"success": False, "error": why}
+    if instagram_paused():
+        return paused_result()
+    from content_generator.publisher.instagram import _find_carousel_images, is_configured, post_content
+    if not is_configured():
+        return {"success": False, "error": "instagram_not_configured"}
+    filtered = content.copy()
+    filtered["carousel"] = approved.get("carousel", {}) if label == "carousel" else {}
+    filtered["instagram_post"] = approved.get("instagram_post", {}) if label == "instagram_post" else {}
+    imgs = _find_carousel_images(filtered)
+    if imgs:
+        from content_generator.creative.jar_provenance import verify_creative_suite
+        ok, issues = verify_creative_suite(imgs)
+        if not ok:
+            return {"success": False, "error": "real_jar_unverified — " + "; ".join(issues)}
+    from content_generator.publisher.publishing_ledger import publish_with_ledger
+    return publish_with_ledger("instagram", filtered, "morning", day,
+                               lambda: post_content(filtered, day=day), asset=label)
+
+
+def _publish_facebook_post(content: dict, day: int) -> dict:
+    approved, piece, why = _approved(content, "facebook_post")
+    if piece is None:
+        return {"success": False, "error": why}
+    from content_generator.scheduler import slots
+    filtered = content.copy()
+    filtered["facebook_post"] = piece
+    return slots._mirror_to_facebook(filtered, day, "morning")
+
+
+def _publish_growth_reel_fb(content: dict, day: int) -> dict:
+    approved, piece, why = _approved(content, "growth_reel_fb")
+    if piece is None:
+        return {"success": False, "error": why}
+    from content_generator.scheduler import slots
+    out = slots._publish_evening_fb_independent(content, approved, "evening", day, only_asset="growth_reel_fb")
+    return out if isinstance(out, dict) else {"success": False, "error": "growth_reel_fb did not clear the publish bar"}
+
+
+_SHORT_GLOBS = ("short_video_day*_{d}*.mp4", "yt_short_*_{d}*.mp4")
+
+
+def _isolate_short_files(creative_dir: str, date: str) -> list[tuple[str, str]]:
+    """Move every stored Short render for `date` out of the uploader's search path.
+
+    The YouTube uploader picks any ``short_video_day*_<date>.mp4``. Today's file on
+    engine-state is the yt_short render, so without this the evening Short would be
+    uploaded with another piece's video.
+    """
+    import glob
+    moved = []
+    for pattern in _SHORT_GLOBS:
+        for path in sorted(glob.glob(os.path.join(creative_dir, pattern.format(d=date)))):
+            held = path + ".held_by_override"
+            os.replace(path, held)
+            moved.append((path, held))
+    return moved
+
+
+def _restore_short_files(moved: list[tuple[str, str]]) -> None:
+    for path, held in moved:
+        try:
+            if os.path.exists(path):
+                os.remove(path)  # a render made for the override with the same name
+            os.replace(held, path)
+        except OSError:
+            log.exception("could not restore %s", path)
+
+
+def _publish_evening_yt_short(content: dict, day: int, date: str) -> dict:
+    approved, piece, why = _approved(content, "evening_yt_short")
+    if piece is None:
+        return {"success": False, "error": why}
+    from content_generator.publisher.youtube import find_native_short, is_configured
+    if not is_configured():
+        return {"success": False, "error": "not_configured"}
+    creative_dir = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
+    os.makedirs(creative_dir, exist_ok=True)
+    moved = _isolate_short_files(creative_dir, str(content.get("date") or date)[:10])
+    try:
+        from content_generator.creative.short_video import build_short_video
+        built = build_short_video(piece, day, on_date=dt.date.fromisoformat(date))
+        if not built or not os.path.exists(built):
+            return {"success": False, "error": "native_short_not_rendered"}
+        import shutil
+        canonical = os.path.join(creative_dir, f"short_video_day{day}_{date}.mp4")
+        if os.path.abspath(built) != os.path.abspath(canonical):
+            shutil.copyfile(built, canonical)
+        if os.path.abspath(find_native_short(content) or "") != os.path.abspath(canonical):
+            return {"success": False, "error": "native_short_not_rendered"}
+        from content_generator.scheduler import slots
+        return slots._publish_evening_youtube(content, approved, "evening", day, only_asset="evening_yt_short")
+    finally:
+        _restore_short_files(moved)
+
+
+def _publish_text_or_video(label: str, content: dict, day: int, date: str = "") -> dict:
+    if label in ("instagram_post", "carousel"):
+        return _publish_instagram_feed(label, content, day)
+    if label == "facebook_post":
+        return _publish_facebook_post(content, day)
+    if label == "growth_reel_fb":
+        return _publish_growth_reel_fb(content, day)
+    if label == "evening_yt_short":
+        return _publish_evening_yt_short(content, day, date)
     from content_generator.publisher.publishing_ledger import publish_with_ledger
     if label == "linkedin_post":
         from content_generator.publisher import linkedin
@@ -134,15 +257,19 @@ def _publish_text_or_video(label: str, content: dict, day: int) -> dict:
                                lambda: youtube.post_content(content, day=day))
 
 
-def _publish_reel(content: dict, day: int, date: str) -> dict:
-    from content_generator.core.editorial_engine import approved_assets
+# The reel each slot owns (core/reel_schedule): growth_reel in the morning, reel_1 in the evening.
+_REEL_SLOT = {"reel_1": "evening", "growth_reel": "morning"}
+
+
+def _publish_reel(content: dict, day: int, date: str, label: str = "reel_1") -> dict:
     from content_generator.scheduler import slots
-    approved = approved_assets(content)
-    if "reel_1" not in approved:
-        return {"success": False, "error": "reel_1 did not pass the canonical gate (editorial floor, product truth or claims)"}
+    approved, piece, why = _approved(content, label)
+    if piece is None:
+        return {"success": False, "error": why.replace("(editorial floor, product truth, claims or brand checks)",
+                                                       "(editorial floor, product truth or claims)")}
     slots._find_hero_video = lambda: None  # publish the stored reel, never a stand-in hero clip
-    out = slots._publish_slot_reel("evening", day, content, approved, dt.date.fromisoformat(date),
-                                   only_asset="reel_1", allow_image_fallback=False, mirror_facebook=False)
+    out = slots._publish_slot_reel(_REEL_SLOT[label], day, content, approved, dt.date.fromisoformat(date),
+                                   only_asset=label, allow_image_fallback=False, mirror_facebook=False)
     if isinstance(out, dict) and out.get("contract") is not None:
         held = out["contract"]
         return {"success": False, "skipped": True, "error": "held: " + json.dumps(held, default=str)[:300]}
@@ -183,10 +310,10 @@ def run(targets, date: str, approval: str, pack_ref: str = "") -> dict:
             if tagged:
                 log.warning("owner override: added dated UTM tags to %d link(s) in %s", tagged, label)
             try:
-                if label == "reel_1":
-                    res = _publish_reel(content, day, date)
+                if label in _REEL_SLOT:
+                    res = _publish_reel(content, day, date, label)
                 else:
-                    res = _publish_text_or_video(label, content, day)
+                    res = _publish_text_or_video(label, content, day, date)
             except Exception as exc:  # one piece failing must not stop the others
                 log.exception("owner override publish failed for %s", label)
                 res = {"success": False, "error": f"{type(exc).__name__}: {exc}"}

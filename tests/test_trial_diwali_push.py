@@ -25,6 +25,19 @@ HANDLES = {
 }
 
 
+@pytest.fixture(autouse=True)
+def _october_price_snapshot(monkeypatch):
+    """The campaign ran on the 14 Oct store prices; keep these tests on that frozen snapshot, not today's live one."""
+    from content_generator.core import price_truth
+    import content_generator.core.shopify_catalog  # noqa: F401 (import it on the live snapshot, never the frozen one)
+    frozen = Path(__file__).parent / "fixtures" / "shopify_prices_2026-10-14.json"
+    monkeypatch.setattr(price_truth, "SNAPSHOT", frozen)
+    price_truth.load.cache_clear()
+    yield
+    monkeypatch.undo()
+    price_truth.load.cache_clear()
+
+
 def _day(offset: int) -> dt.date:
     return START + dt.timedelta(days=offset)
 

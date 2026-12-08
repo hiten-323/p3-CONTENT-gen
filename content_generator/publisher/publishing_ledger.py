@@ -426,7 +426,8 @@ def finish_attempt(ticket: dict, result: dict) -> dict:
             "verification_method": str(record.get("verification_method") or ""),
         })
         from content_generator.core import owner_override
-        stamp = owner_override.audit_for_platform(str(record.get("platform") or "").lower())
+        stamp = owner_override.audit_for_platform(str(record.get("platform") or "").lower(),
+                                                  str(record.get("asset") or ""))
         if stamp:
             # One-shot owner override (core/owner_override): auditable reason + approving message.
             record["owner_override"] = stamp
@@ -536,7 +537,7 @@ def record_publish_outputs(platform: str, slot: str, day_number: int, asset: str
             entries = []
         content_date = key.split("|")[0] if key else ""
         from content_generator.core import owner_override
-        stamp = owner_override.audit_for_platform(platform)
+        stamp = owner_override.audit_for_platform(platform, asset or "")
         entries.append({**({"reason": owner_override.REASON, "owner_override": stamp} if stamp else {}),
             "date": content_date or _now().date().isoformat(),
             "day_number": day_number,
