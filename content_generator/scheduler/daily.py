@@ -478,6 +478,8 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
         "linkedin_post":  ["cta"],
         "blog_post":      ["conclusion"],
         "yt_short":       ["cta", "description", "tagline"],
+        "growth_reel_fb": ["caption", "cta"],
+        "evening_yt_short": ["description", "cta"],
     }
     fields = TEXT_FIELDS.get(label, [])
     for field in fields:
@@ -491,6 +493,10 @@ def _inject_brand_into_piece(label: str, piece: dict) -> dict:
         # every day (one-note-messaging fix). Deterministic by piece text.
         feat = str(piece.get("featured_product") or piece.get("product") or "")
         line = _brand_tagline(val, feat)
+        # One of the rotated pure taglines does not name the brand, so the injected
+        # line could still fail "Missing brand mention" (growth_reel_fb / evening_yt_short).
+        if "purity beans" not in line.lower():
+            line = "Purity Beans — " + line
         if needs_brand and needs_website:
             piece[field] = val.rstrip() + f" {line} Shop: {site_link(label)}"
         elif needs_brand:
