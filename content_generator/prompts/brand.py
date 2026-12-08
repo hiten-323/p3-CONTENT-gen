@@ -54,7 +54,7 @@ def brand_block() -> str:
         f"4. Ultra Blend is 80% Arabica and 20% chicory. You may describe it as a labeled Robusta/chicory blend or a smooth milk coffee. "
         f"Never call Ultra Blend pure coffee, zero chicory, no chicory, no-chicory, zero-chicory, chicory-free, or 0% chicory. "
         f"On every day, whichever jar is featured, do not attack chicory or roasted root "
-        f"(filler, muddy, poison, or 'never drink roasted root'), and never compare zero-chicory jars with Ultra Blend. Tell Ultra Blend's 70/30 story positively and honestly.\n"
+        f"(filler, muddy, poison, or 'never drink roasted root'), and never compare zero-chicory jars with Ultra Blend. Tell Ultra Blend's 80/20 story positively and honestly.\n"
         f"5. The slogan \"India's Cleanest Instant Coffee\" is approved and may be used. "
         f"Never place it alongside a zero-chicory or no-chicory claim about Ultra Blend. "
         f"Do not write \"India's first\" or \"India's only\".\n"
