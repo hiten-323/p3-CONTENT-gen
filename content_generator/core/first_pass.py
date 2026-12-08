@@ -106,10 +106,10 @@ def cap_for(ev: dict | None = None, *, max_rounds: int | None = None) -> int:
 def paid_primary_provider() -> str | None:
     """First configured paid primary, in owner-defined order. No live calls."""
     from content_generator.providers import xai, deepseek, openrouter, gemini, nvidia, groq
-    if xai.get_key():
-        return "xai"
     if deepseek.get_key():
         return "deepseek"
+    if xai.get_key():
+        return "xai"
     # Paid OpenRouter only when the founder pins models (the default list is :free).
     if openrouter.get_key() and os.getenv("OPENROUTER_MODELS", "").strip():
         return "openrouter"

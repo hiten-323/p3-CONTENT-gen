@@ -1,9 +1,9 @@
 """
 LLM router — circuit breaker, rate limiter, retry, cost tracking.
 
-Call order: xAI (Grok, main writer and scorer since 17 Nov 2026) → Gemini → Groq →
+Call order: DeepSeek (main writer, owner 8 Dec 2026) → xAI (Grok) → Gemini → Groq →
 SambaNova → Cerebras → OpenRouter(:free) → Mistral → Cloudflare Workers AI → Hugging Face →
-DeepSeek → NVIDIA (last). GitHub Models was retired on 30 Jul 2026 and is not in
+NVIDIA (last). Without DEEPSEEK_API_KEY the DeepSeek step is skipped instantly. GitHub Models was retired on 30 Jul 2026 and is not in
 the chain (only reachable by naming it in LLM_PROVIDER_ORDER).
 LLM_PROVIDER_ORDER overrides. Missing keys are skipped; failover is quick.
 Each provider has an independent circuit breaker: after 3 consecutive failures
@@ -186,9 +186,10 @@ _ALL_PROVIDERS = {
 # xAI first (owner, 17 Nov 2026): the paid Grok key is the main writer and
 # scorer; on 429/5xx the router falls through to the free chain below.
 # GitHub Models is left out: it was retired on 30 Jul 2026 (HTTP 200 "OK").
+# DeepSeek first (owner, 8 Dec 2026): main text writer; no key = skipped, chain unchanged.
 _DEFAULT_ORDER = (
-    "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
-    "mistral", "cloudflare", "huggingface", "deepseek", "nvidia",
+    "deepseek", "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
+    "mistral", "cloudflare", "huggingface", "nvidia",
 )
 
 
@@ -297,7 +298,8 @@ def _try_provider(
                 status=200, attempts=attempt + 1, latency_s=round(elapsed, 1),
                 category="ok", detail=f"{len(text)} chars",
             )
-            logger.info("[llm] %-11s OK  %s (%d chars, %.1fs)", name, label, len(text), elapsed)
+            logger.info("[llm] %-11s OK  %s (%d chars, %.1fs, model=%s)", name, label, len(text), elapsed,
+                        usage.get("model") or "-")
             return text
 
         status = usage.get("status_code", 0)
@@ -374,7 +376,7 @@ def route_for_size(order: list[str], full_prompt: str, max_tokens: int, label: s
         fits = True
     if fits:
         return order
-    front = [n for n in order if n == "xai" or (prefer and n == prefer and n != "groq")]
+    front = [n for n in order if n in ("deepseek", "xai") or (prefer and n == prefer and n != "groq")]
     big = [n for n in _BIG_PROMPT_PROVIDERS if n in order and n not in front]
     rest = [n for n in order if n not in front and n not in big and n != "groq"]
     logger.warning(

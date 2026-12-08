@@ -232,7 +232,7 @@ def test_inject_brand_covers_yt_short_and_reel_1_brand_facts():
 
 
 
-def test_provider_priority_xai_then_deepseek_then_paid_openrouter(monkeypatch):
+def test_provider_priority_deepseek_then_xai_then_paid_openrouter(monkeypatch):
     """No live keys are needed: presence is enough to choose the primary."""
     monkeypatch.setenv("DEEPSEEK_API_KEY", "dk")
     monkeypatch.setenv("OPENROUTER_API_KEY", "ok")
@@ -240,9 +240,10 @@ def test_provider_priority_xai_then_deepseek_then_paid_openrouter(monkeypatch):
     assert first_pass.paid_primary_provider() == "deepseek"
     assert first_pass.self_critique_enabled()
     monkeypatch.setenv("XAI_API_KEY", "xk")
+    assert first_pass.paid_primary_provider() == "deepseek"  # DeepSeek is the main writer
+    monkeypatch.delenv("DEEPSEEK_API_KEY")
     assert first_pass.paid_primary_provider() == "xai"
     monkeypatch.delenv("XAI_API_KEY")
-    monkeypatch.delenv("DEEPSEEK_API_KEY")
     assert first_pass.paid_primary_provider() == "openrouter"
     monkeypatch.delenv("OPENROUTER_MODELS")
     assert first_pass.paid_primary_provider() is None

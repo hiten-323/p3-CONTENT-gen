@@ -1,38 +1,47 @@
 {
-  "_doc": "Starting LLM provider per platform/format. xAI (Grok) leads every route as the main writer and scorer (owner, 17 Nov 2026); the per-platform free provider follows so no single free quota runs out when xAI 429s. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback.",
+  "_doc": "Starting LLM provider per platform/format. DeepSeek leads every route as the main writer (owner, 8 Dec 2026); xAI (Grok) and the per-platform free provider follow, so a missing DEEPSEEK_API_KEY or a DeepSeek 429/5xx falls through. 'auto' = provider with the most headroom today. GitHub Models was retired on 30 Jul 2026; do not route to it. The full failover chain in llm_router stays as fallback.",
   "routes": {
     "ig_reel": [
+      "deepseek",
       "xai",
       "groq"
     ],
     "stories": [
+      "deepseek",
       "xai",
       "gemini"
     ],
     "ig_post": [
+      "deepseek",
       "xai",
       "cerebras"
     ],
     "linkedin": [
+      "deepseek",
       "xai",
       "gemini"
     ],
     "threads": [
+      "deepseek",
       "xai",
       "openrouter"
     ],
     "facebook": [
+      "deepseek",
       "xai",
       "mistral",
       "gemini"
     ],
     "yt_short": [
+      "deepseek",
       "xai"
     ],
     "blog": [
+      "deepseek",
       "xai"
     ],
     "default": [
+      "deepseek",
       "xai"
     ]
   },
@@ -65,9 +74,14 @@
     "xai": {
       "paid": true,
       "_doc": "Paid tier, not percent-gated; 429s fall through to free chain"
+    },
+    "deepseek": {
+      "paid": true,
+      "_doc": "Paid per-token API (very low cost); not percent-gated; 429s fall through"
     }
   },
   "primary_providers": [
+    "deepseek",
     "xai"
   ]
 }

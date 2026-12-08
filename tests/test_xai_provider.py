@@ -81,18 +81,18 @@ def test_call_sends_bearer_key_grok_model_and_enough_tokens(monkeypatch):
     assert seen["body"]["max_tokens"] >= 4000  # reasoning must not eat the JSON answer
 
 
-def test_xai_leads_every_route_including_the_scorers():
+def test_deepseek_then_xai_lead_every_route_including_the_scorers():
     for label in ("fresh_reel_1", "editorial_reel_1", "viral_reel_1", "stories",
                   "carousel", "editorial_instagram_post", "linkedin_post", "threads_post",
                   "facebook_post", "editorial_yt_short", "blog_section_s0", "anything"):
         order = provider_budget.order_for(label, FULL)
-        assert order[0] == "xai", (label, order)
+        assert order[:2] == ["deepseek", "xai"], (label, order)
         assert sorted(order) == sorted(FULL)  # the whole free chain stays as fallback
 
 
 def test_platform_free_provider_follows_xai():
-    assert provider_budget.order_for("reel_1", FULL)[:2] == ["xai", "groq"]
-    assert provider_budget.order_for("facebook_post", FULL)[:3] == ["xai", "mistral", "gemini"]
+    assert provider_budget.order_for("reel_1", FULL)[:3] == ["deepseek", "xai", "groq"]
+    assert provider_budget.order_for("facebook_post", FULL)[:4] == ["deepseek", "xai", "mistral", "gemini"]
 
 
 def test_a_429_falls_through_this_call_but_xai_stays_first_next_time(monkeypatch):
@@ -140,7 +140,7 @@ def test_github_models_is_not_in_the_chain_or_routes():
     cfg = json.loads((ROOT / "config" / "provider_routing.json").read_text())
     routes = json.dumps(cfg["routes"])
     assert "github_models" not in routes
-    assert cfg["primary_providers"] == ["xai"]
+    assert cfg["primary_providers"] == ["deepseek", "xai"]
 
 
 def test_workflows_pass_the_xai_secret_to_generation_scoring_and_retry_steps():
