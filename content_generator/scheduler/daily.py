@@ -2025,8 +2025,13 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
     # Carousel slides — one real jar photo per slide, rotating daily
     carousel = content.get("carousel") or {}
     slides   = carousel.get("slides") or []
+    # DCG-26: every carousel slide shows the day's featured jar, not a fixed one.
+    from content_generator.core.product_truth import featured_product_name as _featured_name
+    from content_generator.creative.hero_cards import short_hook as _short_hook, whole_sentence as _whole_sentence
+    from content_generator.creative.sku_rotation import norm as _sku_norm
+    carousel_product = str(carousel.get("featured_product") or _featured_name(content) or "") or None
     if slides:
-        paths = compose_carousel_slides(slides, day_number)
+        paths = compose_carousel_slides(slides, day_number, product=carousel_product)
 
         # Quality tier: Gemini places the REAL jar into a cinematic scene for
         # the cover slide (label preserved). Card version replaced on success.
@@ -2038,7 +2043,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
                         "soft steam rising from a cup beside the jar, deep shadows, "
                         "premium editorial FMCG photography")
             cover = generate_scene_with_real_jar(
-                scene, day=day_number, idx=0,
+                scene, day=day_number, idx=0, product=carousel_product,
                 label=f"carousel_slide_1_day{day_number}_scene",
             )
             if cover and paths:
@@ -2053,7 +2058,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
     if not results["carousel"] and slides:
         # Fallback: Pillow composition with real jar photos
         try:
-            paths = compose_carousel_slides(slides, day_number)
+            paths = compose_carousel_slides(slides, day_number, product=carousel_product)
             results["carousel"] = paths
             if paths:
                 logger.info("[images] Composed %d fallback carousel slides from real jar photos", len(paths))
@@ -2129,7 +2134,7 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
         story_product = None
         try:
             from content_generator.rotation import PRODUCTS, pick as pick_product
-            story_product = pick_product(PRODUCTS, day_number)
+            story_product = _featured_name(content) or pick_product(PRODUCTS, day_number)
         except Exception as prod_exc:
             logger.debug("[images] story product pick skipped: %s", prod_exc)
         from content_generator.core.ist_dates import asset_date
@@ -2191,7 +2196,8 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
     ig_post = content.get("instagram_post") or {}
     if ig_post and isinstance(ig_post, dict):
         ig_img = None
-        headline = (ig_post.get("hook_line")
+        headline = (ig_post.get("image_hook")
+                    or ig_post.get("hook_line")
                     or ig_post.get("hook")
                     or (ig_post.get("caption", "").split("\n")[0][:60] if ig_post.get("caption") else "")
                     or "PURE COFFEE")
@@ -2219,8 +2225,9 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
             logger.debug("[images] Gemini scene for instagram_post skipped: %s", e)
         if not ig_img:
             ig_img = compose_post_image(
-                headline=str(headline)[:60],
-                body=str(body)[:140],
+                # Seven words or fewer on the image; never a mid-word cut (DCG-26).
+                headline=_short_hook(str(headline), _sku_norm(ig_product)),
+                body=_whole_sentence(str(body), 140),
                 day=day_number,
                 idx=1,
                 width=1080,
@@ -2235,9 +2242,9 @@ def _do_generate_images(content: dict, day_number: int) -> dict:
     # Facebook post image — composed from real jar photo
     fb_post = content.get("facebook_post") or {}
     if fb_post and isinstance(fb_post, dict):
-        fb_hook = fb_post.get("hook") or "PURE COFFEE. ZERO CHICORY."
+        fb_hook = fb_post.get("image_hook") or fb_post.get("hook") or "PURE COFFEE. ZERO CHICORY."
         fb_img = compose_post_image(
-            headline=str(fb_hook)[:60],
+            headline=_short_hook(str(fb_hook), _sku_norm(str(fb_post.get("featured_product") or _featured_name(content) or ""))),
             body="",
             day=day_number,
             idx=2,

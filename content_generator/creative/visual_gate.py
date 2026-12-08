@@ -138,6 +138,8 @@ def heuristic_checks(img, meta: dict, recent_layouts=()) -> tuple[list[str], dic
                 reasons.append(f"text_overlaps_jar_{i}")
     elif meta.get("requires_jar", True):
         reasons.append("no_jar_box")
+    if meta.get("thumb_stop_card"):
+        reasons.extend(thumb_stop_checks(meta, (W, H)))
     recent = list(recent_layouts)[-RECENT_WINDOW:]
     lay = meta.get("layout")
     if lay and recent:
@@ -148,13 +150,40 @@ def heuristic_checks(img, meta: dict, recent_layouts=()) -> tuple[list[str], dic
     return reasons, m
 
 
+MIN_HERO_FRAC = 0.40       # jar + its stage share of the frame
+MIN_HERO_JAR_H = 0.50      # the jar alone, as a share of frame height
+MAX_HOOK_WORDS = 7
+
+
+def thumb_stop_checks(meta: dict, size) -> list[str]:
+    """Deterministic thumb-stop checks for hero cards: big hero, short hook."""
+    W, H = size
+    out = []
+    hb = meta.get("hero_box") or meta.get("jar_box")
+    if hb:
+        frac = max(0.0, (min(W, hb[2]) - max(0, hb[0])) * (min(H, hb[3]) - max(0, hb[1]))) / float(W * H)
+        if frac < MIN_HERO_FRAC:
+            out.append(f"hero_too_small:{frac:.2f}")
+    jb = meta.get("jar_box")
+    if jb and (jb[3] - jb[1]) / float(H) < MIN_HERO_JAR_H:
+        out.append(f"jar_too_small:{(jb[3] - jb[1]) / float(H):.2f}")
+    words = meta.get("hook_words")
+    if words is not None and int(words) > MAX_HOOK_WORDS:
+        out.append(f"hook_too_long:{words}_words")
+    return out
+
+
 # ── vision aesthetic score (free providers) ────────────────────────────────
 _PROMPT = (
     "You are a senior art director for premium D2C coffee brands on Instagram. Score this creative 0-10 "
     "for visual appeal and scroll-stopping polish: rich colour and depth (not flat/pale), typographic "
     "hierarchy and legibility, product presentation (sharp jar sitting on a surface, nothing overlapping it), "
-    "brand consistency, and how strongly it makes a viewer want to follow or buy. Be strict: 8+ only for work "
-    'a top agency would post. Reply JSON only: {"score": <number>, "issues": ["..."]}'
+    "brand consistency, and how strongly it makes a viewer want to follow or buy. "
+    "Separately score thumb_stop 0-10: would a thumb stop on this tile in a fast feed? It needs ONE clear "
+    "focal point (the jar or a real coffee moment filling a large part of the frame), a hook of a few words "
+    "in big high-contrast type, breathing room, and nothing that reads like a text poster. A small product "
+    "or a long headline caps thumb_stop at 6. Be strict: 8+ only for work a top agency would post. "
+    'Reply JSON only: {"score": <number>, "thumb_stop": <number>, "issues": ["..."]}'
 )
 
 
@@ -173,7 +202,17 @@ def _parse(text):
     data = json.loads(mt.group(0)) if mt else {}
     if data.get("score") is None:
         raise ValueError("no score in vision reply")
-    return float(data.get("score")), [str(x) for x in data.get("issues") or []]
+    score, issues = float(data.get("score")), [str(x) for x in data.get("issues") or []]
+    # Thumb-stop is an added criterion: the piece scores no higher than its thumb-stop (DCG-26).
+    if data.get("thumb_stop") is not None:
+        try:
+            ts = float(data.get("thumb_stop"))
+        except (TypeError, ValueError):
+            ts = None
+        if ts is not None and ts < score:
+            score = ts
+            issues = [f"thumb_stop:{ts:.1f}"] + issues
+    return score, issues
 
 
 _UA = {"User-Agent": "PurityBeans/1.0"}

@@ -217,8 +217,11 @@ def fit_headline(d, text, max_w, max_h, kind="display", start=150, min_size=54, 
                 and all(d.textlength(ln, font=f) <= max_w for ln in lines)):
             return f, lines
         size -= 6
-    f = _font(kind, min_size)
-    return f, _wrap(d, text, f, max_w, max_lines)
+    # Never cut the line mid-sentence (DCG-26): rewrite it shorter instead.
+    from content_generator.creative.hero_cards import fit_no_cut
+    f, lines, _ = fit_no_cut(d, text, lambda z: _font(kind, z), start=min_size, min_size=max(28, min_size - 16),
+                             max_w=max_w, max_lines=max_lines)
+    return f, [ln.upper() if text.isupper() else ln for ln in lines]
 
 
 def _text(canvas, xy, s, font, fill, shadow=True, anchor="la"):
@@ -291,8 +294,12 @@ def _price_line(sku):
 
 # ── layouts ───────────────────────────────────────────────────────────────
 def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, layout=None,
-           palette_idx=0, cta: str | None = None, seed=0, out_path=None, show_price=True) -> dict:
+           palette_idx=0, cta: str | None = None, seed=0, out_path=None, show_price=True, swipe=False) -> dict:
     """Render one card. Returns {path, layout, palette, jar_box, text_boxes, headline_px, body_px}."""
+    from content_generator.creative import hero_cards
+    if layout in hero_cards.LAYOUTS:  # DCG-26 thumb-stop family
+        return hero_cards.render(sku, headline, sub, width=width, height=height, layout=layout,
+                                 palette_idx=palette_idx, cta=cta, seed=seed, out_path=out_path, swipe=swipe)
     tok = rc.set_sku(sku)
     try:
         pal = PALETTES[sku][palette_idx % len(PALETTES[sku])]
@@ -369,7 +376,10 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
             sub = ""
         if sub:
             maxw = (W - 2 * m) if layout != "split_left" else col_w
-            for ln in _wrap(ImageDraw.Draw(canvas), sub, bf, maxw, 2):
+            from content_generator.creative.hero_cards import fit_no_cut
+            bf, sub_lines, _ = fit_no_cut(ImageDraw.Draw(canvas), sub, lambda z: _font("italic", z), start=bf.size,
+                                          min_size=max(22, W // 40), max_w=maxw, max_lines=2, allow_drop=True)
+            for ln in sub_lines:
                 _text(canvas, (ax, y), ln, bf, pal["accent"], anchor="ma" if x_text is None else "la")
                 y += int(bf.size * 1.25)
         y += int(H * 0.01)
@@ -406,17 +416,22 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
 
 
 def render_until_pass(sku, headline, sub="", *, width=1080, height=1350, cta=None, seed=0,
-                      recent_layouts=(), max_tries=8, gate=None, out_path=None) -> dict:
-    """Render, run the visual gate, re-render with a different template/palette on failure."""
-    from content_generator.creative import visual_gate
+                      recent_layouts=(), max_tries=8, gate=None, out_path=None, family="editorial",
+                      swipe=False) -> dict:
+    """Render, run the visual gate, re-render with a different template/palette on failure.
+
+    ``family="hero"`` uses the thumb-stop hero cards (feed post, covers, CTA,
+    Story, FB); ``"editorial"`` keeps the text-led cards for carousel middles.
+    """
+    from content_generator.creative import hero_cards, visual_gate
     gate = gate or visual_gate.evaluate
-    order = [l for l in LAYOUTS if l not in list(recent_layouts)[-2:]] + [l for l in LAYOUTS if l in list(recent_layouts)[-2:]]
+    pool = hero_cards.LAYOUTS if family == "hero" else LAYOUTS
+    order = [l for l in pool if l not in list(recent_layouts)[-2:]] + [l for l in pool if l in list(recent_layouts)[-2:]]
     last = None
     for i in range(max_tries):
         layout = order[(seed + i) % len(order)]
         meta = render(sku, headline, sub, width=width, height=height, layout=layout, palette_idx=seed + i + i // len(order),  # decorrelate palette from layout so retries cover every combo
-                     
-                      cta=cta, seed=seed + i, out_path=out_path)
+                      cta=cta, seed=seed + i, out_path=out_path, swipe=swipe)
         verdict = gate(meta, recent_layouts=recent_layouts)
         meta["visual_gate"] = verdict
         if verdict.get("passed"):

@@ -51,6 +51,7 @@ ABSOLUTE RULES:
   "image_alt": "Purity Beans glass jar — name the jar, do not call Ultra Blend pure coffee",
   "post_type": "one of: product-truth / founder-moment / customer-story / cultural-hook / myth-busting",
   "hook_line": "The first line of the caption repeated here — must stop scroll before the More button cuts it",
+  "image_hook": "The on-image hook: 7 words or fewer, the sharpest part of hook_line, no URL, no price",
   "seo_keywords": ["premium instant coffee", "gourmet instant coffee", "freeze dried coffee", "coffee without preservatives", "pure instant coffee india", "instant coffee brand india"],
   "hashtags": "{HASHTAG_25}"
 }}"""

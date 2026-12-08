@@ -27,6 +27,12 @@ def _legacy_video_path_in_tests(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _sku_rotation_without_run_history(monkeypatch):
+    """DCG-26: the day's jar must not depend on the repo's ledger or today's date in tests."""
+    monkeypatch.setenv("SKU_ROTATION_HISTORY", "0")
+
+
+@pytest.fixture(autouse=True)
 def _instagram_not_paused_by_default(monkeypatch):
     """The committed owner kill switch must not change unrelated tests' behaviour."""
     monkeypatch.setenv("INSTAGRAM_PUBLISH_PAUSED", "false")
