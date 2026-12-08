@@ -774,7 +774,7 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                             and not _ULTRA.search(segment)):
                         findings.append(_finding(
                             segment,
-                            "chicory is 0% on the pure jars and 30% only in Ultra Blend",
+                            "chicory is 0% on the pure jars and 20% only in Ultra Blend",
                         ))
                     if (kind == "chicory" and number == 20
                             and _OTHER_THAN_ULTRA.search(segment)
