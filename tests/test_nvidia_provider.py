@@ -35,10 +35,10 @@ def _clean_router():
     router.reset_cascade_log()
 
 
-def test_provider_order_xai_first_free_next_nvidia_last():
+def test_provider_order_deepseek_first_xai_next_nvidia_last():
     names = [name for name, _fn in router._PROVIDERS]
-    assert names == ["xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
-                     "mistral", "cloudflare", "huggingface", "deepseek", "nvidia"]
+    assert names == ["deepseek", "xai", "gemini", "groq", "sambanova", "cerebras", "openrouter",
+                     "mistral", "cloudflare", "huggingface", "nvidia"]
 
 
 def test_provider_order_env_override(monkeypatch):
