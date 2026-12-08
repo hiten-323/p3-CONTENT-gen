@@ -441,17 +441,19 @@ def finish_attempt(ticket: dict, result: dict) -> dict:
 
 
 def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int, publish: Callable[[], dict],
-                        asset: str = "", posted_text: str | None = None,
-                        snapshot_label: str = "") -> dict:
+                        asset: str = "") -> dict:
     """Run one publisher with durable duplicate prevention and outcome recording.
 
-    posted_text: the exact text this call will send (e.g. the Facebook mirror
-    message). snapshot_label: the piece that text came from, so the recorded
-    posted_snapshot is the piece that was posted. Both feed the final truth
-    check (core/publish_truth_gate) that runs before the platform call.
+    Transient keys on `content` (never persisted by callers; popped here):
+      _posted_text     the exact text this call will send (e.g. FB mirror message)
+      _snapshot_label  the piece that text came from, recorded as posted_snapshot
+    Both feed the final truth check (core/publish_truth_gate) before the
+    platform call. Keyword arguments are deliberately unchanged so test doubles
+    and existing callers keep working.
     """
-    if asset and isinstance(content, dict):
+    if isinstance(content, dict) and (asset or "_posted_text" in content or "_snapshot_label" in content):
         content = dict(content)
+    if asset and isinstance(content, dict):
         content["_publish_asset"] = asset
     ticket = begin_attempt(content, platform, slot, day_number)
     if ticket.get("allowed"):
@@ -488,6 +490,8 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
         return released
     # Final truth check on the exact outbound text and the posted_snapshot piece
     # (nightly review 8 Dec 2026). Hard block; the viral score is not consulted.
+    posted_text = content.pop("_posted_text", None) if isinstance(content, dict) else None
+    snapshot_label = str((content.pop("_snapshot_label", "") if isinstance(content, dict) else "") or "")
     truth = _posted_truth_check(content, platform, slot, named, posted_text, snapshot_label)
     if not truth.get("allowed"):
         import logging

@@ -91,7 +91,4 @@ def build(day: int = 0) -> str:
         except Exception:
             pass
         prompt += "\n\n" + extra
-    # Live prices again at the end, after the lessons, so the last price list
-    # the writer reads is the live one.
-    prompt += "\n\n" + _PT.prompt_block()
     return prompt

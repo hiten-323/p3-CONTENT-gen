@@ -709,7 +709,7 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
             result = publish_with_ledger(
                 "instagram_video", content, slot, day,
                 lambda: _post_reel_direct_binary(video_path, caption),
-                asset=chosen, posted_text=caption,
+                asset=chosen,
             )
             if result.get("success"):
                 logger.info("[slots] %s published %s as %s REEL VIDEO", slot, chosen,
@@ -755,7 +755,7 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
             from content_generator.publisher.publishing_ledger import publish_with_ledger
             result = paused_result() if ig_paused else publish_with_ledger(
                 "instagram", content, slot, day,
-                lambda: _post_single_image(feed, caption), asset=chosen, posted_text=caption)
+                lambda: _post_single_image(feed, caption), asset=chosen)
             fb_result = _mirror_to_facebook(
                 content, day, slot, image=feed, message=caption,
                 mirror_piece=reel, mirror_label=chosen,
@@ -852,17 +852,27 @@ def _mirror_to_facebook(content: dict, day: int, slot: str,
     try:
         from content_generator.publisher.facebook import post_content as fb_post
         from content_generator.publisher.publishing_ledger import publish_with_ledger
+        # The exact text this mirror sends, and the piece it came from, for the
+        # final truth check and the recorded posted_snapshot (transient keys).
+        mirror_content = content
+        if isinstance(content, dict):
+            mirror_content = dict(content)
+            mirror_content.pop("_posted_text", None)
+            mirror_content.pop("_snapshot_label", None)
+            if message:
+                mirror_content["_posted_text"] = message
+            elif not mirror_label and slot == "morning":
+                # No override: facebook._build_message posts facebook_post.
+                mirror_content["_snapshot_label"] = "facebook_post"
+            if mirror_label:
+                mirror_content["_snapshot_label"] = mirror_label
         r = publish_with_ledger(
-            "facebook", content, slot, day,
+            "facebook", mirror_content, slot, day,
             lambda: fb_post(
-                content, day=day, preferred_image=image, message_override=message,
+                mirror_content, day=day, preferred_image=image, message_override=message,
                 mirror_piece=mirror_piece, mirror_label=mirror_label,
                 video_path=video_path,
             ),
-            # The exact text this mirror sends, and the piece it came from, for
-            # the final truth check and the recorded posted_snapshot.
-            posted_text=message if message else None,
-            snapshot_label=mirror_label or "",
         ) or {}
         if r.get("success"):
             logger.info("[slots] facebook mirror (%s): published", slot)

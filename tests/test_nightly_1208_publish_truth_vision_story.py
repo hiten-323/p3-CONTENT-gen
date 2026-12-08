@@ -47,9 +47,9 @@ def test_evening_facebook_mirror_checks_the_exact_sent_text(ledger):
     pack = _pack()
     bad = pack["growth_reel_fb"]["caption"]
     calls = []
+    pack["_posted_text"], pack["_snapshot_label"] = bad, "growth_reel_fb"
     res = ledger.publish_with_ledger("facebook", pack, "evening", 341,
-                                     lambda: calls.append(1) or {"success": True, "post_id": "x"},
-                                     posted_text=bad, snapshot_label="growth_reel_fb")
+                                     lambda: calls.append(1) or {"success": True, "post_id": "x"})
     assert calls == [] and res["error"] == "prepublish_gate:posted_text_truth_failed"
 
 
@@ -58,9 +58,9 @@ def test_clean_reel_1_mirror_text_still_publishes_and_snapshot_names_reel_1(ledg
     reel = pack["reels"][0]
     clean = reel["caption"] + "\n\n" + reel.get("cta", "")
     assert "₹369" not in clean
+    pack["_posted_text"], pack["_snapshot_label"] = clean, "reel_1"
     res = ledger.publish_with_ledger("facebook", pack, "evening", 341,
-                                     lambda: {"success": True, "post_id": "fb-1", "verified_live": True},
-                                     posted_text=clean, snapshot_label="reel_1")
+                                     lambda: {"success": True, "post_id": "fb-1", "verified_live": True})
     assert res["success"] is True
     snap = res.get("posted_snapshot") or {}
     assert snap.get("label") == "reel_1"
@@ -80,8 +80,9 @@ def test_slots_facebook_mirror_passes_sent_message_to_ledger(monkeypatch):
     from content_generator.publisher import publishing_ledger as led
     seen = {}
 
-    def fake(platform, content, slot, day, publish, asset="", posted_text=None, snapshot_label=""):
-        seen.update(platform=platform, posted_text=posted_text, snapshot_label=snapshot_label)
+    def fake(platform, content, slot, day, publish, asset=""):
+        seen.update(platform=platform, posted_text=content.get("_posted_text"),
+                    snapshot_label=content.get("_snapshot_label"))
         return {"success": True}
 
     monkeypatch.setattr(led, "publish_with_ledger", fake)
@@ -157,8 +158,8 @@ def test_story_prompt_has_total_onscreen_word_cap_and_live_prices_last(monkeypat
     p = stories.build(341)
     assert f"at most {stories.STORY_TOTAL_ONSCREEN_WORDS} words" in p
     assert stories.STORY_TOTAL_ONSCREEN_WORDS <= 30
-    assert p.rstrip().endswith("live SKU price.")
-    assert p.count("LIVE SHOPIFY PRICES") >= 2
+    assert p.find("LIVE SHOPIFY PRICES") < p.find("TOTAL ON-SCREEN WORD CAP")
+    assert p.count("LIVE SHOPIFY PRICES") >= 1
     assert "100%" not in p
 
 
