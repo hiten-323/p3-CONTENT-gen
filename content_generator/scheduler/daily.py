@@ -1929,6 +1929,13 @@ def _regenerate_piece(label: str, piece: dict, feedback: str, content: dict,
                     logger.info("[editorial] Regeneration successful for %s", label)
                 return improved
             return None
+        try:
+            from content_generator.core import coffee_science
+            _sci = coffee_science.prompt_block(label, coffee_science.pack_date(content))
+            if _sci:
+                regen_prompt += "\n\n" + _sci
+        except Exception:
+            logger.debug("[coffee-science] regen prompt suffix skipped for %s", label)
         result = llm_call(regen_prompt, label=f"{'fresh' if from_scratch else 'regen'}_{label}", max_tokens=1500)
         if isinstance(result, dict) and result:
             logger.info("[editorial] Regeneration successful for %s", label)

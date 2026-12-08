@@ -395,6 +395,16 @@ def generate_daily_content(
     first_pass.start_budget()
     first_pass_report: dict[str, dict] = {}
 
+    def _science_suffix(label: str, on_date: str) -> str:
+        # Sourced coffee-science pillar (owner, 8 Dec 2026): Tue/Fri on the IG feed post only.
+        try:
+            from content_generator.core import coffee_science
+            block = coffee_science.prompt_block(label, on_date)
+            return "\n\n" + block if block else ""
+        except Exception as exc:
+            logger.debug("[pipeline] coffee-science prompt skipped: %s", exc)
+            return ""
+
     def _first_pass_prompt(label: str, base: str) -> str:
         extra = first_pass.brief(label)
         return base + ("\n\n" + extra if extra else "")
@@ -407,7 +417,8 @@ def generate_daily_content(
                 first_pass.generate,
                 label,
                 _first_pass_prompt(label, dedupe_paragraphs(
-                    fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx)),
+                    fn(*args) + "\n\n" + prompt_block(label, str(product), day_number) + ctx
+                    + _science_suffix(label, todays_date))),
                 tokens,
                 call=llm_call,
             ): label
@@ -606,6 +617,13 @@ def generate_daily_content(
         }
 
     output["first_pass_report"] = first_pass_report
+
+    try:
+        from content_generator.core import coffee_science
+        for _lbl in coffee_science.carrier_assets():
+            coffee_science.stamp(output.get(_lbl), _lbl, todays_date)
+    except Exception as exc:
+        logger.debug("[pipeline] coffee-science stamp skipped: %s", exc)
 
     if os.getenv("ENABLE_USAGE_LOG", "false").lower() == "true":
         output["usage"] = get_usage_log()

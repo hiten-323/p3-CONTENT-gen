@@ -524,6 +524,9 @@ def asset_gate_reason(content: dict, key: str, piece: dict | None = None) -> str
                 return f"product truth: {hits[0].get('reason')}"
         except Exception as e:
             return f"product truth: check error ({e}) — failing closed"
+        science = _coffee_science_hold(content, key, piece)
+        if science:
+            return science
         logger.warning("[owner-override] %s: viral-side holds waived by the owner", key)
         return ""
     try:
@@ -598,7 +601,27 @@ def asset_gate_reason(content: dict, key: str, piece: dict | None = None) -> str
             return f"product truth: {hits[0].get('reason')}"
     except Exception as e:
         return f"product truth: check error ({e}) — failing closed"
+    science = _coffee_science_hold(content, key, piece)
+    if science:
+        return science
     return ""
+
+
+def _coffee_science_hold(content: dict, key: str, piece: dict) -> str:
+    """Sourced coffee-science pillar: hold a science piece with no credible source
+    in the caption, a source/URL on screen, a product health claim, or a
+    disease / weight-loss / detox / medical claim. Non-science pieces: no-op."""
+    try:
+        from content_generator.core import coffee_science
+        return coffee_science.hold_reason(piece, key, content=content)
+    except Exception as e:
+        try:
+            from content_generator.core import coffee_science
+            if coffee_science.is_science_piece(key, content=content):
+                return f"coffee science: check error ({e}) — failing closed"
+        except Exception:
+            pass
+        return ""
 
 
 def portfolio_sales_rejection(content: dict, key: str) -> str:
