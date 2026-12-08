@@ -28,6 +28,7 @@ def test_deepseek_is_first_choice_for_every_content_route():
     routes = config["routes"]
     assert routes
     assert all(route[0] == "deepseek" for route in routes.values())
+    assert config["primary_providers"] == ["deepseek"]
     # Existing providers remain configured behind DeepSeek for recovery.
     assert all("xai" in route[1:] for route in routes.values())
 
