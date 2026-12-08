@@ -33,6 +33,10 @@ def test_deepseek_is_first_choice_for_every_content_route():
     assert all("xai" in route[1:] for route in routes.values())
 
 
+def test_default_model_is_current_supported_flash_not_retired_chat_alias():
+    assert deepseek.MODELS == ["deepseek-flash"]
+
+
 def test_deepseek_is_not_misrepresented_as_a_free_tier():
     config = json.loads((ROOT / "config" / "provider_routing.json").read_text(encoding="utf-8"))
     quota = config["daily_free_quota"]
@@ -53,7 +57,7 @@ def test_missing_key_skips_without_network_call(monkeypatch):
 
 def test_success_uses_configured_endpoint_and_records_token_usage(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-secret")
-    monkeypatch.setattr(deepseek, "MODELS", ["deepseek-chat"])
+    monkeypatch.setattr(deepseek, "MODELS", ["deepseek-flash"])
     calls = []
 
     def post(url, **kwargs):
@@ -69,20 +73,20 @@ def test_success_uses_configured_endpoint_and_records_token_usage(monkeypatch):
     assert text == '{"ok": true}'
     assert calls[0][0] == "https://api.deepseek.com/chat/completions"
     assert calls[0][1]["headers"]["Authorization"] == "Bearer test-secret"
-    assert calls[0][1]["json"]["model"] == "deepseek-chat"
+    assert calls[0][1]["json"]["model"] == "deepseek-flash"
     assert calls[0][1]["json"]["max_tokens"] == 256
-    assert usage == {"prompt_tokens": 12, "completion_tokens": 8, "model": "deepseek-chat"}
+    assert usage == {"prompt_tokens": 12, "completion_tokens": 8, "model": "deepseek-flash"}
 
 
 def test_insufficient_balance_is_reported_as_quota_failure(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-secret")
-    monkeypatch.setattr(deepseek, "MODELS", ["deepseek-chat"])
+    monkeypatch.setattr(deepseek, "MODELS", ["deepseek-flash"])
     monkeypatch.setattr(deepseek._http, "post", lambda *_a, **_k: _Response(402, text="insufficient balance"))
 
     text, usage = deepseek.call("prompt", 100)
     assert text is None
     assert usage["status_code"] == 429
-    assert usage["model"] == "deepseek-chat"
+    assert usage["model"] == "deepseek-flash"
 
 
 def test_auth_failure_stops_model_retries(monkeypatch):
