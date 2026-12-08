@@ -127,9 +127,12 @@ def test_ultra_blend_seventy_thirty_passes():
     from content_generator.core.claim_verifier import verify_claims
     from content_generator.core.product_truth import product_truth_findings
 
+    from content_generator.core.product_truth import repair_text
+
     stated = "Ultra Blend is 80% Arabica and 20% chicory."
     assert product_truth_findings(stated) == []
     assert verify_claims(stated) == []
+    assert repair_text("Ultra Blend is 70% Robusta and 30% chicory.", chicory_scope=True) == stated
     positive = (
         "Ultra Blend is a smooth milk coffee: 80% Arabica 20% chicory, "
         "and a smooth milk-coffee cup is fair."
