@@ -672,7 +672,7 @@ _ALLOWED_PERCENT_SPAN = re.compile(
     r"|20\s*(?:%|percent)\s*chicory)\b",
     re.I,
 )
-_THIRTY_CHICORY = re.compile(r"^20\s*(?:%|percent)\s*chicory\b", re.I)  # Ultra Blend's chicory share
+_TWENTY_CHICORY = re.compile(r"^20\s*(?:%|percent)\s*chicory\b", re.I)  # Ultra Blend's chicory share
 
 
 def _percent_claims_allowed(sentence: str) -> bool:
@@ -686,7 +686,7 @@ def _percent_claims_allowed(sentence: str) -> bool:
             return False
         # 20% chicory is a fact about Ultra Blend only. The same number
         # attached to another jar, or to no jar, is not a verified fact.
-        if _THIRTY_CHICORY.match(span) and not re.search(r"ultra[\s-]?blend", sentence, re.I):
+        if _TWENTY_CHICORY.match(span) and not re.search(r"ultra[\s-]?blend", sentence, re.I):
             return False
     return True
 
