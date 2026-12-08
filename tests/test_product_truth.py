@@ -11,9 +11,9 @@ def test_ultra_blend_cannot_inherit_pure_jar_claims():
 
     flagged = verify_claims("Ultra Blend is pure coffee with zero chicory.")
     assert any(item["type"] == "product_truth" for item in flagged)
-    assert any("20% chicory" in item["reason"] for item in flagged)
+    assert any("30% chicory" in item["reason"] for item in flagged)
 
-    clean = verify_claims("Ultra Blend is 80% Arabica, so a lower-caffeine cup is fair.")
+    clean = verify_claims("Ultra Blend is 70% Robusta and 30% chicory.")
     assert clean == []
 
 
@@ -117,7 +117,7 @@ def test_ultra_blend_roasted_root_filler_fails():
     assert any("anti-chicory" in item["reason"] for item in featured)
     hook = product_truth_findings(
         "You are paying cafe prices for roasted chicory root.\n"
-        "Ultra Blend is 80% Arabica and 20% chicory.",
+        "Ultra Blend is 70% Robusta and 30% chicory.",
         featured="Ultra Blend",
     )
     assert hook
@@ -127,11 +127,11 @@ def test_ultra_blend_seventy_thirty_passes():
     from content_generator.core.claim_verifier import verify_claims
     from content_generator.core.product_truth import product_truth_findings
 
-    stated = "Ultra Blend is 80% Arabica and 20% chicory."
+    stated = "Ultra Blend is 70% Robusta and 30% chicory."
     assert product_truth_findings(stated) == []
     assert verify_claims(stated) == []
     positive = (
-        "Ultra Blend is a smooth milk coffee: 80% Arabica 20% chicory, "
+        "Ultra Blend is a smooth milk coffee: 70% Robusta 30% chicory, "
         "and lower caffeine is fair."
     )
     assert product_truth_findings(positive) == []
@@ -178,7 +178,7 @@ def test_ultra_blend_day_follow_cta_discloses_the_blend():
     assert pick(PRODUCTS, 284) == "Ultra Blend"
     ultra = assign_objective("reel_1", 284)
     assert ultra["funnel_objective"] == "FOLLOW"
-    assert "20% chicory" in ultra["primary_cta"]
+    assert "30% chicory" in ultra["primary_cta"]
     assert "roasted root" not in ultra["primary_cta"].lower()
 
     assert pick(PRODUCTS, 286) == "Purista"
@@ -214,7 +214,7 @@ def test_repair_rewrites_2026_10_12_attacks_without_publishing():
                     },
                     {
                         "on_screen": "THE JAR",
-                        "spoken": "Ultra Blend is 80% Arabica and 20% chicory.",
+                        "spoken": "Ultra Blend is 70% Robusta and 30% chicory.",
                     },
                 ],
             },
@@ -225,8 +225,8 @@ def test_repair_rewrites_2026_10_12_attacks_without_publishing():
     assert remaining_findings(repaired) == []
     blob = json.dumps(repaired)
     assert "roasted root" not in blob.lower()
-    assert "80% Arabica" in blob
-    assert "20% chicory" in blob
+    assert "70% Robusta" in blob
+    assert "30% chicory" in blob
     script = Path("scripts/repair_chicory_day.py").read_text(encoding="utf-8")
     assert "does not publish" in script.lower()
     assert "publisher" not in script
@@ -290,8 +290,8 @@ def test_repair_clears_hook_lists_and_comparison_tables():
     from scripts.repair_chicory_day import remaining_findings
 
     table = (
-        "<table><tr><td>Ultra Blend</td><td>80% Arabica</td><td>20% chicory</td>"
-        "<td>80% Arabica and 20% chicory</td></tr>"
+        "<table><tr><td>Ultra Blend</td><td>70% Robusta</td><td>30% chicory</td>"
+        "<td>70% Robusta and 30% chicory</td></tr>"
         "<tr><td>Prima</td><td>pure Arabica</td><td>0% chicory</td>"
         "<td>Premium Agglomerate</td></tr>"
         "<tr><td>Purica</td><td>pure Arabica</td><td>0% chicory</td>"
@@ -322,35 +322,35 @@ def test_repair_script_cli_write_from_repo_root(tmp_path):
     assert proc.returncode == 0, proc.stderr
     saved = target.read_text(encoding="utf-8")
     assert "roasted root" not in saved.lower()
-    assert "80% Arabica" in saved
-    assert "20% chicory" in saved
+    assert "70% Robusta" in saved
+    assert "30% chicory" in saved
 
 
-def test_ultra_blend_is_twenty_percent_chicory():
+def test_ultra_blend_is_thirty_percent_chicory():
     from content_generator.core.claim_verifier import verify_claims
     from content_generator.core.product_truth import product_truth_findings
     from content_generator.core.shopify_catalog import SHOPIFY_PRODUCTS, format_catalog_for_prompt
 
-    stated = "Ultra Blend is 80% Arabica and 20% chicory."
+    stated = "Ultra Blend is 70% Robusta and 30% chicory."
     assert product_truth_findings(stated) == []
     assert verify_claims(stated) == []
     assert product_truth_findings("Ultra Blend is zero chicory.")
     assert product_truth_findings("Ultra Blend is no chicory.")
     assert product_truth_findings("Ultra Blend is 40% chicory.")
-    assert product_truth_findings("Bold is 20% chicory.")
-    assert SHOPIFY_PRODUCTS["ultra_blend"]["chicory_percent"] == 20
-    assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 80
+    assert product_truth_findings("Bold is 30% chicory.")
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["chicory_percent"] == 30
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 70
     assert SHOPIFY_PRODUCTS["prima"]["bean_type"] == "pure Arabica"
     prompt = format_catalog_for_prompt()
-    assert "20% chicory" in prompt
+    assert "30% chicory" in prompt
     assert "pure Arabica" in prompt
 
 
-def test_low_caffeine_is_only_for_ultra_blend():
+def test_unverified_caffeine_claims_are_rejected_for_all_products():
     from content_generator.core.product_truth import product_truth_findings
 
     assert product_truth_findings("Bold is a lower caffeine coffee.")
-    assert product_truth_findings("Ultra Blend is lower caffeine.") == []
+    assert product_truth_findings("Ultra Blend is lower caffeine.")
 
 
 def test_negation_does_not_hide_a_later_pure_claim():
@@ -363,7 +363,7 @@ def test_negation_does_not_hide_a_later_pure_claim():
     )
     assert product_truth_findings("Ultra Blend doesn't contain chicory.")
     assert product_truth_findings(
-        "Ultra Blend is 80% Arabica, Bold is pure coffee with zero chicory."
+        "Ultra Blend is 70% Robusta, Bold is pure coffee with zero chicory."
     ) == []
 
 
@@ -373,18 +373,18 @@ def test_prima_is_agglomerated_arabica():
     assert product_truth_findings("Prima is freeze-dried pure Robusta.")
     assert product_truth_findings("Premium Agglomerate is pure Arabica.") == []
     assert product_truth_findings(
-        "Ultra Blend is 80% Arabica, while Bold is pure coffee with zero chicory."
+        "Ultra Blend is 70% Robusta, while Bold is pure coffee with zero chicory."
     ) == []
 
 
 def test_true_jar_percentages_are_kept_and_mixed_stats_are_not():
     from content_generator.scheduler.daily import _strip_unsupported_stats as strip
 
-    kept = "Ultra Blend is 80% Arabica."
+    kept = "Ultra Blend is 70% Robusta."
     assert strip(kept) == kept
-    both = "Ultra Blend is 80% Arabica and 20% chicory."
+    both = "Ultra Blend is 70% Robusta and 30% chicory."
     assert strip(both) == both
-    assert strip("Bold is 20% chicory.").strip() == ""
+    assert strip("Bold is 30% chicory.").strip() == ""
     arabica = "Prima is pure Arabica."
     assert strip(arabica) == arabica
     assert strip("We sell pure coffee and 40% chicory.").strip() == ""
@@ -404,9 +404,9 @@ def test_pure_coffee_catalog_excludes_ultra_and_the_variety_box():
     assert "variety_box" not in slugs
     assert SHOPIFY_PRODUCTS["prima"]["process"] == "Premium Agglomerate"
     assert "Freeze" not in SHOPIFY_PRODUCTS["prima"]["process"]
-    assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 80
+    assert SHOPIFY_PRODUCTS["ultra_blend"]["coffee_percent"] == 70
     prompt = format_catalog_for_prompt()
-    assert "80% Arabica" in prompt
+    assert "70% Robusta" in prompt
     assert "hand-selected" not in prompt
     assert "do not feature or tell people to buy it" in prompt
     assert "Never mention stock status" in prompt
@@ -417,7 +417,7 @@ def test_brand_prompt_does_not_invent_purity_multiplier():
 
     text = brand_block()
     assert "100x purer" not in text
-    assert "80% Arabica" in text
+    assert "70% Robusta" in text
     assert "Premium Agglomerate" in text
 
 
