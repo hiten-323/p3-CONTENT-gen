@@ -155,6 +155,8 @@ def _render_idea_slide(idea, day, idx, total_slides, width, height, label):
                                  counter=f"{idx + 1:02d} / {total_slides:02d}", out_path=path)
     if not meta:
         return None
+    meta["counter"] = f"{idx + 1:02d} / {total_slides:02d}"
+    meta["seed"] = day * 3 + idx
     _prev_idea_layout.set(meta["layout"])
     _idea_result.set(meta)
     try:
@@ -185,6 +187,7 @@ def _compose_slides(slides, day, total_slides, paths, product):
         _prev_idea_layout.set(None)
         total_slides = len(planned)
         overflow = list(_carousel_overflow.get())
+        records = []  # DCG-28: per rendered path, so a skipped slide's counter can be redrawn
         for i, item in enumerate(planned):
             idea = item if item["kind"] == "idea" else None
             if idea is not None:
@@ -210,9 +213,11 @@ def _compose_slides(slides, day, total_slides, paths, product):
                     continue
             if p:
                 paths.append(p)
+                records.append({"idea": idea, "meta": res, "idx": i})
         _carousel_overflow.set(overflow)
         if len(paths) != len(planned):
-            paths = _close_slide_gaps(paths, day)
+            paths, records = _close_slide_gaps(paths, day, records)
+            _redraw_idea_counters(paths, records, day)
         return paths
     for i, slide in enumerate(slides):
         if isinstance(slide, str):
@@ -238,7 +243,55 @@ def _compose_slides(slides, day, total_slides, paths, product):
     return paths
 
 
-def _close_slide_gaps(paths, day):
+def _redraw_idea_counters(paths, records, day):
+    """DCG-28: redraw each idea slide's "NN / TT" counter with the final position and total.
+
+    Only runs after a slide was skipped. Each idea slide is re-rendered in place with the
+    layout and palette it already had, so only the counter text changes. Returns the number
+    of slides redrawn.
+    """
+    from content_generator.creative import idea_slides as _is
+    total = len(paths)
+    redrawn = 0
+    for pos, (path, rec) in enumerate(zip(paths, records)):
+        idea, meta = rec.get("idea"), rec.get("meta")
+        if idea is None or not meta:
+            continue
+        counter = f"{pos + 1:02d} / {total:02d}"
+        if meta.get("counter") == counter:
+            continue
+        support = list(meta.get("support") or idea.get("support") or [])
+        tmp = f"{os.path.splitext(path)[0]}__recount{os.path.splitext(path)[1]}"
+        try:
+            new_meta = _is.render_idea(
+                meta["sku"], idea["heading"], support, kicker=idea.get("kicker") or "",
+                layout=meta["layout"], palette_idx=meta.get("palette", 0),
+                seed=meta.get("seed", day * 3 + rec["idx"]), counter=counter,
+                show_jar=_is.jar_allowed(
+                    meta["sku"], f"{idea.get('kicker') or ''} {idea['heading']} {' '.join(support)}"),
+                out_path=tmp)
+        except Exception as e:
+            logger.warning("[idea] counter redraw failed for %s: %s", path, e)
+            continue
+        import shutil
+        shutil.move(tmp, path)
+        try:
+            from content_generator.creative.jar_provenance import record_jar_provenance
+            from content_generator.creative import premium_cards as _pc
+            jar_asset = _pc.official_jar_asset(meta["sku"]) if meta["sku"] in _pc.CUTOUTS else None
+            if jar_asset:
+                record_jar_provenance(path, jar_asset_id=jar_asset, render_source="approved_photo",
+                                      on_image_text=new_meta.get("drawn_text", ""), expected_product=meta["sku"],
+                                      jar_visible=bool(new_meta.get("jar_drawn")))
+        except Exception as e:
+            logger.debug("[idea] provenance skipped: %s", e)
+        new_meta["counter"] = counter
+        rec["meta"] = new_meta
+        redrawn += 1
+    return redrawn
+
+
+def _close_slide_gaps(paths, day, records=None):
     """Rename rendered slides to consecutive numbers when an idea slide was skipped.
 
     The publisher groups files by the number in ``carousel_slide_N``; a gap is harmless
@@ -264,6 +317,8 @@ def _close_slide_gaps(paths, day):
         except OSError:
             pass
         out.append(new_path)
+    if records is not None:
+        return out, list(records)
     return out
 
 

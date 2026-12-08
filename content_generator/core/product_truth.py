@@ -61,6 +61,54 @@ _BRAND_IS_FREEZE_ARABICA = re.compile(
     r"purity beans is freeze[\s-]?dried arabica",
     re.I,
 )
+# DCG-28 blanket-distrust detector. A distrust verb aimed at a *group* of jars/brands
+# (Indian, local, other, most, every, supermarket...) or a group labelled untrustworthy.
+_DISTRUST_GROUP_NOUN = (
+    r"(?:(?:indian|local|domestic|desi|homegrown|other|most|many|all|every|supermarket|mass|"
+    r"cheap|big|imported|foreign)[\s-]+)+(?:instant[\s-]+)?(?:coffee[\s-]+)?"
+    r"(?:jars?|brands?|coffees?|labels?|tins?|companies|company|makers?|packs?|packets?)"
+)
+DISTRUST_GROUP = re.compile(
+    r"\b(?:can(?:no|')?t|cannot|never|don'?t|do\s+not|shouldn'?t|should\s+not|won'?t|wouldn'?t)\s+"
+    r"(?:really\s+|always\s+)?(?:trust|believe|rely\s+on)\s+(?:on\s+)?(?:what\s+)?"
+    r"(?:an?\s+|the\s+|any\s+|your\s+)?" + _DISTRUST_GROUP_NOUN + r"\b"
+    r"|\b" + _DISTRUST_GROUP_NOUN + r"\s+(?:can(?:no|')?t|cannot|should\s+not|shouldn'?t)\s+be\s+trusted\b"
+    r"|\b" + _DISTRUST_GROUP_NOUN + r"\s+(?:are|is)\s+(?:all\s+)?"
+    r"(?:untrustworthy|not\s+trustworthy|dishonest|fake|liars?|a\s+(?:scam|lie|con)|dodgy|shady)\b",
+    re.I,
+)
+DISTRUST_REWRITE = "Read the label, then trust the jar"
+_DISTRUST_SENTENCE = re.compile(r"[^.!?\n]*[.!?]?")
+
+
+def is_blanket_distrust(text: str) -> bool:
+    """True when the text tells readers not to trust a whole group of brands or jars."""
+    return bool(text) and bool(DISTRUST_GROUP.search(str(text)))
+
+
+def rewrite_blanket_distrust(text: str) -> str:
+    """Replace each sentence that disparages a group of brands with the positive line.
+
+    A short "MYTH 5:" style label in front of the sentence is kept. Sentences without
+    the pattern are returned unchanged, so the detector still flags anything left.
+    """
+    if not isinstance(text, str) or not DISTRUST_GROUP.search(text):
+        return text
+    out = []
+    for m in re.finditer(r"[^\n.!?]+[.!?]*|\n+", text):
+        sent = m.group(0)
+        if not DISTRUST_GROUP.search(sent):
+            out.append(sent)
+            continue
+        lead = re.match(r"^(\s*)", sent).group(1)
+        label = re.match(r"^\s*((?:myth|fact|tip|truth)\s*\d*\s*[:\-]\s*)", sent, re.I)
+        tail = " " if sent.endswith(" ") else ""
+        end = "." if re.search(r"[.!?]\s*$", sent) and not DISTRUST_REWRITE.endswith(".") else ""
+        rep = (label.group(1) if label else "") + DISTRUST_REWRITE + end
+        out.append(lead + rep + tail)
+    return "".join(out)
+
+
 _NEVER_CLAIMS = (
     (re.compile(r"\bfresh(?:ly|ness)?\b", re.I), "never describe the instant coffee as fresh/freshly made"),
     (re.compile(r"\blab[\s-]?tested\b", re.I), "no lab-tested claim is authorized"),
@@ -76,6 +124,11 @@ _NEVER_CLAIMS = (
     (re.compile(r"\bbig[\s-]+brand(?:'s|s)?\s+(?:jar|jars|tin|tins|coffee|label)\b|\bcolou?red\s+water\b"
                 r"|\b(?:air|foam|froth)\s+(?:that\s+)?you\s+(?:paid|pay|are\s+paying)\s+for\b|\bpaying\s+for\s+air\b", re.I),
      "competitor knock (big-brand jar / coloured water / air you paid for); state our own verified facts only"),
+    # DCG-28: blanket distrust of a group of brands ("You cannot trust an Indian jar",
+    # carousel 6 Dec). Negative framing / competitor knock; rewrite positively with
+    # rewrite_blanket_distrust ("Read the label, then trust the jar").
+    (DISTRUST_GROUP, "blanket distrust / disparagement of Indian or other brands as a group; "
+                     "rewrite positively, e.g. 'Read the label, then trust the jar'"),
     # Unverifiable family / customer / co-packer anecdotes (LinkedIn, 4 Dec).
     (re.compile(r"\b(?:my|our|her|his)\s+(?:husband|wife|sister|brother|mother|father|mom|dad)[\s-]+in[\s-]+law\b"
                 r"|\bsister[\s-]+in[\s-]+law\b|\bmy\s+(?:husband|wife)\b"
@@ -472,7 +525,8 @@ def separate_ultra_from_pure(text: str) -> str:
 def repair_text(text: str, *, chicory_scope: bool) -> str:
     """Replace anti-chicory attacks with honest 80/20 wording, then apply the
     FSSAI '100%' rewrite."""
-    return separate_ultra_from_pure(fssai_rewrite(_repair_chicory(text, chicory_scope=chicory_scope)))
+    return rewrite_blanket_distrust(
+        separate_ultra_from_pure(fssai_rewrite(_repair_chicory(text, chicory_scope=chicory_scope))))
 
 
 def _repair_chicory(text: str, *, chicory_scope: bool) -> str:
