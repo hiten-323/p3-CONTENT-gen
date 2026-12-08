@@ -1,75 +1,6 @@
 [
   {
     "date": "2026-10-13",
-    "day_number": 284,
-    "results": {
-      "linkedin": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "linkedin_post",
-        "gate": "rejected",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "readback_unavailable_no_duplicate",
-        "ledger_status": "PUBLISHED_UNVERIFIED",
-        "post_id": "GCqK1k0GBo0",
-        "media_id": "GCqK1k0GBo0",
-        "video_id": "GCqK1k0GBo0",
-        "permalink": "https://www.youtube.com/shorts/GCqK1k0GBo0",
-        "url": "https://www.youtube.com/shorts/GCqK1k0GBo0",
-        "duration_ms": 409
-      },
-      "threads": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "18120868603939417",
-        "media_id": "18120868603939417",
-        "video_id": "18120868603939417",
-        "permalink": "https://www.threads.com/@hiten_jain323/post/DeZKSHjmyo3",
-        "url": "https://www.threads.com/@hiten_jain323/post/DeZKSHjmyo3",
-        "duration_ms": 0
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "blog_post",
-        "gate": "rejected",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "summary": "Published: Threads | Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Blog",
-      "published_platforms": [
-        "threads"
-      ],
-      "timestamp": "2026-10-13T16:02:03"
-    }
-  },
-  {
-    "date": "2026-10-13",
     "day_number": 285,
     "results": {
       "linkedin": {
@@ -5834,6 +5765,73 @@
       "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-07T10:17:21"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "day_number": 340,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "held",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "yt_short",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:ladder_exhausted",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "ladder_exhausted",
+          "checks": {
+            "editorial": true,
+            "quality": "FALLBACK LADDER EXHAUSTED"
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 2,
+        "duration_ms": 4680
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-08T04:26:49"
     }
   }
 ]
