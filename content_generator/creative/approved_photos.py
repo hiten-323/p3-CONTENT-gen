@@ -216,10 +216,18 @@ def _text_block(img, zone_box, headline, body, scrim=True, dark_text=False):
     hf, bf = _font("headline", max(30, hw // 22)), _font("body", max(22, hw // 38))
     col = _ESPRESSO if dark_text else _CREAM
     y = y0 + pad
-    for ln in _wrap(d, _clean(headline).upper(), hf, x1 - x0 - 2 * pad, 3):
+    from content_generator.creative.hero_cards import fit_no_cut
+    # Whole lines only: shrink, then rewrite shorter, never cut mid-sentence (DCG-26).
+    hf, hl, _ = fit_no_cut(d, _clean(headline).upper(), lambda z: _font("headline", z), start=hf.size,
+                           min_size=max(24, hw // 34), max_w=x1 - x0 - 2 * pad, max_lines=3)
+    hl = [ln.upper() for ln in hl]
+    for ln in hl:
         d.text((x0 + pad, y), ln, font=hf, fill=col); y += int(hf.size * 1.15) if hasattr(hf, "size") else 40
     y += 8
-    for ln in _wrap(d, _clean(body), bf, x1 - x0 - 2 * pad, 3):
+    bf, bl, _ = fit_no_cut(d, _clean(body), lambda z: _font("body", z), start=bf.size, min_size=max(18, hw // 50),
+                           max_w=x1 - x0 - 2 * pad, max_lines=3, max_h=max(0, y1 - pad - y), line_h=1.3,
+                           allow_drop=True)
+    for ln in bl:
         if y > y1 - pad:
             break
         d.text((x0 + pad, y), ln, font=bf, fill=_GOLD if not dark_text else (90, 60, 30)); y += int(bf.size * 1.3) if hasattr(bf, "size") else 30
@@ -408,7 +416,9 @@ def render_studio_card(it: dict, width: int, height: int, headline: str = "", bo
     from content_generator.creative import render_claims as _rc
     _rc.set_sku(sku)  # the card shows this jar; scoped by render()'s reset
     d_head, d_sub = SKU_COPY.get(sku, ("", ""))
-    headline = _clean(headline) or d_head
+    from content_generator.creative.hero_cards import fit_no_cut, short_hook
+    # On-image hook is seven words or fewer; the full line stays in the caption.
+    headline = short_hook(_clean(headline), sku) if _clean(headline) else d_head
     sub = _strip_shop(_clean(body)) or (d_sub if headline != d_head or True else "")
     if sub.lower() == headline.lower():
         sub = d_sub
@@ -447,26 +457,25 @@ def render_studio_card(it: dict, width: int, height: int, headline: str = "", bo
     d = ImageDraw.Draw(img)
     m = int(width * 0.08)
     text_bottom = jar[1] - height * 0.02
-    hsz = max(34, int(width / 12.5))
-    hf = _vfont("IBMPlexSerif-Bold.ttf", hsz)
-    lines = _wrap(d, headline, hf, width - 2 * m, 2)
     bsz = max(20, width // 36)
     bf = _vfont("IBMPlexSerif-Italic.ttf", bsz)
-    # shrink headline until the text block fits above the jar
-    while hsz > 28:
-        block = len(lines) * hsz * 1.12 + (bsz * 1.9 if sub else 0)
-        if height * 0.045 + block <= text_bottom:
-            break
-        hsz -= 2
-        hf = _vfont("IBMPlexSerif-Bold.ttf", hsz)
-        lines = _wrap(d, headline, hf, width - 2 * m, 2)
+    # Subtext: one whole line or a whole first sentence, otherwise none. Never "...That is the".
+    bf, sl, _ = fit_no_cut(d, sub, lambda z: _vfont("IBMPlexSerif-Italic.ttf", z), start=bsz,
+                           min_size=max(16, width // 54), max_w=width - 2 * m, max_lines=1, allow_drop=True)
+    sub = sl[0] if sl else ""
+    bsz = getattr(bf, "size", bsz)
+    # Headline: shrink until every word fits above the jar, then rewrite shorter.
+    room = text_bottom - height * 0.045 - (bsz * 1.9 if sub else 0)
+    hf, lines, headline = fit_no_cut(d, headline, lambda z: _vfont("IBMPlexSerif-Bold.ttf", z),
+                                     start=max(34, int(width / 12.5)), min_size=28, max_w=width - 2 * m,
+                                     max_lines=2, max_h=room, sku=sku)
+    hsz = getattr(hf, "size", 28)
     block = len(lines) * hsz * 1.12 + (bsz * 1.9 if sub else 0)
     y = max(height * 0.045, (text_bottom - block) * 0.55)
     for ln in lines:
         d.text(((width - d.textlength(ln, font=hf)) / 2, y), ln, font=hf, fill=_ESPRESSO)
         y += hsz * 1.12
     if sub:
-        sl = _wrap(d, sub, bf, width - 2 * m, 1)
         if sl:
             d.text(((width - d.textlength(sl[0], font=bf)) / 2, y + bsz * 0.45), sl[0], font=bf, fill=(139, 94, 60))
     ff = _vfont("IBMPlexSans-Regular.ttf", max(17, width // 52))
@@ -578,9 +587,13 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
         if os.getenv("PREMIUM_CARDS", "1") != "0" and sku:
             from content_generator.core.ist_dates import creative_filename
             from content_generator.creative import premium_cards, visual_gate
-            recent = visual_gate.recent_layouts()
-            final = surface in ("ig_story", "reel_thumb") or "cta" in str(label).lower() or "final" in str(label).lower()
             hero = surface != "carousel_middle" and os.getenv("HERO_CARDS", "1") != "0"
+            from content_generator.creative.hero_cards import is_grid_tile
+            # Grid variety is judged on grid tiles; a Story / FB / CTA hero card neither
+            # counts against the grid nor is blocked by it (DCG-26).
+            grid = (not hero) or is_grid_tile(label)
+            recent = visual_gate.recent_layouts() if grid else []
+            final = surface in ("ig_story", "reel_thumb") or "cta" in str(label).lower() or "final" in str(label).lower()
             meta = premium_cards.render_until_pass(
                 sku, headline or SKU_COPY.get(sku, ("", ""))[0], _strip_shop(body) or SKU_COPY.get(sku, ("", ""))[1],
                 width=width, height=height, seed=day * 3 + idx, recent_layouts=recent,
@@ -595,7 +608,8 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
                 # slot holds the whole carousel (slide 6, 2026-10-21).
                 _discard_render(meta.get("path"))
                 return None  # never post a failing piece; the caller falls back
-            visual_gate.remember_layout(meta.get("layout"), label)
+            if grid:
+                visual_gate.remember_layout(meta.get("layout"), label)
             from content_generator.creative.jar_provenance import record_jar_provenance
             entry = record_jar_provenance(
                 meta["path"], render_source="approved_photo",

@@ -122,7 +122,7 @@ def choose(day_number: int, *, preferred=None, history: list[tuple[str, str]] | 
     counts = Counter(s for _, s in history[-BALANCE_WINDOW:])
     fewest = min(counts.get(s, 0) for s in cand)
     want = norm(preferred)
-    if want in cand and counts.get(want, 0) <= fewest + 1:
+    if want in cand and counts.get(want, 0) <= fewest:
         return want
     offset = int(day_number or 0) % len(ROTATION)
     order = {s: (ROTATION.index(s) - offset) % len(ROTATION) for s in ROTATION}

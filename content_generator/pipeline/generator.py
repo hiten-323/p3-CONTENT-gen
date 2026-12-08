@@ -266,6 +266,13 @@ def generate_daily_content(
 
     # Optimizer-biased selections (falls back to round-robin if no data)
     product = pick(PRODUCTS, day_number)
+    try:
+        # DCG-26: keep the plan pick unless it repeats yesterday's feed jar or
+        # is over-used in the live ledger; then rotate to the next jar.
+        from content_generator.creative.sku_rotation import featured_for_day
+        product = featured_for_day(day_number, preferred=product, on_date=todays_date)
+    except Exception as exc:
+        logger.debug("[pipeline] sku rotation skipped: %s", exc)
     arch_1  = _optimized_pick(HOOK_ARCHETYPES, day_number, label="reel_1_hook")
     # reel_2 dropped (two reels a day policy)
     mech    = _optimized_pick(SAVE_MECHANICS,  day_number, label="carousel_mech")

@@ -791,6 +791,15 @@ def _wrap_lines(draw, text: str, font, max_w: int, max_lines: int = 8) -> list[s
 def _get_studio_front_jar(day: int, idx: int) -> str | None:
     everything = _all_jar_photos()
     studio_fronts = [p for p in everything if _has_white_background(p) and "_front.png" in p.lower()]
+    # DCG-26: a carousel shows the day's jar on every slide, not day*3+idx rotation.
+    _want = globals().get("_carousel_product")
+    _want = _want.get() if _want is not None else ""
+    if _want:
+        from content_generator.creative.sku_rotation import norm as _norm
+        _slug = _norm(_want)
+        _own = [p for p in studio_fronts if _slug and f"_{_slug}_" in os.path.basename(p)]
+        if _own:
+            studio_fronts = _own
     if not studio_fronts:
         studio_fronts = [p for p in everything if _has_white_background(p)]
     if not studio_fronts:

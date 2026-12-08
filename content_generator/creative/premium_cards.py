@@ -217,8 +217,11 @@ def fit_headline(d, text, max_w, max_h, kind="display", start=150, min_size=54, 
                 and all(d.textlength(ln, font=f) <= max_w for ln in lines)):
             return f, lines
         size -= 6
-    f = _font(kind, min_size)
-    return f, _wrap(d, text, f, max_w, max_lines)
+    # Never cut the line mid-sentence (DCG-26): rewrite it shorter instead.
+    from content_generator.creative.hero_cards import fit_no_cut
+    f, lines, _ = fit_no_cut(d, text, lambda z: _font(kind, z), start=min_size, min_size=max(28, min_size - 16),
+                             max_w=max_w, max_lines=max_lines)
+    return f, [ln.upper() if text.isupper() else ln for ln in lines]
 
 
 def _text(canvas, xy, s, font, fill, shadow=True, anchor="la"):
@@ -373,7 +376,10 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
             sub = ""
         if sub:
             maxw = (W - 2 * m) if layout != "split_left" else col_w
-            for ln in _wrap(ImageDraw.Draw(canvas), sub, bf, maxw, 2):
+            from content_generator.creative.hero_cards import fit_no_cut
+            bf, sub_lines, _ = fit_no_cut(ImageDraw.Draw(canvas), sub, lambda z: _font("italic", z), start=bf.size,
+                                          min_size=max(22, W // 40), max_w=maxw, max_lines=2, allow_drop=True)
+            for ln in sub_lines:
                 _text(canvas, (ax, y), ln, bf, pal["accent"], anchor="ma" if x_text is None else "la")
                 y += int(bf.size * 1.25)
         y += int(H * 0.01)

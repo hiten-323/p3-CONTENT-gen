@@ -244,6 +244,14 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
     headline, sub, badge = strip_links(headline), strip_links(sub), strip_links(badge)
     if cta_text:
         cta_text = strip_links(cta_text) or None
+    if format_type == "story" and not total_scenes:
+        # DCG-26: the Story still is a thumb-stop hero card (big jar, short hook).
+        from content_generator.creative.hero_cards import render_fallback as _hero
+        _day = on_date.isoformat() if hasattr(on_date, "isoformat") else (str(on_date)[:10] if on_date else None)
+        _p = _hero(headline, day=day, idx=idx, width=width, height=height, product=product, label=label,
+                   cta=cta_text or "FOLLOW @PUREPANTRYPROVISIONS", date_str=_day)
+        if _p:
+            return _p
     try:
         from PIL import Image, ImageDraw
     except ImportError:

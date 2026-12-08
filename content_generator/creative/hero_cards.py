@@ -70,10 +70,12 @@ def short_hook(text, sku: str | None = None, seed: int = 0, max_words: int = MAX
     """At most ``max_words`` words for the image. The full line stays in the caption."""
     from content_generator.core.onscreen_text import strip_links
     t = strip_links(text)
+    t = re.sub(r"\s+", " ", t)
     t = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF#]+", "", t).strip()
     if t and len(_words(t)) <= max_words:
         return t
-    for clause in re.split(r"(?<=[.!?:;\u2014])\s+|\s+[\u2014-]\s+|,\s+", t):
+    # Whole sentences only (a comma fragment like "Not the jar" reads as a cut).
+    for clause in re.split(r"(?<=[.!?:;\u2014])\s+|\s+[\u2014-]\s+", t):
         clause = clause.strip(" ,;:\u2014-")
         n = len(_words(clause))
         if 2 <= n <= max_words:
@@ -143,7 +145,7 @@ def _jar(sku, max_h, max_w):
     return jar
 
 
-def _pill(canvas, x, y, text, pal, max_w):
+def _pill(canvas, x, y, text, pal, max_w, fill=None):
     d = ImageDraw.Draw(canvas)
     size = max(22, canvas.size[0] // 34)
     f = pc._font("sans", size)
@@ -152,7 +154,7 @@ def _pill(canvas, x, y, text, pal, max_w):
         f = pc._font("sans", size)
     tw = d.textlength(text, font=f)
     box = (x, y, x + tw + size * 1.6, y + size * 2.1)
-    fill = pal["accent"]
+    fill = fill or pal["accent"]
     d.rounded_rectangle(box, radius=int(size * 1.05), fill=fill)
     ink = (20, 12, 4) if _is_light(fill) else (255, 255, 255)
     d.text((box[0] + size * 0.8, (box[1] + box[3]) / 2), text, font=f, fill=ink, anchor="lm")
@@ -206,13 +208,13 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
         pw = 0
         # ── geometry ──
         if layout == "hero_split":
-            pw = int(W * 0.46)
+            pw = int(W * (0.40 if tall else 0.46))
             ink = (24, 12, 4) if _is_light(pal["panel"]) else (255, 250, 240)
             col_x, col_w = m, pw - 2 * m
             jar = _jar(sku, (floor - top) * 0.92, (W - pw) - 2 * m)
             cx = pw + (W - pw) // 2
         elif layout in ("hero_side", "hero_mirror"):
-            jar = _jar(sku, (floor - top) * (0.80 if tall else 0.90), W * 0.44)
+            jar = _jar(sku, (floor - top) * (0.80 if tall else 0.90), W * (0.54 if tall else 0.44))
             gap = int(W * 0.05)
             if layout == "hero_side":
                 cx = W - m - jar.width // 2
@@ -272,7 +274,9 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
             if layout == "hero_stack":
                 pf = pc._font("sans", max(22, W // 34))
                 px = W / 2 - (d.textlength(label, font=pf) + max(22, W // 34) * 1.6) / 2
-            texts.append(_pill(canvas, px, chip[3] + H * 0.025, label, pal, col_w))
+            # On the split panel the pill takes the dark grade so it never melts into the panel.
+            texts.append(_pill(canvas, px, chip[3] + H * 0.025, label, pal, col_w,
+                               fill=pal["deep"] if layout == "hero_split" and _is_light(pal["panel"]) else None))
         elif swipe:
             sf = pc._font("sans", max(20, W // 44))
             sx = col_x if layout != "hero_stack" else W / 2 - d.textlength("SWIPE  \u2192", font=sf) / 2
@@ -307,9 +311,15 @@ def hero_fraction(meta: dict, size) -> float:
     return max(0.0, (min(W, x1) - max(0, x0)) * (min(H, y1) - max(0, y0))) / float(W * H)
 
 
+def is_grid_tile(label) -> bool:
+    """Feed post and carousel cover are the profile-grid tiles; layout variety is judged on those."""
+    lab = str(label or "").lower()
+    return lab.startswith("instagram_post") or lab.startswith("carousel_slide_1_")
+
+
 def render_fallback(headline: str, *, day: int, idx: int, width: int, height: int, product=None,
                     label: str = "hero", cta: str | None = None, swipe: bool = False,
-                    out_dir: str | None = None) -> str | None:
+                    out_dir: str | None = None, date_str: str | None = None) -> str | None:
     """Hero card for the legacy composer path (vision scorer held or down).
 
     The legacy poster had no visual check at all here; this one must clear
@@ -321,16 +331,21 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
     from PIL import Image as _Image
     from content_generator.creative import visual_gate
     from content_generator.creative.sku_rotation import norm, sku_for_render
+    from content_generator.creative import onscreen_guard as og
+    headline = og.strip_urls(headline)
+    if not product and og.named_skus(headline):
+        return None  # copy names a jar but the caller passed none: DCG-25 holds this, no guessing
     sku = norm(product) or sku_for_render(day)
-    if sku not in pc.CUTOUTS:
-        return None
-    date_str = (os.getenv("CREATIVE_ASSET_DATE") or "").strip()[:10]
+    if sku not in pc.CUTOUTS or og.product_mismatch(headline, sku, product):
+        return None  # the DCG-25 packshot guard decides; the caller's path holds too
+    date_str = (date_str or os.getenv("CREATIVE_ASSET_DATE") or "").strip()[:10]
     if not date_str:
         from content_generator.core.ist_dates import today_ist
         date_str = today_ist().isoformat()
     out_dir = out_dir or os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
     path = os.path.join(out_dir, f"{label}_{date_str}.jpg")
-    recent = visual_gate.recent_layouts()
+    grid = is_grid_tile(label)
+    recent = visual_gate.recent_layouts() if grid else []
     order = [l for l in LAYOUTS if l not in recent[-2:]] + [l for l in LAYOUTS if l in recent[-2:]]
     seed = day * 3 + idx
     for i in range(len(order) * 2):
@@ -339,10 +354,16 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
         reasons, _ = visual_gate.heuristic_checks(_Image.open(path), meta, recent)
         if reasons:
             continue
-        visual_gate.remember_layout(meta["layout"], label)
+        if grid:
+            visual_gate.remember_layout(meta["layout"], label)
         try:
             from content_generator.creative.jar_provenance import record_jar_provenance
-            record_jar_provenance(path, jar_asset_id=pc.official_jar_asset(sku), render_source="approved_photo")
+            entry = record_jar_provenance(path, jar_asset_id=pc.official_jar_asset(sku),
+                                          render_source="approved_photo", on_image_text=meta["hook"],
+                                          expected_product=sku)
+            if not entry.get("asset_real_jar_verified"):
+                os.remove(path)
+                return None
         except Exception:
             pass
         return path
@@ -351,3 +372,60 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
     except OSError:
         pass
     return None
+
+
+def _wrap_whole(draw, text, font, max_w) -> list[str]:
+    words, lines, cur = _words(text), [], ""
+    for wd in words:
+        t = (cur + " " + wd).strip()
+        if draw.textlength(t, font=font) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = wd
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def fit_no_cut(draw, text: str, font_fn, *, start: int, min_size: int, max_w: float, max_lines: int,
+               max_h: float | None = None, line_h: float = 1.12, sku: str | None = None,
+               allow_drop: bool = False):
+    """(font, lines, text) where ``lines`` hold every word of ``text``.
+
+    Never cuts a sentence mid-way: it shrinks the type, then rewrites the
+    line shorter (a whole clause or a true jar hook of seven words or fewer).
+    ``allow_drop`` returns no lines (for optional subtext) instead of a rewrite.
+    """
+    cands = [str(text or "").strip()]
+    short = short_hook(text, sku)
+    if allow_drop:
+        from content_generator.core.onscreen_text import strip_links
+        t = strip_links(text)
+        clauses = [c.strip(" ,;:\u2014-") for c in re.split(r"(?<=[.!?])\s+", t) if c.strip()]
+        cands += clauses[:1]
+    elif short not in cands:
+        cands.append(short)
+    if not allow_drop:
+        bank = HOOK_BANK.get(sku or "", _GENERIC_HOOK)
+        cands += [b for b in bank if b not in cands]
+    cands = [c for c in cands if c]
+    size = start
+    while size >= min_size:  # biggest type first; at each size the fullest line that fits whole
+        f = font_fn(size)
+        for cand in cands:
+            lines = _wrap_whole(draw, cand, f, max_w)
+            ok = len(lines) <= max_lines and all(draw.textlength(ln, font=f) <= max_w for ln in lines)
+            if ok and (max_h is None or len(lines) * size * line_h <= max_h):
+                return f, lines, cand
+        size -= 2
+    return font_fn(min_size), [], ""
+
+
+def whole_sentence(text, limit: int = 140) -> str:
+    """The first whole sentence within ``limit`` characters, or "" (never a cut)."""
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(t) <= limit:
+        return t
+    first = re.split(r"(?<=[.!?])\s+", t)[0]
+    return first if len(first) <= limit else ""
