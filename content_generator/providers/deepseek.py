@@ -9,7 +9,7 @@ _URL = "https://api.deepseek.com/chat/completions"
 
 MODELS: list[str] = os.getenv(
     "DEEPSEEK_MODELS",
-    "deepseek-chat",
+    "deepseek-flash",
 ).split(",")
 
 
