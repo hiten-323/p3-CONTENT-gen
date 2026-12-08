@@ -7,8 +7,9 @@ WHY THIS EXISTS
     no sanctioned way to do that, so a named, logged override is added here.
 
 WHAT IT DOES
-    For the labels named in ``owner_override_publish`` (reel_1, linkedin_post,
-    yt_short), and only while the runner has activated it, the viral-side holds are
+    For the labels named in ``owner_override_publish`` (any of TARGET_PLATFORM:
+    reel_1, growth_reel, growth_reel_fb, instagram_post, carousel, facebook_post,
+    linkedin_post, yt_short, evening_yt_short), and only while the runner has activated it, the viral-side holds are
     skipped: ladder exhaustion, the 9.0 LLM viral score, north-star shareability,
     the 80/20 cap, payoff / hook decomposition, deterministic viral readiness and
     the growth-engine review.
@@ -37,17 +38,28 @@ REASON = "owner_override"
 # Labels an owner override may name -> the platform the ledger records it under.
 TARGET_PLATFORM = {
     "reel_1": "instagram_video",
+    "growth_reel": "instagram_video",
+    "growth_reel_fb": "facebook",
+    "instagram_post": "instagram",
+    "carousel": "instagram",
+    "facebook_post": "facebook",
     "linkedin_post": "linkedin",
     "yt_short": "youtube",
+    "evening_yt_short": "youtube",
 }
 _ALIASES = {
     "reel": "reel_1", "reel1": "reel_1", "reel_1": "reel_1",
+    "growth_reel": "growth_reel", "growth_reel_fb": "growth_reel_fb",
+    "instagram_post": "instagram_post", "carousel": "carousel",
+    "facebook_post": "facebook_post",
     "linkedin": "linkedin_post", "linkedin_post": "linkedin_post",
     "youtube": "yt_short", "yt": "yt_short", "yt_short": "yt_short",
     "youtube_short": "yt_short", "short": "yt_short",
+    "evening_yt_short": "evening_yt_short",
 }
 # Publish order: text first, then video renders.
-ORDER = ("linkedin_post", "yt_short", "reel_1")
+ORDER = ("linkedin_post", "instagram_post", "carousel", "facebook_post", "yt_short",
+         "evening_yt_short", "growth_reel_fb", "growth_reel", "reel_1")
 
 _LOCK = threading.RLock()
 _STATE: dict = {"labels": frozenset(), "date": "", "approval": "", "activated_at": ""}
@@ -101,12 +113,21 @@ def waived(label: str | None) -> bool:
     return str(label or "") in _STATE["labels"]
 
 
-def audit_for_platform(platform: str) -> dict | None:
-    """The audit stamp for a publish on this ledger platform, or None."""
+def audit_for_platform(platform: str, asset: str = "") -> dict | None:
+    """The audit stamp for a publish on this ledger platform, or None.
+
+    With ``asset`` (the ledger row's asset name) only that label can be stamped, so
+    an override for one piece never marks another piece on the same platform.
+    Rows without an asset keep the platform-level match.
+    """
+    asset = str(asset or "").strip()
     with _LOCK:
         if not _STATE["labels"]:
             return None
-        for label in _STATE["labels"]:
+        ordered = [label for label in ORDER if label in _STATE["labels"]]
+        if asset:
+            ordered = [label for label in ordered if label == asset]
+        for label in ordered:
             if TARGET_PLATFORM.get(label) == platform:
                 return {
                     "reason": REASON, "label": label,

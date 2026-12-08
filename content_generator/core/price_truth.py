@@ -134,6 +134,37 @@ def refresh(path: Path = SNAPSHOT) -> dict:
     return payload
 
 
+# A committed snapshot older than this is reported loudly (daily.py logs an
+# error and a GitHub warning). Content is never blocked by it: the pipeline
+# refreshes live prices at the start of every run; this only makes a silently
+# stale committed file (Bold was 239/369 in the file but 215/329 live) visible.
+MAX_SNAPSHOT_AGE_DAYS = 14
+
+
+def snapshot_age_days(path: Path = SNAPSHOT, now=None) -> float | None:
+    """Age of the committed snapshot in days (from its fetched_at), or None if unreadable."""
+    import datetime
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8")).get("fetched_at")
+        when = datetime.datetime.fromisoformat(str(raw))
+    except Exception:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=datetime.timezone.utc)
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return max(0.0, (now - when).total_seconds() / 86400.0)
+
+
+def stale_snapshot_warning(path: Path = SNAPSHOT, now=None, max_days: int = MAX_SNAPSHOT_AGE_DAYS) -> str:
+    """"" when the snapshot is fresh enough; otherwise a one-line warning."""
+    age = snapshot_age_days(path, now)
+    if age is None:
+        return "shopify_prices.json is missing or has no readable fetched_at"
+    if age > max_days:
+        return f"shopify_prices.json is {age:.0f} days old (limit {max_days}); refresh it"
+    return ""
+
+
 @lru_cache(maxsize=1)
 def load() -> dict:
     return json.loads(SNAPSHOT.read_text(encoding="utf-8"))["products"]

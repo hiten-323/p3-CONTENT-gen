@@ -115,7 +115,7 @@ def test_activation_needs_approval_date_and_known_targets():
     with pytest.raises(ValueError):
         oo.activate(["reel_1"], "", "ok")
     with pytest.raises(ValueError):
-        oo.activate(["carousel"], "2026-12-04", "ok")
+        oo.activate(["threads_post"], "2026-12-04", "ok")
     with pytest.raises(ValueError):
         oo.parse_targets("reel_1,story_1")
     assert oo.parse_targets("YouTube, linkedin ,reel_1") == ["linkedin_post", "yt_short", "reel_1"]
@@ -198,11 +198,11 @@ def test_runner_skips_live_labels_and_reports_each(tmp_path, monkeypatch):
     monkeypatch.setattr(publishing_ledger, "records_for_content_date", lambda d: [])
     seen = []
 
-    def fake(label, content, day):
+    def fake(label, content, day, date=""):
         seen.append((label, oo.waived(label), oo.waived("yt_short")))
         return {"success": True, "post_id": f"id-{label}", "url": f"https://x/{label}"}
     monkeypatch.setattr(runner, "_publish_text_or_video", fake)
-    monkeypatch.setattr(runner, "_publish_reel", lambda content, day, date: fake("reel_1", content, day))
+    monkeypatch.setattr(runner, "_publish_reel", lambda content, day, date, label="reel_1": fake(label, content, day))
     out = runner.run(["linkedin_post", "yt_short", "reel_1"], "2026-12-04", "approved")
     assert out["yt_short"]["skipped"] and "already_live" in out["yt_short"]["error"]
     assert all(s[1] for s in seen)
@@ -218,7 +218,7 @@ def test_runner_refuses_piece_below_editorial_floor(monkeypatch):
     monkeypatch.setattr(runner, "load_pack", lambda date, ref="": pack)
     from content_generator.publisher import publishing_ledger
     monkeypatch.setattr(publishing_ledger, "records_for_content_date", lambda d: [])
-    monkeypatch.setattr(runner, "_publish_text_or_video", lambda *a: pytest.fail("must not publish"))
+    monkeypatch.setattr(runner, "_publish_text_or_video", lambda *a, **k: pytest.fail("must not publish"))
     out = runner.run(["linkedin_post"], "2026-12-04", "approved")
     assert out["linkedin_post"]["success"] is False and "8.0" in out["linkedin_post"]["error"]
 

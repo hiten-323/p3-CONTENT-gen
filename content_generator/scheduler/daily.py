@@ -43,6 +43,14 @@ def _refresh_shopify_prices() -> None:
         refresh()
     except Exception as exc:
         logger.warning("[prices] refresh skipped: %s", exc)
+    try:
+        from content_generator.core.price_truth import stale_snapshot_warning
+        stale = stale_snapshot_warning()
+        if stale:
+            logger.error("[prices] STALE: %s", stale)
+            print(f"::warning::{stale}")
+    except Exception as exc:
+        logger.warning("[prices] freshness check skipped: %s", exc)
 
 
 def run_full_pipeline(day_number: int = None) -> dict:
