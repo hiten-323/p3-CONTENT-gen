@@ -115,6 +115,8 @@ SHOPIFY_PRODUCTS: dict[str, dict[str, Any]] = {
         "chicory": "20% chicory",
         "pure_coffee": False,
         "coffee_percent": 80,
+        "arabica_percent": 80,
+        "robusta_percent": 0,
         "serving_g": "1–1.5g per cup (confirmed by founder); per-cup math uses 1.5g",
         "chicory_percent": 20,
         "flavor_profile": "Smooth everyday milk-coffee cup",
