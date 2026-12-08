@@ -294,6 +294,10 @@ def _msg_text(msg):
     return (c or "") + "\n" + str(msg.get("reasoning_content") or msg.get("reasoning") or "") if not c else c
 
 
+class VisionUnavailable(RuntimeError):
+    """The provider answered, but not with a usable completion (never a pass)."""
+
+
 def _openai_vision(url, key, model, b64, extra=None):
     body = {"model": model, "temperature": 0.2, "max_tokens": 3000, "messages": [{"role": "user", "content": [
         {"type": "text", "text": _PROMPT},
@@ -307,6 +311,11 @@ def _openai_vision(url, key, model, b64, extra=None):
     try:
         out = json.loads(raw)
     except ValueError:
+        # GitHub Models inference was retired (2026-07-30): HTTP 200 with a
+        # plaintext "OK" body. Not a score: mark the provider unavailable for
+        # this process and let the chain move to the next provider.
+        if raw.strip().upper() in ("OK", ""):
+            raise VisionUnavailable("retired endpoint placeholder (plaintext OK)")
         # Some gateways stream SSE ("data: {...}") or wrap errors in HTML/text.
         chunks = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")]
         parts = []
@@ -334,6 +343,8 @@ def _try_models(prefix, models, call):
             continue
         try:
             return call(model)
+        except VisionUnavailable:
+            raise  # whole provider is retired; do not try its other models
         except Exception as exc:
             _mark(k, exc)
             if getattr(exc, "code", None) in (401, 402):
@@ -393,7 +404,12 @@ def _groq_models(key):
         listed = _get_json("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {key}"})
         for m in listed.get("data") or []:
             mid = str(m.get("id", ""))
-            if m.get("active", True) and any(x in mid.lower() for x in _VISION_HINTS) and "guard" not in mid:
+            if not (m.get("active", True) and "guard" not in mid):
+                continue
+            # Groq's current vision model (qwen/qwen3.8-27b, Dec 2026) has no
+            # "vision"/"vl" in its id; the listing's input_modalities says "image".
+            mods = [str(x).lower() for x in (m.get("input_modalities") or [])]
+            if "image" in mods or any(x in mid.lower() for x in _VISION_HINTS):
                 yield mid
     return list(dict.fromkeys(env + _listed("groq", ls)))[:3]
 
@@ -511,6 +527,11 @@ def aesthetic_score(path) -> dict:
             continue
         try:
             res = fn(b64)
+        except VisionUnavailable as exc:
+            _DEAD[name] = float("inf")  # retired host: skip it for the rest of this process
+            errors.append(f"{name}:unavailable:{exc}")
+            logger.warning("[visual-gate] provider=%s unavailable: %s", name, exc)
+            continue
         except Exception as exc:  # quota/credit/auth/network: next provider
             detail = f"{name}:{_safe_error(exc, 100, with_type=False)}"
             errors.append(detail)

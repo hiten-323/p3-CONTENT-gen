@@ -852,10 +852,24 @@ def _mirror_to_facebook(content: dict, day: int, slot: str,
     try:
         from content_generator.publisher.facebook import post_content as fb_post
         from content_generator.publisher.publishing_ledger import publish_with_ledger
+        # The exact text this mirror sends, and the piece it came from, for the
+        # final truth check and the recorded posted_snapshot (transient keys).
+        mirror_content = content
+        if isinstance(content, dict):
+            mirror_content = dict(content)
+            mirror_content.pop("_posted_text", None)
+            mirror_content.pop("_snapshot_label", None)
+            if message:
+                mirror_content["_posted_text"] = message
+            elif not mirror_label and slot == "morning":
+                # No override: facebook._build_message posts facebook_post.
+                mirror_content["_snapshot_label"] = "facebook_post"
+            if mirror_label:
+                mirror_content["_snapshot_label"] = mirror_label
         r = publish_with_ledger(
-            "facebook", content, slot, day,
+            "facebook", mirror_content, slot, day,
             lambda: fb_post(
-                content, day=day, preferred_image=image, message_override=message,
+                mirror_content, day=day, preferred_image=image, message_override=message,
                 mirror_piece=mirror_piece, mirror_label=mirror_label,
                 video_path=video_path,
             ),
