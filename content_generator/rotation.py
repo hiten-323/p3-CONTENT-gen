@@ -136,8 +136,8 @@ LINKEDIN_ANGLES = [
      f"The honest economics of the daily cup: Ultra Blend at {_PT.cup_phrase()} vs a cafe cup at commercial "
      "chains. Calculating the 5-year compounding cost of routine coffee spending."),
     ("THE INDIAN COFFEE REVIVAL",
-     "From the legendary Bababudan hills of Chikmagalur and Coorg: why India's shade-grown beans are celebrated "
-     "in European specialty markets, and why Indian professionals deserve world-class purity at home."),
+     "Why Indian coffee culture is having a moment, from the filter kaapi at home to the instant cup at "
+     "the office desk, and why a jar whose label you can read in four seconds belongs in that story."),
 ]
 
 # ── Platform-Dedicated Semantic Angle Banks (Semantic Anti-Cannibalization) ──

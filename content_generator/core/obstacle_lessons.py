@@ -43,8 +43,27 @@ _PLATFORM = {
 }
 
 
+# Nightly 9 Dec: Story and reel-video renderers record under their render label
+# ("ig_story", "reel_1_video"), which no prompt ever selected. They are the
+# stories / reel_1 content types.
+_SCOPE_ALIAS = {
+    "ig_story": "stories",
+    "story": "stories",
+    "reel_1_video": "reel_1",
+    "reel_2_video": "reel_2",
+    "growth_reel_video": "growth_reel",
+    "youtube_short": "yt_short",
+}
+
+
+def _alias(label) -> str:
+    label = str(label or "")
+    return _SCOPE_ALIAS.get(label, label)
+
+
 def platform_for(label: str) -> str:
-    return _PLATFORM.get(str(label or ""), str(label or "unknown"))
+    label = _alias(label)
+    return _PLATFORM.get(label, label or "unknown")
 
 
 def scope_for(label: str, platform: str = "") -> str:
@@ -54,10 +73,97 @@ def scope_for(label: str, platform: str = "") -> str:
     are all "instagram"); keying by platform let one type's hold drown another's.
     Unknown labels fall back to the platform, as before.
     """
-    label = str(label or "")
+    label = _alias(label)
     if label in _PLATFORM:
         return label
     return str(platform or platform_for(label))
+
+
+# Concrete, renderer-facing fixes for what the 8.0 vision judge keeps saying.
+# A visual-gate lesson with an empty fix taught the next prompt nothing.
+_VISUAL_FIXES = (
+    (re.compile(r"too small|hero_too_small|small product|small relative|jar .{0,30}small|focal point|"
+                r"fails? to (?:dominate|command)", re.I),
+     "Make the real jar the hero: about half the frame height, centred, nothing overlapping it."),
+    (re.compile(r"text[\s-]heavy|text poster|poster|too long|wordy|multi[\s-]?line|spans? (?:three|four|3|4) lines|"
+                r"dense text|wall of text|subhead", re.I),
+     "On-screen hook of 4 words or fewer on one or two lines; no subhead stack."),
+    (re.compile(r"white background|plain|flat|muddy|generic gradient|lacks? (?:rich )?depth|monotone|dated", re.I),
+     "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient."),
+    (re.compile(r"shadow|float|grounding|grounded|surface", re.I),
+     "Stand the jar on a visible surface with a soft contact shadow."),
+    (re.compile(r"url|utm|link (?:is )?(?:visible|printed)|tracking link", re.I),
+     "No URL or link on the image; at most the bare domain in the footer."),
+    (re.compile(r"contrast", re.I),
+     "High-contrast headline (cream on espresso or espresso on cream)."),
+    (re.compile(r"layout_overused|same_layout|repetitive layout", re.I),
+     "Use a layout not seen in the last nine grid tiles."),
+    (re.compile(r"metadata|badge|youtube shorts|part \d+ of|repurposed", re.I),
+     "No platform badges, part counters or metadata strips on the frame."),
+    (re.compile(r"split[\s-]?screen|two distinct sections|zoomed-in", re.I),
+     "One single hero shot; no split screen or duplicate jar."),
+    (re.compile(r"no (?:typographic )?hook|zero typography|no headline|missing (?:typography|headline)", re.I),
+     "Add one short on-screen hook (4 words or fewer)."),
+    (re.compile(r"cut off|cropped|clipped", re.I),
+     "Keep the whole jar inside the frame with margin on every side."),
+)
+_VISUAL_GATE = re.compile(r"visual|aesthetic|thumb_stop|render|layout", re.I)
+
+
+# Stock fixes per reason code, used only when a row carries no fix of its own.
+_CODE_FIX = {
+    "generic_hook": "Open on one concrete jar, clock time or label line the viewer can check.",
+    "llm_viral": "Give one save/share reason and a specific comment question tied to the payoff.",
+    "viral": "Give one save/share reason and a specific comment question tied to the payoff.",
+    "product_truth": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima; Ultra Blend is 80% Arabica, 20% chicory and never 'pure'.",
+    "process_match": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima.",
+    "brand": "Name Purity Beans in the copy and keep the text field non-empty.",
+    "editorial": "Hook, tension, payoff, one CTA; cut filler.",
+    "tension": "State what goes wrong for the viewer before the answer.",
+    "payoff": "Pay off the hook's promise before any CTA.",
+    "ladder_exhausted": "Change the angle entirely; do not polish the rejected premise.",
+    "salesy_follow": "Lead with the viewer's problem; one soft follow line, no hard sell.",
+    "shareability": "Add one line a viewer would forward to a named friend.",
+    "schema": "Return every required field with the exact names and types.",
+    "provenance": "Use only the registered real jar photos.",
+    "aesthetic": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+    "visual": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+    "visual_gate": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+}
+
+
+def visual_fix_from_reasons(text: str) -> str:
+    """A concrete fix built from the vision judge's reasons ("" when none apply)."""
+    t = str(text or "")
+    out = [fix for rx, fix in _VISUAL_FIXES if rx.search(t)]
+    if not out and re.search(r"aesthetic_below_|thumb_stop", t):
+        out.append("Real jar as the large hero, a 4-word hook, a rich textured backdrop.")
+    return scrub(" ".join(dict.fromkeys(out)))
+
+
+def _is_visual(row_gate: str, code: str, text: str) -> bool:
+    return bool(_VISUAL_GATE.search(f"{row_gate} {code}")) or "aesthetic_below_" in str(text or "")
+
+
+# Lesson text that praises a category knock or an anti-chicory angle must never
+# reach a prompt (nightly 9 Dec: "taps into consumer betrayal over hidden chicory").
+_KNOCK = re.compile(
+    r"hidden[\s-]+chicory|betrayal|roasted[\s-]+root|chicory[\s-]+(?:taste|filler|first|heavy|laden|cut)|"
+    r"\bfiller\b|commodity|charcoal|coloured water|colored water|big[\s-]+brands?|other brands?|cheap(?:er)?\s+(?:coffee|jars?|brands?)|"
+    r"starch(?:es)? and thickeners|anti[\s-]chicory\s+(?:attack|angle|hook)",
+    re.I,
+)
+_NEGATED = re.compile(r"\b(?:never|not|no|don't|do not|avoid|without|prohibit\w*|violat\w*|rule against|risks?|instead of|remove|cut)\b", re.I)
+
+
+def strip_knock_praise(text: str) -> str:
+    """Drop sentences that push a competitor/category knock or anti-chicory angle.
+
+    A sentence that warns against the knock ("never knock chicory") is kept.
+    """
+    parts = re.split(r"(?<=[.!?])\s+", str(text or ""))
+    kept = [p for p in parts if not (_KNOCK.search(p) and not _NEGATED.search(p))]
+    return " ".join(kept).strip()
 
 
 # A note that only says a later draft passed teaches the writer nothing.
@@ -231,6 +337,9 @@ def record(platform: str, label: str, stage: str, gate: str, reason: str,
     reason = scrub(reason) or "unspecified"
     feedback = scrub(feedback)
     fix = scrub(fix) if is_real_fix(fix) else fix_from_judge(judge)
+    if not is_real_fix(fix) and _is_visual(gate, "", f"{reason} {feedback}"):
+        fix = visual_fix_from_reasons(f"{reason} {feedback}")
+    fix = strip_knock_praise(fix)
     today = date.today().isoformat()
     first_seen = first_seen or today
     last_seen = last_seen or today
@@ -472,10 +581,10 @@ def prompt_block(label: str) -> str:
     data = _load(lessons_path())
     live = [row for row in data.get("lessons") or []
             if isinstance(row, dict) and row.get("status") != "external"]
-    own = [row for row in live if str(row.get("id") or "").split("|")[0] == scope]
+    own = [row for row in live if _alias(str(row.get("id") or "").split("|")[0]) == scope]
     # Old rows were keyed by platform (any id not starting with a piece name).
     legacy = [row for row in live if row not in own
-              and str(row.get("id") or "").split("|")[0] not in _PLATFORM
+              and _alias(str(row.get("id") or "").split("|")[0]) not in _PLATFORM
               and row.get("platform") == platform]
     rows = own + legacy
     if not rows:
@@ -501,9 +610,18 @@ def prompt_block(label: str) -> str:
     seen_lines = set()
 
     for row in chosen:
-        reason = scrub(row.get("reason") or row.get("code") or "")
+        reason = strip_knock_praise(scrub(row.get("reason") or row.get("code") or ""))
         fix = scrub(row.get("fix") or "") if is_real_fix(row.get("fix")) else ""
-        feedback = scrub(row.get("feedback") or "")
+        feedback = strip_knock_praise(scrub(row.get("feedback") or ""))
+        if not fix and _is_visual(str(row.get("gate") or ""), str(row.get("code") or ""), f"{reason} {feedback}"):
+            fix = visual_fix_from_reasons(f"{reason} {feedback}")
+        if not fix and row.get("gate") == "banned_claim":
+            fix = "Do not use that wording in any form."
+        if not fix:
+            fix = _CODE_FIX.get(str(row.get("code") or ""), "") or _CODE_FIX.get(str(row.get("gate") or ""), "")
+        fix = strip_knock_praise(fix)
+        if not fix:
+            continue  # nightly 9 Dec: an empty-fix lesson is never injected
         bit = f"- {row.get('gate')}: {reason}"
         if feedback and feedback.lower() not in reason.lower():
             bit += f" Judge: {feedback}"

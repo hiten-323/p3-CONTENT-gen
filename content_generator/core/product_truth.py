@@ -139,8 +139,16 @@ _NEVER_CLAIMS = (
     (re.compile(r"\b(?:my|our|her|his)\s+(?:husband|wife|sister|brother|mother|father|mom|dad)[\s-]+in[\s-]+law\b"
                 r"|\bsister[\s-]+in[\s-]+law\b|\bmy\s+(?:husband|wife)\b"
                 r"|\b(?:a|our|one|the)\s+[A-Z]?[a-z]+\s+(?:buyer|customer|distributor|retailer)(?:'s|s')\s+(?:mother|mom|father|dad|wife|husband)\b"
-                r"|\b(?:a|our|one|the|my)\s+co[\s-]?packers?\s+(?:told|said|asked|admitted|showed|called|warned)\b", re.I),
-     "unverifiable personal or co-packer anecdote; use only facts the founder has confirmed"),
+                r"|\b(?:a|our|one|the|my)\s+co[\s-]?packers?\s+(?:told|said|asked|admitted|showed|called|warned)\b"
+                # Nightly 9 Dec (LinkedIn): "We walked away from a co-packer who refused to print ..."
+                r"|\bco[\s-]?packers?\s+(?:who|that)\s+(?:refused|declined|wanted|insisted|asked|told|said|wouldn'?t|would\s+not)\b"
+                r"|\bwalked\s+away\s+from\s+(?:a|an|our|one|the|that)\s+(?:co[\s-]?packer|supplier|factory|distributor|retailer|buyer|deal|contract)\b"
+                # "A veteran retail buyer in Mumbai turned our pilot jar around and told us ..."
+                r"|\b(?:a|an|one|our|the|this|that)\s+(?:(?:veteran|senior|seasoned|experienced|big|large|major|local|retail|"
+                r"modern[\s-]trade|kirana|wholesale|category|chain|supermarket|store|cafe|hotel|corporate|procurement)\s+){1,3}"
+                r"buyers?\s+(?:in|from|at)\s+(?-i:[A-Z][a-z]+)"
+                r"|\b(?:a|an|one|our|the)\s+(?:\w+\s+){0,2}buyers?\s+(?:told|said|asked|admitted|warned|laughed|showed|turned)\b", re.I),
+     "unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed"),
 )
 
 _INVENTED = re.compile(

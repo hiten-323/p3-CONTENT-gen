@@ -49,7 +49,8 @@ def test_legacy_rows_fold_once_and_counts_are_clamped():
 
 
 def _post(platform, published_at, hook, metrics):
-    return {"platform": platform, "published_at": published_at, "hook": hook, "format": "yt_short",
+    # 9 Dec: measured results are per content type, so the evening Short reads its own posts.
+    return {"platform": platform, "published_at": published_at, "hook": hook, "format": "evening_yt_short",
             "measurement_snapshots": [{"window": "24h", "metrics": metrics}]}
 
 

@@ -56,7 +56,10 @@ def test_evening_facebook_mirror_checks_the_exact_sent_text(ledger):
 def test_clean_reel_1_mirror_text_still_publishes_and_snapshot_names_reel_1(ledger):
     pack = _pack()
     reel = pack["reels"][0]
-    clean = reel["caption"] + "\n\n" + reel.get("cta", "")
+    # 9 Dec: the mirror path swaps Instagram tracking for Facebook tracking before
+    # publish_with_ledger (an Instagram UTM on Facebook is now a block).
+    from content_generator.scheduler.slots import facebook_safe_text
+    clean = facebook_safe_text(reel["caption"] + "\n\n" + reel.get("cta", ""))
     assert "₹369" not in clean
     pack["_posted_text"], pack["_snapshot_label"] = clean, "reel_1"
     res = ledger.publish_with_ledger("facebook", pack, "evening", 341,

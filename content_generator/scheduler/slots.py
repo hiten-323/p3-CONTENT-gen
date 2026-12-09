@@ -737,6 +737,8 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
         image = _find_reel_thumbnail(slot_date.isoformat())
         if not image:
             return {"contract": _held(slot, day, content, "no_image")}
+        # Nightly 9 Dec: a still never says "Save this reel" / "watch".
+        caption = still_safe_text(caption)
 
         from content_generator.creative.jar_provenance import verify_jar_provenance
         prov = verify_jar_provenance(image)
@@ -837,6 +839,27 @@ def _mark_hero_posted(path: str) -> None:
         logger.debug("[slots] could not mark hero posted: %s", e)
 
 
+def facebook_safe_text(text: str, *, static: bool = False) -> str:
+    """Nightly 9 Dec: a Facebook copy of an Instagram caption carries Facebook tracking,
+    and a still never asks people to save or watch a reel."""
+    import re as _re
+    out = _re.sub(r"utm_source=instagram\b", "utm_source=facebook", str(text or ""), flags=_re.I)
+    if static:
+        out = still_safe_text(out)
+    return out
+
+
+def still_safe_text(text: str) -> str:
+    """Rewrite reel/video asks for a static image post ("Save this reel" -> "Save this post")."""
+    import re as _re
+    out = _re.sub(r"\b(save|share)\s+(this|the)\s+(?:reel|video|clip|short)\b", r"\1 \2 post", str(text or ""),
+                  flags=_re.I)
+    out = _re.sub(r"\s*\b(?:watch|stay)\s+(?:till|until|to)\s+the\s+end\b[.!]?", "", out, flags=_re.I)
+    out = _re.sub(r"\b(?:watch|replay|rewatch)\s+(this|the)\s+(?:reel|video|clip|short)\b", r"Look at \1 post", out,
+                  flags=_re.I)
+    return out
+
+
 def _mirror_to_facebook(content: dict, day: int, slot: str,
                         image: str | None = None, message: str | None = None,
                         mirror_piece: dict | None = None,
@@ -854,6 +877,8 @@ def _mirror_to_facebook(content: dict, day: int, slot: str,
         from content_generator.publisher.publishing_ledger import publish_with_ledger
         # The exact text this mirror sends, and the piece it came from, for the
         # final truth check and the recorded posted_snapshot (transient keys).
+        if message:
+            message = facebook_safe_text(message, static=not video_path)
         mirror_content = content
         if isinstance(content, dict):
             mirror_content = dict(content)

@@ -54,7 +54,8 @@ BANK = {
         "#MadeInIndiaProducts", "#IndianProducts", "#SwadeshiProducts", "#AtmanirbharBharat", "#StartupIndia",
         "#IndianCafes", "#CoffeeCultureIndia", "#IndianCoffeeLovers", "#ChaiVsCoffee", "#KaapiTime",
         "#MorningIndia", "#IndianMornings", "#OfficeLifeIndia", "#WFHIndia", "#IndianYouth",
-        "#CoorgCoffee", "#ChikmagalurCoffee", "#ArakuCoffee", "#IndianBeans", "#KarnatakaCoffee",
+        # Nightly 9 Dec: origin tags (#ChikmagalurCoffee, #CoorgCoffee ...) are origin
+        # claims we cannot back, and #IndianBeans is bean wording. Removed.
     ],
     # Tier 4 — DISCOVERY (10K-100K: small enough to rank in top posts)
     "discovery": [

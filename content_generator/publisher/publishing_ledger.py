@@ -523,7 +523,9 @@ def publish_with_ledger(platform: str, content: dict, slot: str, day_number: int
     if result.get("success") and "creative" not in result:
         try:
             from content_generator.analytics.creative_meta import creative_summary
-            result["creative"] = creative_summary(content, platform, named)
+            # Nightly 9 Dec: the evening FB mirror of reel_1 was attributed to the
+            # facebook_post hook. The summary follows the piece the text came from.
+            result["creative"] = creative_summary(content, platform, snapshot_label or named)
         except Exception:
             result["creative"] = {}
     saved = finish_attempt(ticket, result)
