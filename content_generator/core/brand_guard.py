@@ -785,16 +785,16 @@ The moment ANY asset shows or names the product, ALL THREE become mandatory:
 2. A buying CTA — e.g. "Shop now: https://p3online.in"
 3. The website link https://p3online.in in the caption AND the CTA
 
-Growth-track assets avoid this by never showing the product at all.
-There is no middle ground: either fully non-branded (growth) or fully
-branded with jar + buy CTA + website (brand). Never a product without a way to buy it.
+Exception, growth_reel (owner rule, 9 Dec 2026): jar visible, no sell copy. The
+real photographed jar is visible in frame, and the copy never sells (no price,
+offer, buy CTA or spoken website); the comment reply carries the only link.
 
 ## GROWTH-TRACK RULES (opposite of brand-track)
 
 - NEVER promotional. Never sound like an advertisement.
 - BANNED phrases: "Buy Now", "Limited Offer", "Order Today", "Shop Now"
-- NO brand assets: no logos, no product labels, no jar photos, no packaging,
-  no website screenshots, no brand colors. Pretend the company is unknown.
+- Jar visible, no sell copy: the real photographed jar is in frame (never drawn
+  or invented). No extra logos, no website screenshots, no ad framing.
 - Content must be about COFFEE CULTURE, not about Purity Beans.
 - Brand presence is limited to: the account posting it. That is all.
 - Soft CTA only: "Follow for more", "Save this", "Tag your coffee friend",
@@ -806,7 +806,7 @@ Netflix documentary / Apple ad / Chef's Table / NatGeo energy — without copyin
 AI-generated cinematic visuals: ultra realistic, natural lighting, premium,
 high contrast, macro details, slow motion, steam, rain, sunrise, coffee beans,
 hands, texture, human emotion. Warm earthy premium palette.
-Never show labels. Never frame products like advertisements.
+The jar's real label may show; never frame the product like an advertisement.
 
 ## VIDEO STRUCTURE (60s max)
 

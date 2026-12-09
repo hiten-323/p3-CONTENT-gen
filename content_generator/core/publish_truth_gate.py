@@ -21,6 +21,7 @@ touches the viral score: VIRAL_SCORE_ADVISORY_FOR_PUBLISH stays as it is.
 from __future__ import annotations
 
 import logging
+import re
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,54 @@ def _truth_findings(text: str, featured: str) -> list[str]:
         if reason not in out and str(issue) not in " ".join(out):
             out.append(reason)
     return out
+
+
+# Nightly 9 Dec 2026 live-copy slips (reel_1 and its Facebook copy).
+_ORIGINS = (r"chikmagalur|chikkamagaluru|coorg|kodagu|araku|wayanad|nilgiris?|bababudan|sakleshpur|"
+            r"malabar|ethiopia\w*|yirgacheffe|colombia\w*|brazil\w*|kenya\w*|sumatra\w*|guatemala\w*|"
+            r"costa\s?rica\w*|vietnam\w*|java|kona")
+_ORIGIN_TAG = re.compile(r"#\w*(?:" + _ORIGINS + r")\w*", re.I)
+# Region claims about our jars: Indian estates only, so a sourced coffee-science line
+# about where Arabica first grew is not blocked. Any origin hashtag is blocked.
+_IN_ORIGINS = r"chikmagalur|chikkamagaluru|coorg|kodagu|araku|wayanad|nilgiris?|bababudan|sakleshpur|malabar"
+_ORIGIN_CLAIM = re.compile(r"\b(?:from|grown in|sourced from|origin(?:ally)?(?: from)?|estates? (?:of|in))\s+(?:the\s+)?(?:"
+                           + _IN_ORIGINS + r")\b|\b(?:" + _IN_ORIGINS + r")\s+(?:coffee|arabica|robusta|estates?|origin)\b", re.I)
+_PRODUCTION_NOTE = re.compile(
+    r"(?im)^\s*[\[(]?\s*(?:audio|sfx|sound(?:\s+design)?|vo|voice[\s-]?over|music|ambient|b[\s-]?roll|"
+    r"shot|scene\s*\d*|frame\s*\d*|on[\s-]?screen(?:\s+text)?|visual(?:\s+direction)?|loop\s+note|"
+    r"production\s+note|director'?s?\s+note|camera)\s*[:\]\)\-–—]")
+_VIDEO_ASK = re.compile(r"\b(?:save|watch|replay|rewatch|share)\s+(?:this|the)\s+(?:reel|video|clip|short)\b"
+                        r"|\bwatch\s+(?:till|until|to)\s+the\s+end\b|\bwatch\s+(?:it\s+)?again\b", re.I)
+_IG_UTM = re.compile(r"utm_source=instagram\b", re.I)
+_REEL_ASSETS = ("reel_1", "reel_2", "growth_reel", "growth_reel_fb")
+
+
+def live_copy_issues(text: str, platform: str, asset: str = "", *, static: bool = False) -> list[str]:
+    """Slips on the exact outbound text: origin claims, production notes, video asks
+    on a still, and an Instagram tracking link on Facebook."""
+    t = str(text or "")
+    out: list[str] = []
+    if _ORIGIN_TAG.search(t) or _ORIGIN_CLAIM.search(t):
+        hit = (_ORIGIN_TAG.search(t) or _ORIGIN_CLAIM.search(t)).group(0)
+        out.append(f"origin claim we cannot back ({hit}); no origin hashtags or region claims")
+    m = _PRODUCTION_NOTE.search(t)
+    if m:
+        out.append(f"audio/production note leaked into the caption ({m.group(0).strip()})")
+    plat = str(platform or "").lower()
+    if static and _VIDEO_ASK.search(t):
+        out.append(f"video wording on a still image ({_VIDEO_ASK.search(t).group(0)})")
+    if plat.startswith("facebook") and _IG_UTM.search(t):
+        out.append("Facebook caption carries an Instagram tracking link (utm_source=instagram)")
+    return out
+
+
+def _is_static(platform: str, asset: str, content) -> bool:
+    plat = str(platform or "").lower()
+    label = str(asset or "")
+    if isinstance(content, dict) and content.get("_static_post"):
+        return True
+    # A reel asset published through the image endpoint is a still.
+    return plat == "instagram" and label in _REEL_ASSETS
 
 
 def snapshot_piece_text(content: dict, platform: str, asset: str = "", slot: str = "") -> tuple[str, str]:
@@ -63,6 +112,8 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
         if posted_text is not None and str(posted_text).strip():
             checked.append("posted_text")
             issues += [f"posted text: {r}" for r in _truth_findings(str(posted_text), featured)]
+            issues += [f"posted text: {r}" for r in live_copy_issues(
+                str(posted_text), platform, asset, static=_is_static(platform, asset, content))]
         # When the caller hands over the exact outbound text, that text is what
         # goes live; the slot-mapped snapshot piece may be a different piece
         # (8 Dec evening Facebook: snapshot label growth_reel_fb, sent text was

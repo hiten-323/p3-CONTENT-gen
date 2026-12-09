@@ -6,13 +6,20 @@ Growth Reel prompt — follower-first, non-branded cinematic content.
 
 This is the GROWTH TRACK: coffee-culture content designed purely to grow
 
-followers. No jar, no logo, no brand mention beyond the posting account.
+followers. Jar visible, no sell copy: the real photographed jar is in frame, and
+nothing sells (no price, offer, buying language or spoken website).
 
 Opposite rules from the brand track — see GROWTH_MODE_CONTEXT in brand_guard.
 
 """
 
 from content_generator.rotation import get_todays_viral_idea
+
+GROWTH_REEL_PRODUCT_RULE = (
+    "Jar visible, no sell copy. The real photographed Purity Beans jar is visible in frame "
+    "(never drawn, generated or invented; no made-up label or package). No sell copy: no price, "
+    "offer, discount, buying language, shop CTA or spoken website. The comment reply carries the only link."
+)
 
 
 
@@ -178,12 +185,11 @@ it, then make commenting the keyword the way to receive it.
 
 
 
-    product_rule = (
-        "The lower half of the first three seconds may show one real photographed jar. "
-        "Do not draw or invent a jar, label, or package. No spoken website. "
-        "The comment reply carries the only link."
-        if fmt == "fast_cut_curiosity"
-        else "NO Purity Beans mention. NO jar. NO logo. NO product. NO website. NO buying language."
+    # Nightly 9 Dec: one rule for every growth_reel format, matching the 8.0 visual
+    # gate (which scores the real jar as the hero): jar visible, no sell copy.
+    product_rule = GROWTH_REEL_PRODUCT_RULE + (
+        " In this format the jar sits in the lower half of the first three seconds."
+        if fmt == "fast_cut_curiosity" else ""
     )
     change_rule = (
         "Hard cut every 1-3 seconds. No crossfades. A slow punch-in on every shot. Total length 34 seconds."

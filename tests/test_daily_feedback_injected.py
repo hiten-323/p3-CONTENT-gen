@@ -18,7 +18,7 @@ def test_daily_feedback_with_measured_metrics(monkeypatch, tmp_path):
             "media_id": "urn:li:share:111",
             "platform": "linkedin",
             "published_at": "2026-11-27T10:00:00",
-            "hook": "Hook A: The hidden chicory scandal in office pantries",
+            "hook": "Hook A: The label line office pantries never read",
             "angle": "pantry_economics",
             "measurement_snapshots": [
                 {
@@ -44,7 +44,7 @@ def test_daily_feedback_with_measured_metrics(monkeypatch, tmp_path):
     tracker_file.write_text(json.dumps(sample_posts), encoding="utf-8")
 
     block = daily_feedback.build_feedback_block("linkedin", today="2026-11-28")
-    assert "TOP PERFORMER (copy its mechanism, not its words): \"Hook A: The hidden chicory scandal" in block
+    assert "TOP PERFORMER (copy its mechanism, not its words): \"Hook A: The label line office pantries" in block
     assert "BOTTOM PERFORMER (avoid this pattern): \"Hook B: Why coffee cups matter\"" in block
     assert "likes=35" in block
     assert len(block) <= 900

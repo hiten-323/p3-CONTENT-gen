@@ -79,10 +79,19 @@ def _metric_summary(metrics: dict) -> str:
     return ", ".join(parts[:5]) or "no counts"
 
 
+def _knock(text: str) -> bool:
+    from content_generator.core.obstacle_lessons import strip_knock_praise
+    return strip_knock_praise(text) != " ".join(str(text or "").split())
+
+
 def _safe_hook(text: str, limit: int = 70) -> str:
-    """Whole-word excerpt; drops hooks carrying banned wording so it is never echoed."""
+    """Whole-word excerpt; drops hooks carrying banned wording so it is never echoed.
+
+    Nightly 9 Dec: a category-knock hook ("... because commodity Robusta") is never
+    held up as a TOP PERFORMER either.
+    """
     clean = " ".join(str(text or "").split())
-    if not clean or _BANNED.search(clean) or _LABEL_ONLY.match(clean):
+    if not clean or _BANNED.search(clean) or _LABEL_ONLY.match(clean) or _knock(clean):
         return ""
     if len(clean) <= limit:
         return clean
@@ -99,6 +108,23 @@ def _platform_posts(posts: list, plat: str) -> list[dict]:
         if p_plat == plat or (plat == "instagram" and p_plat == "instagram"):
             out.append(p)
     return out
+
+
+_TYPE_ALIAS = {"reel": "reel_1", "story": "stories", "instagram_story": "stories",
+               "ig_story": "stories", "youtube_short": "yt_short", "reel_1_video": "reel_1"}
+_DEFAULT_TYPE = {"facebook": "facebook_post", "threads": "threads_post", "linkedin": "linkedin_post",
+                 "youtube": "yt_short", "instagram_story": "stories"}
+
+
+def _post_type(post: dict, plat: str) -> str:
+    """The content type a published post was (its format / asset), never just its platform."""
+    for key in ("asset", "format", "label", "content_type"):
+        val = str(post.get(key) or "").strip().lower()
+        if val and val not in ("morning", "evening", plat):
+            return _TYPE_ALIAS.get(val, val)
+    if str(post.get("platform") or "").lower() == "instagram_story":
+        return "stories"
+    return _DEFAULT_TYPE.get(plat, "")
 
 
 def _performance_lines(posts: list[dict], plat: str, today: dt.date) -> list[str]:
@@ -210,7 +236,8 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
             judged = _first_sentence(row.get("feedback"))
             fix = judged if judged and not _NON_FIX.search(judged) and not _JUDGE_NOTE.match(judged) \
                 else _DEFAULT_FIX.get(code, "")
-        fix = fix[:140]
+        from content_generator.core.obstacle_lessons import strip_knock_praise
+        fix = strip_knock_praise(fix)[:140]
         if fix and _fix_key(fix) in seen_fixes:
             continue
         if fix:
@@ -235,7 +262,7 @@ def build_feedback_block(platform: str, today: str | None = None) -> str:
         plat = "facebook"
     elif plat.endswith("_post"):
         plat = plat.replace("_post", "")
-    elif plat in ("reel_1", "reel_2", "growth_reel", "stories"):
+    elif plat in ("reel_1", "reel_2", "growth_reel", "stories", "carousel"):
         plat = "instagram"
     elif plat in ("yt_short", "youtube_short", "evening_yt_short"):
         plat = "youtube"
@@ -245,7 +272,11 @@ def build_feedback_block(platform: str, today: str | None = None) -> str:
     title = f"{plat.upper()} · {label}" if label else plat.upper()
     lines = [f"### ADAPTATION & PERFORMANCE FEEDBACK ({title}):"]
 
-    posts = _platform_posts(_read_json(_POSTS_PATH, []), plat)
+    posts = _platform_posts(_read_json(_POSTS_PATH, []), "instagram_story" if label == "stories" else plat)
+    if label:
+        # Nightly 9 Dec: TOP PERFORMER and DO NOT REPEAT are per content type. One
+        # instagram_post hook was the "top performer" for reel_1, growth_reel and stories.
+        posts = [p for p in posts if _post_type(p, plat) == label]
     lines.extend(_performance_lines(posts, plat, today_date))
 
     lessons_data = _read_json(_LESSONS_PATH, {})

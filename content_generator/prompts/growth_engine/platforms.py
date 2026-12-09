@@ -124,7 +124,8 @@ def generation_preface(sku: str, day: int = 0) -> str:
 
 def prompt_block(label: str, sku: str = "", day: int = 0, *, variant: int = 0) -> str:
     """Native instructions plus the declared plan for this asset."""
-    platform = LABEL_PLATFORM.get(label, label)
+    from content_generator.prompts.growth_engine.plans import PROMPT_LABEL_PLATFORM
+    platform = PROMPT_LABEL_PLATFORM.get(label, label)
     if platform not in _NATIVE:
         return ""
     if label == "reel_2":
