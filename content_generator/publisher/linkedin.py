@@ -207,7 +207,8 @@ def post_content(content: dict, day: int = 0) -> dict:
         for field in ("hook", "body", "brand_bridge", "closing_question", "cta", "comment_trigger", "hashtags"):
             if isinstance(piece.get(field), str):
                 piece[field] = separate_ultra_from_pure(piece[field])
-    post_text = _extract_post_text(content)
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    post_text = strip_knock_hashtags(_extract_post_text(content))
     post_text = strip_external_links(post_text)
     post_text = separate_ultra_from_pure(post_text)
     if not post_text:

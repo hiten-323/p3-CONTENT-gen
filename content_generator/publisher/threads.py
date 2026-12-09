@@ -238,7 +238,8 @@ def post_content(content: dict, day: int = 0) -> dict:
             "error": "not_configured",
         }
 
-    text = _extract_thread_text(content)
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    text = strip_knock_hashtags(_extract_thread_text(content))
     try:
         from content_generator.publisher.product_links import with_product_link
         text = with_product_link(text, content, "threads", day=day, limit=_THREADS_CHAR_LIMIT)

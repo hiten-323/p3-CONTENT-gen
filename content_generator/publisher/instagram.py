@@ -230,9 +230,10 @@ def _choose_hashtags(piece: dict, day: int) -> list[str]:
     llm = piece.get("hashtags")
     if isinstance(llm, list):
         llm = " ".join(str(t) for t in llm)
-    ordered = _unique_hashtags(primary, str(llm or ""))
+    from content_generator.core.knock_hashtags import is_knock_hashtag
+    ordered = [t for t in _unique_hashtags(primary, str(llm or "")) if not is_knock_hashtag(t)]
     if len(ordered) < _HASHTAG_MIN:
-        ordered = _unique_hashtags(" ".join(ordered), _FALLBACK_HASHTAGS)
+        ordered = [t for t in _unique_hashtags(" ".join(ordered), _FALLBACK_HASHTAGS) if not is_knock_hashtag(t)]
     if len(ordered) > _HASHTAG_TARGET:
         ordered = ordered[:_HASHTAG_TARGET]
     return ordered[:_HASHTAG_HARD_MAX]
@@ -339,7 +340,8 @@ def _assemble_caption(body: str, piece: dict, day: int = 0) -> str:
         full = f"{full}\n\n{' '.join(keep)}".strip()
     if len(full) > _CAPTION_LIMIT:
         full = full[:_CAPTION_LIMIT].rsplit(" ", 1)[0].strip()
-    return full
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    return strip_knock_hashtags(full)
 
 
 def _prefer_verified_slide(images: list[str]) -> list[str]:
