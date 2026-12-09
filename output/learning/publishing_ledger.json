@@ -26905,7 +26905,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 23:39:11 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AlxxBoAPNLe0PKmI6zW5SG4\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 00:49:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARTYvS3qDKF4CHF6bpqxX60\"}}",
       "history": [
         {
           "at": "2026-12-08T19:53:40+00:00",
@@ -26951,25 +26951,30 @@
           "at": "2026-12-09T07:39:11+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 23:39:11 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AlxxBoAPNLe0PKmI6zW5SG4\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-09T08:49:41+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 00:49:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARTYvS3qDKF4CHF6bpqxX60\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-09T07:39:11+00:00",
-      "next_retry_at": "2026-12-09T07:39:11+00:00",
+      "last_attempt_at": "2026-12-09T08:49:41+00:00",
+      "next_retry_at": "2026-12-09T08:49:41+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T07:39:11+00:00",
+      "updated_at": "2026-12-09T08:49:41+00:00",
       "url": ""
     },
     "2026-12-09|generate|threads|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 7,
+      "attempt_count": 8,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 23:48:32 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AN6IekAi9EijYzCMd8YeGJm\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 00:50:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Avz5qGbC3uk-V-8h33Mzykc\"}}",
       "history": [
         {
           "at": "2026-12-09T03:45:16+00:00",
@@ -27075,11 +27080,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T08:50:13+00:00",
+          "attempt": 8,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T08:50:16+00:00",
+          "attempt": 8,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 00:50:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Avz5qGbC3uk-V-8h33Mzykc\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T07:48:30+00:00",
+      "last_attempt_at": "2026-12-09T08:50:13+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 23:48:32 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AN6IekAi9EijYzCMd8YeGJm\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 00:50:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Avz5qGbC3uk-V-8h33Mzykc\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -27088,14 +27108,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T07:48:33+00:00",
+      "updated_at": "2026-12-09T08:50:16+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-09|generate|youtube|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 7,
+      "attempt_count": 8,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
@@ -27205,9 +27225,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T08:49:47+00:00",
+          "attempt": 8,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T08:50:13+00:00",
+          "attempt": 8,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T07:48:22+00:00",
+      "last_attempt_at": "2026-12-09T08:49:47+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -27218,7 +27253,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-09T07:48:30+00:00",
+      "updated_at": "2026-12-09T08:50:13+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -27468,11 +27503,17 @@
     },
     "2026-12-09|morning|instagram_story|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
+      "creative": {
+        "char_count": 0,
+        "format": "instagram_story",
+        "hashtag_count": 9,
+        "product": "Purica Gourmet Arabica Granules"
+      },
       "day_number": 342,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly long and blocky, pushing the limit for an instant thumb-stop; Background gradient feels a bit dated with the harsh vignette circle overlay; Typography lacks the refined, bespoke editorial styling typical of top-tier D2C coffee brands",
+      "error": "",
       "history": [
         {
           "at": "2026-12-09T05:10:20+00:00",
@@ -27533,23 +27574,164 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T08:50:19+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T09:03:05+00:00",
+          "attempt": 5,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18100946147124583",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/stories/purepantryprovisions/4048232602094837129",
+          "verification_method": "meta_graph_readback"
         }
       ],
-      "last_attempt_at": "2026-12-09T07:48:39+00:00",
+      "last_attempt_at": "2026-12-09T08:50:19+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly long and blocky, pushing the limit for an instant thumb-stop; Background gradient feels a bit dated with the harsh vignette circle overlay; Typography lacks the refined, bespoke editorial styling typical of top-tier D2C coffee brands",
-        "success": false
+        "error": "",
+        "success": true
       },
-      "next_retry_at": "2026-12-09T08:08:52+00:00",
+      "last_verification_at": "2026-12-09T09:03:05+00:00",
+      "next_retry_at": null,
       "platform": "instagram_story",
-      "published": false,
-      "remote_id": "",
+      "posted_snapshot": {
+        "featured_product": "Purista",
+        "label": "stories",
+        "piece": {
+          "audio": "Close, conversational Indian voiceover, slightly amused morning tone. Ambient: steel spoon tapping a black ceramic plate, dry granules scattering, kettle click, faint pressure-cooker whistle from a neighbour's kitchen, one scooter passing below.",
+          "comment_trigger": "Comment FILTER or INSTANT with your weekday answer, and I will reply with the one thing to check on your next coffee jar so you know exactly what you are buying.",
+          "editorial_score": {
+            "brand_clarity": 8.8,
+            "emotion_pull": 8.0,
+            "feedback": "Strong structural bones: the plate-tap audio gag is a genuinely novel, sensory hook that earns the first 3 seconds, and the FILTER/INSTANT comment trigger is a clean, low-friction lead mechanic. Two attention risks: (1) Frame 2's 'It rings. It is a hard, dry, freeze-dried pure Arabica granule, and it sounds like a tiny piece of glass' slightly over-explains the trick before Frame 3 delivers the payoff \u2014 trim 'that is not a party trick' opening in Frame 3 or the reveal feels pre-announced. (2) Frame 4 shifts into lecture mode ('The brewed coffee is frozen and the ice is pulled out as vapour') \u2014 that is the saveability drop point. Rewrite as a single vivid line: 'Freeze-drying freezes brewed coffee, pulls the ice out as vapour, and leaves the granule shape and aroma locked in.' Also, the CTA stack in Frame 5 (comment \u2192 reply \u2192 follow \u2192 shop) is four asks in ten seconds; cut 'Follow @purepantryprovisions for one coffee test a day' and let the comment trigger carry the weight. Brand clarity is high because Purica is named twice and the jar is in-frame edge from the start, but consider moving 'Purity Beans' into Frame 1's on-screen text ('Weekday: filter or instant? \u2014 a Purity Beans test') so scrollers who bail at 2s still get the brand stamp.",
+            "hook_strength": 8.5,
+            "overall": 8.5,
+            "retention_audit": "Frame 1 \u2014 'Quick poll before you sip' is good but 'I want to show you one thing about the instant side first' is a promise the viewer has already accepted; cut it and go straight to the plate. Frame 2 \u2014 'Tap a Purica granule. Listen.' is the strongest on-screen text in the piece; keep. 'Sounds like a tiny piece of glass' is a vivid, shareable simile. Frame 3 \u2014 'Nothing. A dull thud.' is the emotional peak; do not bury it under 'that is not a party trick' \u2014 lead with the thud. Frame 4 \u2014 highest drop-off risk; the process explanation is accurate and on-brand (Purica is correctly called freeze-dried, pure Arabica, zero chicory implied) but needs to stay under 6 seconds or saveability falls below 8. Frame 5 \u2014 comment trigger is well-formed and on-strategy (withholds the jar-check tip as the reply reward), but the four-CTA stack dilutes it; drop the follow line, keep comment + shop. Overall: the reel is compliant with product rules, uses the correct Purica freeze-dried framing, avoids banned bean/health/competitor language, and earns its APPROVE at 8.5.",
+            "saveability": 8.5,
+            "shareability": 8.7,
+            "verdict": "PASS"
+          },
+          "editorial_subscores": {
+            "brand_clarity": 9.0,
+            "emotion_pull": 8.5,
+            "hook_strength": 9.0,
+            "saveability": 9.0,
+            "shareability": 9.0
+          },
+          "featured_product": "Purica Gourmet Arabica Granules",
+          "frames": [
+            {
+              "on_screen": "Weekday: filter or instant?",
+              "spoken": "Quick poll before you sip. On a weekday morning, are you a filter coffee person or an instant coffee person? Hold that answer. I want to show you one thing about the instant side first."
+            },
+            {
+              "on_screen": "Tap a Purica granule. Listen.",
+              "spoken": "This is a Purity Beans Purica granule on a black ceramic plate. Tap it with a steel spoon. It rings. It is a hard, dry, freeze-dried pure Arabica granule, and it sounds like a tiny piece of glass."
+            },
+            {
+              "on_screen": "Now tap your old powder",
+              "spoken": "Now tap your old coffee powder on the same plate. Nothing. A dull thud. That is not a party trick. That is the sound of two completely different things sitting in two different jars in your kitchen."
+            },
+            {
+              "on_screen": "Why Purica rings",
+              "spoken": "Purica rings because it is freeze-dried. The brewed coffee is frozen and the ice is pulled out as vapour, so each granule keeps its shape and holds the aroma inside. That is why it pours clean and dissolves evenly."
+            },
+            {
+              "on_screen": "Comment FILTER or INSTANT",
+              "spoken": "Comment FILTER or INSTANT with your weekday answer, and I will reply with the one thing to check on your next coffee jar so you know exactly what you are buying. Follow @purepantryprovisions for one coffee test a day. Shop Purica at p3online.in."
+            }
+          ],
+          "hashtags": "#PurityBeans #Purica #FreezeDriedCoffee #PureArabica #ReadTheJar #InstantCoffeeIndia #PurityBeansStories #CoffeeEducation #GranuleTest",
+          "headline": "THE WEEKDAY CUP TEST",
+          "loop_note": "Frame one opens on a black ceramic plate with two steel spoons, one holding clumpy dark powder, one holding distinct amber-brown Purica granules, the Purity Beans Purica glass jar just inside frame edge. Frame five closes on the same plate, one spoon now empty, the Purica jar standing upright beside it. The plate returns as the last image, so a rewatch reads as a deliberate bookend, not a repeat.",
+          "option_a": "Filter coffee",
+          "option_b": "Instant coffee",
+          "poll_question": "Weekday morning: filter coffee or instant?",
+          "reel_inspiration": {
+            "copied": {
+              "audio": false,
+              "pixels": false,
+              "sku": false
+            },
+            "cues": [
+              {
+                "cue": "Three-second tap-forward cadence built for Instagram stories. The poll question lands first so the viewer answers in their head before the plate test appears, and the comment ask arrives on the final frame as the interactive reward.",
+                "id": "pacing"
+              },
+              {
+                "cue": "Vertical 1080x1920. Frames one to four are tight overhead crops of a black ceramic plate on a dark stone counter, two steel spoons, one holding clumpy dark powder and one holding distinct amber-brown freeze-dried granules, the authentic Purity Beans Purica glass jar just inside frame edge. Frame five pulls back to the full jar standing upright beside the plate. Shot on iPhone 15 Pro, shallow depth of field, slight handheld sway, warm window light from the left.",
+                "id": "framing"
+              },
+              {
+                "cue": "Hand the viewer a physical test they can run themselves tonight: one spoon of coffee on a plate, tap it, listen. Show the ring, show the thud, explain the freeze-drying reason in one line, then close with the comment ask so the interactive prompt is the last thing they see.",
+                "id": "storytelling"
+              },
+              {
+                "cue": "Warm morning window light on a dark stone kitchen counter, natural steam rising off a kettle just out of frame, real fingerprints and a single water ring on the plate, visible granule texture, natural grain, no showroom cleanliness.",
+                "id": "aesthetic"
+              }
+            ],
+            "featured_product": "Purica Gourmet Arabica Granules",
+            "featured_slug": "purica",
+            "inspiration_id": "purica_story_plate_tap_weekday",
+            "mode": "style_cues",
+            "publish_source_video": false,
+            "source_filename": "purica_granule_test.mp4",
+            "source_template_id": "purica_story_reel"
+          },
+          "save_trigger": "Save this before your next coffee purchase. The plate tap takes thirty seconds and tells you more than any front label.",
+          "share_trigger": "Send this to the person in your family who has been buying the same clumpy coffee tin for ten years.",
+          "subtext": "Quick poll: filter coffee or instant on a weekday? Purity Beans Purica is freeze-dried pure Arabica granules. Tap one on a plate and listen. https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+          "type": "story",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 7.4,
+            "weakest": [
+              "format_fit",
+              "hook",
+              "follow_cta"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "",
+            "feedback": "Format fit is the main problem. Stories are tap-forward and interactive at every frame, but this piece only has one interactive prompt (the poll on frame one) and five dense spoken frames that each run 8-15 seconds. On stories that is a lot of talking before the next tap. Fix: split frame two and frame three into separate tap-frames with their own on-screen text, and add a second interactive sticker mid-piece, e.g. a this-or-that or question sticker on the 'now tap your old powder' frame asking 'did yours ring or thud?' so the viewer's thumb does something in the middle, not just at the start ",
+            "honesty": [],
+            "overall": 7.4,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 8.0,
+              "curiosity_gap": 8.0,
+              "follow_cta": 7.0,
+              "format_fit": 6.0,
+              "hook": 7.0,
+              "relatability": 8.0,
+              "shareability": 8.0
+            },
+            "weakest": [
+              "format_fit",
+              "hook",
+              "follow_cta"
+            ]
+          }
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18100946147124583",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-09T08:08:52+00:00",
-      "url": "",
-      "verification_method": "",
-      "verified_at": null
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-09T09:03:04+00:00",
+      "url": "https://www.instagram.com/stories/purepantryprovisions/4048232602094837129",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-09T09:03:05+00:00"
     },
     "2026-12-09|morning|instagram|pb_230d4b296a|carousel": {
       "asset": "carousel",
