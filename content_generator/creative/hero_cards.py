@@ -84,6 +84,17 @@ def short_hook(text, sku: str | None = None, seed: int = 0, max_words: int = MAX
     return bank[seed % len(bank)]
 
 
+YT_MAX_HOOK_WORDS = 4  # nightly 9 Dec: YouTube Short frames carry 4 words or fewer
+
+
+def yt_hook(text, sku: str | None = None, seed: int = 0) -> str:
+    """At most four whole words for a YouTube Short frame; the full line stays in the description."""
+    hook = short_hook(text, sku, seed, max_words=YT_MAX_HOOK_WORDS)
+    if hook and len(_words(hook)) <= YT_MAX_HOOK_WORDS:
+        return hook
+    return "READ THE LABEL"
+
+
 def hook_font(size: int):
     for c in ("brand_assets/fonts/Anton-Regular.ttf",
               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -349,12 +360,25 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
     recent = visual_gate.recent_layouts() if grid else []
     order = [l for l in LAYOUTS if l not in recent[-2:]] + [l for l in LAYOUTS if l in recent[-2:]]
     seed = day * 3 + idx
+    from content_generator.creative import static_gate as _sg
+    try:  # nightly 9 Dec: each heuristic pass must also clear the 8.0 vision gate
+        vision_tries = max(1, int(os.getenv("HERO_FALLBACK_VISION_TRIES", "3")))
+    except ValueError:
+        vision_tries = 3
     for i in range(len(order) * 2):
         meta = render(sku, headline, width=width, height=height, layout=order[(seed + i) % len(order)],
                       palette_idx=seed + i, cta=cta, seed=seed + i, out_path=path, swipe=swipe)
         reasons, _ = visual_gate.heuristic_checks(_Image.open(path), meta, recent)
         if reasons:
             continue
+        if _sg.enabled():
+            if vision_tries <= 0 or visual_gate.vision_outage():
+                break
+            vision_tries -= 1
+            verdict = visual_gate.evaluate(dict(meta, path=path), recent)
+            if not verdict.get("passed"):
+                continue
+            _sg.record_pass(path, verdict)
         if grid:
             visual_gate.remember_layout(meta["layout"], label)
         try:
@@ -368,6 +392,7 @@ def render_fallback(headline: str, *, day: int, idx: int, width: int, height: in
         except Exception:
             pass
         return path
+    _sg.clear(path)
     try:
         os.remove(path)
     except OSError:

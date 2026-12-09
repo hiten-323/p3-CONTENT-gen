@@ -24,7 +24,7 @@ def test_ultra_blend_chrome_never_says_zero_chicory():
 def test_pure_jar_chrome_may_say_zero_chicory():
     badge, cta = onscreen_chrome("short", "Bold")
     assert "ZERO CHICORY" in cta
-    assert badge == "YOUTUBE SHORTS"
+    assert badge == ""  # nightly 9 Dec: no YouTube Shorts platform badge on the frame
 
 
 def test_unknown_jar_chrome_stays_on_the_slogan():

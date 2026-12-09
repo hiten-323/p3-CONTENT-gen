@@ -203,6 +203,9 @@ def _compose_slides(slides, day, total_slides, paths, product):
             finally:
                 _idea_spec.reset(tok)
                 _idea_result.reset(rtok)
+            if i == 0 and idea is None and not p and _static_gate_on():
+                logger.error("[real_jar] carousel held: cover slide did not clear the 8.0 visual gate")
+                return []
             if idea is not None:
                 if p and res:
                     overflow.extend(res.get("dropped_support") or [])
@@ -238,9 +241,17 @@ def _compose_slides(slides, day, total_slides, paths, product):
             height=1080,
             label=f"carousel_slide_{i+1}_day{day}",
         )
+        if not p and not paths and _static_gate_on():
+            logger.error("[real_jar] carousel held: cover slide did not clear the 8.0 visual gate")
+            return []
         if p:
             paths.append(p)
     return paths
+
+
+def _static_gate_on() -> bool:
+    from content_generator.creative import static_gate as _sg
+    return _sg.enabled()
 
 
 def _redraw_idea_counters(paths, records, day):
@@ -1656,9 +1667,13 @@ def compose_post_image(*args, **kwargs):
     product = kwargs.get("product") if "product" in kwargs else (args[6] if len(args) > 6 else None)
     tok = _rc.set_sku(product)
     try:
-        return _compose_post_image_impl(*args, **kwargs)
+        path = _compose_post_image_impl(*args, **kwargs)
     finally:
         _rc.reset_sku(tok)
+    # Nightly 9 Dec: a static fallback is returned only when it clears the 8.0 gate.
+    from content_generator.creative import static_gate as _sg
+    label = kwargs.get("label") or (args[7] if len(args) > 7 else "brand_post")
+    return _sg.gate_render(path, label=str(label))
 
 
 def compose_carousel_slide(*args, product=None, **kwargs):
@@ -1679,8 +1694,15 @@ def compose_carousel_slide(*args, product=None, **kwargs):
             product = None
     tok = _rc.set_sku(product)
     ptok = _carousel_product.set(str(product or ""))
+    is_idea = _idea_spec.get() is not None
     try:
-        return _compose_carousel_slide_impl(*args, **kwargs)
+        path = _compose_carousel_slide_impl(*args, **kwargs)
     finally:
         _carousel_product.reset(ptok)
         _rc.reset_sku(tok)
+    if is_idea:
+        return path  # DCG-27 idea slides keep their own idea_slide_checks
+    # Nightly 9 Dec: cover / CTA / legacy slides must clear the 8.0 gate or are held.
+    from content_generator.creative import static_gate as _sg
+    label = kwargs.get("label") or (args[7] if len(args) > 7 else "carousel_slide")
+    return _sg.gate_render(path, label=str(label))
