@@ -170,7 +170,7 @@ def post_content(content: dict, day: int = 0,
     page_id = os.getenv("FACEBOOK_PAGE_ID", "")
     raw_token = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN") or os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
     token = resolve_page_access_token(page_id, raw_token)
-    message = message_override or _build_message(content)
+    message = _no_knock_tags(message_override) if message_override else _build_message(content)
     link    = os.getenv("WEBSITE_URL", "https://p3online.in").rstrip("/") + "/?utm_source=facebook&utm_medium=post&utm_campaign=202610"
     if not message_override:
         try:
@@ -213,6 +213,11 @@ def post_content(content: dict, day: int = 0,
     return result
 
 
+def _no_knock_tags(text: str) -> str:
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    return strip_knock_hashtags(text)
+
+
 def _build_message(content: dict) -> str:
     """Build Facebook post text from content."""
     fb = content.get("facebook_post")
@@ -226,9 +231,9 @@ def _build_message(content: dict) -> str:
         ]
         text = "\n\n".join(p for p in parts if p)
         if text:
-            return text[:63206]
+            return _no_knock_tags(text[:63206])
     elif isinstance(fb, str) and fb.strip():
-        return fb.strip()[:63206]
+        return _no_knock_tags(fb.strip()[:63206])
 
     # Fail closed: never publish another platform's copy or generic filler.
     return ""

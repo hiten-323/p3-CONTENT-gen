@@ -118,7 +118,7 @@ def post_content(content: dict, day: int = 0) -> dict:
     short = content.get("yt_short") if isinstance(content.get("yt_short"), dict) else {}
     title       = sanitize_title(_extract_title(content), hook=str(short.get("hook") or ""))
     description = sanitize_description(
-        _extract_description(content),
+        _clean_desc(_extract_description(content)),
         hook=str(short.get("hook") or ""),
         cta=sanitize_cta(str(short.get("cta") or "")),
         date=str(content.get("date") or "") or None,
@@ -465,6 +465,11 @@ def _extract_title(content: dict) -> str:
 def _shop_line() -> str:
     from content_generator.publisher.youtube_format import shop_url
     return "Shop: " + shop_url()
+
+
+def _clean_desc(text: str) -> str:
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    return strip_knock_hashtags(text)
 
 
 def _extract_description(content: dict) -> str:

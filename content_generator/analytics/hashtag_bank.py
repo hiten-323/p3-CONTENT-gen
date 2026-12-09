@@ -59,9 +59,11 @@ BANK = {
     ],
     # Tier 4 — DISCOVERY (10K-100K: small enough to rank in top posts)
     "discovery": [
-        "#NoChicory", "#ChicoryFree", "#ZeroChicory", "#NoPreservatives", "#PreservativeFree",
+        # Chicory-knock tags (#NoChicory, #ChicoryFree, #ZeroChicory) removed: Ultra Blend
+        # is 20% chicory and we never attack chicory.
+        "#NoPreservatives", "#PreservativeFree",
         "#NoAdditives", "#CleanLabel", "#ReadTheLabel", "#IngredientTransparency", "#HonestFood",
-        "#CoffeeWithoutChicory", "#PureInstantCoffee", "#CoffeeTruth", "#CoffeeMyths", "#CoffeeExposed",
+        "#PureInstantCoffee", "#CoffeeTruth", "#CoffeeMyths",
         "#KnowYourCoffee", "#CoffeeLabel", "#WhatsInYourCoffee", "#CoffeeIngredients", "#TransparentBrand",
         "#AgglomeratedCoffee", "#CoffeeGranules", "#InstantCoffeeIndia", "#BestInstantCoffee", "#CoffeeUpgrade",
         "#CoffeeSwitch", "#BetterCoffee", "#CoffeeThatMatters", "#ConsciousConsumer", "#MindfulEating",
@@ -191,7 +193,8 @@ def select_hashtags(day: int = 0) -> str:
             if len(chosen) == 25:
                 break
 
-    return " ".join(chosen[:25])
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    return strip_knock_hashtags(" ".join(chosen[:25]))
 
 
 def get_bank_report() -> dict:

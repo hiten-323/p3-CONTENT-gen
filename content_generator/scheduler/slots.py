@@ -853,7 +853,8 @@ def facebook_safe_text(text: str, *, static: bool = False) -> str:
     out = _re.sub(r"utm_source=instagram\b", "utm_source=facebook", str(text or ""), flags=_re.I)
     if static:
         out = still_safe_text(out)
-    return out
+    from content_generator.core.knock_hashtags import strip_knock_hashtags
+    return strip_knock_hashtags(out)
 
 
 def still_safe_text(text: str) -> str:

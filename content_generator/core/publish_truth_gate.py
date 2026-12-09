@@ -79,6 +79,11 @@ def live_copy_issues(text: str, platform: str, asset: str = "", *, static: bool 
         out.append(f"video wording on a still image ({_VIDEO_ASK.search(t).group(0)})")
     if plat.startswith("facebook") and _IG_UTM.search(t):
         out.append("Facebook caption carries an Instagram tracking link (utm_source=instagram)")
+    from content_generator.core.knock_hashtags import knock_hashtags
+    knocks = knock_hashtags(t)
+    if knocks:
+        out.append("hashtag knocks chicory or the category (" + ", ".join(knocks[:4]) + "); "
+                   "Ultra Blend is 80% Arabica and 20% chicory and we never attack chicory")
     return out
 
 
@@ -124,6 +129,8 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
             if snap_text.strip():
                 checked.append(f"posted_snapshot:{label}")
                 issues += [f"posted_snapshot {label}: {r}" for r in _truth_findings(snap_text, featured)]
+                issues += [f"posted_snapshot {label}: {r}" for r in live_copy_issues(
+                    snap_text, platform, label or asset, static=_is_static(platform, label or asset, content))]
     except Exception as exc:
         logger.exception("[publish-truth] check failed closed for %s/%s", platform, slot)
         return {"allowed": False, "issues": [f"truth_check_error:{type(exc).__name__}"], "checked": checked}
