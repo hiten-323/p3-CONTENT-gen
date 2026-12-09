@@ -595,7 +595,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 68,
+      "count": 69,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -614,7 +614,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 68,
+      "count": 69,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -1765,6 +1765,24 @@
         "The content effectively targets family routine compromises and clearly introduces Purista as the solution without violating product rules. To increase shareability, make the opening hook slightly sharper and ensure the transition from the kitchen dilemma to the product feels more immediate."
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 1,
+      "feedback": "aesthetic_below_8.0:4.0; Looks like a repurposed YouTube Short thumbnail rather than a native Instagram ad, heavily penalized by metadata at the top ('YOUTUBE SHORTS', 'PART 5 OF 5').; Call-to-action text is too long and reads like a generic instruction manual rather than a premium brand hook.; Flat, muddy gradient background lacks premium D2C texture, lighting depth, and lifestyle context.; stati",
+      "first_seen": "2026-12-09",
+      "fix": "",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|generic_hook",
+      "label": "yt_short",
+      "last_seen": "2026-12-09",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; Looks like a repurposed YouTube Short thumbnail rather than a native Instagram ad, heavily penalized by metadata at the top ('YOUTUBE SHORTS', 'PART 5 OF 5').; Call-to-action text is too long and reads like a generic instruction manual rather than a premium brand hook.; Flat",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Looks like a repurposed YouTube Short thumbnail rather than a native Instagram ad, heavily penalized by metadata at the top ('YOUTUBE SHORTS', 'PART 5 OF 5').; Call-to-action text is too long and reads like a generic instruction manual rather than a premium brand hook.; Flat"
+      ],
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -9655,24 +9673,6 @@
         "The hook peeking at ingredient lists is highly relatable for Indian coffee drinkers and creates instant curiosity. The body successfully positions Purista as the purer alternative without badmouthing competitors, which aligns with brand guidelines. The price point \u20b9509 is framed as premium-but-acces"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:gemini",
-      "count": 61,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-11-25",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "ig_story|aesthetic|provider:gemini",
-      "label": "ig_story",
-      "last_seen": "2026-12-05",
-      "platform": "ig_story",
-      "reason": "vision_score_unavailable; gemini:missing_credentials; groq:missing_credentials; github_models:missing_credentials; openrouter:missing_credentials; huggingface:missing_credentials; nvidia:missing_credentials; vision_provider:gemini:missing_credentials; vision_provider:groq:missing_credentials; vision",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate."
-      ],
-      "stage": "render",
       "status": "gate_holding"
     }
   ],
