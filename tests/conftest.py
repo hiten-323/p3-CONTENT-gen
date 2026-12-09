@@ -33,13 +33,19 @@ def _sku_rotation_without_run_history(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _static_fallback_gate_off_for_legacy_render_tests(monkeypatch):
+    """Legacy render tests assert paths without a vision provider; the 8.0 static gate has its own tests."""
+    monkeypatch.setenv("STATIC_FALLBACK_VISUAL_GATE", "0")
+
+
+@pytest.fixture(autouse=True)
 def _instagram_not_paused_by_default(monkeypatch):
     """The committed owner kill switch must not change unrelated tests' behaviour."""
     monkeypatch.setenv("INSTAGRAM_PUBLISH_PAUSED", "false")
 
 
 _CREATIVE_DIR = os.path.join("output", "creative")
-_ARTIFACT_EXT = (".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".wav", ".webp")
+_ARTIFACT_EXT = (".jpg", ".jpeg", ".png", ".mp4", ".mp3", ".wav", ".webp", ".vgate")
 
 
 def _creative_snapshot() -> set[str]:

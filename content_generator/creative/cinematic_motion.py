@@ -249,7 +249,7 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
         # Platform-specific CTA and chrome
         if surf == "short":
             cta = "SUBSCRIBE FOR COFFEE SECRETS"
-            eyebrow_badge = "YOUTUBE SHORTS  •  COFFEE SECRETS"
+            eyebrow_badge = ""  # nightly 9 Dec: no YouTube Shorts badge on Shorts frames
             badge_border = (220, 50, 40)
             badge_text_col = (255, 220, 100)
             head_col = (255, 222, 0)       # High-visibility Canary Yellow
@@ -282,6 +282,9 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
         plans, text_end = [], text_top
         for b in beats:
             head = rc.guard(str(b.get("on") or "")).upper()
+            if surf == "short":
+                from content_generator.creative.hero_cards import yt_hook
+                head = yt_hook(head, sku, seed).upper()
             f, lines = pc.fit_headline(scratch, head, W - 2 * m, H * 0.13, start=104, min_size=60, max_lines=2)
             words, y = _word_layout(scratch, lines, f, text_top, W / 2)
             sub_t = rc.guard(str(b.get("sub") or ""))
@@ -289,7 +292,7 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
             end = y + int(H * 0.038) + len(sub_lines) * int(bf.size * 1.25) + int(H * 0.012) + bf.size * 2
             plans.append(dict(font=f, words=words, y_end=y, sub_lines=sub_lines))
             text_end = max(text_end, end)
-        jar_h = min(int(H * 0.44 * jar_scale), base_y - text_end - int(H * 0.03))
+        jar_h = min(int(H * (0.52 if surf == "short" else 0.44) * jar_scale), base_y - text_end - int(H * 0.03))
         if jar_source:
             from content_generator.creative import jar_provenance as _jp
             if not _jp._trusted_jar_asset(jar_source):
@@ -437,7 +440,8 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
             # The sales story already has one wordmark and one CTA. A second
             # badge, a shop sticker, and a second pill are what the vision gate
             # scores as clutter. Daily reel and story chrome is unchanged.
-            if not end_cta:
+            bp_y = int(H * 0.09)
+            if not end_cta and eyebrow_badge:
                 badge_w = tldraw.textlength(eyebrow_badge, font=badge_font)
                 bp_w = int(badge_w + 32)
                 bp_x = (W - bp_w) // 2
@@ -446,15 +450,7 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
                                          fill=(16, 10, 6, 220), outline=badge_border, width=1)
                 tldraw.text((W // 2, bp_y + 18), eyebrow_badge, font=badge_font, fill=badge_text_col, anchor="mm")
 
-            # Draw YouTube Shorts Scene / Part Pill
-            if surf == "short" and num_plans > 1:
-                part_label = f"PART {bi + 1} OF {num_plans}"
-                pw = tldraw.textlength(part_label, font=pill_font)
-                pp_w = int(pw + 24)
-                pp_x = W - m - pp_w
-                tldraw.rounded_rectangle([(pp_x, bp_y + 2), (pp_x + pp_w, bp_y + 34)], radius=8,
-                                         fill=(36, 10, 8, 230), outline=(220, 60, 40), width=1)
-                tldraw.text((pp_x + pp_w // 2, bp_y + 18), part_label, font=pill_font, fill=(255, 230, 200), anchor="mm")
+            # Nightly 9 Dec: no PART x OF y pill on Shorts frames.
 
             # Word-by-word kinetic text
             for wi, (wd, x, y) in enumerate(pl["words"]):

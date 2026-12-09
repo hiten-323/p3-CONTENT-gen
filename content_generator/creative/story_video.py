@@ -80,6 +80,18 @@ def build_story_video(
                 else str(on_date)[:10] if on_date else today_ist().isoformat())
     from content_generator.creative.approved_photos import _norm_sku
     sku = _norm_sku(product) or _norm_sku(_sku_from(reference_text or headline, day)) or "bold"
+    # Nightly 9 Dec: never draw one product's jar (and price) under copy naming another.
+    from content_generator.creative import onscreen_guard as _og
+    _mismatch = _og.product_mismatch(f"{headline} {sub}", sku, _og.resolve_sku(product) or sku)
+    if _mismatch:
+        logger.error("[story_video] story held: jar %s does not match the copy: %s", sku, _mismatch)
+        try:
+            from content_generator.scheduler.daily import _remember_obstacle
+            _remember_obstacle("ig_story", "story_product_mismatch: " + "; ".join(_mismatch),
+                               "visual_gate", gate="story_product_mismatch")
+        except Exception:
+            pass
+        return None
 
     gate_rejected = False
     if os.getenv("CINEMATIC_VIDEO", "1") != "0":
