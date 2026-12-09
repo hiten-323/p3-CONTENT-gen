@@ -5,96 +5,6 @@
     "results": {
       "linkedin": {
         "success": true,
-        "post_id": "urn:li:share:7518512138450325504",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7518512138450325504/",
-        "error": null,
-        "ledger_status": "VERIFIED_LIVE",
-        "ledger_attempt_count": 1,
-        "duration_ms": 3973
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "jTaqBSOBXxc",
-        "media_id": "jTaqBSOBXxc",
-        "video_id": "jTaqBSOBXxc",
-        "permalink": "https://www.youtube.com/shorts/jTaqBSOBXxc",
-        "url": "https://www.youtube.com/shorts/jTaqBSOBXxc",
-        "duration_ms": 0
-      },
-      "threads": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "post_id": "",
-        "url": "",
-        "error": "prepublish_gate:viral_readiness_failed",
-        "gate": {
-          "allowed": false,
-          "asset_key": "threads_post",
-          "reason": "viral_readiness_failed",
-          "checks": {
-            "editorial": true,
-            "viral_readiness": {
-              "score": 57.0,
-              "passes": false,
-              "dimensions": {
-                "hook": 4.0,
-                "novelty": 15.0,
-                "retention": 10.0,
-                "payoff": 0.0,
-                "share_reason": 10.0,
-                "follow_reason": 4.0,
-                "platform_nativeness": 4.0,
-                "truth_and_integrity": 10.0
-              },
-              "reasons": [
-                "weak or missing dedicated hook",
-                "high factual novelty (3 specific details)",
-                "payoff deficit: opens a curiosity loop and never closes it \u2014 the viewer learns nothing, which is the definition of bait",
-                "Threads post exceeds 480 characters"
-              ],
-              "basis": "pre-publication creative viral-readiness evaluation"
-            }
-          }
-        },
-        "ledger_status": "SKIPPED",
-        "ledger_attempt_count": 2,
-        "duration_ms": 2308
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Published: Linkedin, Youtube | Held for slot: Instagram, Facebook | Skipped: Threads, Blog",
-      "published_platforms": [
-        "linkedin",
-        "youtube"
-      ],
-      "timestamp": "2026-10-21T03:23:04"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "day_number": 293,
-    "results": {
-      "linkedin": {
-        "success": true,
         "attempted": false,
         "skipped": true,
         "error": "",
@@ -5513,6 +5423,68 @@
         "linkedin"
       ],
       "timestamp": "2026-12-09T11:27:39"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "day_number": 342,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7536274705947926528",
+        "media_id": "urn:li:share:7536274705947926528",
+        "video_id": "urn:li:share:7536274705947926528",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7536274705947926528/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7536274705947926528/",
+        "duration_ms": 4
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 12,
+        "duration_ms": 14634
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 04:11:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AAV6l1px7M1Zyt_W2qUVr2z\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 12,
+        "duration_ms": 4806
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Blog | Failed: Threads",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-09T12:11:17"
     }
   }
 ]

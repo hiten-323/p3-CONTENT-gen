@@ -517,7 +517,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 118,
+      "count": 127,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -536,7 +536,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 102,
+      "count": 111,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -595,7 +595,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 85,
+      "count": 87,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -734,7 +734,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 53,
+      "count": 56,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -832,7 +832,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 37,
+      "count": 39,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Lift hook, curiosity_gap, comment_trigger: The hook 'Your 7:15 AM coffee cup hides a 20% secret' is too vague and feels like generic morning content, not a brand-specific revelation. The curiosity gap about the 80/20 ratio is there but buried in the middle; it needs to lead. The comment trigger 'Comment ULTRA' is passive and does not create a real-time engagement loop. The format has strong relatability (Indian morning ritual) but the beat pacing and on-screen text timing need tightening to meet",
@@ -852,7 +852,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 34,
+      "count": 37,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -870,7 +870,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 34,
+      "count": 37,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -1027,6 +1027,26 @@
     },
     {
       "code": "aesthetic",
+      "count": 17,
+      "feedback": "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'PART 5 OF 5') clutter the top.; static_background:motion=10.6",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-09",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'P",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Jar too small and floating \u2014 no surface, shadow or grounding, does not fill frame as hero; Reads as text poster with long sub-headline under COMMENT CRYSTALS, no instant benefit hook; Tiny illegible top pills and YouTube Shorts branding clutter frame and mismatch Instagram D",
+        "aesthetic_below_8.0:3.0; The image is a messy collage of multiple frames rather than a single cohesive creative, creating a disjointed and unprofessional look.; The product jar is small and centered in a vast amount of empty space, failing to act as a strong focal point.; The headline 'COMMENT CRYST",
+        "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'P"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
       "count": 16,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
@@ -1061,26 +1081,6 @@
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
       "stage": "video_render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 16,
-      "feedback": "aesthetic_below_8.0:3.0; The image is a messy collage of multiple frames rather than a single cohesive creative, creating a disjointed and unprofessional look.; The product jar is small and centered in a vast amount of empty space, failing to act as a strong focal point.; The headline 'COMMENT CRYSTALS' is a confusing, non-commercial hook that does not stop the scroll or drive purchase intent.; st",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-09",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:3.0; The image is a messy collage of multiple frames rather than a single cohesive creative, creating a disjointed and unprofessional look.; The product jar is small and centered in a vast amount of empty space, failing to act as a strong focal point.; The headline 'COMMENT CRYST",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; Looks like a YouTube video thumbnail or template rather than a premium D2C brand ad; Call-to-action text ('Comment CRYCRYSTALS...') and top badges ('YOUTUBE SHORTS', 'PART 5 OF 5') make it read like a text poster or video frame; Background is flat and muddy brown with generi",
-        "aesthetic_below_8.0:4.0; Jar too small and floating \u2014 no surface, shadow or grounding, does not fill frame as hero; Reads as text poster with long sub-headline under COMMENT CRYSTALS, no instant benefit hook; Tiny illegible top pills and YouTube Shorts branding clutter frame and mismatch Instagram D",
-        "aesthetic_below_8.0:3.0; The image is a messy collage of multiple frames rather than a single cohesive creative, creating a disjointed and unprofessional look.; The product jar is small and centered in a vast amount of empty space, failing to act as a strong focal point.; The headline 'COMMENT CRYST"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1298,6 +1298,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 10,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-09",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "growth_reel|visual_gate|generic_hook",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; Headline 'Shop Purity Beans' feels generic and lacks a strong hook or emotional driver.; Typography stack feels a bit cluttered with three different styles/sizes clustered at the top.; Website URL pill button is a dated direct-response design pattern that detracts from premium aesthetics.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
       "code": "brand",
       "count": 9,
       "feedback": "The concept is strong and the 'office shelf audit' format is genuinely saveable, but the carousel is truncated mid-sentence on slide 6 ('COMMENT AUDIT AND I WILL SEND THE CHEC') \u2014 this is a shell object failure and must be regenerated with a complete slide 6 and a valid closing slide with CTA, website, and product mention. Slide 2 repeats the slide 1 idea (someone who quit bought the jar) without",
@@ -1392,26 +1410,8 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 8,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-09",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "growth_reel|visual_gate|generic_hook",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; The background feels muddy and digital rather than photographic or rich, lacking genuine lighting depth.; The headline 'Shop Purity Beans' is generic and acts more like an ad banner than a strong brand hook.; The website pill button floating in the middle creates awkward visual clutter and breaks typographic flow.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
-      "status": "gate_holding"
-    },
-    {
       "code": "provider:pexels",
-      "count": 7,
+      "count": 8,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -2064,6 +2064,24 @@
       "reason": "aesthetic_below_8.0:3.0; Plain isolated product cutout on a white background lacking any lifestyle context or editorial art direction; Zero typography, hook, or promotional messaging present outside the product label; Amateur lighting and harsh shadow clipping indicating a basic e-commerce asset rat",
       "recent_samples": [
         "aesthetic_below_8.0:3.0; Plain isolated product cutout on a white background lacking any lifestyle context or editorial art direction; Zero typography, hook, or promotional messaging present outside the product label; Amateur lighting and harsh shadow clipping indicating a basic e-commerce asset rat"
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 1,
+      "feedback": "aesthetic_below_8.0:3.0; Lacks a clear focal point; the image is a split-screen of the same product rather than a single impactful shot.; No hook or headline text to stop the scroll; it reads as a generic product catalog image.; Flat white background with no depth, shadow play, or rich color palette.",
+      "first_seen": "2026-12-09",
+      "fix": "",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "growth_reel|local_ffmpeg_visual_gate|generic_hook",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:3.0; Lacks a clear focal point; the image is a split-screen of the same product rather than a single impactful shot.; No hook or headline text to stop the scroll; it reads as a generic product catalog image.; Flat white background with no depth, shadow play, or rich color palette",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; Lacks a clear focal point; the image is a split-screen of the same product rather than a single impactful shot.; No hook or headline text to stop the scroll; it reads as a generic product catalog image.; Flat white background with no depth, shadow play, or rich color palette"
       ],
       "stage": "render",
       "status": "gate_holding"
@@ -9642,26 +9660,6 @@
         "The content scores below the 8.0 threshold primarily due to a truncated script (Scene 3 spoken text cuts off mid-sentence) and a weak final payoff loop. The hook 'Your instant coffee hides the chicory %' is strong contrarian framing, but the cafe latte comparison in Scene 1 is factually risky \u2014 most",
         "The hook 'Your office coffee jar hides 30% chicory' falsely accuses the viewer's current brand \u2014 many Indian instant coffees are 100% coffee. This triggers skepticism, not curiosity, and drops attention at Scene 2. Scene 2's red highlight on 'Chicory 30%' on the Ultra Blend label visually contradict",
         "Hook is functional but generic \u2014 'Turn your coffee jar around' could apply to any brand. Lacks betrayal or identity challenge. Scene 2 tension line ('clever marketing words') is vague \u2014 name the specific deception (chicory as filler, hidden percentages) to spike curiosity. Scene 3 turn line uses 'go"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "editorial",
-      "count": 4898,
-      "feedback": "The hook lands well and the product is prominent. To push scores higher, consider tightening the spoken line in scene 2 to be more urgent ('Stop trusting the front \u2014 the back tells the truth.'). The pacing is solid, but ensure the 'shopping' gesture in scene 5 feels like a natural next step, not a hard sell. The label texture on the Purista jar is strong \u2014 keep that close-up focus.",
-      "first_seen": "2026-11-17",
-      "fix": "",
-      "gate": "editorial",
-      "id": "youtube|editorial|editorial",
-      "label": "yt_short",
-      "last_seen": "2026-12-05",
-      "platform": "youtube",
-      "reason": "The hook lands well and the product is prominent. To push scores higher, consider tightening the spoken line in scene 2 to be more urgent ('Stop trusting the front \u2014 the back tells the truth.'). The pacing is solid, but ensure the 'shopping' gesture in scene 5 feels like a natural next step, not a h",
-      "recent_samples": [
-        "Content is strong but feels slightly editorial. To push overall above 8, inject more Indian consumer context and make the hook more visceral. Add a brief line about 'chai tapri memories' or 'office desk struggles' to ground it in real life. The final CTA placement is good, but ensure the jar appears",
-        "Content is strong and meets the 8 threshold on clarity and hook. To push scores higher, consider sharpening the 'problem' line in Scene 1 to make the frustration more specific and relatable (e.g., referencing the 'mud' or 'burnt taste' immediately). The hook is effective, but the opening spoken line",
-        "The hook lands well and the product is prominent. To push scores higher, consider tightening the spoken line in scene 2 to be more urgent ('Stop trusting the front \u2014 the back tells the truth.'). The pacing is solid, but ensure the 'shopping' gesture in scene 5 feels like a natural next step, not a h"
       ],
       "stage": "generation",
       "status": "gate_holding"
