@@ -496,6 +496,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:hf_wan",
+      "count": 136,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_wan",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "hf_wan:empty_result_or_missing_file",
+      "recent_samples": [
+        "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "process_match",
       "count": 132,
       "feedback": "The opening line is a product spec, not a scroll-stopper \u2014 'Purity Beans Purista is freeze-dried pure Robusta' reads like a label read-aloud and fails the 2-second test. Lead with a reverse-qualifier or betrayal-style hook that creates tension first, then reveal the product as the answer. Example rewrite: 'If you cannot name the process on your coffee jar, you cannot taste the difference.' Follow",
@@ -516,27 +535,8 @@
       "status": "gate_holding"
     },
     {
-      "code": "provider:hf_wan",
-      "count": 127,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_wan",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "hf_wan:empty_result_or_missing_file",
-      "recent_samples": [
-        "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
       "code": "provider:hf_ltx",
-      "count": 111,
+      "count": 120,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -595,7 +595,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 87,
+      "count": 89,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -713,6 +713,24 @@
       "status": "advisory_published"
     },
     {
+      "code": "provider:kaggle_bank",
+      "count": 59,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:kaggle_bank",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "kaggle_bank:missing_credentials_or_config",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 57,
       "feedback": "1) FORMAT_FIT: The format rules demand a swipe tension on EVERY slide \u2014 a visible reason to swipe. Slide 5 currently closes the loop ('That is the whole audit') and kills momentum before the CTA. End slide 5 with a forward line: 'But two of those jars have a line you still have not read. Last slide.' 2) Slide 2 repeats slide 1 almost verbatim ('bought by someone who quit') \u2014 cut the duplication an",
@@ -731,24 +749,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "provider:kaggle_bank",
-      "count": 56,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:kaggle_bank",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "kaggle_bank:missing_credentials_or_config",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
     },
     {
       "code": "product_truth",
@@ -811,28 +811,8 @@
       "status": "advisory_published"
     },
     {
-      "code": "llm_viral",
-      "count": 39,
-      "feedback": "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday: show a typical office desk with a colleague\u2019s mug, a chai\u2011cup on a side table, or a student\u2019s backp",
-      "first_seen": "2026-12-07",
-      "fix": "Lift relatability: Make the scenario feel more everyday: show a typical office desk with a colleague\u2019s mug, a chai\u2011cup on a side table, or a student\u2019s backpack. This adds the subtle cultural touch that Indian coffee lovers instantly recognize, boosting the emotional pull. Keep the fog test but add a quick shot of a familiar setting to ground it in daily life. Add a quick visual cue of a common kitchen timer or a phone alarm set to 6:47 AM to reinforce the time reference. The loop works but consi",
-      "gate": "llm_viral",
-      "id": "growth_reel|llm_viral|llm_viral",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday:",
-      "recent_samples": [
-        "viral: score 7.0 < 9.0 (weakest: shareability, comment_trigger, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 6 [LIFT TO 9+]. The hook and vi",
-        "viral: score 5.5 < 9.0 (weakest: hook, relatability, format_fit). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. 1. Hook is too",
-        "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday:"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
-    },
-    {
       "code": "aesthetic",
-      "count": 39,
+      "count": 41,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Lift hook, curiosity_gap, comment_trigger: The hook 'Your 7:15 AM coffee cup hides a 20% secret' is too vague and feels like generic morning content, not a brand-specific revelation. The curiosity gap about the 80/20 ratio is there but buried in the middle; it needs to lead. The comment trigger 'Comment ULTRA' is passive and does not create a real-time engagement loop. The format has strong relatability (Indian morning ritual) but the beat pacing and on-screen text timing need tightening to meet",
@@ -852,7 +832,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 37,
+      "count": 40,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -870,7 +850,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 37,
+      "count": 40,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -885,6 +865,26 @@
       ],
       "stage": "background_provider",
       "status": "gate_holding"
+    },
+    {
+      "code": "llm_viral",
+      "count": 39,
+      "feedback": "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday: show a typical office desk with a colleague\u2019s mug, a chai\u2011cup on a side table, or a student\u2019s backp",
+      "first_seen": "2026-12-07",
+      "fix": "Lift relatability: Make the scenario feel more everyday: show a typical office desk with a colleague\u2019s mug, a chai\u2011cup on a side table, or a student\u2019s backpack. This adds the subtle cultural touch that Indian coffee lovers instantly recognize, boosting the emotional pull. Keep the fog test but add a quick shot of a familiar setting to ground it in daily life. Add a quick visual cue of a common kitchen timer or a phone alarm set to 6:47 AM to reinforce the time reference. The loop works but consi",
+      "gate": "llm_viral",
+      "id": "growth_reel|llm_viral|llm_viral",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday:",
+      "recent_samples": [
+        "viral: score 7.0 < 9.0 (weakest: shareability, comment_trigger, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 6 [LIFT TO 9+]. The hook and vi",
+        "viral: score 5.5 < 9.0 (weakest: hook, relatability, format_fit). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. 1. Hook is too",
+        "viral: score 7.43 < 9.0 (weakest: relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. Make the scenario feel more everyday:"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
     },
     {
       "code": "product_truth",
@@ -929,7 +929,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 24,
+      "count": 25,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -938,7 +938,7 @@
       "label": "growth_reel",
       "last_seen": "2026-12-09",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:growth_reel_v1: aesthetic_below_8.0:4.0; The background feels muddy and digital rather than photographic or rich, lacking genuine lighting depth.; Typography at the top feels a bit generic and crowded, mixing serif header with italic sub-copy and a pill URL.; The jar cutout has a harsh edge and sits awkwardly in the frame, lacking realistic contact shadows or grounding on the surface.",
+      "reason": "ad_creator_visual_gate:growth_reel_v1: aesthetic_below_8.0:4.0; The background looks muddy, low-res, and artificially blurred with random dark artifacts, lacking premium depth.; Typography hierarchy is weak: the main headline is generic and the URL pill feels dated and cluttered right underneath.; The jar edges are poorly masked/cut out, looking pasted onto the background rather than sitting naturally in a lit environment.",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -1027,8 +1027,8 @@
     },
     {
       "code": "aesthetic",
-      "count": 17,
-      "feedback": "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'PART 5 OF 5') clutter the top.; static_background:motion=10.6",
+      "count": 18,
+      "feedback": "aesthetic_below_8.0:4.0; Resembling a text poster or informational graphic rather than a premium D2C brand ad; Call-to-action heavy ('Comment CRYSTALS...') creates a cluttered, low-trust feel; Lighting on the product jar lacks depth and dimensionality against the flat gradient background; static_background:motion=10.6",
       "first_seen": "2026-12-07",
       "fix": "",
       "gate": "youtube_short_visual_gate",
@@ -1036,11 +1036,11 @@
       "label": "yt_short",
       "last_seen": "2026-12-09",
       "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'P",
+      "reason": "aesthetic_below_8.0:4.0; Resembling a text poster or informational graphic rather than a premium D2C brand ad; Call-to-action heavy ('Comment CRYSTALS...') creates a cluttered, low-trust feel; Lighting on the product jar lacks depth and dimensionality against the flat gradient background; static_bac",
       "recent_samples": [
-        "aesthetic_below_8.0:4.0; Jar too small and floating \u2014 no surface, shadow or grounding, does not fill frame as hero; Reads as text poster with long sub-headline under COMMENT CRYSTALS, no instant benefit hook; Tiny illegible top pills and YouTube Shorts branding clutter frame and mismatch Instagram D",
         "aesthetic_below_8.0:3.0; The image is a messy collage of multiple frames rather than a single cohesive creative, creating a disjointed and unprofessional look.; The product jar is small and centered in a vast amount of empty space, failing to act as a strong focal point.; The headline 'COMMENT CRYST",
-        "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'P"
+        "aesthetic_below_8.0:4.0; Looks like a generic informational slide or YouTube Short thumbnail rather than a high-end D2C coffee brand ad.; The background is flat, muddy, and lacks rich color depth or realistic lighting/shadows.; Multiple distracting UI elements and text callouts ('YOUTUBE SHORTS', 'P",
+        "aesthetic_below_8.0:4.0; Resembling a text poster or informational graphic rather than a premium D2C brand ad; Call-to-action heavy ('Comment CRYSTALS...') creates a cluttered, low-trust feel; Lighting on the product jar lacks depth and dimensionality against the flat gradient background; static_bac"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
@@ -1084,6 +1084,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 16,
+      "feedback": "aesthetic_below_8.0:3.0; No background, environment, or lifestyle context\u2014looks like a raw product cutout rather than a finished Instagram creative.; Completely lacks typography, a hook, or any marketing messaging.; Very low visual polish and lacks premium depth or rich color grading.",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "growth_reel|local_ffmpeg_visual_gate|aesthetic",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:3.0; No background, environment, or lifestyle context\u2014looks like a raw product cutout rather than a finished Instagram creative.; Completely lacks typography, a hook, or any marketing messaging.; Very low visual polish and lacks premium depth or rich color grading.",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; thumb_stop:3.0; No background, environment, or lifestyle context\u2014appears to be a raw product cutout rather than a finished social ad.; Lacks any typography, headline, or hook whatsoever; missing brand messaging entirely.",
+        "aesthetic_below_8.0:3.0; Plain white background cutout lacks any lifestyle context, rich color, or depth expected from a premium D2C brand; Zero typography, headline, or hook present on the tile\u2014reads purely like an e-commerce product cutout rather than a scroll-stopping social ad; Product presentat",
+        "aesthetic_below_8.0:3.0; No background, environment, or lifestyle context\u2014looks like a raw product cutout rather than a finished Instagram creative.; Completely lacks typography, a hook, or any marketing messaging.; Very low visual polish and lacks premium depth or rich color grading."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 15,
       "feedback": "brand: ['product truth: invented product claim', 'product truth: invented product claim']",
@@ -1101,26 +1121,6 @@
         "brand: ['product truth: invented product claim', 'product truth: invented product claim']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 15,
-      "feedback": "aesthetic_below_8.0:3.0; Plain white background cutout lacks any lifestyle context, rich color, or depth expected from a premium D2C brand; Zero typography, headline, or hook present on the tile\u2014reads purely like an e-commerce product cutout rather than a scroll-stopping social ad; Product presentation is a basic, unstyled PNG on white with no surface grounding or editorial lighting",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "local_ffmpeg_visual_gate",
-      "id": "growth_reel|local_ffmpeg_visual_gate|aesthetic",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; Plain white background cutout lacks any lifestyle context, rich color, or depth expected from a premium D2C brand; Zero typography, headline, or hook present on the tile\u2014reads purely like an e-commerce product cutout rather than a scroll-stopping social ad; Product presentat",
-      "recent_samples": [
-        "aesthetic_below_8.0:3.0; Plain white background cutout lacks any lifestyle context or premium coffee atmosphere; No typography, hooks, or messaging present to drive conversion or engagement; Flat product shot looks like an e-commerce catalog cutout rather than a thumb-stopping Instagram ad creative",
-        "aesthetic_below_8.0:3.0; thumb_stop:3.0; No background, environment, or lifestyle context\u2014appears to be a raw product cutout rather than a finished social ad.; Lacks any typography, headline, or hook whatsoever; missing brand messaging entirely.",
-        "aesthetic_below_8.0:3.0; Plain white background cutout lacks any lifestyle context, rich color, or depth expected from a premium D2C brand; Zero typography, headline, or hook present on the tile\u2014reads purely like an e-commerce product cutout rather than a scroll-stopping social ad; Product presentat"
-      ],
-      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -1279,6 +1279,24 @@
     },
     {
       "code": "generic_hook",
+      "count": 11,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-09",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "growth_reel|visual_gate|generic_hook",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:6.0; The product jar is cut off at the bottom of the frame, failing the requirement for a sharp, complete product presentation.; The headline 'Shop Purity Beans' is a generic call-to-action that reads more like a text poster than a compelling creative hook.; The background is a flat, dark gradient that lacks the rich depth and premium texture expected of a high-end D2C brand.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
       "count": 10,
       "feedback": "The hook 'READ THE BACK LABEL' is decent curiosity but generic \u2014 it could apply to any packaged food brand, so hook_strength is capped. The subtext 'Most coffee drinkers never check it Purista is pure Robusta' has a missing punctuation/grammar stumble that causes an attention drop right at the critical 2-second mark. Brand clarity is weak: the poll question is process-focused (freeze-dried vs aggl",
       "first_seen": "2026-12-07",
@@ -1295,24 +1313,6 @@
         "The hook 'READ THE BACK LABEL' is decent curiosity but generic \u2014 it could apply to any packaged food brand, so hook_strength is capped. The subtext 'Most coffee drinkers never check it Purista is pure Robusta' has a missing punctuation/grammar stumble that causes an attention drop right at the criti"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 10,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-09",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "growth_reel|visual_gate|generic_hook",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; Headline 'Shop Purity Beans' feels generic and lacks a strong hook or emotional driver.; Typography stack feels a bit cluttered with three different styles/sizes clustered at the top.; Website URL pill button is a dated direct-response design pattern that detracts from premium aesthetics.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1333,6 +1333,24 @@
         "The concept is strong and the 'office shelf audit' format is genuinely saveable, but the carousel is truncated mid-sentence on slide 6 ('COMMENT AUDIT AND I WILL SEND THE CHEC') \u2014 this is a shell object failure and must be regenerated with a complete slide 6 and a valid closing slide with CTA, websi"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:pexels",
+      "count": 9,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pexels",
+      "label": "growth_reel",
+      "last_seen": "2026-12-09",
+      "platform": "instagram",
+      "reason": "pexels:rejected_after_visual_gate",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -1407,24 +1425,6 @@
         "The hook and sensory concept are excellent \u2014 'sticky residue at 7 AM' is a specific, relatable pattern interrupt that stops the scroll. However, brand clarity fails because the Purista jar never appears in the ai_image_prompts, ai_video_prompts, or frames. For a brand-track asset (funnel_objective: "
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:pexels",
-      "count": 8,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pexels",
-      "label": "growth_reel",
-      "last_seen": "2026-12-09",
-      "platform": "instagram",
-      "reason": "pexels:rejected_after_visual_gate",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
