@@ -2486,41 +2486,13 @@
     "save_trigger": "Save this before your next grocery run — real coffee matters.",
     "share_trigger": "Share with someone who starts every morning with coffee.",
     "hook": "Your morning coffee tastes burnt because boiling water is killing the aroma.",
-    "editorial_score": {
-      "shareability": 7.5,
-      "saveability": 8.0,
-      "emotion_pull": 6.5,
-      "hook_strength": 8.5,
-      "brand_clarity": 8.0,
-      "overall": 7.7,
-      "verdict": "REJECT",
-      "feedback": "The hook (line 1) is sharp and stops the scroll. Line 2 delivers a real brewing tip but it's generic — it could apply to Nescafé, Bru, or any instant coffee. The Purista mention feels tacked on rather than earned; nothing explains why Purista's freeze-dried Robusta granules specifically reward a 30-second wait. Emotion_pull is low because the post is purely functional with no identity, pride, or relatable Indian morning moment. The comment trigger ('first word on the jar label') is weak bait — it asks for a trivial observation, not an opinion or identity statement. To pass: tie the temperature tip to Purista's process (e.g., 'Purista's freeze-dried granules release peak aroma at 93°C, not 100°C'), add a line like 'Your ₹500/kg coffee deserves those 30 seconds,' and replace the comment trigger with 'Comment BOLD if you've been pouring boiling water straight from"
-    },
-    "viral_potential": {
-      "scores": {
-        "hook": 8.0,
-        "curiosity_gap": 8.0,
-        "relatability": 9.0,
-        "shareability": 8.0,
-        "comment_trigger": 8.0,
-        "format_fit": 9.0,
-        "follow_cta": 8.0
-      },
-      "overall": 8.29,
-      "weakest": [
-        "shareability"
-      ],
-      "feedback": "The opening hot take is sharp, highly relatable to anyone making instant coffee at home, and immediately actionable. The transition into using Purista is natural and accurate to the product rules (Purista is freeze-dried Robusta). To maximize shareability further, emphasize the exact temperature science or contrast it directly with how most people ruin their morning cup.",
-      "better_hook": "Boiling water is destroying your morning coffee before you even take a sip.",
-      "passed": false,
-      "honesty": [],
-      "pass_mark": 9.0
-    },
     "viral_advisory": {
       "miss": true,
-      "viral": 8.29,
+      "viral": 7.0,
       "pass_mark": 9.0,
       "weakest": [
+        "comment_trigger",
+        "format_fit",
         "shareability"
       ]
     },
@@ -2658,7 +2630,41 @@
     "hook_text": "Your morning coffee tastes burnt because boiling water is killing the aroma.",
     "chosen_hook": "Your morning coffee tastes burnt because boiling water is killing the aroma.",
     "viral_readiness_score": 76.0,
-    "editorial_error": "editorial time budget reached before this piece passed — best draft kept (editorial 7.7, viral 8.29 < 9.0)"
+    "needs_regen": true,
+    "regen_round": 2,
+    "editorial_score": {
+      "shareability": 8.5,
+      "saveability": 9.0,
+      "emotion_pull": 8.5,
+      "hook_strength": 9.2,
+      "brand_clarity": 9.0,
+      "overall": 8.8,
+      "verdict": "PASS",
+      "feedback": "The asset opens with a direct, practical problem (burnt coffee taste caused by boiling water) and provides an immediate, actionable fix. Mentioning Purista freeze-dried gourmet robusta ties the educational tip directly to the product without feeling overly promotional. The comment and save triggers are clear, and the link placement is correct.",
+      "retention_audit": ""
+    },
+    "viral_potential": {
+      "scores": {
+        "hook": 8.5,
+        "curiosity_gap": 7.5,
+        "relatability": 8.0,
+        "shareability": 7.0,
+        "comment_trigger": 5.0,
+        "format_fit": 6.0,
+        "follow_cta": 7.0
+      },
+      "overall": 7.0,
+      "weakest": [
+        "comment_trigger",
+        "format_fit",
+        "shareability"
+      ],
+      "feedback": "The piece is currently written like an Instagram caption, not a Threads post. Threads is a conversation-first platform; the current 'comment an emoji' prompt feels like 'engagement bait' which users on Threads actively ignore. To fix: 1. Remove the URL and hashtags from the main text—they kill the organic 'vibe' of a Threads thread. 2. Instead of 'Drop an emoji', ask a polarizing or high-intent question (e.g., 'Do you boil your water or let it sit?'). 3. Make the 'Truth' more punchy. 4. Move the product link to the first reply to maintain the 'natural conversation' look.",
+      "better_hook": "Stop pouring boiling water directly onto your instant coffee. You're burning the flavor.",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
+    }
   },
   "facebook_post": {
     "angle": "FAMILY KITCHEN TRUTH",
@@ -4510,6 +4516,16 @@
         "attempt": 2,
         "rung": "feedback",
         "feedback": "The hook (line 1) is sharp and stops the scroll. Line 2 delivers a real brewing tip but it's generic — it could apply to Nescafé, Bru, or any instant coffee. The Purista mention feels tacked on rather than earned; nothing explains why Purista's freeze-dried Robusta granules specifically reward a 30-"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 7.0 < 9.0 (weakest: comment_trigger, format_fit, shareability). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 7.5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]."
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "viral: score 4.0 < 9.0 (weakest: shareability, follow_cta, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 3 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 4 [LIFT TO 9+], follow_cta: 2 [LIFT T"
       }
     ],
     "yt_short": [
@@ -7419,5 +7435,8 @@
       "hook is too short to communicate a clear curiosity/problem"
     ],
     "asset_count": 26
+  },
+  "mandatory_regen_rounds": {
+    "threads_post": 2
   }
 }
