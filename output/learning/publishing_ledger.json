@@ -26905,7 +26905,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:00:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEIpcYXgaPNtAvFs4vQgkoN\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:53:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AHFkCuUlkeeP4QUAqe5JNp5\"}}",
       "history": [
         {
           "at": "2026-12-08T19:53:40+00:00",
@@ -26936,25 +26936,30 @@
           "at": "2026-12-09T05:00:30+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:00:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEIpcYXgaPNtAvFs4vQgkoN\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-09T05:53:36+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:53:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AHFkCuUlkeeP4QUAqe5JNp5\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-09T05:00:30+00:00",
-      "next_retry_at": "2026-12-09T05:00:30+00:00",
+      "last_attempt_at": "2026-12-09T05:53:36+00:00",
+      "next_retry_at": "2026-12-09T05:53:36+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T05:00:30+00:00",
+      "updated_at": "2026-12-09T05:53:36+00:00",
       "url": ""
     },
     "2026-12-09|generate|threads|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:07:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASxhuiZ241h22VXc_T2XJvf\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:57:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AodFkCczzZrILsJVkNyGpV6\"}}",
       "history": [
         {
           "at": "2026-12-09T03:45:16+00:00",
@@ -27015,11 +27020,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T05:57:08+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:57:12+00:00",
+          "attempt": 5,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:57:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AodFkCczzZrILsJVkNyGpV6\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T05:07:27+00:00",
+      "last_attempt_at": "2026-12-09T05:57:08+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:07:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASxhuiZ241h22VXc_T2XJvf\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:57:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AodFkCczzZrILsJVkNyGpV6\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -27028,14 +27048,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T05:07:30+00:00",
+      "updated_at": "2026-12-09T05:57:12+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-09|generate|youtube|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
@@ -27100,9 +27120,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T05:56:57+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:57:08+00:00",
+          "attempt": 5,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T05:07:20+00:00",
+      "last_attempt_at": "2026-12-09T05:56:57+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -27113,7 +27148,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-09T05:07:27+00:00",
+      "updated_at": "2026-12-09T05:57:08+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -27363,11 +27398,11 @@
     },
     "2026-12-09|morning|instagram_story|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' spans four lines), pushing it toward text-poster territory.; The background vignette and circular graphic element feel a bit dated and generic rather than high-end D2C.; Brand name and handle placement are cluttered near ",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' is 4 words, bordering on text poster territory); Background gradient feels a bit dated and digitally rendered rather than photographic; Typography styling for the sub-badges (black and cream pills) feels cluttered next to",
       "history": [
         {
           "at": "2026-12-09T05:10:20+00:00",
@@ -27383,20 +27418,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T05:57:17+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T06:12:33+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' is 4 words, bordering on text poster territory); Background gradient feels a bit dated and digitally rendered rather than photographic; Typography styling for the sub-badges (black and cream pills) feels cluttered next to",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T05:10:20+00:00",
+      "last_attempt_at": "2026-12-09T05:57:17+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' spans four lines), pushing it toward text-poster territory.; The background vignette and circular graphic element feel a bit dated and generic rather than high-end D2C.; Brand name and handle placement are cluttered near ",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' is 4 words, bordering on text poster territory); Background gradient feels a bit dated and digitally rendered rather than photographic; Typography styling for the sub-badges (black and cream pills) feels cluttered next to",
         "success": false
       },
-      "next_retry_at": "2026-12-09T05:20:07+00:00",
+      "next_retry_at": "2026-12-09T06:12:33+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-09T05:20:07+00:00",
+      "updated_at": "2026-12-09T06:12:33+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
