@@ -25585,7 +25585,7 @@
     },
     "2026-12-08|generate|threads|pb_9259c6b352": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-08",
       "content_id": "pb_9259c6b352",
       "day_number": 341,
@@ -25650,27 +25650,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T02:37:27+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T02:37:31+00:00",
+          "attempt": 5,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-08T17:08:01+00:00",
+      "last_attempt_at": "2026-12-09T02:37:27+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-08T17:08:04+00:00",
+      "next_retry_at": "2026-12-09T02:37:31+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-08T17:08:04+00:00",
+      "updated_at": "2026-12-09T02:37:31+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-08|generate|youtube|pb_9259c6b352": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-08",
       "content_id": "pb_9259c6b352",
       "day_number": 341,
@@ -25735,9 +25750,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T02:37:16+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T02:37:27+00:00",
+          "attempt": 5,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-08T17:07:16+00:00",
+      "last_attempt_at": "2026-12-09T02:37:16+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -25748,7 +25778,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-08T17:08:01+00:00",
+      "updated_at": "2026-12-09T02:37:27+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -26604,7 +26634,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 18:09:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AKP3F8Y8ifC3uq1heCwXuRz\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 18:37:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AjEK24iImUT2HEvYAL-L2ja\"}}",
       "history": [
         {
           "at": "2026-12-08T19:53:40+00:00",
@@ -26615,16 +26645,21 @@
           "at": "2026-12-09T02:09:02+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 18:09:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AKP3F8Y8ifC3uq1heCwXuRz\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-09T02:37:15+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 18:37:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AjEK24iImUT2HEvYAL-L2ja\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-09T02:09:02+00:00",
-      "next_retry_at": "2026-12-09T02:09:02+00:00",
+      "last_attempt_at": "2026-12-09T02:37:15+00:00",
+      "next_retry_at": "2026-12-09T02:37:15+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T02:09:02+00:00",
+      "updated_at": "2026-12-09T02:37:15+00:00",
       "url": ""
     }
   },
