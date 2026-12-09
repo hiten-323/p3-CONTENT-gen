@@ -752,6 +752,13 @@ def _publish_slot_reel(slot: str, day: int, content: dict, approved: dict, slot_
                     slot, day, content,
                     "visual_qa_failed — " + "; ".join(visual.get("issues") or ["broken_render"]),
                 )}
+            # Nightly 9 Dec (run 48349442787): the video scored 3.0 and was held, then
+            # this static image went live with no 8.0 check. It must clear the gate.
+            from content_generator.creative import static_gate as _sg
+            static_hold = _sg.hold(feed, label=chosen)
+            if static_hold:
+                return {"contract": _held(slot, day, content,
+                                          "visual_gate_failed — " + static_hold["error"])}
             from content_generator.publisher.publishing_ledger import publish_with_ledger
             result = paused_result() if ig_paused else publish_with_ledger(
                 "instagram", content, slot, day,

@@ -54,7 +54,9 @@ def onscreen_chrome(format_type: str, product=None) -> tuple[str, str]:
     kind = _product_class(product)
     fmt = str(format_type or "reel").strip().lower()
     if fmt == "short":
-        badge = "YOUTUBE SHORTS"
+        # Nightly 9 Dec: no YouTube Shorts platform badge on the frame (the judge
+        # scored it as repurposed metadata). The jar and a 4-word hook carry it.
+        badge = ""
         if kind == "ultra":
             cta = "ULTRA BLEND  •  80% ARABICA  20% CHICORY"
         elif kind == "pure":
@@ -331,6 +333,9 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
             s_lines = _wrap(draw, clean_sub, sf, max_w)[:3] if clean_sub else []
         else:
             hf = _font(hf_size, bold=True, kind="sans")
+            if format_type == "short":
+                from content_generator.creative.hero_cards import yt_hook
+                headline = yt_hook(headline, seed=day)
             h_lines = _wrap(draw, headline.upper(), hf, max_w)[:2]
             sf_size = max(26, min(32, width // 34))
             sf = _font(sf_size, bold=True, kind="sans")
@@ -346,7 +351,8 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
         jar_bottom = int(height * 0.80)  # 1536px
         min_jar_top = text_bottom + 45   # Guaranteed breathing room between text and jar cap
         available_jar_h = max(300, jar_bottom - min_jar_top)
-        target_h = min(int(height * 0.40), available_jar_h - 20)
+        # Shorts: the jar is the hero (larger), the hook is 4 words or fewer.
+        target_h = min(int(height * (0.48 if format_type == "short" else 0.40)), available_jar_h - 20)
 
         # Knock out studio jar with high-res LANCZOS resampling
         try:
@@ -421,36 +427,23 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
         chrome_badge, chrome_cta = onscreen_chrome(format_type, product)
         category_text = badge or chrome_badge
 
-        cf = _font(22, bold=True)
-        cat_w = draw.textlength(category_text, font=cf)
-        cat_pill_w = int(cat_w + 36)
-        cat_pill_x = (width - cat_pill_w) // 2
-        badge_border = (220, 50, 40) if format_type == "short" else _GOLD
-        draw.rounded_rectangle(
-            [(cat_pill_x, 275), (cat_pill_x + cat_pill_w, 312)],
-            radius=12,
-            fill=(20, 14, 8),
-            outline=badge_border,
-            width=1,
-        )
-        badge_text_color = (255, 220, 100) if format_type == "short" else _GOLD
-        draw.text((width // 2, 293), category_text, font=cf, fill=badge_text_color, anchor="mm")
-
-        # Optional Scene Counter for YouTube Shorts (e.g. SCENE 1/4)
-        if format_type == "short" and total_scenes > 1:
-            scene_label = f"PART {scene_idx + 1} OF {total_scenes}"
-            scf = _font(18, bold=True)
-            sc_w = draw.textlength(scene_label, font=scf)
-            sc_pill_w = int(sc_w + 24)
-            sc_pill_x = width - margin - sc_pill_w
+        if category_text:
+            cf = _font(22, bold=True)
+            cat_w = draw.textlength(category_text, font=cf)
+            cat_pill_w = int(cat_w + 36)
+            cat_pill_x = (width - cat_pill_w) // 2
+            badge_border = (220, 50, 40) if format_type == "short" else _GOLD
             draw.rounded_rectangle(
-                [(sc_pill_x, 277), (sc_pill_x + sc_pill_w, 310)],
-                radius=8,
-                fill=(45, 12, 10),
-                outline=(220, 60, 40),
+                [(cat_pill_x, 275), (cat_pill_x + cat_pill_w, 312)],
+                radius=12,
+                fill=(20, 14, 8),
+                outline=badge_border,
                 width=1,
             )
-            draw.text((sc_pill_x + sc_pill_w // 2, 293), scene_label, font=scf, fill=(255, 230, 200), anchor="mm")
+            badge_text_color = (255, 220, 100) if format_type == "short" else _GOLD
+            draw.text((width // 2, 293), category_text, font=cf, fill=badge_text_color, anchor="mm")
+
+        # Nightly 9 Dec: no PART x OF y counter on Shorts frames.
 
         # 2. Headline in Safe Zone
         y = 345

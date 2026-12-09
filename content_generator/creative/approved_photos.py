@@ -618,6 +618,8 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
             if not entry.get("asset_real_jar_verified"):
                 _discard_render(meta.get("path"))
                 return None
+            from content_generator.creative import static_gate as _sg
+            _sg.record_pass(meta["path"], meta.get("visual_gate"))  # cleared 8.0 in render_until_pass
             return meta["path"]
         return render_studio_card(cut[(day * 3 + idx) % len(cut)], width, height, headline, body, label, day)
     except Exception as e:  # never break the pipeline; caller falls back

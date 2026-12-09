@@ -162,6 +162,16 @@ def post_content(content: dict, day: int = 0) -> dict:
         logger.error("[instagram] Refusing to publish unverified jar images: %s", prov_issues)
         return {"success": False, "media_id": "", "permalink": "", "error": f"real_jar_unverified: {'; '.join(prov_issues)}"}
 
+    # Nightly 9 Dec: the cover and the last slide (hero / CTA fallbacks) and a
+    # single feed image must clear the 8.0 visual gate, or nothing is posted.
+    from content_generator.creative import static_gate as _sg
+    _label = "carousel" if len(images) >= 2 else "instagram_post"
+    _gated = [images[0]] + ([images[:10][-1]] if len(images) >= 2 else [])
+    for _img in _gated:
+        _held = _sg.hold(_img, label=_label)
+        if _held:
+            return _held
+
     if len(images) >= 2:
         result = _post_carousel(images[:10], caption)   # Instagram max 10
     else:
@@ -786,6 +796,36 @@ def _static_story_visual_hold(image_path: str) -> dict | None:
     }
 
 
+def _story_product(content, headline: str, sub: str, fallback=None):
+    """(product, mismatch findings) for the Story frame.
+
+    The Story's own featured_product wins, then a single product its on-screen
+    copy names, then the content's featured product, then the day's rotation.
+    Findings are non-empty when the on-screen copy names a different product
+    than the jar that would be drawn (onscreen_guard.product_mismatch).
+    """
+    from content_generator.creative import onscreen_guard as og
+    content = content if isinstance(content, dict) else {}
+    stories = content.get("stories") if isinstance(content.get("stories"), dict) else {}
+    piece = stories.get("story_1") if isinstance(stories.get("story_1"), dict) else {}
+    text = f"{headline} {sub}"
+    named = og.named_skus(text)
+    product = str(piece.get("featured_product") or "").strip() or None
+    if not product and len(named) == 1:
+        product = next(iter(named))
+    if not product:
+        try:
+            from content_generator.core.product_truth import featured_product_name
+            product = featured_product_name(content) or None
+        except Exception:
+            product = None
+    product = product or fallback
+    sku = og.resolve_sku(product)
+    if not sku:
+        return product, []
+    return product, og.product_mismatch(text, sku, sku)
+
+
 def post_story(content: dict, day: int = 0) -> dict:
     """
     Publish an Instagram Story (image, 9:16, 24h ephemeral).
@@ -862,6 +902,22 @@ def post_story(content: dict, day: int = 0) -> dict:
         product = _pick_product(PRODUCTS, day)
     except Exception as e:
         logger.debug("[instagram] product pick skipped: %s", e)
+    # Nightly 9 Dec: the Story named Purica but drew the rotation's Purista jar and
+    # Purista's price. The jar is the Story's own product, and copy that names a
+    # different product than the jar holds the Story.
+    product, story_mismatch = _story_product(content, headline, sub, product)
+    if story_mismatch:
+        logger.error("[instagram] story held: jar and copy name different products: %s", story_mismatch)
+        try:
+            from content_generator.scheduler.daily import _remember_obstacle
+            _remember_obstacle("stories", "story_product_mismatch: " + "; ".join(story_mismatch),
+                               "publish", gate="story_product_mismatch")
+        except Exception:
+            logger.debug("[instagram] story mismatch lesson not recorded")
+        return {
+            "success": False, "media_id": "", "attempted": False, "skipped": True, "held": True,
+            "error": "prepublish_gate:story_product_mismatch:" + "; ".join(story_mismatch),
+        }
 
     image_path = None
     try:
@@ -880,7 +936,7 @@ def post_story(content: dict, day: int = 0) -> dict:
             from content_generator.creative.real_jar_composer import compose_post_image
             image_path = compose_post_image(
                 headline=headline, body=sub, day=day, idx=9,
-                width=1080, height=1920, label=f"story_day{day}",
+                width=1080, height=1920, label=f"story_day{day}", product=product,
             )
         except Exception as e:
             logger.warning("[instagram] story image compose failed: %s", e)
@@ -917,6 +973,7 @@ def post_story(content: dict, day: int = 0) -> dict:
             label=f"story_video_day{day}",
             reference_text=f"{headline} {sub}",
             sub=sub,
+            product=product,
         )
     except Exception as ve:
         logger.debug("[instagram] story video build skipped/failed: %s", ve)

@@ -194,6 +194,12 @@ def post_content(content: dict, day: int = 0,
 
     # Find an image to attach
     image_path = preferred_image or _find_image(content)
+    if image_path and os.path.exists(image_path):
+        # Nightly 9 Dec: a static FB image must clear the 8.0 visual gate or the post holds.
+        from content_generator.creative import static_gate as _sg
+        held = _sg.hold(image_path, label="facebook_post")
+        if held:
+            return held
 
     result = _post_to_page(page_id, token, message, link, image_path)
 
