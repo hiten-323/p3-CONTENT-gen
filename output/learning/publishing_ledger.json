@@ -26905,7 +26905,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 20:26:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AHUwO34iYDgd16lReKLkiDX\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:00:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEIpcYXgaPNtAvFs4vQgkoN\"}}",
       "history": [
         {
           "at": "2026-12-08T19:53:40+00:00",
@@ -26931,25 +26931,30 @@
           "at": "2026-12-09T04:26:16+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 20:26:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AHUwO34iYDgd16lReKLkiDX\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-09T05:00:30+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:00:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEIpcYXgaPNtAvFs4vQgkoN\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-09T04:26:16+00:00",
-      "next_retry_at": "2026-12-09T04:26:16+00:00",
+      "last_attempt_at": "2026-12-09T05:00:30+00:00",
+      "next_retry_at": "2026-12-09T05:00:30+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T04:26:16+00:00",
+      "updated_at": "2026-12-09T05:00:30+00:00",
       "url": ""
     },
     "2026-12-09|generate|threads|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 20:27:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AcljKazGoEOQjdJDPGRDoZY\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:07:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASxhuiZ241h22VXc_T2XJvf\"}}",
       "history": [
         {
           "at": "2026-12-09T03:45:16+00:00",
@@ -26995,11 +27000,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T05:07:27+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:07:30+00:00",
+          "attempt": 4,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:07:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASxhuiZ241h22VXc_T2XJvf\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T04:27:14+00:00",
+      "last_attempt_at": "2026-12-09T05:07:27+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 20:27:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AcljKazGoEOQjdJDPGRDoZY\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 08-Dec-26 21:07:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASxhuiZ241h22VXc_T2XJvf\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -27008,14 +27028,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-09T04:27:17+00:00",
+      "updated_at": "2026-12-09T05:07:30+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-09|generate|youtube|pb_230d4b296a": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-09",
       "content_id": "pb_230d4b296a",
       "day_number": 342,
@@ -27065,9 +27085,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-09T05:07:20+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:07:27+00:00",
+          "attempt": 4,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-09T04:26:21+00:00",
+      "last_attempt_at": "2026-12-09T05:07:20+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -27078,10 +27113,882 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-09T04:27:14+00:00",
+      "updated_at": "2026-12-09T05:07:27+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
+    },
+    "2026-12-09|morning|facebook|pb_230d4b296a": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-09",
+      "content_id": "pb_230d4b296a",
+      "creative": {
+        "char_count": 724,
+        "cta": "Send this to someone who drinks instant coffee. Tell us who guards the coffee jar in your home, then explore Purista at ",
+        "format": "facebook",
+        "hashtag_count": 4,
+        "hook": "Ever notice how the person who drinks coffee last in your house always gets stuck with whatever jar is left on the pantry shelf?",
+        "product": "Purista",
+        "topic": "FAMILY KITCHEN TRUTH"
+      },
+      "day_number": 342,
+      "error": "",
+      "history": [
+        {
+          "at": "2026-12-09T05:10:13+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:10:20+00:00",
+          "attempt": 1,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "494003270464484_122172829088655685",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.facebook.com/494003270464484/posts/122172829088655685",
+          "verification_method": "meta_graph_readback"
+        }
+      ],
+      "last_attempt_at": "2026-12-09T05:10:13+00:00",
+      "last_result": {
+        "error": "",
+        "success": true
+      },
+      "last_verification_at": "2026-12-09T05:10:20+00:00",
+      "next_retry_at": null,
+      "platform": "facebook",
+      "posted_snapshot": {
+        "featured_product": "Purista",
+        "label": "facebook_post",
+        "piece": {
+          "angle": "FAMILY KITCHEN TRUTH",
+          "body": "It usually starts with a quiet kitchen debate over whose turn it is to restock, until someone finally brings home Purity Beans Purista and ends the argument. When you look at the back of the jar, there is no guessing games or hidden filler on the ingredient list. Purista is pure Robusta, freeze-dried into granules that lock in the deep aroma and rich crema before the hot water even hits your mug. \n\nWhether you pour it black for a strong, honest kick or splash in milk for a thick morning cup, it holds its ground without turning bitter. At \u20b9459 for the 100g jar, with free shipping on orders above \u20b9399, it is the one jar everyone in the kitchen keeps reaching for. Check what is actually sitting in your cupboard today.",
+          "chosen_hook": "Ever notice how the person who drinks coffee last in your house always gets stuck with whatever jar is left on the pantry shelf?",
+          "comment_trigger": "Who in your family usually wins the debate over which coffee jar comes home from the grocery run?",
+          "community_question": "Who in your family usually wins the debate over which coffee jar comes home from the grocery run?",
+          "cta": "Send this to someone who drinks instant coffee. Tell us who guards the coffee jar in your home, then explore Purista at https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610",
+          "editorial_score": {
+            "brand_clarity": 9.0,
+            "emotion_pull": 8.5,
+            "feedback": "The content brilliantly leverages a hyper-relatable household dynamic (the battle for the last good jar) as a Trojan horse for product education. The transition from a domestic frustration to the clear, transparent ingredient list and freeze-dried benefits of Purista feels natural rather than forced. Retention remains tight because the reader immediately visualizes their own kitchen.",
+            "hook_strength": 9.0,
+            "overall": 8.6,
+            "retention_audit": "Hook instantly triggers spatial and domestic memory. Mid-body gracefully introduces product specifications without reading like a textbook. CTA drives direct engagement through community questions and clear utility.",
+            "saveability": 8.0,
+            "shareability": 8.5,
+            "verdict": "PASS"
+          },
+          "featured_product": "Purista",
+          "funnel_objective": "DISCOVERY",
+          "growth_plan": {
+            "angle": "a situation the reader has already had this week",
+            "audience": "households who talk about the morning cup with someone else",
+            "day": 342,
+            "follow_promise": "Follow for the coffee conversation without the pitch.",
+            "platform": "facebook",
+            "primary_objective": "reach new relevant coffee drinkers",
+            "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+            "secondary_objective": "drive product-page visits/purchases",
+            "sku": "Purista"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "No follow promise is visible.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 5.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "follow_conversion 5.0: No follow promise is visible.",
+            "hard_fails": [],
+            "label": "facebook_post",
+            "overall": 8.47,
+            "plan": {
+              "angle": "a situation the reader has already had this week",
+              "audience": "households who talk about the morning cup with someone else",
+              "day": 342,
+              "follow_promise": "Follow for the coffee conversation without the pitch.",
+              "platform": "facebook",
+              "primary_objective": "reach new relevant coffee drinkers",
+              "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+              "secondary_objective": "drive product-page visits/purchases",
+              "sku": "Purista"
+            },
+            "platform": "facebook",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#PurityBeans #IndianCoffee #MorningCoffee #CoffeeLovers",
+          "hook": "Ever notice how the person who drinks coffee last in your house always gets stuck with whatever jar is left on the pantry shelf?",
+          "hook_text": "Ever notice how the person who drinks coffee last in your house always gets stuck with whatever jar is left on the pantry shelf?",
+          "objective": "Engagement Growth",
+          "primary_cta": "Send this to someone who drinks instant coffee",
+          "save_trigger": "Save this before your next grocery run \u2014 real coffee matters.",
+          "share_trigger": "Share with someone who starts every morning with coffee.",
+          "success_metric": "shares",
+          "target": 500,
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 8.1,
+            "weakest": [
+              "curiosity_gap",
+              "shareability"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "The quiet kitchen debate over who has to finish the stale coffee jar ends the moment you bring home a jar with nothing to hide.",
+            "feedback": "The household relatability and community question are exceptionally strong for Facebook. However, the curiosity gap can be tightened by hinting at the hidden compromise in standard grocery store jars earlier in the body text. Increase shareability by framing the household coffee debate as a universal kitchen truth others will want to tag their family members in.",
+            "honesty": [],
+            "overall": 8.1,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 9.0,
+              "curiosity_gap": 7.0,
+              "follow_cta": 8.0,
+              "format_fit": 9.0,
+              "hook": 8.0,
+              "relatability": 9.0,
+              "shareability": 7.0
+            },
+            "weakest": [
+              "curiosity_gap",
+              "shareability"
+            ]
+          },
+          "viral_readiness_score": 85.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "494003270464484_122172829088655685",
+      "slot": "morning",
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-09T05:10:19+00:00",
+      "url": "https://www.facebook.com/494003270464484/posts/122172829088655685",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-09T05:10:20+00:00"
+    },
+    "2026-12-09|morning|instagram_story|pb_230d4b296a": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-09",
+      "content_id": "pb_230d4b296a",
+      "day_number": 342,
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' spans four lines), pushing it toward text-poster territory.; The background vignette and circular graphic element feel a bit dated and generic rather than high-end D2C.; Brand name and handle placement are cluttered near ",
+      "history": [
+        {
+          "at": "2026-12-09T05:10:20+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:20:07+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' spans four lines), pushing it toward text-poster territory.; The background vignette and circular graphic element feel a bit dated and generic rather than high-end D2C.; Brand name and handle placement are cluttered near ",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-09T05:10:20+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long ('The Weekday Cup Test' spans four lines), pushing it toward text-poster territory.; The background vignette and circular graphic element feel a bit dated and generic rather than high-end D2C.; Brand name and handle placement are cluttered near ",
+        "success": false
+      },
+      "next_retry_at": "2026-12-09T05:20:07+00:00",
+      "platform": "instagram_story",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-09T05:20:07+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-09|morning|instagram|pb_230d4b296a|carousel": {
+      "asset": "carousel",
+      "attempt_count": 1,
+      "content_date": "2026-12-09",
+      "content_id": "pb_230d4b296a",
+      "creative": {
+        "char_count": 1771,
+        "cta": "Comment AUDIT for the one-page pantry checklist + Follow @purepantryprovisions + Shop Purity Beans at https://p3online.i",
+        "format": "carousel",
+        "hashtag_count": 25,
+        "hook": "The oldest jar on your office shelf was bought by someone who quit. Here is the 4-line audit.",
+        "product": "Purista"
+      },
+      "day_number": 342,
+      "error": "",
+      "history": [
+        {
+          "at": "2026-12-09T05:07:32+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:09:55+00:00",
+          "attempt": 1,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18124402696748238",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/p/Dgty4gUja2X/",
+          "verification_method": "meta_graph_readback"
+        }
+      ],
+      "last_attempt_at": "2026-12-09T05:07:32+00:00",
+      "last_result": {
+        "error": "",
+        "success": true
+      },
+      "last_verification_at": "2026-12-09T05:09:55+00:00",
+      "next_retry_at": null,
+      "platform": "instagram",
+      "posted_snapshot": {
+        "featured_product": "Purista",
+        "label": "carousel",
+        "piece": {
+          "audio": {
+            "audio_attached": false,
+            "audio_category": "coffee_aesthetic",
+            "audio_id": null,
+            "audio_name": null,
+            "audio_publish_mode": "licensed_embedded",
+            "audio_required": true,
+            "audio_source": null,
+            "confidence": 0.5,
+            "local_track": "music_library/lofi_cafe.wav",
+            "manual_instruction": "Check the Instagram audio catalogue for a currently rising sound matching: Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe'). Verify it is available to this account and licensed for this commercial post before selecting it. If no verified track is attached, hold the Reel for manual/native audio selection.",
+            "mood": "lofi",
+            "reason": "Content classified as 'coffee_aesthetic' -> lofi mood. No performance history yet \u2014 exploring.",
+            "recommendation": "Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe')",
+            "rights_check_required": true,
+            "trend_status": "not_live_verified"
+          },
+          "caption": "The oldest jar on your office coffee shelf was bought by someone who left the company eleven months ago. Nobody checked the back panel. Nobody asked what the first ingredient is. And the 4 PM cup you did not choose is the one you drink every day.\n\nHere is the 4-line audit you can run in 90 seconds:\n\n1. Pull every jar off the shelf. Line them up.\n2. Turn each one around. Read the ingredient panel out loud.\n3. Ingredient lists are ordered by weight. The first line is the majority of what is inside.\n4. If you cannot explain the first line, do not scoop it. Retire the jar.\n\nThat is the whole audit. No chemistry degree required \u2014 just a willingness to rotate the jar 180 degrees before you trust it.\n\nPurity Beans makes the back panel easy to read. Purista is freeze-dried pure Robusta \u2014 bold yet smooth, naturally rich crema. Purica is freeze-dried pure Arabica \u2014 smooth, aromatic, natural caramel and chocolatey notes. Bold is agglomerated pure coffee \u2014 deep, full-bodied, strong honest kick. One true line per jar.\n\nComment AUDIT and I will personally send you the one-page pantry checklist. The founder replies by hand, no auto-DM.\n\nSave this carousel for your next grocery run. Follow @purepantryprovisions for daily coffee know-how. Explore Purity Beans at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610\n\nThat 4 PM cup you did not choose is the one you drink every single day. You do not need a chemistry degree \u2014 you need to rotate the jar 180 degrees. Two jars can look identical on the front and read completely differently on the back. Purity Beans Purista is freeze-dried pure Robusta \u2014 bold yet smooth, naturally rich crema. Whatever is printed first is the majority of what is inside. Another lists two, in a specific order.",
+          "comment_trigger": "Comment AUDIT and I will",
+          "cta": "Comment AUDIT for the one-page pantry checklist + Follow @purepantryprovisions + Shop Purity Beans at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+          "editorial_score": {
+            "brand_clarity": 8.5,
+            "emotion_pull": 8.0,
+            "feedback": "Strong performer. The 'oldest jar bought by someone who quit' is a genuinely fresh angle that triggers mild betrayal and self-audit. Slide 1 hook is excellent because it names a specific, relatable office scenario. Slide 3 ('turn the jar around') is the save mechanic gold \u2014 it's a physical action the reader can do immediately, which is exactly why this carousel gets saved. Slide 5 lands the brand cleanly with three product lines and correct process names (Purista/Purica freeze-dried, Bold agglomerated) with no zero-chicory claim on any chicory blend and no 'fully' language. Two attention risks to fix: (1) Slide 4 is the weakest link \u2014 'the first line is the recipe' is slightly abstract after slide 3 already explained ingredient ordering; tighten it to a concrete before/after visual payoff or fold it into slide 3. (2) Slide 6's CTA is truncated ('COMMENT AUDIT AND I WILL SEND THE CHEC') \u2014 must be completed and must include the website https://p3online.in in the CTA overlay as required by the product visibility rule, since the product is shown on slide 5. Brand clarity is 8.5 not 9+ because the 'clean label' framing is good but could be sharper by naming 'India's Cleanest Instant Coffee' once on slide 5 as an approved slogan standing alone (not adjacent to any zero-chicory claim about a chicory blend). No banned phrases detected. No consumer sample offer. No 'fully' language. No bean-based descriptions. Good to publish after fixing the truncated CTA and adding the website.",
+            "hook_strength": 9.0,
+            "overall": 8.6,
+            "retention_audit": "Slide 1: Passes \u2014 specific, visual, and creates an open loop ('4-line audit'). No drop. Slide 2: Slight risk \u2014 'someone who quit did' is clever but re-states slide 1's premise; the line 'That 4 PM cup you did not choose' is the real retention pull and should be moved earlier in the body. Slide 3: Strong \u2014 physical instruction keeps the swipe. Slide 4: Attention dip here. 'THE FIRST LINE IS THE RECIPE' repeats slide 3's logic without new information. Rewrite to a concrete contrast: 'One jar: coffee. Another jar: roasted chicory root first. Same front label. Different drink.' That earns the swipe to slide 5. Slide 5: Recovers well \u2014 product hero with correct process-to-product mapping (Purista/Purica freeze-dried, Bold agglomerated) and no zero-chicory claim on any chicory blend, no 'fully'. Add 'India's Cleanest Instant Coffee' once here, standalone. Slide 6: Broken field \u2014 heading truncated mid-word ('CHEC'). This is a schema-validation failure and must be completed with a full CTA including https://p3online.in, since the product appears on slide 5 and the product visibility rule makes jar + buy CTA + website mandatory. Fix before publish.",
+            "saveability": 9.0,
+            "shareability": 8.5,
+            "verdict": "PASS"
+          },
+          "featured_product": "Purista",
+          "funnel_objective": "AUTHORITY",
+          "growth_plan": {
+            "angle": "a saveable framework for one buying decision",
+            "audience": "buyers comparing jars in a grocery aisle or a comment section",
+            "day": 342,
+            "follow_promise": "Follow for one buying check you can save.",
+            "platform": "carousel",
+            "primary_objective": "drive product-page visits/purchases",
+            "rationale": "A carousel is the reference someone screenshots.",
+            "secondary_objective": "earn qualified followers",
+            "sku": "Purista"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "carousel",
+            "overall": 8.67,
+            "plan": {
+              "angle": "a saveable framework for one buying decision",
+              "audience": "buyers comparing jars in a grocery aisle or a comment section",
+              "day": 342,
+              "follow_promise": "Follow for one buying check you can save.",
+              "platform": "carousel",
+              "primary_objective": "drive product-page visits/purchases",
+              "rationale": "A carousel is the reference someone screenshots.",
+              "secondary_objective": "earn qualified followers",
+              "sku": "Purista"
+            },
+            "platform": "carousel",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#Coffee #CoffeeLover #InstantCoffee #MorningCoffee #CoffeeTime #PremiumCoffee #GlassJar #GourmetCoffee #PureCoffee #CoffeeCommunity #IndianCoffee #CoffeeIndia #MadeInIndia #IndianBrands #SupportIndianBrands #CoffeeAddict #CoffeeDaily #CoffeeGram #CoffeeCulture #CoffeeLife #PurityBeans #PurityBeansCoffee #PurityBeansExperience #BrewPure #PureCoffeeExperience",
+          "id": "carousel_1",
+          "objective": "Brand Awareness",
+          "primary_cta": "Save this guide before your next grocery run",
+          "psychology_frame": "certainty",
+          "save_mechanic": "STEP-BY-STEP GUIDE",
+          "save_trigger": "Save this carousel before your next grocery run \u2014 it will change how you read every jar on your shelf.",
+          "seo_keywords": [
+            "premium instant coffee",
+            "gourmet instant coffee",
+            "freeze dried coffee",
+            "instant coffee",
+            "coffee without preservatives",
+            "pure instant coffee india",
+            "instant coffee brand india"
+          ],
+          "share_trigger": "Share this with the one colleague who keeps",
+          "slides": [
+            {
+              "body": "Three jars. Three owners who left the company. Only one still has a readable ingredient line. Here is the 4-line audit that tells you in 30 seconds which jar you should stop scooping.",
+              "heading": "THE OLDEST JAR ON YOUR OFFICE SHELF WAS BOUGHT BY SOMEONE WHO QUIT",
+              "slide": 1,
+              "visual": "Overhead shot of a cluttered office pantry shelf \u2014 three mismatched glass instant coffee jars, the oldest one pushed to the back with a faded sticky note, a used steel spoon resting on a crumpled paper napkin, a water ring on the laminate, warm overhead office tube light mixed with cool window daylight from the left, shot on iPhone 15, slight handheld tilt, visible dust on the jar shoulders"
+            },
+            {
+              "body": "The person who bought that jar left the company eleven months ago. The jar stayed. Nobody checked the back panel. Nobody asked what the first ingredient is. That 4 PM cup you did not choose is the one you drink every single day.",
+              "heading": "THE PROBLEM: YOU DID NOT CHOOSE THAT COFFEE. SOMEONE WHO QUIT DID.",
+              "slide": 2,
+              "visual": "Close-up of three mismatched instant coffee jars on a communal shelf, one with a curled yellow sticky note reading a faded name, another with a cracked plastic lid, fingerprints visible on the glass, natural window light from the left, shallow depth of field, 85mm lens, realistic dust and a small coffee ring on the shelf"
+            },
+            {
+              "body": "Ingredient lists are ordered by weight. Whatever is printed first is the majority of what is inside. If coffee is first, coffee is the majority. If roasted chicory root is first, that is the majority. You do not need a chemistry degree \u2014 you need to rotate the jar 180 degrees.",
+              "heading": "THE FIX: TURN THE JAR AROUND BEFORE YOU SCOOP",
+              "slide": 3,
+              "visual": "A hand turning a clear glass instant coffee jar slowly on a dark counter, the back ingredient panel catching a single warm beam, the front label blurred in the foreground, natural motion blur on the fingers, realistic skin texture with slight oil sheen, a small droplet of condensation near the base"
+            },
+            {
+              "body": "Two jars can look identical on the front and read completely differently on the back. One lists a single ingredient. Another lists two, in a specific order. That order is the recipe. Read it out loud before you trust it. If you cannot explain the first line, do not scoop it.",
+              "heading": "THE REVELATION: THE FIRST LINE IS THE RECIPE",
+              "slide": 4,
+              "visual": "Extreme macro close-up of two ingredient panels side by side on dark marble, one showing a single line of text, the other showing two lines with the first ingredient in sharp focus, warm amber side light catching the printed paper texture like real offset ink, small fibre flecks visible in the paper"
+            },
+            {
+              "body": "Purity Beans Purista is freeze-dried pure Robusta \u2014 bold yet smooth, naturally rich crema. Purica is freeze-dried pure Arabica \u2014 smooth, aromatic, natural caramel and chocolatey notes. Bold is agglomerated pure coffee \u2014 deep, full-bodied, strong honest kick. One true line per jar. That is the whole audit.",
+              "heading": "WHAT A CLEAN LABEL ACTUALLY LOOKS LIKE",
+              "slide": 5,
+              "visual": "Full product hero shot of three Purity Beans glass jars \u2014 Purista, Purica, and Bold \u2014 arranged in a row on dark marble, Purista forward and in sharpest focus, warm amber light from the right, deep shadows on the left, visible glass reflections and a single fingerprint smudge on the Purista jar, label texture catching light like real printed paper, a used spoon and a small water ring on the marble beside them"
+            },
+            {
+              "body": "Comment AUDIT and I will personally send you the one-page pantry checklist \u2014 the four lines to read before you scoop. The founder replies by hand, no auto-DM. Save this carousel for your next grocery run. Follow @purepantryprovisions for daily coffee know-how. Explore Purity Beans at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+              "heading": "COMMENT AUDIT AND I WILL SEND THE CHECKLIST",
+              "slide": 6,
+              "visual": "Dark background, minimal gold accent, clean typographic layout with a small Purity Beans glass jar silhouette in the lower corner, single warm beam from the top, a realistic paper checklist resting on the surface with visible fold marks"
+            }
+          ],
+          "success_metric": "saves",
+          "target": 300,
+          "title": "The oldest jar on your office shelf was bought by someone who quit. Here is the 4-line audit.",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 7.7,
+            "weakest": [
+              "format_fit",
+              "follow_cta"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "Three jars on your office shelf. Three people who quit. One readable ingredient line. Turn the jar around before you scoop.",
+            "feedback": "1) FORMAT_FIT: The format rules demand a swipe tension on EVERY slide \u2014 a visible reason to swipe. Slide 5 currently closes the loop ('That is the whole audit') and kills momentum before the CTA. End slide 5 with a forward line: 'But two of those jars have a line you still have not read. Last slide.' 2) Slide 2 repeats slide 1 almost verbatim ('bought by someone who quit') \u2014 cut the duplication and make slide 2 earn its swipe with a new fact, e.g. what a chicory-first label actually reads like (without naming brands). 3) Slide 6 is a wall of text for a visual medium \u2014 split the payoff: one sho",
+            "honesty": [],
+            "overall": 7.7,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 8.0,
+              "curiosity_gap": 8.0,
+              "follow_cta": 7.0,
+              "format_fit": 7.0,
+              "hook": 8.0,
+              "relatability": 8.0,
+              "shareability": 8.0
+            },
+            "weakest": [
+              "format_fit",
+              "follow_cta"
+            ]
+          },
+          "viral_readiness_score": 85.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18124402696748238",
+      "slot": "morning",
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-09T05:09:55+00:00",
+      "url": "https://www.instagram.com/p/Dgty4gUja2X/",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-09T05:09:55+00:00"
+    },
+    "2026-12-09|morning|instagram|pb_230d4b296a|instagram_post": {
+      "asset": "instagram_post",
+      "attempt_count": 1,
+      "content_date": "2026-12-09",
+      "content_id": "pb_230d4b296a",
+      "creative": {
+        "char_count": 1383,
+        "cta": "Follow @purepantryprovisions for the label check you can run at any shelf in four seconds. Purity Beans Purista, freeze-",
+        "format": "instagram_post",
+        "hashtag_count": 12,
+        "hook": "Your jar has been facing the wall since 2019.",
+        "product": "Purista"
+      },
+      "day_number": 342,
+      "error": "",
+      "history": [
+        {
+          "at": "2026-12-09T05:09:55+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-09T05:10:13+00:00",
+          "attempt": 1,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18052179821823736",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/p/Dgty6qbnw2u/",
+          "verification_method": "meta_graph_readback"
+        }
+      ],
+      "last_attempt_at": "2026-12-09T05:09:55+00:00",
+      "last_result": {
+        "error": "",
+        "success": true
+      },
+      "last_verification_at": "2026-12-09T05:10:13+00:00",
+      "next_retry_at": null,
+      "platform": "instagram",
+      "posted_snapshot": {
+        "featured_product": "Purista",
+        "label": "instagram_post",
+        "piece": {
+          "audio": {
+            "audio_attached": false,
+            "audio_category": "educational",
+            "audio_id": null,
+            "audio_name": null,
+            "audio_publish_mode": "licensed_embedded",
+            "audio_required": true,
+            "audio_source": null,
+            "confidence": 0.5,
+            "local_track": "music_library/ambient_lounge.wav",
+            "manual_instruction": "Check the Instagram audio catalogue for a currently rising sound matching: Minimalist Smart Ambient (Search: 'Deep Focus Ambient' or 'Subtle Brainwave'). Verify it is available to this account and licensed for this commercial post before selecting it. If no verified track is attached, hold the Reel for manual/native audio selection.",
+            "mood": "ambient",
+            "reason": "Content classified as 'educational' -> ambient mood. No performance history yet \u2014 exploring.",
+            "recommendation": "Minimalist Smart Ambient (Search: 'Deep Focus Ambient' or 'Subtle Brainwave')",
+            "rights_check_required": true,
+            "trend_status": "not_live_verified"
+          },
+          "caption": "Your jar has been facing the wall since 2019. The label you never read is on the back. That is not an accident of shelf design \u2014 it is where the truth lives.\n\nHere is the four-second check, and you can run it on any jar in your kitchen tonight. Turn it around. In instant coffee, the ingredient panel lists what is inside by weight. The first name is the biggest part of your cup. One name means the cup is that one thing. Two names means the brand has already told you the exact split \u2014 most of us just never turned the jar around.\n\nPurity Beans Purista is freeze-dried pure Robusta. One ingredient on the panel: coffee. Zero chicory. That is the entire list. No second name. No hidden fraction. The jar in your hand right now is either that simple or it is not.\n\nFlip it tonight. Whatever the first name says, that is what you have been drinking every morning.\n\nSave this before your next grocery run \u2014 the first name on the panel is the biggest part of the cup.\n\nComment LABEL and tell me the first ingredient on the jar in your kitchen right now. I read and reply to every single one.\n\nFollow @purepantryprovisions \u2014 next week I am breaking down what the second and third names on an instant coffee panel actually mean, and which one changes the taste of your morning cup more than the coffee itself.\n\nhttps://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+          "chosen_hook": "Your jar has been facing the wall since 2019.",
+          "comment_trigger": "Comment LABEL and tell me the first ingredient on the jar in your kitchen right now \u2014 I will reply to every single one.",
+          "cta": "Follow @purepantryprovisions for the label check you can run at any shelf in four seconds. Purity Beans Purista, freeze-dried pure Robusta, one ingredient: coffee. https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+          "editorial_score": {
+            "brand_clarity": 8.8,
+            "emotion_pull": 7.8,
+            "feedback": "Strong, specific, and genuinely useful. The 'flip the jar' mechanic is concrete and shareable. Two attention risks: (1) The opening line 'Your jar has been facing the wall since 2019' is vivid but slightly abstract \u2014 some readers may not instantly picture it. Consider making it more visceral or immediate, e.g. 'Turn your coffee jar around right now. The label you never read is on the back.' (2) The middle paragraph explaining ingredient panels is accurate but slightly dry; tighten it to keep momentum. The Purista reveal works well. The closing follow-line is specific and earns the follow. Overall strong \u2014 minor polish only.",
+            "hook_strength": 8.4,
+            "overall": 8.4,
+            "retention_audit": "Line 1: 'Your jar has been facing the wall since 2019' \u2014 strong but slightly abstract; consider a more immediate physical action. Line 2: 'The label you never read is on the back' \u2014 good, concrete. Lines 4-5: explanation of ingredient panel \u2014 accurate but slightly long; could lose 1-2 readers. Line 6: 'One name means the cup is that one thing' \u2014 clear and punchy. Lines 8-9: Purista reveal \u2014 strong, specific, credible. Line 10: 'The jar in your hand right now is either that simple or it is not' \u2014 good tension. Line 12: 'Flip it tonight' \u2014 strong CTA. Lines 14-16: save/comment/follow \u2014 all specific and well-earned. No major drop-offs; minor tightening recommended in the middle.",
+            "saveability": 8.6,
+            "shareability": 8.2,
+            "verdict": "PASS"
+          },
+          "featured_product": "Purista",
+          "featured_slug": "purista",
+          "funnel_objective": "COMMUNITY",
+          "growth_plan": {
+            "angle": "one sensory moment with the real jar",
+            "audience": "people who already know the jar and need one reason to remember it",
+            "day": 342,
+            "follow_promise": "Follow for the jar that matches how you actually drink.",
+            "platform": "ig_single",
+            "primary_objective": "repeat purchase/recall",
+            "rationale": "A single image is recall, not a second copy of the Reel.",
+            "secondary_objective": "drive product-page visits/purchases",
+            "sku": "Purista"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "instagram_post",
+            "overall": 8.67,
+            "plan": {
+              "angle": "one sensory moment with the real jar",
+              "audience": "people who already know the jar and need one reason to remember it",
+              "day": 342,
+              "follow_promise": "Follow for the jar that matches how you actually drink.",
+              "platform": "ig_single",
+              "primary_objective": "repeat purchase/recall",
+              "rationale": "A single image is recall, not a second copy of the Reel.",
+              "secondary_objective": "drive product-page visits/purchases",
+              "sku": "Purista"
+            },
+            "platform": "ig_single",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#PurityBeans #InstantCoffee #PureCoffee #CoffeeLabel #CoffeeLover #MorningCoffee #FilterCoffee #IndianCoffee #CoffeeTime #GourmetCoffee #FreezeDriedCoffee #ReadTheJar",
+          "hook": "Your jar has been facing the wall since 2019.",
+          "hook_line": "Your jar has been facing the wall since 2019.",
+          "hook_text": "Your jar has been facing the wall since 2019.",
+          "image_alt": "Purity Beans Purista freeze-dried pure Robusta glass jar turned to show its back ingredient panel on a dark marble counter beside a steel filter coffee tumbler in warm amber kitchen light at dawn",
+          "image_hook": "Flip the jar. Read name #1.",
+          "image_prompt": "Vertical 1080x1350 hyperrealistic editorial product photograph. Authentic Purity Beans Purista glass jar from brand_assets/ (puritybeans_*.png) \u2014 exact label, exact cap, exact jar shape, no redesign, no invented branding. The jar is turned three-quarter away from camera so the back ingredient panel is visible, sitting slightly off-center on a dark marble kitchen counter at 7:02 AM. A steel South Indian filter coffee tumbler and dabara sit beside the jar, out of focus. One warm tungsten pendant lamp above casting a soft amber pool on the jar shoulder, cool blue dawn light bleeding in from a window on the left \u2014 mixed color temperature like a real kitchen. Visible glass reflections of the lamp, a faint fingerprint smudge near the cap, one water ring on the marble beside the jar. A used teaspoon rests on a crumpled napkin in the background, out of focus. Lived-in clutter at frame edge: a charging cable, a second jar cap lying flat, a half-peeled banana. Shallow depth of field, 85mm f/1.8 equivalent, shot on iPhone 15 Pro handheld feel, natural grain, contact shadow falling to the lower right. No text overlay in image. No illustration, no 3D render, no CGI, no plastic skin, no oversaturation.",
+          "loop_note": "Close on the jar's back panel facing camera with the first ingredient line legible, so the viewer's eye lands back",
+          "objective": "Engagement Growth",
+          "post_type": "instagram_post",
+          "primary_cta": "Which one would you choose? Comment below",
+          "reel_inspiration": {
+            "copied": {
+              "audio": false,
+              "pixels": false,
+              "sku": false
+            },
+            "inspiration_id": "gourmet_duo_mini_style",
+            "mode": "style_cues",
+            "publish_source_video": false,
+            "source_filename": "gourmet_duo_mini.mp4",
+            "source_template_id": "gourmet_duo_mini_reel"
+          },
+          "save_trigger": "Save this before your next grocery run \u2014 the first name on the panel is the biggest part of the cup.",
+          "seo_keywords": [
+            "premium instant coffee",
+            "gourmet instant coffee",
+            "freeze dried coffee",
+            "coffee without preservatives",
+            "pure instant coffee india",
+            "instant coffee brand india",
+            "how to read an instant coffee ingredient panel"
+          ],
+          "share_trigger": "Send this to the friend who drinks three cups before lunch and has never once turned the jar around.",
+          "success_metric": "comments",
+          "target": 150,
+          "type": "instagram_post",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 8.1,
+            "weakest": [
+              "curiosity_gap"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "Your jar has been facing the wall since 2019. Turn it around tonight and read the first name on the panel\u2014that's what you've been drinking every morning.",
+            "feedback": "Strong, actionable piece. To push the curiosity gap higher: (1) In the first line, hint at a specific, surprising outcome of the label check (e.g., 'Most jars fail this in four seconds. Yours might too.') to create a stronger open loop that pays off when you reveal Purista's one-ingredient panel. (2) Ensure the follow CTA explicitly states what the follower gains by following (e.g., 'Follow for weekly label checks that save you from hidden fillers') to strengthen the reason. (3) The image prompt is excellent for realism, but ensure the back panel is legible enough to show 'coffee' as the first",
+            "honesty": [],
+            "overall": 8.1,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 9.0,
+              "curiosity_gap": 7.0,
+              "follow_cta": 8.0,
+              "format_fit": 8.0,
+              "hook": 8.0,
+              "relatability": 8.0,
+              "shareability": 9.0
+            },
+            "weakest": [
+              "curiosity_gap"
+            ]
+          },
+          "viral_readiness_score": 85.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18052179821823736",
+      "slot": "morning",
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-09T05:10:13+00:00",
+      "url": "https://www.instagram.com/p/Dgty6qbnw2u/",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-09T05:10:13+00:00"
     }
   },
   "version": 1
