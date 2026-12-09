@@ -28,75 +28,6 @@
       },
       "youtube": {
         "success": true,
-        "video_id": "wp8O6eX3s4Q",
-        "url": "https://www.youtube.com/shorts/wp8O6eX3s4Q",
-        "error": null,
-        "ledger_status": "VERIFIED_LIVE",
-        "ledger_attempt_count": 1,
-        "duration_ms": 4251
-      },
-      "threads": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "post_id": "",
-        "url": "",
-        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
-        "gate": {
-          "allowed": false,
-          "asset_key": "threads_post",
-          "reason": "native_asset_missing_passing_editorial_score",
-          "checks": {
-            "editorial": false
-          }
-        },
-        "ledger_status": "SKIPPED",
-        "ledger_attempt_count": 2,
-        "duration_ms": 2174
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Published: Linkedin, Youtube | Held for slot: Instagram, Facebook | Skipped: Threads, Blog",
-      "published_platforms": [
-        "linkedin",
-        "youtube"
-      ],
-      "timestamp": "2026-10-20T07:53:15"
-    }
-  },
-  {
-    "date": "2026-10-20",
-    "day_number": 292,
-    "results": {
-      "linkedin": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "urn:li:share:7518187171720257536",
-        "media_id": "urn:li:share:7518187171720257536",
-        "video_id": "urn:li:share:7518187171720257536",
-        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7518187171720257536/",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7518187171720257536/",
-        "duration_ms": 0
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": true,
         "attempted": false,
         "skipped": true,
         "error": "",
@@ -5524,6 +5455,68 @@
         "linkedin"
       ],
       "timestamp": "2026-12-09T09:50:22"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "day_number": 342,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7536274705947926528",
+        "media_id": "urn:li:share:7536274705947926528",
+        "video_id": "urn:li:share:7536274705947926528",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7536274705947926528/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7536274705947926528/",
+        "duration_ms": 4
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 10,
+        "duration_ms": 49450
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 09-Dec-26 02:40:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AAUh2X-_7m7VqWad20IDOlo\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 10,
+        "duration_ms": 3995
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Blog | Failed: Threads",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-09T10:40:59"
     }
   }
 ]
