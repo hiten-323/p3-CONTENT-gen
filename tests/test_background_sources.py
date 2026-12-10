@@ -887,6 +887,8 @@ def test_workflows_wire_probe_and_do_not_dispatch_publish():
         assert f"{name}: ${{{{ secrets.{name} }}}}" in daily
     assert "GH_TOKEN: ${{ github.token }}" in daily
     assert "python -m content_generator.creative.kaggle_bank" in weekly
+    assert "workflow_dispatch:" in weekly
+    assert "schedule:" not in weekly
     assert "kaggle>=2.2.4" in weekly
     assert "'kaggle>=2.2.4' 'six'" in weekly
     assert 'print("kaggle auth: "' in weekly
