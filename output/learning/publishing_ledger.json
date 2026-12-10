@@ -30326,11 +30326,11 @@
     },
     "2026-12-10|morning|instagram_story|pb_9babd8a7d2": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is a long, incomplete sentence ('Why Your Morning Milk Coffee Tastes') with no payoff - reads as a text poster, not a short hook; Subheadline and URL are tiny, pale and low-contrast, illegible at feed size and cheapen the premium feel",
       "history": [
         {
           "at": "2026-12-10T09:31:12+00:00",
@@ -30391,20 +30391,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-10T20:44:28+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-10T20:59:57+00:00",
+          "attempt": 5,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is a long, incomplete sentence ('Why Your Morning Milk Coffee Tastes') with no payoff - reads as a text poster, not a short hook; Subheadline and URL are tiny, pale and low-contrast, illegible at feed size and cheapen the premium feel",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-10T20:25:27+00:00",
+      "last_attempt_at": "2026-12-10T20:44:28+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is a long, incomplete sentence ('Why Your Morning Milk Coffee Tastes') with no payoff - reads as a text poster, not a short hook; Subheadline and URL are tiny, pale and low-contrast, illegible at feed size and cheapen the premium feel",
         "success": false
       },
-      "next_retry_at": "2026-12-10T20:40:05+00:00",
+      "next_retry_at": "2026-12-10T20:59:57+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-10T20:40:05+00:00",
+      "updated_at": "2026-12-10T20:59:57+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -30586,22 +30601,27 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:25:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ABv3MXa-DCQEy5R9ES27D7T\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:44:17 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARegEnIwy010muQJA0Vxce8\"}}",
       "history": [
         {
           "at": "2026-12-10T20:25:10+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:25:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ABv3MXa-DCQEy5R9ES27D7T\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-10T20:44:17+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:44:17 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARegEnIwy010muQJA0Vxce8\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-10T20:25:10+00:00",
-      "next_retry_at": "2026-12-10T20:25:10+00:00",
+      "last_attempt_at": "2026-12-10T20:44:17+00:00",
+      "next_retry_at": "2026-12-10T20:44:17+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-10T20:25:10+00:00",
+      "updated_at": "2026-12-10T20:44:17+00:00",
       "url": ""
     }
   },
