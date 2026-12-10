@@ -74,8 +74,12 @@ def active_targets() -> dict:
     targets = dict(TARGETS) if blog_enabled() else {k: v for k, v in TARGETS.items() if k != "blog"}
     if instagram_paused():
         # Owner kill switch: Instagram pieces are not due, not retried, and do
-        # not keep the self-resume chain alive. Facebook/LinkedIn/YouTube/Threads stay.
+        # not keep the self-resume chain alive. Other platforms stay active.
         targets = {k: v for k, v in targets.items() if k not in INSTAGRAM_TARGETS}
+    from content_generator.core.threads_pause import threads_paused
+    if threads_paused():
+        # Threads stays out of retry/regeneration until the owner re-enables it.
+        targets.pop("threads", None)
     return targets
 
 
