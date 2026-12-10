@@ -362,12 +362,22 @@ def repair_unverified_prices(obj):
 
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry point. --strict makes a failed live refresh a hard preflight failure."""
+    args = list(sys.argv[1:] if argv is None else argv)
     logging.basicConfig(level=logging.INFO)
-    if "--refresh" in sys.argv:
+    if "--refresh" in args:
         try:
             refresh()
         except Exception as exc:
-            logger.warning("[prices] refresh failed (%s); keeping committed snapshot", exc)
-    for r in table():
-        print(r)
+            logger.error("[prices] live refresh failed (%s)", type(exc).__name__)
+            if "--strict" in args:
+                return 1
+            logger.warning("[prices] retaining committed snapshot for non-strict/manual use")
+    for row in table():
+        print(row)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
