@@ -46,11 +46,12 @@ def _frames(*_a, **_k):
     return [np.zeros((8, 8, 3), np.uint8) for _ in range(24)]
 
 
-def test_provider_order_and_gates_unchanged():
-    assert ai_backgrounds.PROVIDER_ORDER[:7] == (
-        "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
-    )
-    assert ai_backgrounds.PROVIDER_ORDER[7:] == ("hf_cogvideo", "hf_hunyuan", "hf_wan_i2v")
+def test_free_only_provider_allowlist_and_gates_unchanged():
+    assert ai_backgrounds.FREE_VIDEO_PROVIDER_ALLOWLIST == ("pexels", "pixabay")
+    assert ai_backgrounds.PROVIDER_ORDER == ("pexels", "pixabay")
+    assert ai_backgrounds._order(None) == ["pexels", "pixabay"]
+    assert not ({"kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway",
+                 "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v"} & set(ai_backgrounds._order(None)))
     assert PASS_MARK == 9.0
     assert PASS_FLOOR == 8.0
     assert EDITORIAL_THRESHOLD == 8.0
