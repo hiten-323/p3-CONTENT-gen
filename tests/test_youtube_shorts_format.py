@@ -217,3 +217,14 @@ def test_evening_slot_publishes_youtube_when_reel_contract_returns(monkeypatch):
     # Contract should mention youtube after a successful (non-skipped) upload.
     blob = str(attached)
     assert "youtube" in blob.lower()
+
+
+def test_generation_prompt_keeps_shop_url_out_of_spoken_and_cta():
+    from content_generator.prompts.yt_short import build
+
+    prompt = build("Bold", 337)
+    assert "MUST appear in the description only" in prompt
+    assert "Do not put any URL in the cta field or spoken lines" in prompt
+    assert '"spoken": "Subscribe for the next coffee truth."' in prompt
+    assert '"cta": "Subscribe for the next coffee truth."' in prompt
+    assert "Subscribe for the next coffee truth. p3online.in." not in prompt
