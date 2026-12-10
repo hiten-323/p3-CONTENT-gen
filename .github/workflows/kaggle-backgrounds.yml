@@ -5,8 +5,8 @@
 name: Weekly background bank
 
 on:
-  schedule:
-    - cron: '17 2 * * 1'
+  # Manual only until Kaggle compute quota, production-volume capacity and
+  # clip licensing are verified against the free-only provider policy.
   workflow_dispatch:
 
 permissions:
