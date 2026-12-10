@@ -143,11 +143,10 @@ def test_learning_uses_real_views_not_the_reference_counts(tmp_path, monkeypatch
     assert "1572" not in filled
 
 
-def test_provider_order_puts_new_models_after_the_current_ones():
-    assert ai_backgrounds.PROVIDER_ORDER == (
-        "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
-        "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v",
-    )
+def test_provider_order_is_free_stock_only():
+    assert ai_backgrounds.FREE_VIDEO_PROVIDER_ALLOWLIST == ("pexels", "pixabay")
+    assert ai_backgrounds.PROVIDER_ORDER == ("pexels", "pixabay")
+    assert ai_backgrounds._order(None) == ["pexels", "pixabay"]
     assert hf_video.space_call("zai-org/CogVideoX-2B-Space", "steam rising")[0] == "generate"
 
 
@@ -168,34 +167,27 @@ def test_missing_token_skips_new_providers(monkeypatch):
     assert called == []
 
 
-def test_fallback_failure_is_a_lesson_and_hides_the_token(tmp_path, monkeypatch, caplog):
-    from content_generator.creative import kaggle_bank
+def test_free_stock_fallback_failure_is_a_lesson_and_hides_secrets(tmp_path, monkeypatch, caplog):
     ai_backgrounds.reset_session()
     caplog.set_level(logging.INFO)
-    secret = "hf_super_secret_token_value"
-    monkeypatch.setenv("HF_TOKEN", secret)
+    secret = "pexels_super_secret_token_value"
+    monkeypatch.setenv("PEXELS_API_KEY", "present")
+    monkeypatch.setenv("PIXABAY_API_KEY", "present")
     monkeypatch.setenv("OBSTACLE_LESSONS_PATH", str(tmp_path / "lessons.json"))
-    for name in ("PIXAZO_API_KEY", "RUNWAY_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY"):
-        monkeypatch.delenv(name, raising=False)
-    monkeypatch.setattr(kaggle_bank, "available", lambda: False)
-    monkeypatch.setattr(hf_video, "ltx", lambda *a, **k: None)
-    monkeypatch.setattr(hf_video, "wan", lambda *a, **k: None)
-    hf_video._AUTH_DEAD = False
 
     def boom(*_a, **_k):
         raise RuntimeError(secret)
 
-    monkeypatch.setattr(hf_video, "_space", boom)
-    monkeypatch.setattr(hf_video, "_inference", lambda *a, **k: ("timeout", secret.encode(), "text/plain"))
-    monkeypatch.setattr(hf_video, "_request", lambda *a, **k: ("error", secret.encode(), "text/plain"))
+    monkeypatch.setattr(ai_backgrounds, "_providers", lambda: {"pexels": boom, "pixabay": boom})
     frames, source = ai_backgrounds.fetch_background(
         {"date": "2026-11-04", "format": "reel", "concept": "steam_backlight", "ai_prompt": "steam"},
         "lab", (8, 8), 5,
     )
     assert frames is None and source == "procedural"
     text = (tmp_path / "lessons.json").read_text(encoding="utf-8")
-    assert "hf_cogvideo" in text
-    assert "timeout" in text or "RuntimeError" in text
+    assert "provider:pexels" in text
+    assert "provider:pixabay" in text
+    assert "RuntimeError" in text
     assert secret not in text
     assert secret not in caplog.text
 
