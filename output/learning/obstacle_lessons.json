@@ -615,7 +615,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 118,
+      "count": 119,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -948,6 +948,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 41,
+      "feedback": "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is far too long and dense, making the tile read like a text poster rather than a visual hook.; The product jar is too small and positioned low in the frame, failing to act as a dominant focal point.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-10",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is far too long and dense, making the tile read like a text poster rather than a visual hook.; The product jar is too small and positioned low in the frame, failing to act as a dominant focal point.",
+      "recent_samples": [
+        "aesthetic_below_8.0:5.0; The product jar is too small and positioned too low to serve as a strong focal point in a fast feed.; The layout is dominated by a large, multi-line headline, making it read like a text poster rather than a visual showcase.; The headline 'WHY YOUR MORNING MILK COFFEE TASTES'",
+        "aesthetic_below_8.0:5.0; The product jar is too small relative to the frame, failing to provide the required large focal point for a high thumb-stop score.; The layout is heavily text-dominant, with the headline occupying 50% of the visual space, making it read like a text poster rather than a premi",
+        "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is far too long and dense, making the tile read like a text poster rather than a visual hook.; The product jar is too small and positioned low in the frame, failing to act as a dominant focal point."
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 40,
       "feedback": "The piece reads like a product blurb, not a Threads post. It lacks a contrarian hot take, has zero curiosity gap (payoff is just the product name), and the comment trigger ('first word you see') is a low-effort game that won't drive meaningful replies. No Indian coffee-life texture (morning ritual, office cup, filter coffee homes). The CTA asks 'Which one would you choose?' but only one product is",
@@ -1025,26 +1045,6 @@
         "brand: ['product truth: chicory is 0% on the pure jars and 20% only in Ultra Blend']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 35,
-      "feedback": "aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is too long and occupies too much vertical space, making the design feel like a text-heavy poster rather than a visual hook.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-10",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is too long and occupies too much vertical space, making the design feel like a text-heavy poster rather than a visual hook.",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small and positioned too low to serve as a strong focal point in a fast feed.; The headline is too long and occupies too much of the upper frame, making the design read like a text poster rather than a visual hook.",
-        "aesthetic_below_8.0:4.0; The product jar is cut off at the bottom of the frame, failing the requirement for a sharp, complete product presentation.; The headline is too long and dense, making the tile read like a text poster rather than a visual hook.; The focal point is weak because the jar is smal",
-        "aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is too long and occupies too much vertical space, making the design feel like a text-heavy poster rather than a visual hook."
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1591,6 +1591,26 @@
     },
     {
       "code": "aesthetic",
+      "count": 11,
+      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-09",
+      "fix": "Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "stories",
+      "last_seen": "2026-12-10",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
+      "recent_samples": [
+        "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear",
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
       "count": 10,
       "feedback": "pale_background:sat=0.12; washed_out_background:luma=198; pale_background:sat=0.15; washed_out_background:luma=187; pale_background:sat=0.15; washed_out_background:luma=184",
       "first_seen": "2026-12-07",
@@ -1703,25 +1723,6 @@
       "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Flat, pale beige upper half and flat dark-brown lower half with no depth, texture, gradient or shadow; Jar is small and distant, not a large hero focal point; label text illegible at feed size",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 8,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-09",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-10",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a large focal point.; The layout is dominated by a long, multi-line headline, making it read like a text poster rather than a visual hook.",
-      "recent_samples": [
-        "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear"
       ],
       "stage": "publish",
       "status": "gate_holding"
@@ -2511,6 +2512,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 2,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-10",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; No product present: the brief requires a sharp jar sitting on a surface, but the image is entirely text on a background.; Reads exactly like a text poster, which explicitly caps thumb_stop at 6 and here fails even that due to lack of any visual anchor.",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "shareability",
       "count": 1,
       "feedback": "Content is strong and meets the minimum threshold. The hook is direct and the label-reading angle is engaging for coffee enthusiasts. The price point is clearly stated, which aids saveability. Consider adding a subtle 'why it matters' sub-text in the hook text overlay to increase shareability, but overall quality is high.",
@@ -2846,24 +2865,6 @@
       "last_seen": "2026-12-10",
       "platform": "carousel_slide_6_day343",
       "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Dominant empty black rectangle reads as a missing placeholder/video box, not a product or coffee moment; Jar is small, pushed to the bottom-right corner and floating against the split background with no surface to sit on",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 1,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-10",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; No product jar, mug, or coffee moment shown despite headline 'THE TASTE IN THE MUG'; Reads as a plain text poster / info slide, no single visual focal point filling the frame",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],

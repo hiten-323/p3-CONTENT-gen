@@ -30326,11 +30326,11 @@
     },
     "2026-12-10|morning|instagram_story|pb_9babd8a7d2": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a large focal point.; The layout is dominated by a long, multi-line headline, making it read like a text poster rather than a visual hook.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
       "history": [
         {
           "at": "2026-12-10T09:31:12+00:00",
@@ -30376,31 +30376,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-10T20:25:27+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-10T20:40:05+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-10T17:34:20+00:00",
+      "last_attempt_at": "2026-12-10T20:25:27+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a large focal point.; The layout is dominated by a long, multi-line headline, making it read like a text poster rather than a visual hook.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Incomplete headline 'WHY YOUR MORNING MILK COFFEE TASTES' has no payoff or benefit and reads unfinished; Jar floats in a gradient void with no surface, grounding shadow, or real coffee moment, looking like a pasted cutout",
         "success": false
       },
-      "next_retry_at": "2026-12-10T17:38:12+00:00",
+      "next_retry_at": "2026-12-10T20:40:05+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-10T17:38:12+00:00",
+      "updated_at": "2026-12-10T20:40:05+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-10|morning|instagram|pb_9babd8a7d2|carousel": {
       "asset": "carousel",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; No product jar, mug, or coffee moment shown despite headline 'THE TASTE IN THE MUG'; Reads as a plain text poster / info slide, no single visual focal point filling the frame",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; No product present: the brief requires a sharp jar sitting on a surface, but the image is entirely text on a background.; Reads exactly like a text poster, which explicitly caps thumb_stop at 6 and here fails even that due to lack of any visual anchor.",
       "history": [
         {
           "at": "2026-12-10T09:31:01+00:00",
@@ -30446,27 +30461,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-10T20:25:16+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-10T20:25:23+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; No product present: the brief requires a sharp jar sitting on a surface, but the image is entirely text on a background.; Reads exactly like a text poster, which explicitly caps thumb_stop at 6 and here fails even that due to lack of any visual anchor.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-10T17:33:52+00:00",
+      "last_attempt_at": "2026-12-10T20:25:16+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; No product jar, mug, or coffee moment shown despite headline 'THE TASTE IN THE MUG'; Reads as a plain text poster / info slide, no single visual focal point filling the frame",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; No product present: the brief requires a sharp jar sitting on a surface, but the image is entirely text on a background.; Reads exactly like a text poster, which explicitly caps thumb_stop at 6 and here fails even that due to lack of any visual anchor.",
         "success": false
       },
-      "next_retry_at": "2026-12-10T17:34:07+00:00",
+      "next_retry_at": "2026-12-10T20:25:23+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-10T17:34:07+00:00",
+      "updated_at": "2026-12-10T20:25:23+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-10|morning|instagram|pb_9babd8a7d2|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
@@ -30516,9 +30546,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-10T20:25:23+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-10T20:25:27+00:00",
+          "attempt": 4,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-10T17:34:07+00:00",
+      "last_attempt_at": "2026-12-10T20:25:23+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -30529,10 +30574,35 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-10T17:34:12+00:00",
+      "updated_at": "2026-12-10T20:25:27+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
+    },
+    "2026-12-11|generate|threads|credential_block": {
+      "asset": "credential_block",
+      "attempt_count": 0,
+      "content_date": "2026-12-11",
+      "content_id": "credential_block",
+      "credential_block": true,
+      "day_number": 0,
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:25:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ABv3MXa-DCQEy5R9ES27D7T\"}}",
+      "history": [
+        {
+          "at": "2026-12-10T20:25:10+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 12:25:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ABv3MXa-DCQEy5R9ES27D7T\"}}",
+          "event": "credential_block"
+        }
+      ],
+      "last_attempt_at": "2026-12-10T20:25:10+00:00",
+      "next_retry_at": "2026-12-10T20:25:10+00:00",
+      "platform": "threads",
+      "published": false,
+      "remote_id": "",
+      "slot": "generate",
+      "status": "FAILED",
+      "updated_at": "2026-12-10T20:25:10+00:00",
+      "url": ""
     }
   },
   "version": 1
