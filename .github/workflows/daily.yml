@@ -244,6 +244,14 @@ jobs:
           print("::notice::Failure alert channel configuration present: " + ", ".join(channels))
           PY
 
+      - name: Refresh live Shopify prices (fail closed)
+        id: live_price_refresh
+        if: ${{ success() && (env.FORCE_SLOT == 'generate' || github.event.inputs.dry_run == 'true') }}
+        env:
+          SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+        run: python -m content_generator.core.price_truth --refresh --strict
+
       - name: Run autonomous pipeline
         # A manual dry_run runs generation only (DRY_RUN forces publishing off in Python).
         # Publishing is on by default (owner, 16 Nov 2026); pause via config/publishing_pause.json.
