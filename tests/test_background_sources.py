@@ -46,9 +46,13 @@ def _frames(*_a, **_k):
     return [np.zeros((8, 8, 3), np.uint8) for _ in range(24)]
 
 
-def test_free_only_provider_allowlist_and_gates_unchanged():
+def test_free_only_provider_allowlist_and_gates_unchanged(monkeypatch):
     assert ai_backgrounds.FREE_VIDEO_PROVIDER_ALLOWLIST == ("pexels", "pixabay")
     assert ai_backgrounds.PROVIDER_ORDER == ("pexels", "pixabay")
+    assert ai_backgrounds._order(None) == ["pexels", "pixabay"]
+    # A future accidental provider-order addition must still be filtered out.
+    monkeypatch.setattr(ai_backgrounds, "PROVIDER_ORDER",
+                        ("runway", "pexels", "hf_ltx", "pixabay", "fal_ai"))
     assert ai_backgrounds._order(None) == ["pexels", "pixabay"]
     assert not ({"kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway",
                  "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v"} & set(ai_backgrounds._order(None)))
