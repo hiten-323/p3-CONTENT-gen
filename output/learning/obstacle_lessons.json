@@ -356,6 +356,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 107,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-10",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 1913,
       "feedback": "viral: score 7.7 < 9.0 (weakest: hook, curiosity_gap). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The piece has strong everyday relatability and good native formatting, but the opening hook relies on a slightly generic 'sto",
@@ -611,25 +630,6 @@
         "viral: score 7.0 < 9.0 (weakest: relatability, hook). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. Slide 1 headline uses capi"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 106,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-09",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
