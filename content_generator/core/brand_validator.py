@@ -308,7 +308,7 @@ def validate_asset(label: str, piece: dict,
             
         is_valid, issues = validate_asset_copy(combined_text, check_brand_facts=True, check_website=True, check_brand_mention=True, check_length=True)
 
-    elif clean_label == "growth_reel" or str(piece.get("track") or "").strip().lower() == "growth":
+    elif clean_label in {"growth_reel", "growth_reel_fb"} or str(piece.get("track") or "").strip().lower() == "growth":
         # Growth-track reels are non-branded on purpose. Requiring "Purity Beans"
         # here rejected every growth reel the prompt is instructed to write.
         caption = piece.get("caption", "")
