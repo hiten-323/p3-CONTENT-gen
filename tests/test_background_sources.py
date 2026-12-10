@@ -219,51 +219,51 @@ def test_video_provider_quota_failure_is_logged_and_skipped_without_retry(tmp_pa
     assert ("kaggle_bank", "http_402") in lessons
 
 
-def test_chain_stops_at_first_plate_and_splits_same_day(tmp_path, monkeypatch):
-    ai_backgrounds.reset_session()
-    for name in SECRET_NAMES:
-        monkeypatch.setenv(name, "present")
-    monkeypatch.setattr(ai_backgrounds, "load_frames", _frames)
-    monkeypatch.setattr(kaggle_bank, "available", lambda: True)
-    calls = []
-    kaggle = _plate(tmp_path, "kaggle.mp4")
-    hf = _plate(tmp_path, "hf.mp4")
-
-    def take(*_a, **_k):
-        calls.append("kaggle_bank")
-        return {"path": str(kaggle), "id": "kaggle:steam_backlight"}
-
-    def ltx(*_a, **_k):
-        calls.append("hf_ltx")
-        return str(hf)
-
-    monkeypatch.setattr(kaggle_bank, "take", take)
-    monkeypatch.setattr(hf_video, "ltx", ltx)
-    monkeypatch.setattr(hf_video, "wan", lambda *a, **k: calls.append("hf_wan"))
-    frames, source = ai_backgrounds.fetch_background(_choice(), "lab", (8, 8), 5)
-    assert source == "kaggle_bank" and frames
-    reel, reel_source = ai_backgrounds.fetch_background(_choice(format="reel"), "lab2", (8, 8), 5)
-    assert reel_source == "hf_ltx" and reel
-    assert calls == ["kaggle_bank", "hf_ltx"]
-
-
-def test_same_source_reused_when_it_is_the_only_one(tmp_path, monkeypatch):
+def test_chain_stops_at_first_free_plate_and_splits_same_day(tmp_path, monkeypatch):
     ai_backgrounds.reset_session()
     for name in SECRET_NAMES:
         monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("PEXELS_API_KEY", "pexels-test")
+    monkeypatch.setenv("PIXABAY_API_KEY", "pixabay-test")
     monkeypatch.setattr(ai_backgrounds, "load_frames", _frames)
-    monkeypatch.setattr(kaggle_bank, "available", lambda: True)
-    plate = _plate(tmp_path, "only.mp4")
+    calls = []
+    pexels_plate = _plate(tmp_path, "pexels-first.mp4")
+    pixabay_plate = _plate(tmp_path, "pixabay-second.mp4")
+
+    def pexels(*_a, **_k):
+        calls.append("pexels")
+        return {"path": str(pexels_plate), "id": "pexels:steam_backlight"}
+
+    def pixabay(*_a, **_k):
+        calls.append("pixabay")
+        return {"path": str(pixabay_plate), "id": "pixabay:steam_backlight"}
+
+    monkeypatch.setattr(stock_video, "pexels", pexels)
+    monkeypatch.setattr(stock_video, "pixabay", pixabay)
+    frames, source = ai_backgrounds.fetch_background(_choice(), "lab", (8, 8), 5)
+    assert source == "pexels" and frames
+    reel, reel_source = ai_backgrounds.fetch_background(_choice(format="reel"), "lab2", (8, 8), 5)
+    assert reel_source == "pixabay" and reel
+    assert calls == ["pexels", "pixabay"]
+
+
+def test_same_free_source_reused_when_it_is_the_only_one(tmp_path, monkeypatch):
+    ai_backgrounds.reset_session()
+    for name in SECRET_NAMES:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("PEXELS_API_KEY", "pexels-test")
+    monkeypatch.setattr(ai_backgrounds, "load_frames", _frames)
+    plate = _plate(tmp_path, "only-pexels.mp4")
     calls = []
 
-    def take(*_a, **_k):
-        calls.append("kaggle")
-        return {"path": str(plate), "id": "kaggle:steam_backlight"}
+    def pexels(*_a, **_k):
+        calls.append("pexels")
+        return {"path": str(plate), "id": "pexels:steam_backlight"}
 
-    monkeypatch.setattr(kaggle_bank, "take", take)
-    assert ai_backgrounds.fetch_background(_choice(), "a", (8, 8), 5)[1] == "kaggle_bank"
-    assert ai_backgrounds.fetch_background(_choice(format="reel"), "b", (8, 8), 5)[1] == "kaggle_bank"
-    assert calls == ["kaggle", "kaggle"]
+    monkeypatch.setattr(stock_video, "pexels", pexels)
+    assert ai_backgrounds.fetch_background(_choice(), "a", (8, 8), 5)[1] == "pexels"
+    assert ai_backgrounds.fetch_background(_choice(format="reel"), "b", (8, 8), 5)[1] == "pexels"
+    assert calls == ["pexels", "pexels"]
 
 
 def test_commit_records_stock_attribution(tmp_path, monkeypatch):
