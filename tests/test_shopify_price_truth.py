@@ -91,3 +91,21 @@ def test_refresh_falls_back_to_public_feed(monkeypatch, tmp_path):
 
 def test_hundred_percent_rule_still_holds():
     assert any("100%" in f["reason"] for f in product_truth_findings("Bold is 100% coffee."))
+
+
+
+def test_strict_cli_fails_when_live_refresh_fails(monkeypatch):
+    def unavailable():
+        raise OSError("storefront unavailable")
+
+    monkeypatch.setattr(pt, "refresh", unavailable)
+    assert pt.main(["--refresh", "--strict"]) == 1
+
+
+def test_non_strict_cli_keeps_snapshot_when_refresh_fails(monkeypatch, capsys):
+    def unavailable():
+        raise OSError("storefront unavailable")
+
+    monkeypatch.setattr(pt, "refresh", unavailable)
+    assert pt.main(["--refresh"]) == 0
+    assert "bold" in capsys.readouterr().out
