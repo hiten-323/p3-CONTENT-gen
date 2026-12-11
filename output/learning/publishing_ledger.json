@@ -29981,11 +29981,11 @@
     },
     "2026-12-10|generate|threads|pb_9babd8a7d2": {
       "asset": "",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 16:08:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ADeRRUcL8_C6KxkvVAUmrsH\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 07:02:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASwFzLtWwua35uyTH5BTwie\"}}",
       "history": [
         {
           "at": "2026-12-10T08:32:21+00:00",
@@ -30046,11 +30046,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:01:58+00:00",
+          "attempt": 5,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:02+00:00",
+          "attempt": 5,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 07:02:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASwFzLtWwua35uyTH5BTwie\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T00:08:55+00:00",
+      "last_attempt_at": "2026-12-11T15:01:58+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 10-Dec-26 16:08:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ADeRRUcL8_C6KxkvVAUmrsH\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 07:02:01 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASwFzLtWwua35uyTH5BTwie\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -30059,7 +30074,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-11T00:08:59+00:00",
+      "updated_at": "2026-12-11T15:02:02+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -30345,7 +30360,7 @@
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "",
+      "error": "stale PUBLISHING record; remote result must be reconciled before retry",
       "history": [
         {
           "at": "2026-12-10T09:31:12+00:00",
@@ -30438,19 +30453,19 @@
       "published": false,
       "remote_id": "",
       "slot": "morning",
-      "status": "PUBLISHING",
-      "updated_at": "2026-12-11T00:09:13+00:00",
+      "status": "UNCERTAIN",
+      "updated_at": "2026-12-11T15:02:29+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-10|morning|instagram|pb_9babd8a7d2|carousel": {
       "asset": "carousel",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; No physical product (jar) or real coffee moment present in the frame; Reads entirely like a text poster rather than a premium D2C brand creative",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; Completely lacks product presentation or coffee imagery; reads entirely as a flat text poster; Zero appetite appeal or visual depth to stop a fast-scrolling user",
       "history": [
         {
           "at": "2026-12-10T09:31:01+00:00",
@@ -30526,27 +30541,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:09+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:25+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; Completely lacks product presentation or coffee imagery; reads entirely as a flat text poster; Zero appetite appeal or visual depth to stop a fast-scrolling user",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T00:09:03+00:00",
+      "last_attempt_at": "2026-12-11T15:02:09+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; No physical product (jar) or real coffee moment present in the frame; Reads entirely like a text poster rather than a premium D2C brand creative",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; Completely lacks product presentation or coffee imagery; reads entirely as a flat text poster; Zero appetite appeal or visual depth to stop a fast-scrolling user",
         "success": false
       },
-      "next_retry_at": "2026-12-11T00:09:09+00:00",
+      "next_retry_at": "2026-12-11T15:02:25+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T00:09:09+00:00",
+      "updated_at": "2026-12-11T15:02:25+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-10|morning|instagram|pb_9babd8a7d2|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-10",
       "content_id": "pb_9babd8a7d2",
       "day_number": 343,
@@ -30626,9 +30656,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:25+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:29+00:00",
+          "attempt": 6,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T00:09:10+00:00",
+      "last_attempt_at": "2026-12-11T15:02:25+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -30639,7 +30684,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T00:09:13+00:00",
+      "updated_at": "2026-12-11T15:02:29+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -30651,7 +30696,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 00:19:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoyAZZX4WxRXnN-nuHCy2UU\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 07:01:56 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AyDJn-bLxJt2yw8bY9o7thO\"}}",
       "history": [
         {
           "at": "2026-12-10T20:25:10+00:00",
@@ -30687,21 +30732,26 @@
           "at": "2026-12-11T08:19:36+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 00:19:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoyAZZX4WxRXnN-nuHCy2UU\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-11T15:01:56+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 07:01:56 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AyDJn-bLxJt2yw8bY9o7thO\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-11T08:19:36+00:00",
-      "next_retry_at": "2026-12-11T08:19:36+00:00",
+      "last_attempt_at": "2026-12-11T15:01:56+00:00",
+      "next_retry_at": "2026-12-11T15:01:56+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-11T08:19:36+00:00",
+      "updated_at": "2026-12-11T15:01:56+00:00",
       "url": ""
     },
     "2026-12-11|generate|threads|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
@@ -30721,27 +30771,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:29+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:33+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T03:46:26+00:00",
+      "last_attempt_at": "2026-12-11T15:02:29+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-11T03:46:31+00:00",
+      "next_retry_at": "2026-12-11T15:02:33+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-11T03:46:31+00:00",
+      "updated_at": "2026-12-11T15:02:33+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|facebook|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
@@ -30761,27 +30826,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:39+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:42+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T05:33:50+00:00",
+      "last_attempt_at": "2026-12-11T15:02:39+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-11T05:33:54+00:00",
+      "next_retry_at": "2026-12-11T15:02:42+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T05:33:54+00:00",
+      "updated_at": "2026-12-11T15:02:42+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|instagram_story|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
@@ -30801,27 +30881,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:42+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:46+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:editorial_below_8",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T05:33:54+00:00",
+      "last_attempt_at": "2026-12-11T15:02:42+00:00",
       "last_result": {
         "error": "prepublish_gate:editorial_below_8",
         "success": false
       },
-      "next_retry_at": "2026-12-11T05:33:58+00:00",
+      "next_retry_at": "2026-12-11T15:02:46+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T05:33:58+00:00",
+      "updated_at": "2026-12-11T15:02:46+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|instagram|pb_4025f33eec|carousel": {
       "asset": "carousel",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
@@ -30841,9 +30936,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-11T15:02:36+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-11T15:02:39+00:00",
+          "attempt": 2,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T05:33:45+00:00",
+      "last_attempt_at": "2026-12-11T15:02:36+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -30854,7 +30964,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T05:33:50+00:00",
+      "updated_at": "2026-12-11T15:02:39+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
