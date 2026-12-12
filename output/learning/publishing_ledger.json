@@ -31853,7 +31853,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 06:19:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AmhAYywrt8UUDL5qy6PC4dR\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 07:33:34 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEC0K6zLqjqDHyAev03-c26\"}}",
       "history": [
         {
           "at": "2026-12-11T21:18:39+00:00",
@@ -31894,25 +31894,30 @@
           "at": "2026-12-12T14:19:30+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 06:19:30 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AmhAYywrt8UUDL5qy6PC4dR\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-12T15:33:34+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 07:33:34 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEC0K6zLqjqDHyAev03-c26\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-12T14:19:30+00:00",
-      "next_retry_at": "2026-12-12T14:19:30+00:00",
+      "last_attempt_at": "2026-12-12T15:33:34+00:00",
+      "next_retry_at": "2026-12-12T15:33:34+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-12T14:19:30+00:00",
+      "updated_at": "2026-12-12T15:33:34+00:00",
       "url": ""
     },
     "2026-12-12|generate|threads|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 06:54:07 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AE4_tJ91nNdt3LbCKp96JbZ\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 08:07:40 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AsXpyL5AHAzDLXXJNLzdUo_\"}}",
       "history": [
         {
           "at": "2026-12-12T08:56:55+00:00",
@@ -32003,11 +32008,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T16:07:38+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T16:07:42+00:00",
+          "attempt": 7,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 08:07:40 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AsXpyL5AHAzDLXXJNLzdUo_\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T14:54:05+00:00",
+      "last_attempt_at": "2026-12-12T16:07:38+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 06:54:07 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AE4_tJ91nNdt3LbCKp96JbZ\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 08:07:40 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AsXpyL5AHAzDLXXJNLzdUo_\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -32016,14 +32036,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-12T14:54:09+00:00",
+      "updated_at": "2026-12-12T16:07:42+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|generate|youtube|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
@@ -32118,9 +32138,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T16:07:19+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T16:07:38+00:00",
+          "attempt": 7,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T14:53:50+00:00",
+      "last_attempt_at": "2026-12-12T16:07:19+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -32131,18 +32166,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-12T14:54:05+00:00",
+      "updated_at": "2026-12-12T16:07:38+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|morning|facebook|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Jar too small and floating with no surface, occupying only a third of the frame instead of filling it as the single focal point; Excessive empty brown bokeh space in the top half wastes the frame and weakens impact",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Jar floats in an empty gradient void with no surface or realistic grounding shadow; Jar is too small in frame with excessive empty brown space above and below; No real coffee moment, cup, steam or beans to create sensory desire",
       "history": [
         {
           "at": "2026-12-12T09:48:18+00:00",
@@ -32218,31 +32253,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T16:07:52+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T16:08:11+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Jar floats in an empty gradient void with no surface or realistic grounding shadow; Jar is too small in frame with excessive empty brown space above and below; No real coffee moment, cup, steam or beans to create sensory desire",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T14:54:21+00:00",
+      "last_attempt_at": "2026-12-12T16:07:52+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Jar too small and floating with no surface, occupying only a third of the frame instead of filling it as the single focal point; Excessive empty brown bokeh space in the top half wastes the frame and weakens impact",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Jar floats in an empty gradient void with no surface or realistic grounding shadow; Jar is too small in frame with excessive empty brown space above and below; No real coffee moment, cup, steam or beans to create sensory desire",
         "success": false
       },
-      "next_retry_at": "2026-12-12T14:54:31+00:00",
+      "next_retry_at": "2026-12-12T16:08:11+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-12T14:54:31+00:00",
+      "updated_at": "2026-12-12T16:08:11+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|morning|instagram_story|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Jar is too small and floats in a void with no surface, cup, pour or beans to create a coffee craving moment; Generic flat brown gradient/bokeh background lacks rich texture and depth; pale purple label clashes with it; Too many competing text blocks - top pill, headline, sub",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small to be a hero focal point and floats with no surface grounding; Subheadline is tiny, low-contrast and truncated, with URL cluttering the creative",
       "history": [
         {
           "at": "2026-12-12T09:48:36+00:00",
@@ -32318,27 +32368,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T16:08:11+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T16:11:50+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small to be a hero focal point and floats with no surface grounding; Subheadline is tiny, low-contrast and truncated, with URL cluttering the creative",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T14:54:31+00:00",
+      "last_attempt_at": "2026-12-12T16:08:11+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Jar is too small and floats in a void with no surface, cup, pour or beans to create a coffee craving moment; Generic flat brown gradient/bokeh background lacks rich texture and depth; pale purple label clashes with it; Too many competing text blocks - top pill, headline, sub",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small to be a hero focal point and floats with no surface grounding; Subheadline is tiny, low-contrast and truncated, with URL cluttering the creative",
         "success": false
       },
-      "next_retry_at": "2026-12-12T14:57:50+00:00",
+      "next_retry_at": "2026-12-12T16:11:50+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-12T14:57:50+00:00",
+      "updated_at": "2026-12-12T16:11:50+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|morning|instagram|pb_188444b16f|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
@@ -32418,9 +32483,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T16:07:48+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T16:07:52+00:00",
+          "attempt": 6,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T14:54:17+00:00",
+      "last_attempt_at": "2026-12-12T16:07:48+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -32431,7 +32511,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-12T14:54:20+00:00",
+      "updated_at": "2026-12-12T16:07:52+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
