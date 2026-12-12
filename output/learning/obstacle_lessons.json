@@ -356,6 +356,141 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 145,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-12",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 81,
+      "feedback": "aesthetic_below_8.0:7.0; thumb_stop:7.0; The headline 'PREMIUM INSTANT COFFEE?' is quite long and occupies a large portion of the upper frame, which slightly dilutes the visual impact of the product in a fast-scrolling feed.; The product jar, while sharp, is relatively small in the frame compared to the massive typography, making it less of a dominant focal point than the text.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-12",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:7.0; thumb_stop:7.0; The headline 'PREMIUM INSTANT COFFEE?' is quite long and occupies a large portion of the upper frame, which slightly dilutes the visual impact of the product in a fast-scrolling feed.; The product jar, while sharp, is relatively small in the frame compared to",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; The product jar is too small relative to the frame, failing to act as a strong focal point.; The layout is dominated by a large, multi-line headline, causing the design to read like a text poster rather than a visual showcase.; The headline 'PREMIUM INSTANT COFFEE?' is too l",
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily text-dominant, reading more like a text poster than a premium visual showcase.",
+        "aesthetic_below_8.0:7.0; thumb_stop:7.0; The headline 'PREMIUM INSTANT COFFEE?' is quite long and occupies a large portion of the upper frame, which slightly dilutes the visual impact of the product in a fast-scrolling feed.; The product jar, while sharp, is relatively small in the frame compared to"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 28,
+      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-09",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "stories",
+      "last_seen": "2026-12-12",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:5.5; thumb_stop:5.5; Jar is too small for a hero product - occupies only about a third of the frame with excessive empty brown space; Jar floats in a gradient void with no surface, grounding, beans, cup or real coffee moment",
+      "recent_samples": [
+        "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear",
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 17,
+      "feedback": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline 'PREMIUM INSTANT COFFEE?' feels generic, unoriginal, and reads like a text poster rather than a punchy social hook.; The layout is split awkwardly with multiple competing type blocks, violating the rule of one clear focal point.",
+      "first_seen": "2026-12-11",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|generic_hook",
+      "label": "ig_story",
+      "last_seen": "2026-12-12",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline 'PREMIUM INSTANT COFFEE?' feels generic, unoriginal, and reads like a text poster rather than a punchy social hook.; The layout is split awkwardly with multiple competing type blocks, violating the rule of one clear focal point.",
+      "recent_samples": [
+        "aesthetic_below_8.0:5.0; Headline is too long and generic ('PREMIUM INSTANT COFFEE?' reads like a category descriptor rather than a thumb-stopping hook); Product is relatively small in the frame, failing to dominate the visual hierarchy as the primary hero asset; Layout leans heavily toward a text-h",
+        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is generic and reads like an information poster rather than a scroll-stopping lifestyle hook ('Premium Instant Coffee?'); Product jar is too small in the composition and lacks impactful lighting or environmental context (feels like a floating cutout)",
+        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline 'PREMIUM INSTANT COFFEE?' feels generic, unoriginal, and reads like a text poster rather than a punchy social hook.; The layout is split awkwardly with multiple competing type blocks, violating the rule of one clear focal point."
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 8,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-12",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product is extremely small and relegated to a corner rather than being a prominent, heroic focal point.; Tile reads like a dry text slide/carousel end-card rather than an appetizing, premium D2C coffee ad.",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "ladder_exhausted",
+      "count": 8,
+      "feedback": "The household angle and conversational hook work exceptionally well for Facebook. To push the score higher, tighten the follow CTA by explicitly integrating a clear reason to follow for honest coffee conversations without the pitch.",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "facebook_post|ladder_exhausted|ladder_exhausted",
+      "label": "facebook_post",
+      "last_seen": "2026-12-12",
+      "platform": "facebook",
+      "reason": "FALLBACK LADDER EXHAUSTED",
+      "recent_samples": [
+        "The hook is strong and specific \u2014 the 'skip the back label' image is a real, relatable anxiety that lands in under two seconds and passes the subject test. But retention drops immediately after the hook: the body opens with 'That jar is Purity Beans Bold' \u2014 a product-first reveal in line two, which ",
+        "The household angle and storytelling are strong, but the follow CTA needs a clearer nudge to connect the household conversation to following the page.",
+        "The household angle and conversational hook work exceptionally well for Facebook. To push the score higher, tighten the follow CTA by explicitly integrating a clear reason to follow for honest coffee conversations without the pitch."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 4,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-11",
+      "fix": "No URL or link on the image; at most the bare domain in the footer. No platform badges, part counters or metadata strips on the frame.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|product_truth",
+      "label": "ig_story",
+      "last_seen": "2026-12-12",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.0; A glaring raw tracking URL ('/?utm_source=...') is visible right in the middle of the graphic, severely damaging the premium D2C aesthetic.; Cluttered layout with too many competing badge elements ('DAILY STORY', 'COFFEE + CHICORY BLEND', 'TAP TO SHOP').; Product jar is rela",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 1916,
       "feedback": "The hook 'Your 8 PM coffee doesn't need more caffeine. It needs the right balance' is generic wellness language that could apply to any brand \u2014 zero Purity Beans specificity. The script treats Ultra Blend's 20% chicory as a feature without the required honest-disclosure framing; growth-track content must still lead with transparency, not spin. The visual beats never show the exact reference jar in",
@@ -491,25 +626,6 @@
         "The hook 'Hot take: your morning Ultra Blend deserves better than a scalding pour' is generic and lacks specificity \u2014 it could apply to any coffee brand. The 'scalding pour' phrasing is confusing (water temperature vs pouring technique) and doesn't create immediate curiosity. The educational value ("
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 144,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-11",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -685,26 +801,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "aesthetic",
-      "count": 78,
-      "feedback": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Too much text making it read like a graphic poster rather than a native Instagram ad; Product jar is relatively small in the frame, failing to dominate as the primary visual anchor",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-11",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Too much text making it read like a graphic poster rather than a native Instagram ad; Product jar is relatively small in the frame, failing to dominate as the primary visual anchor",
-      "recent_samples": [
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small for a hero product and floats on the gradient with no surface, grounding shadow or believable reflection; Top half reads as a text poster with no coffee moment, cup, beans or steam to create sensory appeal",
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small and floats over the gradient with no surface or grounding shadow, so it does not dominate the frame; Top half reads as a text poster \u2014 headline and sub-copy outweigh the product and there is no real coffee moment",
-        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Too much text making it read like a graphic poster rather than a native Instagram ad; Product jar is relatively small in the frame, failing to dominate as the primary visual anchor"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
     },
     {
       "code": "generic_hook",
@@ -1142,26 +1238,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 26,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-12-09",
-      "fix": "No URL or link on the image; at most the bare domain in the footer. No platform badges, part counters or metadata strips on the frame.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-11",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Unrendered UTM tracking code ('.../utm_source=instagram...') is accidentally visible in the middle of the graphic, destroying brand polish.; Cluttered layout with too many competing pills, badges, and text blocks stacked vertically.",
-      "recent_samples": [
-        "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear",
-        "Use a different layout and the next background provider. Do not repeat a failed plate."
-      ],
-      "stage": "render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 25,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
@@ -1485,26 +1561,6 @@
     },
     {
       "code": "generic_hook",
-      "count": 14,
-      "feedback": "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is generic and acts as a text poster rather than an engaging D2C hook; Product is relatively small in the frame, failing to dominate the visual hierarchy",
-      "first_seen": "2026-12-11",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|generic_hook",
-      "label": "ig_story",
-      "last_seen": "2026-12-11",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is generic and acts as a text poster rather than an engaging D2C hook; Product is relatively small in the frame, failing to dominate the visual hierarchy",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is too long and generic ('PREMIUM INSTANT COFFEE?'), acting more like a text poster than a sharp social hook.; Typography lacks sophistication and feels dated with heavy drop shadows and multiple clashing styles.",
-        "aesthetic_below_8.0:4.0; Too much text making it look like an informational poster rather than a high-end D2C product ad; Product jar is relatively small in the frame, failing to act as a bold visual hero; Headline is multi-line and generic ('PREMIUM INSTANT COFFEE?') rather than a punchy hook",
-        "aesthetic_below_8.0:4.0; thumb_stop:4.0; The headline is generic and acts as a text poster rather than an engaging D2C hook; Product is relatively small in the frame, failing to dominate the visual hierarchy"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
       "count": 13,
       "feedback": "The hook relies on a generic household chore trope that does not center coffee or the product \u2014 it could apply to any brand, capping hook_strength. The body opens with a long personal anecdote before naming Purity Beans or Ultra Blend, creating an attention drop around line 2\u20133. Price-per-cup math (\u20b95) is a strong save trigger but arrives too late; move it to sentence 2. The community question is",
       "first_seen": "2026-12-07",
@@ -1718,44 +1774,6 @@
         "The hook 'At 75 mg per serving...' is scientifically accurate but feels like a textbook opening \u2014 it lacks an immediate emotional trigger (betrayal, curiosity gap, identity challenge) to stop a scrolling Indian consumer in <2s. The body mixes three SKUs (Bold, Purista, Ultra Blend) without a clear d"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 7,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-11",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product jar is tiny and shoved into the bottom right corner, violating the rule for strong product presentation and focal point.; Reads like a text poster or slide rather than a thumb-stopping D2C ad, capped by the long headline and small product.",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "ladder_exhausted",
-      "count": 7,
-      "feedback": "The household angle and conversational hook work exceptionally well for Facebook. To push the score higher, tighten the follow CTA by explicitly integrating a clear reason to follow for honest coffee conversations without the pitch.",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "facebook_post|ladder_exhausted|ladder_exhausted",
-      "label": "facebook_post",
-      "last_seen": "2026-12-11",
-      "platform": "facebook",
-      "reason": "FALLBACK LADDER EXHAUSTED",
-      "recent_samples": [
-        "The hook is strong and specific \u2014 the 'skip the back label' image is a real, relatable anxiety that lands in under two seconds and passes the subject test. But retention drops immediately after the hook: the body opens with 'That jar is Purity Beans Bold' \u2014 a product-first reveal in line two, which ",
-        "The household angle and storytelling are strong, but the follow CTA needs a clearer nudge to connect the household conversation to following the page.",
-        "The household angle and conversational hook work exceptionally well for Facebook. To push the score higher, tighten the follow CTA by explicitly integrating a clear reason to follow for honest coffee conversations without the pitch."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -2224,24 +2242,6 @@
         "The hook 'At 75 mg per serving...' reads like a textbook abstract \u2014 no betrayal, curiosity gap, or identity trigger. It could belong to any coffee brand; zero Purity Beans specificity in the first two seconds. The body mixes Bold (agglomerated), Purista (freeze-dried Robusta), and Ultra Blend (80/20"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 3,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-12-11",
-      "fix": "No URL or link on the image; at most the bare domain in the footer. No platform badges, part counters or metadata strips on the frame.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|product_truth",
-      "label": "ig_story",
-      "last_seen": "2026-12-11",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; Raw tracking/UTM code visible directly in the mid-copy ('/utm_source=...'), severely damaging the professional polish.; Cluttered hierarchy with too many competing pill badges ('DAILY STORY', 'COFFEE + CHICORY BLEND', 'TAP TO SHOP').; Generic background bokeh lacks unique br",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate."
-      ],
-      "stage": "render",
       "status": "gate_holding"
     },
     {

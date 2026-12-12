@@ -31051,11 +31051,11 @@
     },
     "2026-12-11|generate|threads|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 10:34:32 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ayq-ftIlOeX3d9pVe8M-NMk\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 23:44:49 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AG4B9s8_vxlvTGgQYyktRma\"}}",
       "history": [
         {
           "at": "2026-12-11T03:46:26+00:00",
@@ -31131,11 +31131,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T07:44:47+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T07:44:50+00:00",
+          "attempt": 6,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 23:44:49 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AG4B9s8_vxlvTGgQYyktRma\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T18:34:30+00:00",
+      "last_attempt_at": "2026-12-12T07:44:47+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 10:34:32 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ayq-ftIlOeX3d9pVe8M-NMk\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 23:44:49 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AG4B9s8_vxlvTGgQYyktRma\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -31144,14 +31159,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-11T18:34:33+00:00",
+      "updated_at": "2026-12-12T07:44:50+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|facebook|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
@@ -31231,31 +31246,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T07:45:30+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T07:45:33+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:ladder_exhausted",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T21:18:48+00:00",
+      "last_attempt_at": "2026-12-12T07:45:30+00:00",
       "last_result": {
         "error": "prepublish_gate:ladder_exhausted",
         "success": false
       },
-      "next_retry_at": "2026-12-11T21:18:51+00:00",
+      "next_retry_at": "2026-12-12T07:45:33+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T21:18:51+00:00",
+      "updated_at": "2026-12-12T07:45:33+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|instagram_story|pb_4025f33eec": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and generic ('Premium Instant Coffee?'), lacking a punchy thumb-stopping hook.; Typography hierarchy feels a bit scattered with multiple pill-shaped badges ('STORY \u2022 ULTRA BLEND' and '80% ARABICA \u2022 20% CHICORY').; Background gradient is a bit fl",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; thumb_stop:5.5; Jar is too small for a hero product - occupies only about a third of the frame with excessive empty brown space; Jar floats in a gradient void with no surface, grounding, beans, cup or real coffee moment",
       "history": [
         {
           "at": "2026-12-11T05:33:54+00:00",
@@ -31346,31 +31376,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T07:45:33+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T07:54:43+00:00",
+          "attempt": 7,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; thumb_stop:5.5; Jar is too small for a hero product - occupies only about a third of the frame with excessive empty brown space; Jar floats in a gradient void with no surface, grounding, beans, cup or real coffee moment",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T21:34:04+00:00",
+      "last_attempt_at": "2026-12-12T07:45:33+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and generic ('Premium Instant Coffee?'), lacking a punchy thumb-stopping hook.; Typography hierarchy feels a bit scattered with multiple pill-shaped badges ('STORY \u2022 ULTRA BLEND' and '80% ARABICA \u2022 20% CHICORY').; Background gradient is a bit fl",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; thumb_stop:5.5; Jar is too small for a hero product - occupies only about a third of the frame with excessive empty brown space; Jar floats in a gradient void with no surface, grounding, beans, cup or real coffee moment",
         "success": false
       },
-      "next_retry_at": "2026-12-11T21:48:50+00:00",
+      "next_retry_at": "2026-12-12T07:54:43+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T21:48:50+00:00",
+      "updated_at": "2026-12-12T07:54:43+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-11|morning|instagram|pb_4025f33eec|carousel": {
       "asset": "carousel",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-11",
       "content_id": "pb_4025f33eec",
       "day_number": 344,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Product jar is tiny and shoved into the bottom right corner, violating the rule for strong product presentation and focal point.; Reads like a text poster or slide rather than a thumb-stopping D2C ad, capped by the long headline and small product.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Product is extremely small and relegated to a corner rather than being a prominent, heroic focal point.; Tile reads like a dry text slide/carousel end-card rather than an appetizing, premium D2C coffee ad.",
       "history": [
         {
           "at": "2026-12-11T05:33:45+00:00",
@@ -31446,20 +31491,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T07:44:57+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T07:45:30+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Product is extremely small and relegated to a corner rather than being a prominent, heroic focal point.; Tile reads like a dry text slide/carousel end-card rather than an appetizing, premium D2C coffee ad.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-11T21:18:42+00:00",
+      "last_attempt_at": "2026-12-12T07:44:57+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Product jar is tiny and shoved into the bottom right corner, violating the rule for strong product presentation and focal point.; Reads like a text poster or slide rather than a thumb-stopping D2C ad, capped by the long headline and small product.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Product is extremely small and relegated to a corner rather than being a prominent, heroic focal point.; Tile reads like a dry text slide/carousel end-card rather than an appetizing, premium D2C coffee ad.",
         "success": false
       },
-      "next_retry_at": "2026-12-11T21:18:48+00:00",
+      "next_retry_at": "2026-12-12T07:45:30+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-11T21:18:48+00:00",
+      "updated_at": "2026-12-12T07:45:30+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -31471,7 +31531,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 13:33:53 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEAY_MVskn9BKdchOQOOVET\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 23:44:46 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AUTFtSHRVBC0aHLrabIEyjH\"}}",
       "history": [
         {
           "at": "2026-12-11T21:18:39+00:00",
@@ -31482,16 +31542,21 @@
           "at": "2026-12-11T21:33:53+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 13:33:53 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEAY_MVskn9BKdchOQOOVET\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-12T07:44:46+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 11-Dec-26 23:44:46 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AUTFtSHRVBC0aHLrabIEyjH\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-11T21:33:53+00:00",
-      "next_retry_at": "2026-12-11T21:33:53+00:00",
+      "last_attempt_at": "2026-12-12T07:44:46+00:00",
+      "next_retry_at": "2026-12-12T07:44:46+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-11T21:33:53+00:00",
+      "updated_at": "2026-12-12T07:44:46+00:00",
       "url": ""
     }
   },
