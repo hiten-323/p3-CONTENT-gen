@@ -32183,7 +32183,7 @@
     },
     "2026-12-12|morning|facebook|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 8,
+      "attempt_count": 9,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
@@ -32308,27 +32308,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T20:13:25+00:00",
+          "attempt": 9,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T20:13:29+00:00",
+          "attempt": 9,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T19:19:04+00:00",
+      "last_attempt_at": "2026-12-12T20:13:25+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-12T19:19:07+00:00",
+      "next_retry_at": "2026-12-12T20:13:29+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-12T19:19:07+00:00",
+      "updated_at": "2026-12-12T20:13:29+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|morning|instagram_story|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 8,
+      "attempt_count": 9,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
@@ -32453,20 +32468,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T20:13:29+00:00",
+          "attempt": 9,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T20:13:32+00:00",
+          "attempt": 9,
+          "error": "prepublish_gate:editorial_below_8",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T19:19:07+00:00",
+      "last_attempt_at": "2026-12-12T20:13:29+00:00",
       "last_result": {
         "error": "prepublish_gate:editorial_below_8",
         "success": false
       },
-      "next_retry_at": "2026-12-12T19:19:10+00:00",
+      "next_retry_at": "2026-12-12T20:13:32+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-12T19:19:10+00:00",
+      "updated_at": "2026-12-12T20:13:32+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -32585,6 +32615,31 @@
       "url": "",
       "verification_method": "",
       "verified_at": null
+    },
+    "2026-12-13|generate|threads|credential_block": {
+      "asset": "credential_block",
+      "attempt_count": 0,
+      "content_date": "2026-12-13",
+      "content_id": "credential_block",
+      "credential_block": true,
+      "day_number": 0,
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 12:13:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AujPqASZZD__poMnm9UwVK-\"}}",
+      "history": [
+        {
+          "at": "2026-12-12T20:13:18+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 12:13:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AujPqASZZD__poMnm9UwVK-\"}}",
+          "event": "credential_block"
+        }
+      ],
+      "last_attempt_at": "2026-12-12T20:13:18+00:00",
+      "next_retry_at": "2026-12-12T20:13:18+00:00",
+      "platform": "threads",
+      "published": false,
+      "remote_id": "",
+      "slot": "generate",
+      "status": "FAILED",
+      "updated_at": "2026-12-12T20:13:18+00:00",
+      "url": ""
     }
   },
   "version": 1
