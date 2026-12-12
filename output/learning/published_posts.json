@@ -13803,10 +13803,11 @@
     "measurement_snapshots": [],
     "fetch_attempts_by_window": {
       "24h": 5,
-      "72h": 4
+      "72h": 5
     },
     "failed_windows": [
       "24h",
+      "72h",
       "early"
     ],
     "measurement_status": "pending",
@@ -14092,6 +14093,19 @@
           "comments": 0,
           "likes": 0
         }
+      },
+      {
+        "window": "72h",
+        "target_hours": 72,
+        "measured_at": "2026-12-12T11:04:00",
+        "metrics": {
+          "views": null,
+          "reach": 8,
+          "saves": 0,
+          "shares": 0,
+          "comments": 0,
+          "likes": 0
+        }
       }
     ],
     "fetch_attempts_by_window": {},
@@ -14137,6 +14151,21 @@
         "target_hours": 24,
         "measured_at": "2026-12-10T11:05:18+00:00",
         "actual_age_hours": 18.24,
+        "metrics": {
+          "likes": 0,
+          "comments": 0,
+          "views": 0,
+          "reach": 0,
+          "clicks": 0,
+          "video_views": 0
+        },
+        "source": "facebook_native_api"
+      },
+      {
+        "window": "72h",
+        "target_hours": 72,
+        "measured_at": "2026-12-12T11:04:07+00:00",
+        "actual_age_hours": 66.22,
         "metrics": {
           "likes": 0,
           "comments": 0,
@@ -14331,7 +14360,9 @@
     "publication_status": "VERIFIED_LIVE",
     "insights_recorded": false,
     "measurement_snapshots": [],
-    "fetch_attempts_by_window": {},
+    "fetch_attempts_by_window": {
+      "early": 1
+    },
     "failed_windows": [],
     "measurement_status": "pending",
     "cta": "Follow @purepantryprovisions for Ultra Blend: 80% Arabica and 20% chicory. Read every label at https://p3online.in/?utm_",
