@@ -477,7 +477,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 443,
+      "count": 452,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -496,7 +496,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 408,
+      "count": 417,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -615,7 +615,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 164,
+      "count": 166,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -634,7 +634,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 162,
+      "count": 165,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -691,28 +691,8 @@
       "status": "gate_holding"
     },
     {
-      "code": "salesy_follow",
-      "count": 129,
-      "feedback": "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' while featuring Bold (agglomerated Robusta), creating product-process mismatch. Hook is strong and dist",
-      "first_seen": "2026-11-24",
-      "fix": "Lift curiosity_gap, follow_cta, hook: The request is flagged as 'growth_reel_fb' but the provided JSON features the EXACT Purity Beans jar and includes a direct purchase CTA and product ratio information (80/20). This violates the core 'growth_track' rule: 'NO brand assets: no logos, no product labels, no jar photos, no packaging... Content must be about COFFEE CULTURE, not about Purity Beans.' Furthermore, the hook and caption are promotional, not educational or culturally resonant. The CTA mus",
-      "gate": "salesy_follow",
-      "id": "growth_reel_fb|salesy_follow|salesy_follow",
-      "label": "growth_reel_fb",
-      "last_seen": "2026-12-12",
-      "platform": "growth_reel_fb",
-      "reason": "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' whi",
-      "recent_samples": [
-        "REJECTED AS SALES-LED (The hook is too specific to the time (9:40) and not universally relatable, leading to early drop-off. The content is promotional rather than educational or culturally resonant, failing the growth track requirement for soft CTAs and cultural focus. Rewrite to use a 'Betrayal Ho",
-        "REJECTED AS SALES-LED (The content is technically accurate and product-correct, but fails the growth-track mandate to feel like native, non-promotional UGC. The hook uses the full brand + variant name ('Purity Beans Purica') which sounds like an ad script, not a friend talking. The spoken lines are ",
-        "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' whi"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "provider:pixazo",
-      "count": 127,
+      "count": 130,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -730,7 +710,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 127,
+      "count": 130,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -744,6 +724,26 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "salesy_follow",
+      "count": 129,
+      "feedback": "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' while featuring Bold (agglomerated Robusta), creating product-process mismatch. Hook is strong and dist",
+      "first_seen": "2026-11-24",
+      "fix": "Lift curiosity_gap, follow_cta, hook: The request is flagged as 'growth_reel_fb' but the provided JSON features the EXACT Purity Beans jar and includes a direct purchase CTA and product ratio information (80/20). This violates the core 'growth_track' rule: 'NO brand assets: no logos, no product labels, no jar photos, no packaging... Content must be about COFFEE CULTURE, not about Purity Beans.' Furthermore, the hook and caption are promotional, not educational or culturally resonant. The CTA mus",
+      "gate": "salesy_follow",
+      "id": "growth_reel_fb|salesy_follow|salesy_follow",
+      "label": "growth_reel_fb",
+      "last_seen": "2026-12-12",
+      "platform": "growth_reel_fb",
+      "reason": "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' whi",
+      "recent_samples": [
+        "REJECTED AS SALES-LED (The hook is too specific to the time (9:40) and not universally relatable, leading to early drop-off. The content is promotional rather than educational or culturally resonant, failing the growth track requirement for soft CTAs and cultural focus. Rewrite to use a 'Betrayal Ho",
+        "REJECTED AS SALES-LED (The content is technically accurate and product-correct, but fails the growth-track mandate to feel like native, non-promotional UGC. The hook uses the full brand + variant name ('Purity Beans Purica') which sounds like an ad script, not a friend talking. The spoken lines are ",
+        "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' whi"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -808,7 +808,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 84,
+      "count": 86,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
@@ -817,7 +817,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-12",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; The product jar is too small relative to the frame, failing the 'large focal point' requirement for a strong thumb stop.; The headline is too long and text-heavy, making the tile read like a text poster rather than a visual hook.",
+      "reason": "aesthetic_below_8.0:7.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is too long (two lines of large text), causing the design to read more like a text poster than a visual-first creative.; The background is a generic, bl",
       "recent_samples": [
         "Honest 80/20 disclosure is compliant and builds trust with the target audience. The hook creates immediate curiosity about label ordering. Save/share triggers are relevant for the health-conscious coffee drinker. To improve, front-load the revelation in Frame 1 so the jar label is visible immediatel",
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
@@ -1048,6 +1048,24 @@
     },
     {
       "code": "aesthetic",
+      "count": 47,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "reel_1|visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-12",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:asmr_macro: aesthetic_below_8.0:4.0; The product jar is cut off at the bottom of the frame, failing the requirement for a sharp, complete product presentation.; The layout is split into two distinct sections (a full view and a zoomed-in view), which creates a disjointed and unpolished look for a single social media tile.; The background is a generic, flat purple gradient that lacks the rich depth and premium feel expected of a high-end D2C brand.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
       "count": 46,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
@@ -1064,24 +1082,6 @@
         "Use a different layout and the next background provider. Do not repeat a failed plate."
       ],
       "stage": "render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 46,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "reel_1|visual_gate|aesthetic",
-      "label": "reel_1",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.5; Jar looks pasted and floating with no contact shadow or believable surface grounding; Generic purple smoke background with no real coffee moment, cup, beans or steam for appetite appeal; Dated gold serif headline and thin italic subhead with low contrast that disappears at thumbnail size",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1125,6 +1125,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:pexels",
+      "count": 41,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pexels",
+      "label": "growth_reel",
+      "last_seen": "2026-12-12",
+      "platform": "instagram",
+      "reason": "pexels:rejected_after_visual_gate",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:kaggle_bank",
       "count": 40,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -1136,24 +1154,6 @@
       "last_seen": "2026-12-12",
       "platform": "youtube",
       "reason": "kaggle_bank:missing_credentials_or_config",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:pexels",
-      "count": 40,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pexels",
-      "label": "growth_reel",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "pexels:rejected_after_visual_gate",
       "recent_samples": [
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
@@ -1369,6 +1369,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 27,
+      "feedback": "aesthetic_below_8.0:3.0; Jar awkwardly cropped at top and bottom, not sitting on a surface with shadow or depth; Flat pale lavender label fills frame edge-to-edge with no breathing room; Reads as a close-up label/text poster, not an ad with a hook or coffee moment",
+      "first_seen": "2026-12-07",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. Keep the whole jar inside the frame with margin on every side.",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-12",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:3.0; Jar awkwardly cropped at top and bottom, not sitting on a surface with shadow or depth; Flat pale lavender label fills frame edge-to-edge with no breathing room; Reads as a close-up label/text poster, not an ad with a hook or coffee moment",
+      "recent_samples": [
+        "aesthetic_below_8.0:2.0; thumb_stop:2.0; Awkward tight crop cuts off lid and jar base; jar is not sitting on a surface with depth, shadow or breathing room; Flat, pale lavender label fills the entire frame with no lifestyle coffee moment, cup, steam or serving cue",
+        "aesthetic_below_8.0:3.0; Flat pale lavender with no rich colour, depth, shadow, surface or background scene; Jar awkwardly cropped at lid and base, not presented sitting sharply on a surface; Reads as a cropped label and text poster, not an ad creative or real coffee moment",
+        "aesthetic_below_8.0:3.0; Jar awkwardly cropped at top and bottom, not sitting on a surface with shadow or depth; Flat pale lavender label fills frame edge-to-edge with no breathing room; Reads as a close-up label/text poster, not an ad with a hook or coffee moment"
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 26,
       "feedback": "brand: ['product truth: Shopify price truth: price \u20b9300 is not a live Shopify price']",
@@ -1386,26 +1406,6 @@
         "brand: ['product truth: Shopify price truth: price \u20b9300 is not a live Shopify price']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 26,
-      "feedback": "aesthetic_below_8.0:3.0; Flat pale lavender with no rich colour, depth, shadow, surface or background scene; Jar awkwardly cropped at lid and base, not presented sitting sharply on a surface; Reads as a cropped label and text poster, not an ad creative or real coffee moment",
-      "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. Keep the whole jar inside the frame with margin on every side.",
-      "gate": "local_ffmpeg_visual_gate",
-      "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
-      "label": "reel_1_video",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; Flat pale lavender with no rich colour, depth, shadow, surface or background scene; Jar awkwardly cropped at lid and base, not presented sitting sharply on a surface; Reads as a cropped label and text poster, not an ad creative or real coffee moment",
-      "recent_samples": [
-        "aesthetic_below_8.0:3.0; Cropped label close-up, not a jar sitting on a surface - lid and base cut off, no depth, shadow or lifestyle context; Flat pale lavender field with no rich colour depth, lighting gradient or premium texture; Reads as a text poster / packaging zoom, not an ad - no hook, benef",
-        "aesthetic_below_8.0:2.0; thumb_stop:2.0; Awkward tight crop cuts off lid and jar base; jar is not sitting on a surface with depth, shadow or breathing room; Flat, pale lavender label fills the entire frame with no lifestyle coffee moment, cup, steam or serving cue",
-        "aesthetic_below_8.0:3.0; Flat pale lavender with no rich colour, depth, shadow, surface or background scene; Jar awkwardly cropped at lid and base, not presented sitting sharply on a surface; Reads as a cropped label and text poster, not an ad creative or real coffee moment"
-      ],
-      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -1450,7 +1450,7 @@
     },
     {
       "code": "generic_hook",
-      "count": 24,
+      "count": 25,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-09",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -1459,7 +1459,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-12",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.5; Top third reads as a text poster with redundant headline, subhead and URL pill repeating the label instead of a benefit-led hook; p3online.in pill looks cheap and off-brand, undermining premium feel and brand consistency; Generic purple smoke void with no real coffee moment, beans, steam, cup or lifestyle cue to create taste desire",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; The layout is split into two distinct sections (a full view and a cropped view), which is a non-standard format for a single Instagram post and looks like a design error or a bad crop.; The headline 'Shop Purity Beans' is a generic e-commerce call-to-action rather than a compelling brand hook or value proposition.; The background is a generic, low-effort purple nebula/cloud texture that feels dated and lacks the premium, organic",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -2783,6 +2783,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 2,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-12",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "static_fallback_visual_gate",
+      "id": "reel_1|static_fallback_visual_gate|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-12",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:5.0; Jar floats in an empty brown void with no surface, grounding shadow, or real coffee moment to create desire; Generic flat brown bokeh background wastes the top half of the frame; jar is too small and low to dominate a feed tile; Hook 'It Repels The Fake' is vague and benefit",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider",
       "count": 1,
       "feedback": "viral_scoring_failed: ValueError: viral score missing dimensions: ['curiosity_gap', 'relatability', 'shareability', 'comment_trigger', 'format_fit', 'follow_cta']",
@@ -2798,24 +2816,6 @@
         "viral_scoring_failed: ValueError: viral score missing dimensions: ['curiosity_gap', 'relatability', 'shareability', 'comment_trigger', 'format_fit', 'follow_cta']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 1,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-12",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "reel_1|static_fallback_visual_gate|generic_hook",
-      "label": "reel_1",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:6.0; The headline is too long and reads like a text poster rather than a punchy hook, which caps the thumb_stop score.; The product jar is relatively small in the frame and does not fill a large part of the canvas, weakening the focal point.; The layout feels a bit generic and la",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
