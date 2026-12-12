@@ -31888,11 +31888,11 @@
     },
     "2026-12-12|generate|threads|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
-      "error": "prepublish_gate:viral_readiness_failed",
+      "error": "prepublish_gate:ladder_exhausted",
       "history": [
         {
           "at": "2026-12-12T08:56:55+00:00",
@@ -31908,27 +31908,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T09:48:08+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T09:48:11+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:ladder_exhausted",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T08:56:55+00:00",
+      "last_attempt_at": "2026-12-12T09:48:08+00:00",
       "last_result": {
-        "error": "prepublish_gate:viral_readiness_failed",
+        "error": "prepublish_gate:ladder_exhausted",
         "success": false
       },
-      "next_retry_at": "2026-12-12T08:56:58+00:00",
+      "next_retry_at": "2026-12-12T09:48:11+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-12T08:56:58+00:00",
+      "updated_at": "2026-12-12T09:48:11+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-12|generate|youtube|pb_188444b16f": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-12",
       "content_id": "pb_188444b16f",
       "day_number": 345,
@@ -31948,9 +31963,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-12T09:47:47+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T09:48:08+00:00",
+          "attempt": 2,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-12T08:56:49+00:00",
+      "last_attempt_at": "2026-12-12T09:47:47+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -31961,7 +31991,127 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-12T08:56:55+00:00",
+      "updated_at": "2026-12-12T09:48:08+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-12|morning|facebook|pb_188444b16f": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-12",
+      "content_id": "pb_188444b16f",
+      "day_number": 345,
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; Jar floats on a generic brown gradient with no surface or grounding \u2014 looks pasted on, not photographed in a real coffee moment; Jar is too small in frame with excessive empty brown space above and below, wasting feed impact; No appetite appeal: no cup, steam, beans, pour or",
+      "history": [
+        {
+          "at": "2026-12-12T09:48:18+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T09:48:36+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; Jar floats on a generic brown gradient with no surface or grounding \u2014 looks pasted on, not photographed in a real coffee moment; Jar is too small in frame with excessive empty brown space above and below, wasting feed impact; No appetite appeal: no cup, steam, beans, pour or",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-12T09:48:18+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.5; Jar floats on a generic brown gradient with no surface or grounding \u2014 looks pasted on, not photographed in a real coffee moment; Jar is too small in frame with excessive empty brown space above and below, wasting feed impact; No appetite appeal: no cup, steam, beans, pour or",
+        "success": false
+      },
+      "next_retry_at": "2026-12-12T09:48:36+00:00",
+      "platform": "facebook",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-12T09:48:36+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-12|morning|instagram_story|pb_188444b16f": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-12",
+      "content_id": "pb_188444b16f",
+      "day_number": 345,
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed scroll-stop; Product jar is too small in the frame and lacks visual dominance; Top and bottom text bars make it read like a text poster or slide deck",
+      "history": [
+        {
+          "at": "2026-12-12T09:48:36+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T09:52:52+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed scroll-stop; Product jar is too small in the frame and lacks visual dominance; Top and bottom text bars make it read like a text poster or slide deck",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-12T09:48:36+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed scroll-stop; Product jar is too small in the frame and lacks visual dominance; Top and bottom text bars make it read like a text poster or slide deck",
+        "success": false
+      },
+      "next_retry_at": "2026-12-12T09:52:52+00:00",
+      "platform": "instagram_story",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-12T09:52:52+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-12|morning|instagram|pb_188444b16f|instagram_post": {
+      "asset": "instagram_post",
+      "attempt_count": 1,
+      "content_date": "2026-12-12",
+      "content_id": "pb_188444b16f",
+      "day_number": 345,
+      "error": "no_images",
+      "history": [
+        {
+          "at": "2026-12-12T09:48:15+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-12T09:48:18+00:00",
+          "attempt": 1,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-12T09:48:15+00:00",
+      "last_result": {
+        "error": "no_images",
+        "success": false
+      },
+      "next_retry_at": null,
+      "platform": "instagram",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-12T09:48:18+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
