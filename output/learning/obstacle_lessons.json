@@ -437,40 +437,40 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 477,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+      "count": 483,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
       "gate": "provider",
       "id": "growth_reel|provider|provider:hf_wan",
       "label": "growth_reel",
       "last_seen": "2026-12-13",
       "platform": "instagram",
-      "reason": "hf_wan:router_quota",
+      "reason": "hf_wan:empty_result_or_missing_file",
       "recent_samples": [
         "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
-      "stage": "video_provider",
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
       "code": "provider:hf_ltx",
-      "count": 442,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+      "count": 448,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
       "gate": "provider",
       "id": "growth_reel|provider|provider:hf_ltx",
       "label": "growth_reel",
       "last_seen": "2026-12-13",
       "platform": "instagram",
-      "reason": "hf_ltx:router_quota",
+      "reason": "hf_ltx:empty_result_or_missing_file",
       "recent_samples": [
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
         "Use the next provider in the configured fallback ladder; do not invent a jar or package."
       ],
-      "stage": "video_provider",
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -515,7 +515,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 172,
+      "count": 174,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -533,7 +533,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 171,
+      "count": 173,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -548,6 +548,26 @@
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 172,
+      "feedback": "aesthetic_below_8.0:5.5; thumb_stop:5.5; Top half reads as a text poster; jar is a medium floating packshot, not a large dominant focal point or real coffee moment; Small italic gold sub-headline is low-contrast and illegible at feed size, with awkward broken copy/URL",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow. No URL or link on the image; at most the bare domain in the footer. High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-13",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:5.5; thumb_stop:5.5; Top half reads as a text poster; jar is a medium floating packshot, not a large dominant focal point or real coffee moment; Small italic gold sub-headline is low-contrast and illegible at feed size, with awkward broken copy/URL",
+      "recent_samples": [
+        "aesthetic_below_8.0:7.0; The product jar is cropped at the bottom of the frame, cutting off the base and reflection, which detracts from the premium presentation.; The headline 'THE 85C BREW TIP' is massive and dominates the top half, making the layout feel like a text-heavy poster rather than a pro",
+        "aesthetic_below_8.0:6.0; Body copy is too small and low-contrast to read at thumbnail size; Too much text overall reads like an info poster rather than a visual hook; Product jar is present but not dominant enough to be the sole focal point",
+        "aesthetic_below_8.0:5.5; thumb_stop:5.5; Top half reads as a text poster; jar is a medium floating packshot, not a large dominant focal point or real coffee moment; Small italic gold sub-headline is low-contrast and illegible at feed size, with awkward broken copy/URL"
+      ],
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -572,7 +592,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 137,
+      "count": 139,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -590,7 +610,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 137,
+      "count": 139,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -604,6 +624,26 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 122,
+      "feedback": "The grandmother angle is the strongest lever here but the body buries it in generic product specs. The hook stops the scroll (specific character + action) but the transition to 'freeze-dried pure Robusta' reads like a spec sheet, killing the narrative momentum that would drive shares. The community question is the most shareable element \u2014 it invites identity signaling \u2014 but it sits at the end wher",
+      "first_seen": "2026-12-07",
+      "fix": "Lift hook, shareability, follow_cta: The piece has strong household relatability and hits the morning routine angle well. However, the hook asks a generic question that people can easily scroll past. To elevate it, make the first line a sharper observation about autopilot pantry habits. Also, ensure the share value is explicit so readers have a clear reason to pass it along. Stronger hook: Most of us make our morning coffee on complete autopilot without ever checking the back of the jar.",
+      "gate": "generic_hook",
+      "id": "facebook_post|generic_hook|generic_hook",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "The grandmother angle is the strongest lever here but the body buries it in generic product specs. The hook stops the scroll (specific character + action) but the transition to 'freeze-dried pure Robusta' reads like a spec sheet, killing the narrative momentum that would drive shares. The community",
+      "recent_samples": [
+        "The hook is strong and specific \u2014 personal discovery moment with a clear villain (chicory listed before coffee). However, the body loses momentum by sliding into a generic testimonial ('deep and full-bodied', 'fraction of cafe runs', 'shortest ingredient panel') that could apply to any premium insta",
+        "The hook is a strong personal revelation that stops the scroll, but it does not name the product or the category (instant coffee) \u2014 it reads like a generic 'clean eating' story until the second paragraph. That 3\u20134 second delay costs distribution. Move the Purity Beans Bold name and 'agglomerated pur",
+        "The grandmother angle is the strongest lever here but the body buries it in generic product specs. The hook stops the scroll (specific character + action) but the transition to 'freeze-dried pure Robusta' reads like a spec sheet, killing the narrative momentum that would drive shares. The community "
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -668,7 +708,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 90,
+      "count": 91,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
@@ -677,7 +717,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-13",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; The product jar is floating in mid-air rather than sitting on a surface, which looks like a cheap, unpolished composite.; The background image is heavily darkened and muddy, resulting in a lack of the rich, vibrant color and depth required for a premium feel.; The headline '",
+      "reason": "pale_background:sat=0.11; weak_hierarchy:60/41",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -768,8 +808,8 @@
     },
     {
       "code": "product_truth",
-      "count": 52,
-      "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
+      "count": 54,
+      "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
       "first_seen": "2026-12-07",
       "fix": "",
       "gate": "product_truth",
@@ -777,11 +817,11 @@
       "label": "facebook_post",
       "last_seen": "2026-12-13",
       "platform": "facebook",
-      "reason": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
+      "reason": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
       "recent_samples": [
-        "The hook creates a highly relatable, smirk-worthy household scenario that instantly stops the scroll for morning coffee makers. Transparency regarding Ultra Blend's 80/20 Arabica-chicory ratio builds genuine trust without resorting to anti-chicory hostility. To improve saveability and shareability, ",
         "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
-        "brand: ['product truth: Shopify price truth: price \u20b9399 is not a live Shopify price']"
+        "brand: ['product truth: Shopify price truth: price \u20b9399 is not a live Shopify price']",
+        "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -939,6 +979,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 38,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-09",
+      "fix": "No URL or link on the image; at most the bare domain in the footer. Keep the whole jar inside the frame with margin on every side.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-13",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.0; Critical failure: Raw URL tracking parameters (utm_source=instagram...) are visible in the body copy, which looks like a broken template or a copy-paste error.; The product jar is cut off at the bottom of the frame, violating the requirement for a sharp, complete product pre",
+      "recent_samples": [
+        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear",
+        "Use a different layout and the next background provider. Do not repeat a failed plate.",
+        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague"
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:hf_wan",
       "count": 37,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -990,6 +1050,24 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 37,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "growth_reel|visual_gate|aesthetic",
+      "label": "growth_reel",
+      "last_seen": "2026-12-13",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline and subhead compete for attention, reading like a text poster; Product is too small in the frame to dominate the feed",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1069,6 +1147,46 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 26,
+      "feedback": "aesthetic_below_8.0:4.0; Flat white void with no surface, depth, or coffee moment \u2014 jar floats like an e-commerce cutout, not a premium lifestyle creative; No hook headline in big high-contrast type; only small label copy, so nothing communicates a benefit or reason to stop in feed; Pale peach-pink label and thin line illustrations feel flat and cosmetic, undermining rich, appetising coffee colour",
+      "first_seen": "2026-12-07",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. High-contrast headline (cream on espresso or espresso on cream). Add one short on-screen hook (4 words or fewer).",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "growth_reel|local_ffmpeg_visual_gate|aesthetic",
+      "label": "growth_reel",
+      "last_seen": "2026-12-13",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:4.0; Flat white void with no surface, depth, or coffee moment \u2014 jar floats like an e-commerce cutout, not a premium lifestyle creative; No hook headline in big high-contrast type; only small label copy, so nothing communicates a benefit or reason to stop in feed; Pale peach-pink",
+      "recent_samples": [
+        "aesthetic_below_8.0:3.0; Jar is awkwardly cropped at top and bottom with no surface or context, not a hero product shot; Pale flat lavender label lacks rich colour, depth and premium coffee cues; Reads as a text poster / label close-up, not a real coffee moment or lifestyle scene",
+        "aesthetic_below_8.0:3.0; Jar cropped at top and bottom with lid cut off, floating with no surface, shadow or grounding; Flat pale lavender label fills frame edge-to-edge with no depth, lighting variation or breathing room; Reads as a packaging label close-up/text poster, not a premium Instagram crea",
+        "aesthetic_below_8.0:4.0; Flat white void with no surface, depth, or coffee moment \u2014 jar floats like an e-commerce cutout, not a premium lifestyle creative; No hook headline in big high-contrast type; only small label copy, so nothing communicates a benefit or reason to stop in feed; Pale peach-pink "
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 26,
+      "feedback": "The hook is functional but not scroll-stopping \u2014 'I turned the Purista jar around yesterday' sounds like a personal anecdote, not a revelation. It lacks a betrayal, curiosity gap, or identity challenge. The body spends too many words describing sensory details (clink, crema, aroma) without anchoring them to the core Purity Beans differentiator: zero chicory transparency vs. the industry norm. The",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "generic_hook",
+      "id": "facebook_post|generic_hook|product_truth",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "The hook is functional but not scroll-stopping \u2014 'I turned the Purista jar around yesterday' sounds like a personal anecdote, not a revelation. It lacks a betrayal, curiosity gap, or identity challenge. The body spends too many words describing sensory details (clink, crema, aroma) without anchoring",
+      "recent_samples": [
+        "The hook 'hiding chicory on the back label' is a strong betrayal trigger but lacks specificity \u2014 it could apply to any 'clean label' brand. To hit 8+, name the behavior: 'lists chicory as ingredient #1' or 'buries chicory in 6pt font'. The body opens with 'Flip the jar over' (good physical cue) but ",
+        "The hook is strong and personal \u2014 the 'chicory listed before coffee' detail stops the scroll. However, the body loses momentum after the price mention. The travel-bag detail and moka-pot aside feel like filler that dilutes the core truth: Bold is agglomerated pure coffee with zero chicory. The partn",
+        "The hook is functional but not scroll-stopping \u2014 'I turned the Purista jar around yesterday' sounds like a personal anecdote, not a revelation. It lacks a betrayal, curiosity gap, or identity challenge. The body spends too many words describing sensory details (clink, crema, aroma) without anchoring"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 25,
       "feedback": "viral: score 5.0 < 9.0 (weakest: hook, follow_cta, shareability). Dimension scores: hook: 3 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. HOOK: Opens with generic text 'THE 85C BREW TIP' \u2014 does not stop the scroll. Lead with the contradiction or the sp",
@@ -1106,6 +1224,24 @@
         "The hook 'your cup might not be coffee?' is generic \u2014 it could come from any coffee brand and lacks the specific betrayal trigger (chicory/filler) that stops an Indian coffee drinker's scroll. Line 2 ('Purista is freeze\u2011dried pure Robusta\u2014one ingredient: Coffee') leads with process/feature instead o"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 23,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-09",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "growth_reel|visual_gate|generic_hook",
+      "label": "growth_reel",
+      "last_seen": "2026-12-13",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:asmr_macro: aesthetic_below_8.0:5.0; Top half reads as a text poster with competing headline, sub-headline and website pill instead of one clear hook; No benefit-led hook, offer or taste promise; 'Shop Purity Beans' is generic and does not drive buy/follow intent; Jar is unobstructed but floats with weak grounding/shadow, flat black lid, and only fills the lower half of frame",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1463,6 +1599,64 @@
     },
     {
       "code": "aesthetic",
+      "count": 9,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-13",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is too small to serve as a focal point in a fast feed; Design reads as a text poster rather than a product showcase",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "other",
+      "count": 9,
+      "feedback": "The hook is specific and clear, but the body drifts into a long description that risks losing attention. Tighten the narrative to highlight the unique \u2018one word\u2019 claim early, drop repetitive product mentions, and end with a sharper call to share. This will keep the scroll\u2011stopper effect and strengthen the emotional pride angle.",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "other",
+      "id": "facebook_post|other|other",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "The hook is specific and clear, but the body drifts into a long description that risks losing attention. Tighten the narrative to highlight the unique \u2018one word\u2019 claim early, drop repetitive product mentions, and end with a sharper call to share. This will keep the scroll\u2011stopper effect and strength",
+      "recent_samples": [
+        "Hook is strong and specific. Body copy drops attention at the product pitch ('One 100g glass jar at \u20b9329...') \u2014 reads like a catalog line, kills the narrative momentum built by the 85\u00b0C rule. Community question is good but buried after the pitch. Move price/CTA to the end, keep the value demonstrati",
+        "The grandmother angle is strong emotionally but the body loses momentum after the first paragraph. The line 'It arrives in a glass jar with a label you can actually trust' reads like a product description, not a story beat \u2014 this is where attention drops. The CTA 'Send this to someone who drinks ins",
+        "The hook is specific and clear, but the body drifts into a long description that risks losing attention. Tighten the narrative to highlight the unique \u2018one word\u2019 claim early, drop repetitive product mentions, and end with a sharper call to share. This will keep the scroll\u2011stopper effect and strength"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "llm_viral",
+      "count": 9,
+      "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 80% Arabica and 20% chicory'] \u2014 best draft kept (editorial 7.7, viral not scored)",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "facebook_post|ladder_exhausted|llm_viral",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 80% Arabica and 20% chicory'] \u2014 best draf",
+      "recent_samples": [
+        "viral: score 7.4 < 9.0 (weakest: follow_cta, comment_trigger). Dimension scores: hook: 7.5 [LIFT TO 9+], curiosity_gap: 7.5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7.5 [LIFT TO 9+], follow_cta: 6.5 [LIFT TO 9+]. Strong re",
+        "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: Shopify price truth: price \u20b9399 is not a live Shopify price'] \u2014 best draft kept (editorial 8.7, viral 8.28 < 9.0)",
+        "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: anti-chicory attack is not allowed when Ultra Blend or another chicory blend is featured or named as the solution; disclose 80% Arabica and 20% chicory'] \u2014 best draf"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
       "count": 8,
       "feedback": "The grandmother narrative creates strong emotional pull and brand clarity is solid, but the content reads like a blog post rather than a native Facebook post \u2014 it reveals the jar late (second paragraph), lacks visual pacing, and uses a generic 'Shop now' CTA instead of an intent-comment mechanic. The 'Comment GRANDMA' trigger is identity-based but doesn't capture high-intent leads. The body stays",
       "first_seen": "2026-12-07",
@@ -1517,6 +1711,26 @@
         "viral: score 6.29 < 9.0 (weakest: hook, shareability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The story ",
         "viral: score 6.0 < 9.0 (weakest: hook, relatability, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Hook lacks pat",
         "viral: score 5.0 < 9.0 (weakest: hook, follow_cta, shareability). Dimension scores: hook: 3 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 2 [LIFT TO 9+]. HOOK: The headline '"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "payoff",
+      "count": 6,
+      "feedback": "The body reads like a product catalog dump (prices, variant matrix) rather than a story that earns the share. Attention drops at the price list and the Bold/Purica/Ultra Blend rundown \u2014 readers scroll past spec sheets. The hook is strong but the payoff is functional, not emotional. Rewrite: keep the one-word ingredient revelation as the through-line. Cut prices and the full portfolio list. Replace",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "payoff",
+      "id": "facebook_post|payoff|payoff",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "The body reads like a product catalog dump (prices, variant matrix) rather than a story that earns the share. Attention drops at the price list and the Bold/Purica/Ultra Blend rundown \u2014 readers scroll past spec sheets. The hook is strong but the payoff is functional, not emotional. Rewrite: keep the",
+      "recent_samples": [
+        "The content reads like a blog post, not a native Facebook post. The hook is informational but lacks urgency \u2014 it explains a feature rather than triggering a 'me too' moment. The body reveals the jar late (paragraph 2) and uses ritualistic prose that slows scrolling. The CTA 'Comment 80/20' is a fric",
+        "The content has a relatable opening about household milk-coffee routines, but the hook is slightly too conversational and lengthy, which fails to create an instant, hard-stopping curiosity gap under 2 seconds. The saveability is weak because there is no lasting educational reference or actionable ta",
+        "The body reads like a product catalog dump (prices, variant matrix) rather than a story that earns the share. Attention drops at the price list and the Bold/Purica/Ultra Blend rundown \u2014 readers scroll past spec sheets. The hook is strong but the payoff is functional, not emotional. Rewrite: keep the"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1693,6 +1907,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "payoff",
+      "count": 3,
+      "feedback": "The grandmother angle is a strong emotional anchor for Indian households, but the execution feels like a blog post condensed into a caption rather than native Facebook storytelling. The hook names the product and variant too early (Purity Beans Purista), which kills curiosity before the story earns it. Facebook shares happen when the reader sees themselves in the first sentence \u2014 'My dadi' centers",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "process_match",
+      "id": "facebook_post|process_match|payoff",
+      "label": "facebook_post",
+      "last_seen": "2026-12-13",
+      "platform": "facebook",
+      "reason": "The grandmother angle is a strong emotional anchor for Indian households, but the execution feels like a blog post condensed into a caption rather than native Facebook storytelling. The hook names the product and variant too early (Purity Beans Purista), which kills curiosity before the story earns",
+      "recent_samples": [
+        "The hook relies on a common, somewhat passive question ('Have you ever turned over your instant coffee jar...') which fails to create an immediate scroll-stopping urgency or strong curiosity gap. To push the overall score above 8, tighten the opening line with a sharper contrarian angle or a direct ",
+        "The hook is a question, not a statement \u2014 it meanders through 'Doorbell rings, someone asks for coffee, and you reach for the jar you quietly hope nobody turns around' before landing on 'what if you could just hand it over?' That is 30 words of scene-setting before the payoff. Rewrite as a two-secon",
+        "The grandmother angle is a strong emotional anchor for Indian households, but the execution feels like a blog post condensed into a caption rather than native Facebook storytelling. The hook names the product and variant too early (Purity Beans Purista), which kills curiosity before the story earns "
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 2,
       "feedback": "The hook 'Why does your instant coffee look powdery after a day?' is descriptive but generic. It feels like a standard educational tip rather than a scroll-stopper. 'Format fit' needs a stronger visual-first structure \u2014 the caption should lead with a bold, arresting line or image concept that anchors the post before the educational text follows. Also, the piece currently risks sounding like a text",
@@ -1861,6 +2095,24 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
+    },
+    {
+      "code": "generic_hook",
+      "count": 2,
+      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-11",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. No URL or link on the image; at most the bare domain in the footer. High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|generic_hook",
+      "label": "stories",
+      "last_seen": "2026-12-13",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.5; Jar floats on a generic flat brown gradient with no surface, grounding shadow, beans, steam or real coffee moment for appetite appeal; Sub-headline is tiny, pale and low-contrast, illegible at feed size, and includes a URL that should not be in the creative; Hook 'The 85C Br",
+      "recent_samples": [
+        "A story frame that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
     },
     {
       "code": "other",
@@ -2071,26 +2323,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 166,
-      "feedback": "aesthetic_below_8.0:5.5; thumb_stop:5.5; Subcopy is truncated mid-sentence ('Six degrees saves the') - unfinished and undermines trust; Jar blends into the same purple gradient background and floats with no surface, shadow or grounding",
-      "first_seen": "2026-12-10",
-      "fix": "Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-12",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:5.5; thumb_stop:5.5; Subcopy is truncated mid-sentence ('Six degrees saves the') - unfinished and undermines trust; Jar blends into the same purple gradient background and floats with no surface, shadow or grounding",
-      "recent_samples": [
-        "aesthetic_below_8.0:5.0; Jar is too small, floating in a purple void with no surface and a weak reflection, not a dominant focal point; Reads as a text poster: stacked headline, subcopy, pills and CTA compete instead of one clear focal point; Secondary italic copy is tiny, low-contrast gold on purpl",
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small and floats on a flat purple gradient with no surface, grounding shadow or environment; Reads as a text poster: big headline and bottom FOLLOW pill compete with the product, no single focal point",
-        "aesthetic_below_8.0:5.5; thumb_stop:5.5; Subcopy is truncated mid-sentence ('Six degrees saves the') - unfinished and undermines trust; Jar blends into the same purple gradient background and floats with no surface, shadow or grounding"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
       "code": "process_match",
       "count": 136,
       "feedback": "The hook \u2018Your evening coffee is water\u2019 mis\u2011aligns with Bold\u2019s promise of a strong, wake\u2011up kick, creating an internal conflict that weakens the narrative. Scene 2\u2019s abstract claim about spray\u2011drying lacks visual proof; the audience cannot see the crema difference that makes agglomerated coffee superior. Scene 3\u2019s binary choice feels like an evening ritual, not a morning fuel, so the retention cur",
@@ -2126,26 +2358,6 @@
         "REJECTED AS SALES-LED (The hook is too specific to the time (9:40) and not universally relatable, leading to early drop-off. The content is promotional rather than educational or culturally resonant, failing the growth track requirement for soft CTAs and cultural focus. Rewrite to use a 'Betrayal Ho",
         "REJECTED AS SALES-LED (The content is technically accurate and product-correct, but fails the growth-track mandate to feel like native, non-promotional UGC. The hook uses the full brand + variant name ('Purity Beans Purica') which sounds like an ad script, not a friend talking. The spoken lines are ",
         "REJECTED AS SALES-LED (Attention drops at Frame 6 due to price/sell copy violating growth-track 'jar visible, no sell copy' rule. The spoken line '100 grams, three twenty-nine' and CTA 'Shop:' trigger ad-blindness. Brand clarity suffers because the CTA mentions 'pure Arabica in Purica and Prima' whi"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 121,
-      "feedback": "The hook is a strong personal revelation that stops the scroll, but it does not name the product or the category (instant coffee) \u2014 it reads like a generic 'clean eating' story until the second paragraph. That 3\u20134 second delay costs distribution. Move the Purity Beans Bold name and 'agglomerated pure coffee, zero chicory' into the first two sentences. The body is honest and specific on price (\u20b9329",
-      "first_seen": "2026-12-07",
-      "fix": "Lift hook, shareability, follow_cta: The piece has strong household relatability and hits the morning routine angle well. However, the hook asks a generic question that people can easily scroll past. To elevate it, make the first line a sharper observation about autopilot pantry habits. Also, ensure the share value is explicit so readers have a clear reason to pass it along. Stronger hook: Most of us make our morning coffee on complete autopilot without ever checking the back of the jar.",
-      "gate": "generic_hook",
-      "id": "facebook_post|generic_hook|generic_hook",
-      "label": "facebook_post",
-      "last_seen": "2026-12-12",
-      "platform": "facebook",
-      "reason": "The hook is a strong personal revelation that stops the scroll, but it does not name the product or the category (instant coffee) \u2014 it reads like a generic 'clean eating' story until the second paragraph. That 3\u20134 second delay costs distribution. Move the Purity Beans Bold name and 'agglomerated pur",
-      "recent_samples": [
-        "The content reads like a generic blog post pasted to Facebook \u2014 long, passive paragraphs with no scroll-stopping structure. The hook is buried in a 42-word sentence that requires reading to the end to understand the betrayal. Facebook users skim; they do not read. The product reveal (Bold) happens m",
-        "The hook is strong and specific \u2014 personal discovery moment with a clear villain (chicory listed before coffee). However, the body loses momentum by sliding into a generic testimonial ('deep and full-bodied', 'fraction of cafe runs', 'shortest ingredient panel') that could apply to any premium insta",
-        "The hook is a strong personal revelation that stops the scroll, but it does not name the product or the category (instant coffee) \u2014 it reads like a generic 'clean eating' story until the second paragraph. That 3\u20134 second delay costs distribution. Move the Purity Beans Bold name and 'agglomerated pur"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -2292,44 +2504,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 36,
-      "feedback": "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague, not real behavioral choices. No Purity Beans jar visual cue appears until the optional reel inspir",
-      "first_seen": "2026-12-09",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-12",
-      "platform": "instagram_story",
-      "reason": "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
-      "recent_samples": [
-        "The content is strong and the 85\u00b0C tip is a practical, unique angle. To push shareability higher, consider adding a subtle visual cue (like steam or a hot mug) that immediately signals the temperature warning. The hook is clear and stops the scroll; ensure the subtext mentions the jar explicitly ear",
-        "Use a different layout and the next background provider. Do not repeat a failed plate.",
-        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 36,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "growth_reel|visual_gate|aesthetic",
-      "label": "growth_reel",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:6.5; Generic purple smoke background feels stock and magical rather than warm, premium coffee; purple/lavender dominates over coffee brown; No real coffee moment - no cup, beans, pour or lifestyle cue, just a static packshot; p3online.in pill looks like a pasted UI button and breaks Instagram-native polish",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 34,
       "feedback": "aesthetic_below_8.0:4.0; Top hierarchy wasted on 'VISIT P3ONLINE.IN' URL instead of a benefit hook; product/brand is secondary; Long small subcopy under headline reads like a text poster and competes with the jar; Jar floats cut-out style with no surface, grounding shadow, or real coffee moment for appetite appeal; static_background:motion=10.5",
       "first_seen": "2026-12-07",
@@ -2386,64 +2560,6 @@
         "brand: ['product truth: Shopify price truth: price \u20b9300 is not a live Shopify price']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 25,
-      "feedback": "aesthetic_below_8.0:3.0; Jar cropped at top and bottom with lid cut off, floating with no surface, shadow or grounding; Flat pale lavender label fills frame edge-to-edge with no depth, lighting variation or breathing room; Reads as a packaging label close-up/text poster, not a premium Instagram creative or real coffee moment",
-      "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. Keep the whole jar inside the frame with margin on every side.",
-      "gate": "local_ffmpeg_visual_gate",
-      "id": "growth_reel|local_ffmpeg_visual_gate|aesthetic",
-      "label": "growth_reel",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; Jar cropped at top and bottom with lid cut off, floating with no surface, shadow or grounding; Flat pale lavender label fills frame edge-to-edge with no depth, lighting variation or breathing room; Reads as a packaging label close-up/text poster, not a premium Instagram crea",
-      "recent_samples": [
-        "aesthetic_below_8.0:2.5; Jar is awkwardly cropped at top and bottom with no surface, shadow or context \u2014 not a hero product shot; Flat, pale lavender label with no depth, lighting or premium texture; Reads as a close-up text poster/label, not an Instagram ad or real coffee moment",
-        "aesthetic_below_8.0:3.0; Jar is awkwardly cropped at top and bottom with no surface or context, not a hero product shot; Pale flat lavender label lacks rich colour, depth and premium coffee cues; Reads as a text poster / label close-up, not a real coffee moment or lifestyle scene",
-        "aesthetic_below_8.0:3.0; Jar cropped at top and bottom with lid cut off, floating with no surface, shadow or grounding; Flat pale lavender label fills frame edge-to-edge with no depth, lighting variation or breathing room; Reads as a packaging label close-up/text poster, not a premium Instagram crea"
-      ],
-      "stage": "render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 25,
-      "feedback": "The hook is strong and personal \u2014 the 'chicory listed before coffee' detail stops the scroll. However, the body loses momentum after the price mention. The travel-bag detail and moka-pot aside feel like filler that dilutes the core truth: Bold is agglomerated pure coffee with zero chicory. The partner anecdote ('stopped grimacing') is relatable but buried too late. The community question is generi",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "facebook_post|generic_hook|product_truth",
-      "label": "facebook_post",
-      "last_seen": "2026-12-12",
-      "platform": "facebook",
-      "reason": "The hook is strong and personal \u2014 the 'chicory listed before coffee' detail stops the scroll. However, the body loses momentum after the price mention. The travel-bag detail and moka-pot aside feel like filler that dilutes the core truth: Bold is agglomerated pure coffee with zero chicory. The partn",
-      "recent_samples": [
-        "The content scores below the 8.0 threshold because it reads like a personal blog post rather than a native Facebook post \u2014 long unbroken paragraphs, delayed product reveal, and a generic 'drop one word' community question. To lift shareability and saveability: 1) Break body into 2-3 short paragraphs",
-        "The hook 'hiding chicory on the back label' is a strong betrayal trigger but lacks specificity \u2014 it could apply to any 'clean label' brand. To hit 8+, name the behavior: 'lists chicory as ingredient #1' or 'buries chicory in 6pt font'. The body opens with 'Flip the jar over' (good physical cue) but ",
-        "The hook is strong and personal \u2014 the 'chicory listed before coffee' detail stops the scroll. However, the body loses momentum after the price mention. The travel-bag detail and moka-pot aside feel like filler that dilutes the core truth: Bold is agglomerated pure coffee with zero chicory. The partn"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 22,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-09",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "growth_reel|visual_gate|generic_hook",
-      "label": "growth_reel",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:problem_solution: aesthetic_below_8.0:5.5; Jar floats with no surface, shadow or grounding and sits tight to the bottom edge; Generic purple smoke background is muddy and pale in the centre, weakening depth and contrast; 'Shop Purity Beans' is a brand name, not a benefit hook; the thin italic subline has poor legibility over smoke",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -2599,24 +2715,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 8,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-12",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product is extremely small and relegated to a corner rather than being a prominent, heroic focal point.; Tile reads like a dry text slide/carousel end-card rather than an appetizing, premium D2C coffee ad.",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
       "code": "ladder_exhausted",
       "count": 8,
       "feedback": "The household angle and conversational hook work exceptionally well for Facebook. To push the score higher, tighten the follow CTA by explicitly integrating a clear reason to follow for honest coffee conversations without the pitch.",
@@ -2748,26 +2846,6 @@
         "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
       ],
       "stage": "distinctness",
-      "status": "gate_holding"
-    },
-    {
-      "code": "other",
-      "count": 7,
-      "feedback": "Hook is strong and specific. Body copy drops attention at the product pitch ('One 100g glass jar at \u20b9329...') \u2014 reads like a catalog line, kills the narrative momentum built by the 85\u00b0C rule. Community question is good but buried after the pitch. Move price/CTA to the end, keep the value demonstration (85\u00b0C rule, zero sugar result) as the bridge. Add a line validating the struggle: 'You are not ad",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "other",
-      "id": "facebook_post|other|other",
-      "label": "facebook_post",
-      "last_seen": "2026-12-12",
-      "platform": "facebook",
-      "reason": "Hook is strong and specific. Body copy drops attention at the product pitch ('One 100g glass jar at \u20b9329...') \u2014 reads like a catalog line, kills the narrative momentum built by the 85\u00b0C rule. Community question is good but buried after the pitch. Move price/CTA to the end, keep the value demonstrati",
-      "recent_samples": [
-        "The emotional nostalgia hook works well, but the transition into the product feature feels slightly abrupt and reads a bit too much like traditional ad copy. To push this past an 8, make the storytelling about ingredient transparency punchier in the middle paragraphs, and ensure the community engage",
-        "The copy reads like a",
-        "Hook is strong and specific. Body copy drops attention at the product pitch ('One 100g glass jar at \u20b9329...') \u2014 reads like a catalog line, kills the narrative momentum built by the 85\u00b0C rule. Community question is good but buried after the pitch. Move price/CTA to the end, keep the value demonstrati"
-      ],
-      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -3958,26 +4036,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "payoff",
-      "count": 5,
-      "feedback": "The content has a relatable opening about household milk-coffee routines, but the hook is slightly too conversational and lengthy, which fails to create an instant, hard-stopping curiosity gap under 2 seconds. The saveability is weak because there is no lasting educational reference or actionable takeaway for the reader to bookmark. To improve, tighten the hook into a sharper identity challenge or",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "payoff",
-      "id": "facebook_post|payoff|payoff",
-      "label": "facebook_post",
-      "last_seen": "2026-12-11",
-      "platform": "facebook",
-      "reason": "The content has a relatable opening about household milk-coffee routines, but the hook is slightly too conversational and lengthy, which fails to create an instant, hard-stopping curiosity gap under 2 seconds. The saveability is weak because there is no lasting educational reference or actionable ta",
-      "recent_samples": [
-        "The copy successfully establishes a relatable narrative around ingredient transparency and daily habits. The hook creates a natural curiosity gap about label reading. To push scores even higher, tighten the middle section to build stronger contrast against mystery coffee blends before delivering the",
-        "The content reads like a blog post, not a native Facebook post. The hook is informational but lacks urgency \u2014 it explains a feature rather than triggering a 'me too' moment. The body reveals the jar late (paragraph 2) and uses ritualistic prose that slows scrolling. The CTA 'Comment 80/20' is a fric",
-        "The content has a relatable opening about household milk-coffee routines, but the hook is slightly too conversational and lengthy, which fails to create an instant, hard-stopping curiosity gap under 2 seconds. The saveability is weak because there is no lasting educational reference or actionable ta"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "product_truth",
       "count": 5,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -4765,24 +4823,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 1,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-11",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. No platform badges, part counters or metadata strips on the frame.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|generic_hook",
-      "label": "stories",
-      "last_seen": "2026-12-11",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:5.0; Headline is slightly too long and generic ('Premium Instant Coffee?'), lacking a punchy thumb-stopping hook.; Typography hierarchy feels a bit scattered with multiple pill-shaped badges ('STORY \u2022 ULTRA BLEND' and '80% ARABICA \u2022 20% CHICORY').; Background gradient is a bit fl",
-      "recent_samples": [
-        "A story frame that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
       "code": "brand",
       "count": 2259,
       "feedback": "brand: ['Missing required brand facts']",
@@ -4858,26 +4898,6 @@
         "brand: ['reel overlay/copy too dense', 'product truth: invented product claim']",
         "Strong educational hook. The clump test is practical and provokes curiosity. The body reinforces the zero-chicory advantage of Purica/Purista/Bold over filler-heavy blends. The calculation framing adds tangible value. The mention of Ultra Blend's 80/20 split is honest and passes the disclosure check",
         "brand: ['product truth: invented product claim']"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 8,
-      "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: Shopify price truth: price \u20b9399 is not a live Shopify price'] \u2014 best draft kept (editorial 8.7, viral 8.28 < 9.0)",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "facebook_post|ladder_exhausted|llm_viral",
-      "label": "facebook_post",
-      "last_seen": "2026-12-10",
-      "platform": "facebook",
-      "reason": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: Shopify price truth: price \u20b9399 is not a live Shopify price'] \u2014 best draft kept (editorial 8.7, viral 8.28 < 9.0)",
-      "recent_samples": [
-        "viral: score 6.86 < 9.0 (weakest: curiosity_gap, shareability, follow_cta). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The ",
-        "viral: score 7.4 < 9.0 (weakest: follow_cta, comment_trigger). Dimension scores: hook: 7.5 [LIFT TO 9+], curiosity_gap: 7.5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7.5 [LIFT TO 9+], follow_cta: 6.5 [LIFT TO 9+]. Strong re",
-        "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: Shopify price truth: price \u20b9399 is not a live Shopify price'] \u2014 best draft kept (editorial 8.7, viral 8.28 < 9.0)"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -6713,25 +6733,6 @@
       "recent_samples": [
         "The hook is specific and credible but not instantly arresting \u2014 it reads like a founder anecdote opener, not a scroll-stopper; it could apply to many D2C brands and does not land a reason to keep reading in under two seconds. Consider reframing with a betrayal or curiosity-gap angle tied to labels a",
         "The hook is specific and credible but reads like a founder anecdote opener rather than a scroll-stopper \u2014 it could apply to many D2C brands and does not create an immediate curiosity gap or identity stake in under two seconds. Rewrite the opening to lead with the question itself or the consequence: "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "payoff",
-      "count": 2,
-      "feedback": "The hook is a question, not a statement \u2014 it meanders through 'Doorbell rings, someone asks for coffee, and you reach for the jar you quietly hope nobody turns around' before landing on 'what if you could just hand it over?' That is 30 words of scene-setting before the payoff. Rewrite as a two-second accusation: 'There is a jar in your kitchen you hope nobody turns around.' Then immediately: 'Bold",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "process_match",
-      "id": "facebook_post|process_match|payoff",
-      "label": "facebook_post",
-      "last_seen": "2026-12-08",
-      "platform": "facebook",
-      "reason": "The hook is a question, not a statement \u2014 it meanders through 'Doorbell rings, someone asks for coffee, and you reach for the jar you quietly hope nobody turns around' before landing on 'what if you could just hand it over?' That is 30 words of scene-setting before the payoff. Rewrite as a two-secon",
-      "recent_samples": [
-        "The hook relies on a common, somewhat passive question ('Have you ever turned over your instant coffee jar...') which fails to create an immediate scroll-stopping urgency or strong curiosity gap. To push the overall score above 8, tighten the opening line with a sharper contrarian angle or a direct ",
-        "The hook is a question, not a statement \u2014 it meanders through 'Doorbell rings, someone asks for coffee, and you reach for the jar you quietly hope nobody turns around' before landing on 'what if you could just hand it over?' That is 30 words of scene-setting before the payoff. Rewrite as a two-secon"
       ],
       "stage": "generation",
       "status": "gate_holding"
