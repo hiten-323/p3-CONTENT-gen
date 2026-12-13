@@ -232,6 +232,7 @@ _COPY_KEYS = (
     "body_html", "intro", "introduction", "conclusion", "meta_description",
     "cta", "primary_cta", "on_screen", "spoken", "text", "content",
     "description", "tagline", "product", "product_slug", "subtext",
+    "chosen_hook", "image_hook", "hook_line", "community_question", "overlay_text",
     "comment_trigger", "save_trigger", "share_trigger", "hashtags",
     "brand_bridge", "closing_question", "script",
 )
@@ -859,6 +860,10 @@ def product_truth_findings(text: str, featured: str | None = None) -> list[dict]
                 findings.append(_finding(s, _ANTI_CHICORY_REASON))
     from content_generator.core.process_match import process_match_findings
     findings.extend(process_match_findings(source, featured=featured))
+    # Nightly 13 Dec: family / scrapped-jars / co-packer anecdotes and
+    # competitor knocks the 9 Dec patterns did not cover.
+    from content_generator.core.anecdote_knock import findings as _anecdote_knock_findings
+    findings.extend(_anecdote_knock_findings(source))
     seen: set[tuple[str, str]] = set()
     unique: list[dict] = []
     for item in findings:

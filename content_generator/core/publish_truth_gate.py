@@ -96,6 +96,12 @@ def _is_static(platform: str, asset: str, content) -> bool:
     return plat == "instagram" and label in _REEL_ASSETS
 
 
+def anecdote_knock_issues(text: str) -> list[str]:
+    """Anecdote and competitor-knock findings (core/anecdote_knock), every platform."""
+    from content_generator.core.anecdote_knock import findings
+    return list(dict.fromkeys(str(f.get("reason") or "") for f in findings(text) if f.get("reason")))
+
+
 def snapshot_piece_text(content: dict, platform: str, asset: str = "", slot: str = "") -> tuple[str, str]:
     """(label, text) of the piece publish_with_ledger will store as posted_snapshot."""
     from content_generator.core.live_piece_guard import snapshot_from_content
@@ -117,6 +123,7 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
         if posted_text is not None and str(posted_text).strip():
             checked.append("posted_text")
             issues += [f"posted text: {r}" for r in _truth_findings(str(posted_text), featured)]
+            issues += [f"posted text: {r}" for r in anecdote_knock_issues(str(posted_text))]
             issues += [f"posted text: {r}" for r in live_copy_issues(
                 str(posted_text), platform, asset, static=_is_static(platform, asset, content))]
         # When the caller hands over the exact outbound text, that text is what
@@ -129,6 +136,16 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
             if snap_text.strip():
                 checked.append(f"posted_snapshot:{label}")
                 issues += [f"posted_snapshot {label}: {r}" for r in _truth_findings(snap_text, featured)]
+                issues += [f"posted_snapshot {label}: {r}" for r in anecdote_knock_issues(snap_text)]
+        # Nightly 13 Dec: always check the saved copy of the piece this call
+        # records as posted_snapshot, even when the caller handed over the
+        # outbound text (a caption can drop the hook / frames / script that the
+        # saved piece keeps, and the snapshot is the durable record of the post).
+        else:
+            label, snap_text = snapshot_piece_text(content, platform, asset, slot)
+            if snap_text.strip():
+                checked.append(f"posted_snapshot:{label}")
+                issues += [f"posted_snapshot {label}: {r}" for r in anecdote_knock_issues(snap_text)]
                 issues += [f"posted_snapshot {label}: {r}" for r in live_copy_issues(
                     snap_text, platform, label or asset, static=_is_static(platform, label or asset, content))]
     except Exception as exc:

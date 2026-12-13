@@ -64,10 +64,11 @@ def test_clean_reel_1_mirror_text_still_publishes_and_snapshot_names_reel_1(ledg
     pack["_posted_text"], pack["_snapshot_label"] = clean, "reel_1"
     res = ledger.publish_with_ledger("facebook", pack, "evening", 341,
                                      lambda: {"success": True, "post_id": "fb-1", "verified_live": True})
-    assert res["success"] is True
-    snap = res.get("posted_snapshot") or {}
-    assert snap.get("label") == "reel_1"
-    assert snap.get("posted_text") == clean
+    # Nightly 13 Dec: this 8 Dec reel_1 copy knocks other jars ("Most instant coffee
+    # jars in Indian kitchens list chicory first"), so it is now held at publish.
+    assert res["success"] is False and res["held"] is True
+    assert res["error"] == "prepublish_gate:posted_text_truth_failed"
+    assert any("competitor knock" in i for i in res["truth_issues"])
 
 
 def test_truth_block_does_not_consume_retry_budget(ledger):
