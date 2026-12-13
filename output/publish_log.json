@@ -1,69 +1,5 @@
 [
   {
-    "date": "2026-11-10",
-    "day_number": 313,
-    "results": {
-      "linkedin": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "urn:li:share:7525812586496290816",
-        "media_id": "urn:li:share:7525812586496290816",
-        "video_id": "urn:li:share:7525812586496290816",
-        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7525812586496290816/",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7525812586496290816/",
-        "duration_ms": 2
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": true,
-        "video_id": "CDXJRxTDAsw",
-        "url": "https://www.youtube.com/shorts/CDXJRxTDAsw",
-        "error": null,
-        "ledger_status": "VERIFIED_LIVE",
-        "ledger_attempt_count": 1,
-        "duration_ms": 3271
-      },
-      "threads": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "18061791554797001",
-        "media_id": "18061791554797001",
-        "video_id": "18061791554797001",
-        "permalink": "https://www.threads.com/@hiten_jain323/post/DfjTlWsmwAv",
-        "url": "https://www.threads.com/@hiten_jain323/post/DfjTlWsmwAv",
-        "duration_ms": 2
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Published: Linkedin, Youtube, Threads | Held for slot: Instagram, Facebook | Skipped: Blog",
-      "published_platforms": [
-        "linkedin",
-        "youtube",
-        "threads"
-      ],
-      "timestamp": "2026-11-10T08:30:34"
-    }
-  },
-  {
     "date": "2026-11-11",
     "day_number": 314,
     "results": {
@@ -5801,6 +5737,64 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
       "published_platforms": [],
       "timestamp": "2026-12-13T04:38:51"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "day_number": 346,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "prepublish_gate:posted_text_truth_failed",
+        "truth_issues": [
+          "posted_snapshot yt_short: hashtag knocks chicory or the category (#NoChicory); Ultra Blend is 80% Arabica and 20% chicory and we never attack chicory"
+        ],
+        "duration_ms": 2859
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 12-Dec-26 21:40:56 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AN2OY88SSqInG0XApddckDE\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 5,
+        "duration_ms": 3783
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
+      "published_platforms": [],
+      "timestamp": "2026-12-13T05:40:57"
     }
   }
 ]
