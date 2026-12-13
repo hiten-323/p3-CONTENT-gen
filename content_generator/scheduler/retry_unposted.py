@@ -599,41 +599,6 @@ def _feed_content_for_discovery(content: dict) -> dict:
     return scoped
 
 
-def growth_reel_window_open_now(date: str, now_ist: dt.datetime | None = None) -> bool:
-    """True while today's growth_reel window is open (never for a past content day)."""
-    from content_generator.core.ist_dates import today_ist
-    from content_generator.core.reel_schedule import reel_window_open
-    if now_ist is None:
-        now_ist = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)
-    if str(date) != today_ist().isoformat():
-        return False
-    return reel_window_open("growth_reel", now_ist.hour, now_ist.minute)
-
-
-def publish_growth_reel_early(content: dict, todo: list[str], approved: dict, date: str, *,
-                              only: set | None = None) -> dict | None:
-    """Publish an approved, unposted growth_reel before regeneration work, while open."""
-    if "growth_reel" not in (todo or []) or "growth_reel" not in (approved or {}):
-        return None
-    if only is not None and "growth_reel" not in only:
-        return None
-    if not growth_reel_window_open_now(date):
-        return None
-    try:
-        from content_generator.core.instagram_pause import instagram_paused
-        if instagram_paused():
-            return None
-        from content_generator.scheduler.slots import run_publish_slot
-        os.environ["FORCE_SLOT"] = "morning"
-        res = run_publish_slot("morning", force_retry=True, on_date=dt.date.fromisoformat(date),
-                               only_asset="growth_reel")
-        log.info("[retry] growth_reel early publish (window open): %s", (res or {}).get("status"))
-        return res
-    except Exception as exc:
-        log.warning("[retry] growth_reel early publish skipped: %s", exc)
-        return None
-
-
 def ensure_ig_images(content: dict) -> bool:
     """Render the day's carousel / feed images if none exist on disk, or if the
     ones on disk fail jar provenance.
@@ -947,6 +912,41 @@ def main() -> int:
             log.exception("[retry] failure alert could not be delivered")
         return 1
     return 0
+
+
+def growth_reel_window_open_now(date: str, now_ist: dt.datetime | None = None) -> bool:
+    """True while today's growth_reel window is open (never for a past content day)."""
+    from content_generator.core.ist_dates import today_ist
+    from content_generator.core.reel_schedule import reel_window_open
+    if now_ist is None:
+        now_ist = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)
+    if str(date) != today_ist().isoformat():
+        return False
+    return reel_window_open("growth_reel", now_ist.hour, now_ist.minute)
+
+
+def publish_growth_reel_early(content: dict, todo: list[str], approved: dict, date: str, *,
+                              only: set | None = None) -> dict | None:
+    """Publish an approved, unposted growth_reel before regeneration work, while open."""
+    if "growth_reel" not in (todo or []) or "growth_reel" not in (approved or {}):
+        return None
+    if only is not None and "growth_reel" not in only:
+        return None
+    if not growth_reel_window_open_now(date):
+        return None
+    try:
+        from content_generator.core.instagram_pause import instagram_paused
+        if instagram_paused():
+            return None
+        from content_generator.scheduler.slots import run_publish_slot
+        os.environ["FORCE_SLOT"] = "morning"
+        res = run_publish_slot("morning", force_retry=True, on_date=dt.date.fromisoformat(date),
+                               only_asset="growth_reel")
+        log.info("[retry] growth_reel early publish (window open): %s", (res or {}).get("status"))
+        return res
+    except Exception as exc:
+        log.warning("[retry] growth_reel early publish skipped: %s", exc)
+        return None
 
 
 def _cli() -> int:

@@ -131,21 +131,17 @@ def check(content: dict, platform: str, slot: str, asset: str = "",
         # (8 Dec evening Facebook: snapshot label growth_reel_fb, sent text was
         # the reel_1 mirror). Without an outbound text, the snapshot piece is
         # the best available record of what is posted.
-        if posted_text is None or not str(posted_text).strip():
-            label, snap_text = snapshot_piece_text(content, platform, asset, slot)
-            if snap_text.strip():
-                checked.append(f"posted_snapshot:{label}")
+        have_text = posted_text is not None and bool(str(posted_text).strip())
+        label, snap_text = snapshot_piece_text(content, platform, asset, slot)
+        if snap_text.strip():
+            checked.append(f"posted_snapshot:{label}")
+            if not have_text:
                 issues += [f"posted_snapshot {label}: {r}" for r in _truth_findings(snap_text, featured)]
-                issues += [f"posted_snapshot {label}: {r}" for r in anecdote_knock_issues(snap_text)]
-        # Nightly 13 Dec: always check the saved copy of the piece this call
-        # records as posted_snapshot, even when the caller handed over the
-        # outbound text (a caption can drop the hook / frames / script that the
-        # saved piece keeps, and the snapshot is the durable record of the post).
-        else:
-            label, snap_text = snapshot_piece_text(content, platform, asset, slot)
-            if snap_text.strip():
-                checked.append(f"posted_snapshot:{label}")
-                issues += [f"posted_snapshot {label}: {r}" for r in anecdote_knock_issues(snap_text)]
+            # Nightly 13 Dec: the saved copy of the piece recorded as
+            # posted_snapshot is always checked for anecdotes and knocks, even
+            # when the caller handed over the outbound text.
+            issues += [f"posted_snapshot {label}: {r}" for r in anecdote_knock_issues(snap_text)]
+            if not have_text:
                 issues += [f"posted_snapshot {label}: {r}" for r in live_copy_issues(
                     snap_text, platform, label or asset, static=_is_static(platform, label or asset, content))]
     except Exception as exc:
