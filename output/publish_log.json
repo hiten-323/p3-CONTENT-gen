@@ -1,67 +1,5 @@
 [
   {
-    "date": "2026-11-07",
-    "day_number": 310,
-    "results": {
-      "linkedin": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "urn:li:share:7524734182476984320",
-        "media_id": "urn:li:share:7524734182476984320",
-        "video_id": "urn:li:share:7524734182476984320",
-        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7524734182476984320/",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7524734182476984320/",
-        "duration_ms": 1
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": true,
-        "video_id": "L_4c6UuHoko",
-        "url": "https://www.youtube.com/shorts/L_4c6UuHoko",
-        "error": null,
-        "ledger_status": "VERIFIED_LIVE",
-        "ledger_attempt_count": 1,
-        "duration_ms": 3774
-      },
-      "threads": {
-        "success": true,
-        "attempted": true,
-        "skipped": false,
-        "post_id": "18576352876078892",
-        "url": "https://www.threads.com/@hiten_jain323/post/DfbrC-rFQE9",
-        "error": null,
-        "ledger_status": "VERIFIED_LIVE",
-        "ledger_attempt_count": 2,
-        "duration_ms": 11692
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Published: Linkedin, Youtube, Threads | Held for slot: Instagram, Facebook | Skipped: Blog",
-      "published_platforms": [
-        "linkedin",
-        "youtube",
-        "threads"
-      ],
-      "timestamp": "2026-11-07T07:43:43"
-    }
-  },
-  {
     "date": "2026-11-08",
     "day_number": 311,
     "results": {
@@ -5809,6 +5747,72 @@
       "summary": "Held for slot: Instagram, Facebook | Skipped: Linkedin, Youtube, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-13T03:12:23"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "day_number": 346,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "prepublish_gate:posted_text_truth_failed",
+        "truth_issues": [
+          "posted_snapshot yt_short: hashtag knocks chicory or the category (#NoChicory); Ultra Blend is 80% Arabica and 20% chicory and we never attack chicory"
+        ],
+        "duration_ms": 4125
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 2,
+        "duration_ms": 4243
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-13T03:22:52"
     }
   }
 ]
