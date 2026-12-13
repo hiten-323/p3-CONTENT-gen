@@ -32876,7 +32876,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 06:04:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ANQr1VXRpkovoW-4Jy--gX1\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 07:03:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AititLIvI0c_TY5wKko2Piu\"}}",
       "history": [
         {
           "at": "2026-12-12T20:13:18+00:00",
@@ -32962,16 +32962,21 @@
           "at": "2026-12-13T14:04:57+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 06:04:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ANQr1VXRpkovoW-4Jy--gX1\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-13T15:03:17+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 07:03:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AititLIvI0c_TY5wKko2Piu\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-13T14:04:57+00:00",
-      "next_retry_at": "2026-12-13T14:04:57+00:00",
+      "last_attempt_at": "2026-12-13T15:03:17+00:00",
+      "next_retry_at": "2026-12-13T15:03:17+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-13T14:04:57+00:00",
+      "updated_at": "2026-12-13T15:03:17+00:00",
       "url": ""
     },
     "2026-12-13|generate|threads|pb_07128eb180": {
@@ -33251,11 +33256,11 @@
     },
     "2026-12-13|morning|facebook|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 11,
+      "attempt_count": 12,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product jar is too small in the frame, failing to dominate as a strong visual hero.; Background lacks rich color depth and texture, feeling muddy and generic.; Typography and layout feel cluttered with unnecessary UI-style pill badges ('REEL', 'SAVE THIS').",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The product jar is too small in the frame, failing to dominate the visual hierarchy as a premium hero element.; The background lacks rich texture, depth, and lighting, looking flat and generic rather than artisanal or premium D2C.; Multiple pill-shaped badge elements ('REEL ",
       "history": [
         {
           "at": "2026-12-13T04:39:02+00:00",
@@ -33421,31 +33426,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T15:04:11+00:00",
+          "attempt": 12,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T15:04:16+00:00",
+          "attempt": 12,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The product jar is too small in the frame, failing to dominate the visual hierarchy as a premium hero element.; The background lacks rich texture, depth, and lighting, looking flat and generic rather than artisanal or premium D2C.; Multiple pill-shaped badge elements ('REEL ",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T14:05:28+00:00",
+      "last_attempt_at": "2026-12-13T15:04:11+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product jar is too small in the frame, failing to dominate as a strong visual hero.; Background lacks rich color depth and texture, feeling muddy and generic.; Typography and layout feel cluttered with unnecessary UI-style pill badges ('REEL', 'SAVE THIS').",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The product jar is too small in the frame, failing to dominate the visual hierarchy as a premium hero element.; The background lacks rich texture, depth, and lighting, looking flat and generic rather than artisanal or premium D2C.; Multiple pill-shaped badge elements ('REEL ",
         "success": false
       },
-      "next_retry_at": "2026-12-13T14:05:33+00:00",
+      "next_retry_at": "2026-12-13T15:04:16+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T14:05:33+00:00",
+      "updated_at": "2026-12-13T15:04:16+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram_story|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 11,
+      "attempt_count": 12,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and small to create an immediate punchy hook in a fast feed.; The background feels a bit flat and muddy with generic bokeh rather than rich, textured depth.; Sub-headline text underneath the main title is small and low contrast, hurting legibili",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Background is a flat, muddy brown gradient lacking rich textures or lighting depth expected for a premium coffee brand.; Typography lacks strong contrast and hierarchy; the subheadline and URL are small and harder to read on mobile.; The composition leans slightly too generi",
       "history": [
         {
           "at": "2026-12-13T04:39:05+00:00",
@@ -33611,31 +33631,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T15:04:16+00:00",
+          "attempt": 12,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T15:17:12+00:00",
+          "attempt": 12,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Background is a flat, muddy brown gradient lacking rich textures or lighting depth expected for a premium coffee brand.; Typography lacks strong contrast and hierarchy; the subheadline and URL are small and harder to read on mobile.; The composition leans slightly too generi",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T14:05:33+00:00",
+      "last_attempt_at": "2026-12-13T15:04:16+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and small to create an immediate punchy hook in a fast feed.; The background feels a bit flat and muddy with generic bokeh rather than rich, textured depth.; Sub-headline text underneath the main title is small and low contrast, hurting legibili",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Background is a flat, muddy brown gradient lacking rich textures or lighting depth expected for a premium coffee brand.; Typography lacks strong contrast and hierarchy; the subheadline and URL are small and harder to read on mobile.; The composition leans slightly too generi",
         "success": false
       },
-      "next_retry_at": "2026-12-13T14:20:23+00:00",
+      "next_retry_at": "2026-12-13T15:17:12+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T14:20:23+00:00",
+      "updated_at": "2026-12-13T15:17:12+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram|pb_07128eb180|carousel": {
       "asset": "carousel",
-      "attempt_count": 11,
+      "attempt_count": 12,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is too small in the bottom right corner, capping the thumb-stop score.; Heavy reliance on text makes the creative lean towards a text poster rather than a product-led hero shot.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny and pushed to the bottom-right corner instead of serving as a bold, premium focal point; Layout functions as a text-heavy slide/poster rather than an appetite-driving coffee creative",
       "history": [
         {
           "at": "2026-12-13T04:38:54+00:00",
@@ -33801,27 +33836,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T15:03:34+00:00",
+          "attempt": 12,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T15:04:08+00:00",
+          "attempt": 12,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny and pushed to the bottom-right corner instead of serving as a bold, premium focal point; Layout functions as a text-heavy slide/poster rather than an appetite-driving coffee creative",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T14:05:18+00:00",
+      "last_attempt_at": "2026-12-13T15:03:34+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is too small in the bottom right corner, capping the thumb-stop score.; Heavy reliance on text makes the creative lean towards a text poster rather than a product-led hero shot.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny and pushed to the bottom-right corner instead of serving as a bold, premium focal point; Layout functions as a text-heavy slide/poster rather than an appetite-driving coffee creative",
         "success": false
       },
-      "next_retry_at": "2026-12-13T14:05:24+00:00",
+      "next_retry_at": "2026-12-13T15:04:08+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T14:05:24+00:00",
+      "updated_at": "2026-12-13T15:04:08+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram|pb_07128eb180|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 11,
+      "attempt_count": 12,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
@@ -33991,9 +34041,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T15:04:08+00:00",
+          "attempt": 12,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T15:04:11+00:00",
+          "attempt": 12,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T14:05:24+00:00",
+      "last_attempt_at": "2026-12-13T15:04:08+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -34004,7 +34069,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T14:05:28+00:00",
+      "updated_at": "2026-12-13T15:04:11+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
