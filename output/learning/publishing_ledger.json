@@ -32623,7 +32623,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 01:26:28 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ab6Mk5r45zWN68CKzu2SGHk\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 02:22:05 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ai7yr2Y-tHuzW5DMy4YiFFP\"}}",
       "history": [
         {
           "at": "2026-12-12T20:13:18+00:00",
@@ -32684,25 +32684,30 @@
           "at": "2026-12-13T09:26:28+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 01:26:28 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ab6Mk5r45zWN68CKzu2SGHk\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-13T10:22:05+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 02:22:05 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ai7yr2Y-tHuzW5DMy4YiFFP\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-13T09:26:28+00:00",
-      "next_retry_at": "2026-12-13T09:26:28+00:00",
+      "last_attempt_at": "2026-12-13T10:22:05+00:00",
+      "next_retry_at": "2026-12-13T10:22:05+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:26:28+00:00",
+      "updated_at": "2026-12-13T10:22:05+00:00",
       "url": ""
     },
     "2026-12-13|generate|threads|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 9,
+      "attempt_count": 10,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 01:26:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A6OB64enptp7AuhOOPUYll0\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 02:22:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AF_gEeLcYbBhSH4ORvgJOul\"}}",
       "history": [
         {
           "at": "2026-12-13T03:12:19+00:00",
@@ -32838,11 +32843,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T10:22:15+00:00",
+          "attempt": 10,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T10:22:19+00:00",
+          "attempt": 10,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 02:22:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AF_gEeLcYbBhSH4ORvgJOul\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T09:26:39+00:00",
+      "last_attempt_at": "2026-12-13T10:22:15+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 01:26:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A6OB64enptp7AuhOOPUYll0\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 02:22:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AF_gEeLcYbBhSH4ORvgJOul\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -32851,18 +32871,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:26:42+00:00",
+      "updated_at": "2026-12-13T10:22:19+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|facebook|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is positioned too low and feels somewhat small in the frame, failing to command the visual dominance expected of a premium brand.; Background gradient is muddy and lacks rich color depth or realistic lighting/textures (such as coffee beans, splashes, ",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.5; Jar appears to float awkwardly in mid-air without a grounded, realistic surface or shadow.; Muddy brown gradient background with generic bokeh lacks rich depth, premium studio lighting, or tactile appeal.; Headline typography is too small and timid to command immediate atten",
       "history": [
         {
           "at": "2026-12-13T04:39:02+00:00",
@@ -32953,31 +32973,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T10:23:17+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T10:24:03+00:00",
+          "attempt": 7,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.5; Jar appears to float awkwardly in mid-air without a grounded, realistic surface or shadow.; Muddy brown gradient background with generic bokeh lacks rich depth, premium studio lighting, or tactile appeal.; Headline typography is too small and timid to command immediate atten",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T09:26:58+00:00",
+      "last_attempt_at": "2026-12-13T10:23:17+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is positioned too low and feels somewhat small in the frame, failing to command the visual dominance expected of a premium brand.; Background gradient is muddy and lacks rich color depth or realistic lighting/textures (such as coffee beans, splashes, ",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.5; Jar appears to float awkwardly in mid-air without a grounded, realistic surface or shadow.; Muddy brown gradient background with generic bokeh lacks rich depth, premium studio lighting, or tactile appeal.; Headline typography is too small and timid to command immediate atten",
         "success": false
       },
-      "next_retry_at": "2026-12-13T09:27:04+00:00",
+      "next_retry_at": "2026-12-13T10:24:03+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:27:04+00:00",
+      "updated_at": "2026-12-13T10:24:03+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram_story|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The jar appears floating with a soft artificial shadow rather than being grounded on a tangible, premium surface.; The stark lavender/purple label clashes uncomfortably with the muddy brown gradient backdrop.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Background is a flat, muddy brown gradient lacking rich color depth and texture; Product presentation feels floaty and cheap due to basic drop shadow instead of sitting naturally on a lit surface",
       "history": [
         {
           "at": "2026-12-13T04:39:05+00:00",
@@ -33068,31 +33103,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T10:24:03+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T10:40:30+00:00",
+          "attempt": 7,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Background is a flat, muddy brown gradient lacking rich color depth and texture; Product presentation feels floaty and cheap due to basic drop shadow instead of sitting naturally on a lit surface",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T09:27:05+00:00",
+      "last_attempt_at": "2026-12-13T10:24:03+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The jar appears floating with a soft artificial shadow rather than being grounded on a tangible, premium surface.; The stark lavender/purple label clashes uncomfortably with the muddy brown gradient backdrop.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Background is a flat, muddy brown gradient lacking rich color depth and texture; Product presentation feels floaty and cheap due to basic drop shadow instead of sitting naturally on a lit surface",
         "success": false
       },
-      "next_retry_at": "2026-12-13T09:38:12+00:00",
+      "next_retry_at": "2026-12-13T10:40:30+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:38:12+00:00",
+      "updated_at": "2026-12-13T10:40:30+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram|pb_07128eb180|carousel": {
       "asset": "carousel",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is too small in the frame, failing to act as a strong primary focal point.; Typography reads heavily like a text poster rather than a premium product ad.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is too small and visually isolated in the bottom right corner, violating the rule for a prominent hero focal point.; The layout feels heavily weighted towards text-poster territory with a long headline setup rather than a product-led D2C ad.; Drop shadows on the main",
       "history": [
         {
           "at": "2026-12-13T04:38:54+00:00",
@@ -33183,27 +33233,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T10:22:23+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T10:23:13+00:00",
+          "attempt": 7,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is too small and visually isolated in the bottom right corner, violating the rule for a prominent hero focal point.; The layout feels heavily weighted towards text-poster territory with a long headline setup rather than a product-led D2C ad.; Drop shadows on the main",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T09:26:47+00:00",
+      "last_attempt_at": "2026-12-13T10:22:23+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is too small in the frame, failing to act as a strong primary focal point.; Typography reads heavily like a text poster rather than a premium product ad.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is too small and visually isolated in the bottom right corner, violating the rule for a prominent hero focal point.; The layout feels heavily weighted towards text-poster territory with a long headline setup rather than a product-led D2C ad.; Drop shadows on the main",
         "success": false
       },
-      "next_retry_at": "2026-12-13T09:26:54+00:00",
+      "next_retry_at": "2026-12-13T10:23:13+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:26:54+00:00",
+      "updated_at": "2026-12-13T10:23:13+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-13|morning|instagram|pb_07128eb180|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
@@ -33298,9 +33363,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T10:23:13+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T10:23:17+00:00",
+          "attempt": 7,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T09:26:54+00:00",
+      "last_attempt_at": "2026-12-13T10:23:13+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -33311,7 +33391,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T09:26:57+00:00",
+      "updated_at": "2026-12-13T10:23:17+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
