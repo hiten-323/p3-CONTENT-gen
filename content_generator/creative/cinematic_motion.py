@@ -282,17 +282,22 @@ def render_cinematic_video(sku: str, beats: list[dict] | str, out_path: str, *, 
         plans, text_end = [], text_top
         for b in beats:
             head = rc.guard(str(b.get("on") or "")).upper()
-            if surf == "short":
+            if surf in ("short", "story"):
+                # Nightly 13 Dec: Story frames also carry 4 words or fewer.
                 from content_generator.creative.hero_cards import yt_hook
                 head = yt_hook(head, sku, seed).upper()
+
             f, lines = pc.fit_headline(scratch, head, W - 2 * m, H * 0.13, start=104, min_size=60, max_lines=2)
             words, y = _word_layout(scratch, lines, f, text_top, W / 2)
-            sub_t = rc.guard(str(b.get("sub") or ""))
+            sub_t = "" if surf == "story" else rc.guard(str(b.get("sub") or ""))  # nightly 13 Dec: minimal Story body text
             sub_lines = pc._wrap(scratch, sub_t, bf, W - 2 * m, 2) if sub_t else []
             end = y + int(H * 0.038) + len(sub_lines) * int(bf.size * 1.25) + int(H * 0.012) + bf.size * 2
             plans.append(dict(font=f, words=words, y_end=y, sub_lines=sub_lines))
             text_end = max(text_end, end)
-        jar_h = min(int(H * (0.52 if surf == "short" else 0.44) * jar_scale), base_y - text_end - int(H * 0.03))
+        # Nightly 13 Dec: the Story jar is a hero too (>= half the frame height when space allows).
+        jar_h = min(int(H * (0.54 if surf in ("short", "story") else 0.44) * jar_scale), base_y - text_end - int(H * 0.03))
+        if surf in ("short", "story") and jar_h < int(H * 0.50) and base_y - text_top > int(H * 0.50):
+            jar_h = min(int(H * 0.50), base_y - text_top - int(H * 0.02))
         if jar_source:
             from content_generator.creative import jar_provenance as _jp
             if not _jp._trusted_jar_asset(jar_source):

@@ -352,7 +352,8 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
         min_jar_top = text_bottom + 45   # Guaranteed breathing room between text and jar cap
         available_jar_h = max(300, jar_bottom - min_jar_top)
         # Shorts: the jar is the hero (larger), the hook is 4 words or fewer.
-        target_h = min(int(height * (0.48 if format_type == "short" else 0.40)), available_jar_h - 20)
+        # Nightly 13 Dec: Story stills also carry a hero jar (about half the frame or more).
+        target_h = min(int(height * (0.52 if format_type in ("short", "story") else 0.40)), available_jar_h - 20)
 
         # Knock out studio jar with high-res LANCZOS resampling
         try:

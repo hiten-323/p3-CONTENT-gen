@@ -427,6 +427,7 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
         # Carousel / feed post + Instagram Story — 10:00 IST (owner-chosen)
         from content_generator.core.editorial_engine import approved_assets
         approved = approved_assets(content)
+        early_growth_reel = None
 
         def _hold_feed(reason: str) -> dict:
             # A held feed does not hold the morning reel, the sales story, or
@@ -437,7 +438,8 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
                 independent = publish_cleared_independents(content, approved, slot, day)
             if only_asset != "stories":
                 logger.info("[slots] morning growth_reel (feed held): %s",
-                            _morning_reel(content, day, slot_date, only_asset))
+                            early_growth_reel if early_growth_reel is not None
+                            else _morning_reel(content, day, slot_date, only_asset))
             held = _held(slot, day, content, reason)
             if independent:
                 held["independent"] = independent
@@ -452,6 +454,21 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
         if only_asset == "stories":
             # Recovery of a cleared Story only (e.g. carried across midnight IST).
             return _hold_feed("story_only_recovery")
+
+        if only_asset == "growth_reel":
+            # Nightly 13 Dec: retry-unposted gives an approved growth_reel its chance
+            # before regenerating other targets. Only the morning reel runs here.
+            gr = _morning_reel(content, day, slot_date, only_asset)
+            logger.info("[slots] morning growth_reel (only_asset): %s", gr)
+            return {"slot": slot, "status": "growth_reel_only", "growth_reel": gr}
+
+        # Nightly 13 Dec: publish the morning reel BEFORE the feed / Facebook /
+        # Story work, which can take longer than the time left in its window
+        # (13 Dec: growth_reel reached at 22:20 IST, window closed 21:53 IST).
+        early_growth_reel = None
+        if not only_asset:
+            early_growth_reel = _morning_reel(content, day, slot_date, "")
+            logger.info("[slots] morning growth_reel (before feed): %s", early_growth_reel)
 
         if "carousel" not in approved and "instagram_post" not in approved:
             return _hold_feed("canonical_validation_failed")
@@ -508,7 +525,8 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
             logger.warning("[slots] instagram story failed: %s", e)
         # growth_reel — the day's first reel (two reels a day, owner 2 Nov 2026).
         # Its own ledger row and retry target; it never holds the feed contract.
-        result["growth_reel"] = _morning_reel(content, day, slot_date, only_asset)
+        result["growth_reel"] = early_growth_reel if early_growth_reel is not None \
+            else _morning_reel(content, day, slot_date, only_asset)
         logger.info("[slots] morning growth_reel: %s", result["growth_reel"])
         logger.info("[slots] morning publish: %s", result.get("success"))
         _attach_sales_push(result, content, slot, day)
