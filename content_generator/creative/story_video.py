@@ -123,11 +123,17 @@ def build_story_video(
                 layout = layouts[attempt % len(layouts)]
                 palette_idx = (attempt // len(layouts)) % palette_count
                 out = os.path.join(premium_cards._OUT, f"{label}_day{day}_{date_str}_premium.mp4")
+                # Nightly 13 Dec: the premium Story tries are thumb-stop hero cards
+                # (jar >= half the frame, headline <= 4 words), not the text-led
+                # editorial layouts the vision judge scored as text posters.
+                from content_generator.creative import hero_cards as _hc
+                hero_layout = _hc.LAYOUTS[attempt % len(_hc.LAYOUTS)]
                 meta = premium_cards.render_story_video(
-                    sku, headline, sub, out, seed=day + attempt,
+                    sku, _hc.yt_hook(headline, sku, day), "", out, seed=day + attempt,
                     seconds=duration or _DEFAULT_STORY_DURATION,
-                    layout=layout, palette_idx=palette_idx,
+                    layout=hero_layout, palette_idx=palette_idx,
                 )
+                layout = hero_layout
                 verdict = visual_gate.evaluate_video(out, meta, recent)
                 if verdict["passed"]:
                     visual_gate.remember_layout(layout, label)

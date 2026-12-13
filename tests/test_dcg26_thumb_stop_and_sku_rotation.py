@@ -20,9 +20,12 @@ BANNED = ("100%", "fresh", "lab tested", "single-origin", "single origin", "fact
 
 # ── hook: seven words or fewer, never a cut word ─────────────────────────
 def test_short_hook_caps_words_and_keeps_whole_clauses():
-    assert hc.short_hook("Milk first is why your cup clumps.") == "Milk first is why your cup clumps."
+    # Nightly 13 Dec: on-screen headline is 4 words or fewer.
+    assert hc.short_hook("Milk first is why your cup clumps.") in hc.HOOK_BANK.get("", hc._GENERIC_HOOK) or \
+        len(hc.short_hook("Milk first is why your cup clumps.").split()) <= 4
+    assert hc.short_hook("Read the label.") == "Read the label."
     out = hc.short_hook(LONG, "bold")
-    assert len(out.split()) <= 7
+    assert len(out.split()) <= 4
     assert out in hc.HOOK_BANK["bold"]          # no clause fits, so a true jar hook
     assert hc.short_hook("Pour water first. Milk first is why your cup clumps every single time.", "purica") == "Pour water first."
 
@@ -36,7 +39,7 @@ def test_hook_bank_is_on_brand():
     for sku, hooks in hc.HOOK_BANK.items():
         for h in hooks:
             low = h.lower()
-            assert len(h.split()) <= 7, h
+            assert len(h.split()) <= 4, h
             assert not any(b in low for b in BANNED), h
             if sku == "ultra_blend":
                 assert "pure" not in low and "chicory" in low or "milk" in low
@@ -71,7 +74,7 @@ def test_hero_cards_pass_heuristics_and_thumb_stop(tmp_path, sku, size):
     for i, lay in enumerate(hc.LAYOUTS):
         meta = hc.render(sku, LONG, width=size[0], height=size[1], layout=lay, palette_idx=i, seed=i,
                          out_path=str(tmp_path / f"{sku}_{lay}.jpg"))
-        assert meta["thumb_stop_card"] and meta["hook_words"] <= 7
+        assert meta["thumb_stop_card"] and meta["hook_words"] <= 4
         assert "HTTP" not in meta["hook"] and "UTM" not in meta["hook"]
         reasons, _ = vg.heuristic_checks(Image.open(meta["path"]), meta)
         if not reasons:

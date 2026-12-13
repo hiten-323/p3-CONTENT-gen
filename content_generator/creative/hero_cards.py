@@ -22,7 +22,7 @@ from content_generator.creative import premium_cards as pc
 from content_generator.creative import render_claims as rc
 
 LAYOUTS = ("hero_side", "hero_split", "hero_stack", "hero_mirror")
-MAX_HOOK_WORDS = 7
+MAX_HOOK_WORDS = 4  # nightly 13 Dec: on-screen headline is 4 words or fewer
 MIN_HERO_FRAC = 0.40          # jar + disc share of the frame
 MIN_JAR_HEIGHT_FRAC = 0.50    # the jar itself is never small
 FOOTER = "PURITY BEANS  \u00b7  p3online.in"
@@ -41,10 +41,10 @@ POP = {
 
 # Fallback hooks: true for the jar shown, never a health, price or urgency line.
 HOOK_BANK = {
-    "bold": ("Just coffee. Nothing else.", "Read the back. One line."),
-    "purica": ("Freeze-dried Arabica. Nothing added.", "Arabica, exactly as labelled."),
-    "purista": ("Freeze-dried Robusta. Big and strong.", "Robusta, exactly as labelled."),
-    "ultra_blend": ("80% Arabica. 20% chicory. Smooth.", "Made for the milk-coffee cup."),
+    "bold": ("Just coffee. Nothing else.", "Read the back label."),
+    "purica": ("Freeze-dried pure Arabica.", "Arabica, exactly as labelled."),
+    "purista": ("Freeze-dried pure Robusta.", "Robusta, exactly as labelled."),
+    "ultra_blend": ("80% Arabica, 20% chicory.", "Made for milk coffee."),
     "prima": ("Pure Arabica. Agglomerated.",),
 }
 _GENERIC_HOOK = ("Read the label first.",)
@@ -205,7 +205,7 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
         tall = H > W * 1.4
         m = int(W * 0.065)
         top = int(H * (0.12 if tall else 0.075))
-        bottom = int(H * (0.15 if tall else 0.075))
+        bottom = int(H * (0.085 if tall else 0.075))  # nightly 13 Dec: room for a hero jar
         floor = H - bottom
         hook = rc.guard(short_hook(headline, sku, seed)).upper()
         light = {"hero_side": (0.68, 0.45), "hero_mirror": (0.32, 0.45),
@@ -222,10 +222,10 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
             pw = int(W * (0.40 if tall else 0.46))
             ink = (24, 12, 4) if _is_light(pal["panel"]) else (255, 250, 240)
             col_x, col_w = m, pw - 2 * m
-            jar = _jar(sku, (floor - top) * 0.92, (W - pw) - 2 * m)
+            jar = _jar(sku, (floor - top) * 0.98, (W - pw) - m)
             cx = pw + (W - pw) // 2
         elif layout in ("hero_side", "hero_mirror"):
-            jar = _jar(sku, (floor - top) * (0.80 if tall else 0.90), W * (0.54 if tall else 0.44))
+            jar = _jar(sku, (floor - top) * (0.92 if tall else 0.90), W * (0.60 if tall else 0.44))
             gap = int(W * 0.05)
             if layout == "hero_side":
                 cx = W - m - jar.width // 2
@@ -243,7 +243,7 @@ def render(sku: str, headline: str, sub: str = "", *, width=1080, height=1350, l
             y_text = top
             text_bottom = y_text + lh * len(lines)
             avail = floor - (text_bottom + extra_h + H * 0.03)
-            jar = _jar(sku, avail, W * 0.60)
+            jar = _jar(sku, avail, W * (0.78 if tall else 0.60))  # nightly 13 Dec: bigger Story jar
             cx = W // 2
         else:
             f, lines = _fit(d, hook, col_w, (floor - top) * 0.60, start=int(W * 0.13), max_lines=5)

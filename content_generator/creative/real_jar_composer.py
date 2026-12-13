@@ -1661,6 +1661,35 @@ def compose_reel_thumbnail(reel: dict, day: int, label: str = "reel_1") -> str |
     )
 
 
+def _static_label(args, kwargs) -> str:
+    return str(kwargs.get("label") or (args[7] if len(args) > 7 else "brand_post"))
+
+
+def _constrained_hero_retry(args, kwargs, label: str) -> str | None:
+    """Nightly 13 Dec: a held static render is re-rendered as a thumb-stop hero card
+    with the layout constraints (jar >= half the frame, headline <= 4 words, no body
+    text) and must clear the same unchanged 8.0 gate. Returns the passing path."""
+    from content_generator.creative import hero_cards as _hc
+    from content_generator.creative import static_gate as _sg
+    get = lambda name, pos, default=None: kwargs.get(name, args[pos] if len(args) > pos else default)
+    headline = str(get("headline", 0, "") or "")
+    day = int(get("day", 2, 0) or 0)
+    idx = int(get("idx", 3, 0) or 0)
+    width = int(get("width", 4, 1080) or 1080)
+    height = int(get("height", 5, 1080) or 1080)
+    product = get("product", 6, None)
+    hook = _hc.yt_hook(headline, None, day)
+    tall = height > width * 1.5
+    for bump in range(len(_hc.LAYOUTS)):
+        path = _hc.render_fallback(hook, day=day, idx=idx + bump + 1, width=width, height=height,
+                                   product=product, label=label,
+                                   cta=("FOLLOW @PUREPANTRYPROVISIONS" if tall else None), out_dir=_OUT_DIR)
+        if path and (not _sg.enabled() or _sg.check(path).get("passed") is True):
+            logger.info("[real_jar] %s held render regenerated with hero layout constraints: %s", label, path)
+            return path
+    return None
+
+
 def compose_post_image(*args, **kwargs):
     """Renders with the on-image claim guard scoped to this frame's SKU."""
     from content_generator.creative import render_claims as _rc
@@ -1672,8 +1701,13 @@ def compose_post_image(*args, **kwargs):
         _rc.reset_sku(tok)
     # Nightly 9 Dec: a static fallback is returned only when it clears the 8.0 gate.
     from content_generator.creative import static_gate as _sg
-    label = kwargs.get("label") or (args[7] if len(args) > 7 else "brand_post")
-    return _sg.gate_render(path, label=str(label))
+    label = _static_label(args, kwargs)
+    gated = _sg.gate_render(path, label=label)
+    if gated or not path:
+        return gated
+    # Nightly 13 Dec: the render existed but missed the 8.0 gate (instagram_post then
+    # ended in no_images). Regenerate with the hero layout constraints instead.
+    return _constrained_hero_retry(args, kwargs, label)
 
 
 def compose_carousel_slide(*args, product=None, **kwargs):
