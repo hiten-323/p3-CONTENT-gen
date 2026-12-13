@@ -555,20 +555,20 @@
     },
     {
       "code": "aesthetic",
-      "count": 260,
-      "feedback": "aesthetic_below_8.0:7.0; Bottom 'FOLLOW' banner feels like a low-rent ad overlay, hurting premium perception; Body copy is too small to read in feed and clutters the visual hierarchy; Vertical split between text and product lacks a unified, arresting focal image",
+      "count": 266,
+      "feedback": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar floats with no surface or grounding shadow, only a fake reflection, and sits small and off-centre leaving a large empty void; Top half reads as a text poster: 5-word headline with no visual proof of the cold milk texture test",
       "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow.",
       "gate": "visual_gate_rejected",
       "id": "stories|visual_gate_rejected|aesthetic",
       "label": "ig_story",
       "last_seen": "2026-12-13",
       "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:7.0; Bottom 'FOLLOW' banner feels like a low-rent ad overlay, hurting premium perception; Body copy is too small to read in feed and clutters the visual hierarchy; Vertical split between text and product lacks a unified, arresting focal image",
+      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar floats with no surface or grounding shadow, only a fake reflection, and sits small and off-centre leaving a large empty void; Top half reads as a text poster: 5-word headline with no visual proof of the cold milk texture test",
       "recent_samples": [
-        "aesthetic_below_8.0:3.0; thumb_stop:3.0; The product jar is extremely small relative to the canvas, failing the requirement for a large focal point.; The design is dominated by a long, multi-line headline, making it read like a text poster rather than a visual showcase.",
-        "aesthetic_below_8.0:6.0; thumb_stop:6.0; Headline is too long and dominates the upper frame, reading like a text poster rather than a visual hook.; Product jar is relatively small compared to the text block, failing the 'large focal point' requirement for a high thumb-stop score.",
-        "aesthetic_below_8.0:7.0; Bottom 'FOLLOW' banner feels like a low-rent ad overlay, hurting premium perception; Body copy is too small to read in feed and clutters the visual hierarchy; Vertical split between text and product lacks a unified, arresting focal image"
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar is too small and floats in lower third instead of filling frame as the single focal point, with no grounded surface; Long 5-word, 3-line headline makes the top half read as a text poster and competes with the product",
+        "aesthetic_below_8.0:5.5; thumb_stop:5.5; Jar is too small to be a clear focal point and label text is illegible at feed size; Top half reads as a text poster: 5-word, 3-line headline plus subhead slows the stop",
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Jar floats with no surface or grounding shadow, only a fake reflection, and sits small and off-centre leaving a large empty void; Top half reads as a text poster: 5-word headline with no visual proof of the cold milk texture test"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
@@ -633,7 +633,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 202,
+      "count": 203,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -907,6 +907,26 @@
       "status": "advisory_published"
     },
     {
+      "code": "aesthetic",
+      "count": 73,
+      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-09",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow. No URL or link on the image; at most the bare domain in the footer. High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "stories",
+      "last_seen": "2026-12-13",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:4.0; Jar is too small and floating in empty space with no surface grounding or coffee moment to fill the frame; Headline promises a Cold Milk Texture Test but no milk, test, comparison, or poured coffee is shown; Long headline plus tiny low-contrast subhead and URL reads as a tex",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate.",
+        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
+        "A story frame that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 70,
       "feedback": "The hook is descriptive but lacks a visceral, eye\u2011catching promise that forces a scroll stop. It reads like a statement, not a shock or identity challenge. To pull viewers, start with a clear betrayal or curiosity hook: e.g., \u2018Three jars, one secret ingredient\u2014did you know your instant coffee might have chicory?\u2019 This creates immediate intrigue and positions Purity Beans as the reveal. Also, the b",
@@ -924,26 +944,6 @@
         "The hook is descriptive but lacks a visceral, eye\u2011catching promise that forces a scroll stop. It reads like a statement, not a shock or identity challenge. To pull viewers, start with a clear betrayal or curiosity hook: e.g., \u2018Three jars, one secret ingredient\u2014did you know your instant coffee might "
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 70,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-09",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-13",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:7.0; Flat gradient background lacks premium depth and texture; The 'Follow' pill button looks like a UI sticker rather than integrated design; Generic circular frame element feels dated",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate.",
-        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
-        "A story frame that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {

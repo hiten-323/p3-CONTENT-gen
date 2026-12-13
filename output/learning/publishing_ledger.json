@@ -33941,11 +33941,11 @@
     },
     "2026-12-13|morning|instagram_story|pb_07128eb180": {
       "asset": "",
-      "attempt_count": 14,
+      "attempt_count": 15,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; Flat gradient background lacks premium depth and texture; The 'Follow' pill button looks like a UI sticker rather than integrated design; Generic circular frame element feels dated",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Jar is too small and floating in empty space with no surface grounding or coffee moment to fill the frame; Headline promises a Cold Milk Texture Test but no milk, test, comparison, or poured coffee is shown; Long headline plus tiny low-contrast subhead and URL reads as a tex",
       "history": [
         {
           "at": "2026-12-13T04:39:05+00:00",
@@ -34156,20 +34156,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T19:35:38+00:00",
+          "attempt": 15,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T19:50:32+00:00",
+          "attempt": 15,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Jar is too small and floating in empty space with no surface grounding or coffee moment to fill the frame; Headline promises a Cold Milk Texture Test but no milk, test, comparison, or poured coffee is shown; Long headline plus tiny low-contrast subhead and URL reads as a tex",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T18:22:42+00:00",
+      "last_attempt_at": "2026-12-13T19:35:38+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; Flat gradient background lacks premium depth and texture; The 'Follow' pill button looks like a UI sticker rather than integrated design; Generic circular frame element feels dated",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Jar is too small and floating in empty space with no surface grounding or coffee moment to fill the frame; Headline promises a Cold Milk Texture Test but no milk, test, comparison, or poured coffee is shown; Long headline plus tiny low-contrast subhead and URL reads as a tex",
         "success": false
       },
-      "next_retry_at": "2026-12-13T18:26:17+00:00",
+      "next_retry_at": "2026-12-13T19:50:32+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T18:26:17+00:00",
+      "updated_at": "2026-12-13T19:50:32+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -34381,7 +34396,7 @@
     },
     "2026-12-13|morning|instagram|pb_07128eb180|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 14,
+      "attempt_count": 15,
       "content_date": "2026-12-13",
       "content_id": "pb_07128eb180",
       "day_number": 346,
@@ -34596,9 +34611,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-13T19:35:34+00:00",
+          "attempt": 15,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-13T19:35:38+00:00",
+          "attempt": 15,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-13T18:22:32+00:00",
+      "last_attempt_at": "2026-12-13T19:35:34+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -34609,10 +34639,35 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-13T18:22:35+00:00",
+      "updated_at": "2026-12-13T19:35:38+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
+    },
+    "2026-12-14|generate|threads|credential_block": {
+      "asset": "credential_block",
+      "attempt_count": 0,
+      "content_date": "2026-12-14",
+      "content_id": "credential_block",
+      "credential_block": true,
+      "day_number": 0,
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 11:35:27 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A_WmutrsSoJ15PxQ5o0fUF0\"}}",
+      "history": [
+        {
+          "at": "2026-12-13T19:35:28+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 11:35:27 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A_WmutrsSoJ15PxQ5o0fUF0\"}}",
+          "event": "credential_block"
+        }
+      ],
+      "last_attempt_at": "2026-12-13T19:35:28+00:00",
+      "next_retry_at": "2026-12-13T19:35:28+00:00",
+      "platform": "threads",
+      "published": false,
+      "remote_id": "",
+      "slot": "generate",
+      "status": "FAILED",
+      "updated_at": "2026-12-13T19:35:28+00:00",
+      "url": ""
     }
   },
   "version": 1
