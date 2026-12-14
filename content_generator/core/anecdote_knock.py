@@ -28,7 +28,10 @@ _NUM_WORDS = (r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|f
               r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|hundreds|thousands|dozen|"
               r"several|dozens")
 _FAMILY = (r"dadi|daadi|nani|naani|nana|dada|grandmother|grandma|granny|grandfather|grandpa|mother|mom|mum|"
-           r"mummy|father|dad|papa|amma|appa|aunt|aunty|uncle|parents|in-laws")
+           r"mummy|father|dad|papa|amma|appa|aunt|aunty|uncle|parents|in-laws|"
+           # 14 Dec 2026: "When my cousin picked up our Purity Beans Purica jar ..." went live.
+           r"cousins?|sisters?|brothers?|siblings?|wife|husband|friends?|neighbou?rs?|colleagues?|"
+           r"roommates?|flatmates?|boss|didi|bhaiya|bhai|guests?")
 
 ANECDOTE_PATTERNS: tuple[tuple[re.Pattern, str], ...] = (
     (re.compile(r"\b(?:my|our)\s+(?:own\s+|dear\s+|late\s+)?(?:" + _FAMILY + r")\b", re.I),
@@ -44,6 +47,22 @@ ANECDOTE_PATTERNS: tuple[tuple[re.Pattern, str], ...] = (
     (re.compile(r"\b(?:veteran|senior|seasoned|experienced)?\s*(?:[A-Z]?[a-z]+\s+){0,2}"
                 r"(?:retail\s+|wholesale\s+)?distributors?\s+(?:picked\s+up|turned|told|said|asked|looked)\b"),
      "unverifiable distributor anecdote; use only facts the founder has confirmed"),
+)
+
+# 14 Dec 2026: "industry veterans told us customers don't care about details." (LinkedIn)
+# and "When my cousin picked up our Purity Beans Purica jar ..." (Facebook) passed the gate.
+# A third-party quote about us needs a subject in front of the verb, so imperative
+# CTAs ("Tell us in the comments", "Ask us anything", "Comment below and tell us")
+# never match: they use "tell"/"ask", and nothing but a clause start precedes them.
+_QUOTE_VERB = r"(?:told|said\s+to|asked|warned|assured)"
+_SCENE_VERB = r"(?:picked\s+up|asked|tried|read|opened|tasted)"
+_CONJ = r"(?:and|but|so|or|then|please|also|now|just)"
+ANECDOTE_PATTERNS_1214: tuple[tuple[re.Pattern, str], ...] = (
+    (re.compile(r"\b(?:\w+\s+){0,2}(?!" + _CONJ + r"\s)" + r"\w+\s+" + _QUOTE_VERB + r"\s+(?:us|me)\b", re.I),
+
+     "unverifiable third-party anecdote (someone told / asked us ...); use only facts the founder has confirmed"),
+    (re.compile(r"\bwhen\s+(?:my|our)\s+(?:\w+\s+){0,2}?\w+\s+" + _SCENE_VERB + r"\b", re.I),
+     "unverifiable first-person scene anecdote (when my cousin picked up ...); use only facts the founder has confirmed"),
 )
 
 _OTHERS = (r"other|others|most|many|ordinary|regular|typical|usual|cheap|commercial|legacy|big|leading|popular|"
@@ -87,7 +106,7 @@ def findings(text: str) -> list[dict]:
         s = sentence.strip()
         if not s:
             continue
-        for pattern, reason in ANECDOTE_PATTERNS + KNOCK_PATTERNS:
+        for pattern, reason in ANECDOTE_PATTERNS + ANECDOTE_PATTERNS_1214 + KNOCK_PATTERNS:
             m = pattern.search(s)
             if not m:
                 continue
