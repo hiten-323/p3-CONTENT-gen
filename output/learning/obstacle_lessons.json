@@ -356,6 +356,125 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 274,
+      "feedback": "layout_overused_in_last_9:hero_side",
+      "first_seen": "2026-12-10",
+      "fix": "Use a layout not seen in the last nine grid tiles.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-14",
+      "platform": "instagram_story",
+      "reason": "layout_overused_in_last_9:hero_side",
+      "recent_samples": [
+        "same_layout_as_last_tile:hero_stack; layout_overused_in_last_9:hero_stack",
+        "aesthetic_below_8.0:4.0; Jar cut-off at bottom without a proper surface or grounding, looking awkwardly cropped; Overall visual style feels dated and resembles generic e-commerce packaging design rather than premium modern D2C Instagram creative; Typography lacks sophistication and strong hierarchy;",
+        "layout_overused_in_last_9:hero_side"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "metrics_gap",
+      "count": 207,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-14",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 78,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-09",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-14",
+      "platform": "instagram_story",
+      "reason": "text_overlaps_jar_1",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate.",
+        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
+        "A story frame that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 38,
+      "feedback": "aesthetic_below_8.0:4.0; The layout feels dated and resembles an amateur banner ad rather than a premium D2C coffee brand on Instagram.; The body copy ('Subscribe for daily pure coffee craft...') is small, hard to read, and feels transactional rather than brand-building.; The color palette lacks rich contrast and depth, resulting in a muddy brown aesthetic that fails to pop on a fast-moving feed.;",
+      "first_seen": "2026-12-07",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-14",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; The layout feels dated and resembles an amateur banner ad rather than a premium D2C coffee brand on Instagram.; The body copy ('Subscribe for daily pure coffee craft...') is small, hard to read, and feels transactional rather than brand-building.; The color palette lacks ric",
+      "recent_samples": [
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; The headline 'SUBSCRIBE PURE COFFEE' is grammatically awkward and reads more like a command than a compelling brand hook.; The product jar is too small relative to the frame, failing to provide the 'large focal point' required for a high thumb-stop score.; st",
+        "aesthetic_below_8.0:4.0; Product is too small in the frame to dominate the feed; Excessive body copy makes it read like a text poster rather than native social content; Background and lighting lack premium depth and texture; static_background:motion=11.7",
+        "aesthetic_below_8.0:4.0; The layout feels dated and resembles an amateur banner ad rather than a premium D2C coffee brand on Instagram.; The body copy ('Subscribe for daily pure coffee craft...') is small, hard to read, and feels transactional rather than brand-building.; The color palette lacks ric"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 21,
+      "feedback": "aesthetic_below_8.0:7.0; The image is a vertical layout with a large amount of empty white space on the right side, which is inefficient for a square Instagram feed tile.; The headline 'FREEZE-DRIED PURE ROBUSTA' is a bit long and stacked, reducing its immediate impact as a 'few words' hook.; The background gradient, while rich, is a bit generic and lacks a unique brand signature or texture that w",
+      "first_seen": "2026-12-11",
+      "fix": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|generic_hook",
+      "label": "ig_story",
+      "last_seen": "2026-12-14",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:7.0; The image is a vertical layout with a large amount of empty white space on the right side, which is inefficient for a square Instagram feed tile.; The headline 'FREEZE-DRIED PURE ROBUSTA' is a bit long and stacked, reducing its immediate impact as a 'few words' hook.; The ba",
+      "recent_samples": [
+        "aesthetic_below_8.0:6.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is excessively long (4 lines), causing the design to read like a text poster rather than a visual hook.; The 'FOLLOW' button at the bottom is a generic ",
+        "aesthetic_below_8.0:4.0; Looks like a generic informational text poster rather than a premium D2C coffee brand ad; Body copy is too small, italicized, and hard to read against the dark gradient background; The 2-line headline feels slightly clunky and uninspiring for a strong hook",
+        "aesthetic_below_8.0:7.0; The image is a vertical layout with a large amount of empty white space on the right side, which is inefficient for a square Instagram feed tile.; The headline 'FREEZE-DRIED PURE ROBUSTA' is a bit long and stacked, reducing its immediate impact as a 'few words' hook.; The ba"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "process_match",
+      "count": 3,
+      "feedback": "aesthetic_below_8.0:5.0; The image is a messy composite of two different layouts (a full view and a cropped view) stacked vertically, which looks like a design error rather than a polished creative.; The headline 'FREEZE-DRIED PURE ROBUSTA' is too long and small to function as a high-impact hook in a fast feed; it reads like a text poster.; The background is a flat, pale beige on the left side, la",
+      "first_seen": "2026-12-13",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Keep the whole jar inside the frame with margin on every side.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|process_match",
+      "label": "ig_story",
+      "last_seen": "2026-12-14",
+      "platform": "instagram_story",
+      "reason": "aesthetic_below_8.0:5.0; The image is a messy composite of two different layouts (a full view and a cropped view) stacked vertically, which looks like a design error rather than a polished creative.; The headline 'FREEZE-DRIED PURE ROBUSTA' is too long and small to function as a high-impact hook in",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Divided vertical layout creates a harsh, unnatural split, feeling like a template rather than a cohesive premium placement.; The typography on the left panel ('FREEZE-DRIED PURE ROBUSTA.') is basic sans-serif and lacks sophisticated editorial flair.; The jar feels pasted ont",
+        "aesthetic_below_8.0:7.0; The layout is split into two distinct sections (a full view and a close-up), which creates a busy composition rather than a single, clean focal point.; The headline 'FREEZE-DRIED PURE ROBUSTA' is placed in a narrow column on the left, reducing its visual impact and making it",
+        "aesthetic_below_8.0:5.0; The image is a messy composite of two different layouts (a full view and a cropped view) stacked vertically, which looks like a design error rather than a polished creative.; The headline 'FREEZE-DRIED PURE ROBUSTA' is too long and small to function as a high-impact hook in "
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "brand",
       "count": 4002,
       "feedback": "Content is strong, but the website CTA in the caption risks triggering the 'no sell copy' policy for growth tracks. Consider moving the link to comments or a pinned comment, phrasing the caption as pure coffee culture education, and ensuring the jar appears naturally rather than as a product shot. The oil skin hook is visceral and shareable among Indian coffee drinkers. Ensure the label close-up i",
@@ -555,26 +674,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 271,
-      "feedback": "layout_overused_in_last_9:hero_side",
-      "first_seen": "2026-12-10",
-      "fix": "Use a layout not seen in the last nine grid tiles.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-13",
-      "platform": "instagram_story",
-      "reason": "layout_overused_in_last_9:hero_side",
-      "recent_samples": [
-        "same_layout_as_last_tile:hero_stack; layout_overused_in_last_9:hero_stack",
-        "aesthetic_below_8.0:4.0; Jar cut-off at bottom without a proper surface or grounding, looking awkwardly cropped; Overall visual style feels dated and resembles generic e-commerce packaging design rather than premium modern D2C Instagram creative; Typography lacks sophistication and strong hierarchy;",
-        "layout_overused_in_last_9:hero_side"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 241,
       "feedback": "The hook 'You pour hot milk over instant coffee...' is relatable but lacks a Purity Beans-specific reason to stop scrolling \u2014 it could be any coffee education account. To push hook_strength above 8, open with a betrayal frame: 'Your instant coffee is engineered to leave that film. Purity Beans Purista is engineered not to.' The middle section (2-10s) is strong science but the visual prompts ask fo",
       "first_seen": "2026-11-24",
@@ -629,25 +728,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 206,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-13",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -865,26 +945,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "aesthetic",
-      "count": 76,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-09",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-13",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:6.0; Headline competes with product for visual dominance; Background is too dark and muddy for premium appeal; Excessive copy at top and bottom reads like a text poster",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate.",
-        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
-        "A story frame that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
     },
     {
       "code": "llm_viral",
@@ -1271,26 +1331,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 37,
-      "feedback": "aesthetic_below_8.0:4.0; Product is too small in the frame to dominate the feed; Excessive body copy makes it read like a text poster rather than native social content; Background and lighting lack premium depth and texture; static_background:motion=11.7",
-      "first_seen": "2026-12-07",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-13",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Product is too small in the frame to dominate the feed; Excessive body copy makes it read like a text poster rather than native social content; Background and lighting lack premium depth and texture; static_background:motion=11.7",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; Headline copy is unnatural and clunky ('SUBSCRIBE PURE COFFEE', 'Read the ingredient panel'); Background lighting and gradient look dated and lack rich textures or depth; Sub-headline is too long and text-heavy for an Instagram ad; static_background:motion=11.7",
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; The headline 'SUBSCRIBE PURE COFFEE' is grammatically awkward and reads more like a command than a compelling brand hook.; The product jar is too small relative to the frame, failing to provide the 'large focal point' required for a high thumb-stop score.; st",
-        "aesthetic_below_8.0:4.0; Product is too small in the frame to dominate the feed; Excessive body copy makes it read like a text poster rather than native social content; Background and lighting lack premium depth and texture; static_background:motion=11.7"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
       "code": "product_truth",
       "count": 35,
       "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed']",
@@ -1642,26 +1682,6 @@
         "Slide 1 heading 'It is a claim about the list' is too abstract. It does not stop scroll immediately. Change to: 'Can you read the first line of your coffee jar?' or 'Most instant coffee is not coffee.' Slide 5 disclosure about Ultra Blend is honest but wordy. Trim to: 'Ultra Blend is a smooth 80% Ar"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 20,
-      "feedback": "aesthetic_below_8.0:4.0; Looks like a generic informational text poster rather than a premium D2C coffee brand ad; Body copy is too small, italicized, and hard to read against the dark gradient background; The 2-line headline feels slightly clunky and uninspiring for a strong hook",
-      "first_seen": "2026-12-11",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|generic_hook",
-      "label": "ig_story",
-      "last_seen": "2026-12-13",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; Looks like a generic informational text poster rather than a premium D2C coffee brand ad; Body copy is too small, italicized, and hard to read against the dark gradient background; The 2-line headline feels slightly clunky and uninspiring for a strong hook",
-      "recent_samples": [
-        "aesthetic_below_8.0:7.0; The headline 'THE 30-SECOND WATER PAUSE' is too long and wraps to three lines, making it read more like a text poster than a punchy visual hook.; The product jar is relatively small in the frame and positioned low, failing to dominate the visual space as required for a top-t",
-        "aesthetic_below_8.0:6.0; The product jar is too small relative to the frame, failing to act as a dominant focal point in a fast feed.; The headline is excessively long (4 lines), causing the design to read like a text poster rather than a visual hook.; The 'FOLLOW' button at the bottom is a generic ",
-        "aesthetic_below_8.0:4.0; Looks like a generic informational text poster rather than a premium D2C coffee brand ad; Body copy is too small, italicized, and hard to read against the dark gradient background; The 2-line headline feels slightly clunky and uninspiring for a strong hook"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -3165,24 +3185,6 @@
         "The carousel fails the emotion_pull threshold (4.5) and drags the overall score below 7. The sensory frame is technically accurate but emotionally sterile \u2014 it reads like a method sheet, not a revelation. Slide 1 wastes the scroll-stop moment on a generic pantry observation instead of a betrayal or "
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "process_match",
-      "count": 1,
-      "feedback": "aesthetic_below_8.0:4.0; Divided vertical layout creates a harsh, unnatural split, feeling like a template rather than a cohesive premium placement.; The typography on the left panel ('FREEZE-DRIED PURE ROBUSTA.') is basic sans-serif and lacks sophisticated editorial flair.; The jar feels pasted onto the background rather than naturally sitting in a lit environment, lacking realistic shadows and d",
-      "first_seen": "2026-12-13",
-      "fix": "Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|process_match",
-      "label": "ig_story",
-      "last_seen": "2026-12-13",
-      "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; Divided vertical layout creates a harsh, unnatural split, feeling like a template rather than a cohesive premium placement.; The typography on the left panel ('FREEZE-DRIED PURE ROBUSTA.') is basic sans-serif and lacks sophisticated editorial flair.; The jar feels pasted ont",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; Divided vertical layout creates a harsh, unnatural split, feeling like a template rather than a cohesive premium placement.; The typography on the left panel ('FREEZE-DRIED PURE ROBUSTA.') is basic sans-serif and lacks sophisticated editorial flair.; The jar feels pasted ont"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
