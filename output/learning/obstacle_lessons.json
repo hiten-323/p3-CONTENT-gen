@@ -553,7 +553,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 224,
+      "count": 225,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -1387,6 +1387,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 24,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-14",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 23,
       "feedback": "The hook 'The label question comes up at every meeting' is generic B2B filler \u2014 it could apply to any FMCG product (ketchup, soap, biscuits). No coffee-specific curiosity gap. The body reads like a sales email, not a LinkedIn post that earns organic reach. Zero education, zero insight, zero 'aha' moment for a coffee drinker or distributor. CTA asks for a DM but gives no reason to act (no value pre",
@@ -1424,24 +1442,6 @@
         "viral: score 7.0 < 9.0 (weakest: relatability, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Relatability is the bigges"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 23,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-14",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Completely lacks product presentation\u2014no jar, cup, or sensory coffee visual to ground the message.; Functions entirely as a text poster with zero lifestyle or appetite appeal.",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1831,6 +1831,26 @@
         "The hook successfully taps into curiosity regarding hidden ingredients, but the body text loses momentum by becoming too conversational and essay-like. To push the overall score above 8, tighten the body paragraphs, emphasize the clean label contrast earlier without rambling, and ensure the retentio"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 7,
+      "feedback": "aesthetic_below_8.0:4.0; The creative heavily resembles a standard text-heavy flyer or corporate announcement rather than a premium D2C Instagram ad.; The body copy below the main headline is too small, text-heavy, and reads like a YouTube outro or generic call-to-action rather than an aesthetic brand hook.; The background gradient is muddy and flat, lacking the rich textures, lighting depth, and",
+      "first_seen": "2026-12-09",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|generic_hook",
+      "label": "yt_short",
+      "last_seen": "2026-12-14",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; The creative heavily resembles a standard text-heavy flyer or corporate announcement rather than a premium D2C Instagram ad.; The body copy below the main headline is too small, text-heavy, and reads like a YouTube outro or generic call-to-action rather than an aesthetic bra",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Jar floats on a generic brown bokeh gradient with no surface, grounding, steam, beans or real coffee moment; Top hook is a URL CTA 'VISIT P3ONLINE.IN' with long small subcopy, not a few-word benefit headline in big type; static_background:motion=10.5",
+        "aesthetic_below_8.0:4.0; Headline is wordy and reads like an instruction manual rather than a compelling hook ('Subscribe for daily pure coffee craft. Read the ingredient panel at...'); Background is flat and muddy brown with generic blur spots, lacking the rich, dimensional lighting expected of a p",
+        "aesthetic_below_8.0:4.0; The creative heavily resembles a standard text-heavy flyer or corporate announcement rather than a premium D2C Instagram ad.; The body copy below the main headline is too small, text-heavy, and reads like a YouTube outro or generic call-to-action rather than an aesthetic bra"
+      ],
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -2937,26 +2957,6 @@
         "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
       ],
       "stage": "distinctness",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 6,
-      "feedback": "aesthetic_below_8.0:4.0; Headline is wordy and reads like an instruction manual rather than a compelling hook ('Subscribe for daily pure coffee craft. Read the ingredient panel at...'); Background is flat and muddy brown with generic blur spots, lacking the rich, dimensional lighting expected of a premium D2C coffee brand; Bottom pill element ('PURE COFFEE \u2022 ZERO CHICORY') floats awkwardly with a",
-      "first_seen": "2026-12-09",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|generic_hook",
-      "label": "yt_short",
-      "last_seen": "2026-12-13",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Headline is wordy and reads like an instruction manual rather than a compelling hook ('Subscribe for daily pure coffee craft. Read the ingredient panel at...'); Background is flat and muddy brown with generic blur spots, lacking the rich, dimensional lighting expected of a p",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.5; Floating jar packshot on generic brown gradient with no surface, props, steam or real coffee moment - feels like a pasted e-commerce banner, not premium; Top hook is an off-brand yellow URL 'VISIT P3ONLINE.IN' plus a long small subline, not a few-word benefit hook; dual visi",
-        "aesthetic_below_8.0:4.0; thumb_stop:4.0; Jar floats on a generic brown bokeh gradient with no surface, grounding, steam, beans or real coffee moment; Top hook is a URL CTA 'VISIT P3ONLINE.IN' with long small subcopy, not a few-word benefit headline in big type; static_background:motion=10.5",
-        "aesthetic_below_8.0:4.0; Headline is wordy and reads like an instruction manual rather than a compelling hook ('Subscribe for daily pure coffee craft. Read the ingredient panel at...'); Background is flat and muddy brown with generic blur spots, lacking the rich, dimensional lighting expected of a p"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
