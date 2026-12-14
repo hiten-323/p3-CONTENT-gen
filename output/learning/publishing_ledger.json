@@ -35152,7 +35152,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 08:41:51 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A7fOvzkIv_Hz34lQV4Rm9rt\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 09:51:14 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AL6hSPmpKqsxB45vky3pXQC\"}}",
       "history": [
         {
           "at": "2026-12-13T19:35:28+00:00",
@@ -35183,25 +35183,30 @@
           "at": "2026-12-14T16:41:51+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 08:41:51 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A7fOvzkIv_Hz34lQV4Rm9rt\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-14T17:51:14+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 09:51:14 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AL6hSPmpKqsxB45vky3pXQC\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-14T16:41:51+00:00",
-      "next_retry_at": "2026-12-14T16:41:51+00:00",
+      "last_attempt_at": "2026-12-14T17:51:14+00:00",
+      "next_retry_at": "2026-12-14T17:51:14+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-14T16:41:51+00:00",
+      "updated_at": "2026-12-14T17:51:14+00:00",
       "url": ""
     },
     "2026-12-14|generate|threads|pb_00d235111d": {
       "asset": "",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "content_date": "2026-12-14",
       "content_id": "pb_00d235111d",
       "day_number": 347,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 08:46:54 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AH5CKqZ3KfUBK_bfxFgBvty\"}}",
+      "error": "prepublish_gate:viral_readiness_failed",
       "history": [
         {
           "at": "2026-12-14T16:37:06+00:00",
@@ -35232,27 +35237,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-14T17:55:06+00:00",
+          "attempt": 3,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-14T17:55:09+00:00",
+          "attempt": 3,
+          "error": "prepublish_gate:viral_readiness_failed",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-14T16:46:51+00:00",
+      "last_attempt_at": "2026-12-14T17:55:06+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 08:46:54 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AH5CKqZ3KfUBK_bfxFgBvty\"}}",
+        "error": "prepublish_gate:viral_readiness_failed",
         "success": false
       },
-      "next_retry_at": "2026-12-14T16:56:55+00:00",
+      "next_retry_at": "2026-12-14T17:55:09+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-14T16:46:55+00:00",
+      "updated_at": "2026-12-14T17:55:09+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-14|generate|youtube|pb_00d235111d": {
       "asset": "",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "content_date": "2026-12-14",
       "content_id": "pb_00d235111d",
       "day_number": 347,
@@ -35287,9 +35307,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-14T17:54:40+00:00",
+          "attempt": 3,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-14T17:55:06+00:00",
+          "attempt": 3,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-14T16:45:58+00:00",
+      "last_attempt_at": "2026-12-14T17:54:40+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -35300,7 +35335,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-14T16:46:51+00:00",
+      "updated_at": "2026-12-14T17:55:06+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -35550,11 +35585,17 @@
     },
     "2026-12-14|morning|instagram_story|pb_00d235111d": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-14",
       "content_id": "pb_00d235111d",
+      "creative": {
+        "char_count": 0,
+        "format": "instagram_story",
+        "hashtag_count": 24,
+        "product": "Bold"
+      },
       "day_number": 347,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The background gradient is muddy and lacks rich color depth or texture, making it feel amateurish.; The headline 'The 30-Second Brew Trick' is too long and generic for an impactful hook.; The sub-headline and URL text are too small and low-contrast against the brown backgrou",
+      "error": "",
       "history": [
         {
           "at": "2026-12-14T16:47:32+00:00",
@@ -35570,27 +35611,165 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-14T17:55:21+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-14T18:03:41+00:00",
+          "attempt": 2,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18130704040926262",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/stories/purepantryprovisions/4052128591535976409",
+          "verification_method": "meta_graph_readback"
         }
       ],
-      "last_attempt_at": "2026-12-14T16:47:32+00:00",
+      "last_attempt_at": "2026-12-14T17:55:21+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The background gradient is muddy and lacks rich color depth or texture, making it feel amateurish.; The headline 'The 30-Second Brew Trick' is too long and generic for an impactful hook.; The sub-headline and URL text are too small and low-contrast against the brown backgrou",
-        "success": false
+        "error": "",
+        "success": true
       },
-      "next_retry_at": "2026-12-14T16:59:14+00:00",
+      "last_verification_at": "2026-12-14T18:03:41+00:00",
+      "next_retry_at": null,
       "platform": "instagram_story",
-      "published": false,
-      "remote_id": "",
+      "posted_snapshot": {
+        "featured_product": "Purica",
+        "label": "stories",
+        "piece": {
+          "audio_note": "Digital silence in source; natural ambient kitchen sound design applied.",
+          "comment_trigger": "Comment COFFEE if you let your water cool before brewing.",
+          "cues": [
+            {
+              "cue": "Fast tap-forward pacing designed for Instagram stories, switching every three seconds with crisp tactile cuts.",
+              "id": "pacing"
+            },
+            {
+              "cue": "Vertical 1080x1920 layout featuring the authentic Purity Beans Bold glass jar clearly in the lower half with a steaming mug beside it.",
+              "id": "framing"
+            },
+            {
+              "cue": "Demonstrating a practical water temperature test before revealing the pure coffee jar.",
+              "id": "storytelling"
+            },
+            {
+              "cue": "Natural window light hitting a dark kitchen counter with authentic coffee textures, shot on iPhone 15.",
+              "id": "aesthetic"
+            }
+          ],
+          "editorial_score": {
+            "brand_clarity": 9.7,
+            "emotion_pull": 8.6,
+            "feedback": "The asset successfully leverages a universally relatable morning habit (brewing temperature) and converts it into a high-utility tip. The transition from the problem (boiling water scalds coffee) to the precise sixty-second wait instruction creates an immediate curiosity gap and high save-intent. Product alignment with Purica pure freeze-dried Arabica is exact and compliant.",
+            "hook_strength": 9.5,
+            "overall": 9.2,
+            "retention_audit": "The opening visual of the kettle spout combined with the contrarian temperature warning successfully stops the scroll in under two seconds. Pacing is maintained through crisp tactile cuts and native story elements.",
+            "saveability": 9.3,
+            "shareability": 8.9,
+            "verdict": "PASS"
+          },
+          "featured_product": "Bold",
+          "featured_slug": "bold",
+          "frames": [
+            {
+              "frame_number": 1,
+              "on_screen": "Boiling water scalds coffee.",
+              "spoken": "Pouring boiling water straight onto your coffee ruins the aroma instantly.",
+              "visual": "Extreme close-up of a steaming kettle spout, warm side light, shot on iPhone 15."
+            },
+            {
+              "frame_number": 2,
+              "on_screen": "Wait thirty seconds.",
+              "spoken": "Let your kettle rest for thirty seconds before pouring over the granules.",
+              "visual": "A kitchen timer ticking down on a worn wooden surface next to a used spoon."
+            },
+            {
+              "frame_number": 3,
+              "on_screen": "Read the jar label.",
+              "spoken": "Purica is freeze-dried pure Arabica.",
+              "visual": "The exact Purity Beans Bold glass jar sitting centered on dark marble with a natural contact shadow."
+            },
+            {
+              "frame_number": 4,
+              "on_screen": "Pure granules.",
+              "spoken": "Experience pure coffee with zero chicory and honest ingredients.",
+              "visual": "Macro shot of pure Purity Beans Bold granules catching amber window light."
+            },
+            {
+              "frame_number": 5,
+              "on_screen": "Follow for daily coffee tips.",
+              "spoken": "Follow @purepantryprovisions for honest coffee brewing rituals and transparent ingredient guides. Visit https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610",
+              "visual": "A hand placing a ceramic mug next to the Purity Beans Bold jar on a lived-in kitchen counter."
+            }
+          ],
+          "hashtags": "#PurityBeans #PureCoffee #InstantCoffee #CoffeeLover #IndianCoffee #CoffeeIndia #MadeInIndia #PremiumCoffee #GlassJar #GourmetCoffee #CoffeeCommunity #CoffeeAddict #CoffeeGram #CoffeeCulture #SupportIndianBrands #IndianBrands #PurityBeansCoffee #BrewPure #PureCoffeeExperience #MorningCoffee #CoffeeTime #CoffeeDaily #CoffeeLife #CoffeeLove",
+          "headline": "THE 30-SECOND BREW TRICK",
+          "option_a": "Yes, I wait a minute",
+          "option_b": "No, straight from the kettle",
+          "poll_question": "Do you let boiled water cool before brewing?",
+          "reel_inspiration": {
+            "copied": {
+              "audio": false,
+              "pixels": false,
+              "sku": false
+            },
+            "inspiration_id": "bold_story_brew_tip_new_v1",
+            "mode": "style_cues",
+            "publish_source_video": false,
+            "source_filename": "bold_brew_tip_new_v1.mp4",
+            "source_template_id": "bold_story_brew_reel_new_v2"
+          },
+          "save_trigger": "Save this before your next morning brew \u2014 water temperature changes the cup.",
+          "share_trigger": "Share with someone who pours boiling water straight onto their coffee.",
+          "subtext": "Stop pouring boiling water straight onto your Purity Beans Bold pure coffee. Here is how a thirty-second wait changes your morning cup.",
+          "type": "story",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 8.4,
+            "weakest": [
+              "shareability"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "Boiling water is secretly ruining your morning cup.",
+            "feedback": "The story flows naturally with strong platform-native pacing and interactive elements. To boost shareability further, emphasize the exact taste transformation so viewers feel compelled to forward it to fellow coffee drinkers.",
+            "honesty": [],
+            "overall": 8.4,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 8.0,
+              "curiosity_gap": 8.0,
+              "follow_cta": 9.0,
+              "format_fit": 9.0,
+              "hook": 8.0,
+              "relatability": 9.0,
+              "shareability": 8.0
+            },
+            "weakest": [
+              "shareability"
+            ]
+          }
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18130704040926262",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-14T16:59:14+00:00",
-      "url": "",
-      "verification_method": "",
-      "verified_at": null
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-14T18:03:41+00:00",
+      "url": "https://www.instagram.com/stories/purepantryprovisions/4052128591535976409",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-14T18:03:41+00:00"
     },
     "2026-12-14|morning|instagram|pb_00d235111d|carousel": {
       "asset": "carousel",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-14",
       "content_id": "pb_00d235111d",
       "day_number": 347,
@@ -35610,27 +35789,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-14T17:55:12+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-14T17:55:17+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-14T16:46:58+00:00",
+      "last_attempt_at": "2026-12-14T17:55:12+00:00",
       "last_result": {
         "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
         "success": false
       },
-      "next_retry_at": "2026-12-14T16:47:21+00:00",
+      "next_retry_at": "2026-12-14T17:55:17+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-14T16:47:21+00:00",
+      "updated_at": "2026-12-14T17:55:17+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-14|morning|instagram|pb_00d235111d|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-14",
       "content_id": "pb_00d235111d",
       "day_number": 347,
@@ -35650,9 +35844,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-14T17:55:17+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-14T17:55:21+00:00",
+          "attempt": 2,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-14T16:47:21+00:00",
+      "last_attempt_at": "2026-12-14T17:55:17+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -35663,7 +35872,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-14T16:47:25+00:00",
+      "updated_at": "2026-12-14T17:55:21+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null

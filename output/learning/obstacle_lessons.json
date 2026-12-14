@@ -495,47 +495,47 @@
     },
     {
       "code": "aesthetic",
-      "count": 286,
-      "feedback": "aesthetic_below_8.0:4.0; Divided vertical layout splits visual weight awkwardly and looks dated; Text block on the left is too small and reads like a generic text poster rather than a high-end D2C ad; Product jar is cut off at the bottom and feels awkwardly placed",
+      "count": 291,
+      "feedback": "text_overlaps_jar_5; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
       "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Keep the whole jar inside the frame with margin on every side.",
+      "fix": "Use a layout not seen in the last nine grid tiles.",
       "gate": "visual_gate_rejected",
       "id": "stories|visual_gate_rejected|aesthetic",
       "label": "ig_story",
       "last_seen": "2026-12-14",
       "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; Divided vertical layout splits visual weight awkwardly and looks dated; Text block on the left is too small and reads like a generic text poster rather than a high-end D2C ad; Product jar is cut off at the bottom and feels awkwardly placed",
+      "reason": "text_overlaps_jar_5; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
       "recent_samples": [
+        "aesthetic_below_8.0:7.0; The headline 'THE 30-SECOND BREW TRICK' is too long and wraps to three lines, making the top-heavy text block feel cluttered rather than a punchy hook.; The product jar is cropped at the bottom of the frame, preventing it from sitting fully on a surface and reducing the prem",
         "layout_overused_in_last_9:hero_mirror",
-        "text_overlaps_jar_5; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
-        "aesthetic_below_8.0:4.0; Divided vertical layout splits visual weight awkwardly and looks dated; Text block on the left is too small and reads like a generic text poster rather than a high-end D2C ad; Product jar is cut off at the bottom and feels awkwardly placed"
+        "text_overlaps_jar_5; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
       "code": "generic_hook",
-      "count": 242,
-      "feedback": "The content is generic and forgettable. The hook 'Your morning coffee is lying on the back label' could apply to any coffee brand, causing hook_strength to suffer. The passive tone and late jar reveal (after 3 sentences) creates an attention drop. The content reads like a blog, not a scroll-stopping social post. The 'check your jar today' CTA is weak and passive.",
+      "count": 243,
+      "feedback": "The hook 'Your morning coffee is lying on the back label' is strong and specific, but the body immediately resolves the tension by naming Purica and listing its ingredient in sentence two. This kills the curiosity gap before the reader invests attention. The line 'Check your jar today' is a generic instruction with no stakes. The comment trigger asks for a label-reading action that requires effort",
       "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap, shareability: The opening line is a solid directive, but it leans slightly generic. To elevate it on Threads, frame it around a surprising industry realization rather than a standard instruction. Strengthen the curiosity gap by hinting at what most people accidentally consume daily before revealing the pure alternative. Stronger hook: Most people have no idea what is actually hidden inside their daily instant coffee jar.",
+      "fix": "Lift curiosity_gap, shareability, follow_cta: The text hits hard with an immediate contrarian claim that demands attention on Threads. To push the score higher, make the curiosity loop tighter by withholding the exact brand name in the opening line so readers are forced to read the body. Ensure the follow CTA explicitly sets up why following the account delivers daily coffee transparency. Stronger hook: Flip your coffee jar over right now. Read the fine print.",
       "gate": "generic_hook",
       "id": "threads_post|generic_hook|generic_hook",
       "label": "threads_post",
       "last_seen": "2026-12-14",
       "platform": "threads",
-      "reason": "The content is generic and forgettable. The hook 'Your morning coffee is lying on the back label' could apply to any coffee brand, causing hook_strength to suffer. The passive tone and late jar reveal (after 3 sentences) creates an attention drop. The content reads like a blog, not a scroll-stopping",
+      "reason": "The hook 'Your morning coffee is lying on the back label' is strong and specific, but the body immediately resolves the tension by naming Purica and listing its ingredient in sentence two. This kills the curiosity gap before the reader invests attention. The line 'Check your jar today' is a generic",
       "recent_samples": [
-        "REJECTED AS SALES-LED (Content scores below threshold overall. The hook \"One jar lists one ingredient\" is too generic and could apply to any brand comparing labels; hook_strength penalized as a result. The opening line fails to stop the scroll in under 2 seconds uniquely for Purity Beans. The body t",
         "The hook 'Your morning coffee is lying on the back label' is vague and generic. It could apply to any brand and fails to immediately identify Purity Beans or the anti-chicory angle. The body copy reveals the product late and relies on a passive 'Check your jar' conclusion. 'Purica lists one ingredie",
-        "The content is generic and forgettable. The hook 'Your morning coffee is lying on the back label' could apply to any coffee brand, causing hook_strength to suffer. The passive tone and late jar reveal (after 3 sentences) creates an attention drop. The content reads like a blog, not a scroll-stopping"
+        "The content is generic and forgettable. The hook 'Your morning coffee is lying on the back label' could apply to any coffee brand, causing hook_strength to suffer. The passive tone and late jar reveal (after 3 sentences) creates an attention drop. The content reads like a blog, not a scroll-stopping",
+        "The hook 'Your morning coffee is lying on the back label' is strong and specific, but the body immediately resolves the tension by naming Purica and listing its ingredient in sentence two. This kills the curiosity gap before the reader invests attention. The line 'Check your jar today' is a generic "
       ],
       "stage": "generation",
       "status": "gate_holding"
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 231,
+      "count": 234,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -553,7 +553,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 216,
+      "count": 221,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -648,16 +648,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 123,
+      "count": 125,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
       "gate": "aesthetic",
       "id": "reel_1|aesthetic|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "pale_background:sat=0.20; aesthetic_below_8.0:4.0; The product jar is clumsily composited floating in mid-air above the mug rather than realistically sitting on a surface.; Headline text is too long and reads like a descriptive sentence or literal alt-text rather than a punchy marketing hook.; Too m",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is too long and reads like a descriptive caption rather than a punchy hook ('STEAM RISING FROM THE MUG, WARM GOLD LIGHT' caps thumb_stop at 6); Product jar is relatively small in the frame, failing to act as a dominant visual focal point",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -807,6 +807,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 82,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-09",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "aesthetic",
+      "id": "stories|aesthetic|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-14",
+      "platform": "instagram_story",
+      "reason": "text_overlaps_jar_0; text_overlaps_jar_1",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate.",
+        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
+        "A story frame that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 80,
       "feedback": "The hook effectively challenges a common daily observation, and the caption clearly details the physical properties of pure freeze-dried coffee without relying on banned health or origin claims. To improve shareability further, make the actionable takeaway or label-checking tip punchier right before the CTA.",
@@ -825,26 +845,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "aesthetic",
-      "count": 80,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-12-09",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "aesthetic",
-      "id": "stories|aesthetic|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-14",
-      "platform": "instagram_story",
-      "reason": "text_overlaps_jar_0; text_overlaps_jar_1",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate.",
-        "The headline 'BOILING WATER RUINS PURE COFFEE' is factually shaky (boiling water is standard for instant coffee; the nuance is ~94-96\u00b0C vs 100\u00b0C) and generic\u2014it could be any brand. The poll asks 'How do you brew your Bold?' but the options 'I burn mine' / 'I protect the flavor' are leading and vague",
-        "A story frame that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "render",
-      "status": "gate_holding"
     },
     {
       "code": "llm_viral",
@@ -926,7 +926,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 62,
+      "count": 63,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -935,7 +935,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:3.0; The product jar is extremely small and positioned low in the frame, failing to act as a focal point.; The design is heavily text-driven, resembling a text poster rather than a premium visual showcase.; The background is a flat, muddy green gradient that lacks the rich depth and texture expected of a high-end D2C brand.",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; thumb_stop:5.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily top-weighted with a large amount of empty negative space in the middle, making the composition feel unbalanced.",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -944,20 +944,20 @@
     },
     {
       "code": "llm_viral",
-      "count": 60,
-      "feedback": "The text hits hard with an immediate contrarian claim that demands attention on Threads. To push the score higher, make the curiosity loop tighter by withholding the exact brand name in the opening line so readers are forced to read the body. Ensure the follow CTA explicitly sets up why following the account delivers daily coffee transparency.",
+      "count": 63,
+      "feedback": "The opening line reads like a textbook definition rather than a provocative Threads hot take. To win on Threads, start with a contrarian observation about daily coffee habits or what people accept in their morning cup. Strengthen the curiosity gap by explaining why processing matters instead of just stating a fact. Make the voice sound like an opinionated coffee lover, not a brand broadcast.",
       "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap, shareability, follow_cta: The text hits hard with an immediate contrarian claim that demands attention on Threads. To push the score higher, make the curiosity loop tighter by withholding the exact brand name in the opening line so readers are forced to read the body. Ensure the follow CTA explicitly sets up why following the account delivers daily coffee transparency. Stronger hook: Flip your coffee jar over right now. Read the fine print.",
+      "fix": "Lift hook, curiosity_gap, relatability: The opening line reads like a textbook definition rather than a provocative Threads hot take. To win on Threads, start with a contrarian observation about daily coffee habits or what people accept in their morning cup. Strengthen the curiosity gap by explaining why processing matters instead of just stating a fact. Make the voice sound like an opinionated coffee lover, not a brand broadcast. Stronger hook: Most instant coffee tastes flat because of how it'",
       "gate": "llm_viral",
       "id": "threads_post|llm_viral|llm_viral",
       "label": "threads_post",
       "last_seen": "2026-12-14",
       "platform": "threads",
-      "reason": "viral advisory miss: 8.8/9.0, published anyway; lift the weakest dimensions",
+      "reason": "viral advisory miss: 4.8/9.0, published anyway; lift the weakest dimensions",
       "recent_samples": [
-        "The hook is strong and contrarian, but the comment trigger relies on asking them to look at a jar they might not have in hand yet. Shift the comment trigger to a quick preference or binary choice that invites instant replies on Threads.",
-        "viral: score 8.78 < 9.0 (weakest: curiosity_gap, shareability, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8.5 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8.5 [LIFT TO 9+]. The text hits hard wit",
-        "The text hits hard with an immediate contrarian claim that demands attention on Threads. To push the score higher, make the curiosity loop tighter by withholding the exact brand name in the opening line so readers are forced to read the body. Ensure the follow CTA explicitly sets up why following th"
+        "viral: score 4.8 < 9.0 (weakest: hook, curiosity_gap, relatability). Dimension scores: hook: 5 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 4 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening",
+        "viral: score 3.71 < 9.0 (weakest: hook, format_fit, follow_cta). Dimension scores: hook: 3 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 4 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 3 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. Hook is a task,",
+        "The opening line reads like a textbook definition rather than a provocative Threads hot take. To win on Threads, start with a contrarian observation about daily coffee habits or what people accept in their morning cup. Strengthen the curiosity gap by explaining why processing matters instead of just"
       ],
       "stage": "generation",
       "status": "advisory_published"
@@ -1022,8 +1022,8 @@
     },
     {
       "code": "product_truth",
-      "count": 52,
-      "feedback": "One jar. Purica lists one ingredient: pure Arabica, freeze-dried. No chicory, no fillers. Just smooth caramel and chocolate notes in a clean glass jar from Purity Beans. Check your jar today. https://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=thr_20261214 #coffee",
+      "count": 55,
+      "feedback": "The copy opens with a classic challenge hook that transitions well into Purica's freeze-dried Arabica profile. Brand clarity is strong, accurately detailing pure coffee with zero chicory. To elevate shareability and saveability further, tie the final question directly to a high-intent comment trigger (e.g., asking readers to comment their preferred roast note or brew style).",
       "first_seen": "2026-12-07",
       "fix": "Lift curiosity_gap, shareability: The opening line is strong and sets up a good contrast between front and back labels. However, the mention of 'Purica' right after a general statement can confuse readers since Purica is specifically freeze-dried Arabica, whereas the text generalizes about 'Every jar'. Tighten the transition so the reveal of pure coffee hits harder, and ensure the curiosity loop leaves the reader wanting to check their own pantry before scrolling away. Stronger hook: The front o",
       "gate": "product_truth",
@@ -1031,11 +1031,11 @@
       "label": "threads_post",
       "last_seen": "2026-12-14",
       "platform": "threads",
-      "reason": "One jar. Purica lists one ingredient: pure Arabica, freeze-dried. No chicory, no fillers. Just smooth caramel and chocolate notes in a clean glass jar from Purity Beans. Check your jar today. https://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=thr_20261214 #coffee",
+      "reason": "The copy opens with a classic challenge hook that transitions well into Purica's freeze-dried Arabica profile. Brand clarity is strong, accurately detailing pure coffee with zero chicory. To elevate shareability and saveability further, tie the final question directly to a high-intent comment trigge",
       "recent_samples": [
-        "The hook 'Your office coffee jar lists chicory first' is a strong betrayal trigger that stops the scroll (7.5). However, Line 2 ('Purica lists only freeze-dried pure Arabica') resolves the tension too early with passive phrasing ('lists only'), dropping saveability and emotion_pull. The reader gets ",
-        "brand: ['product truth: competitor knock (roasted chicory root listed first / hidden); state our own verified facts only']",
-        "One jar. Purica lists one ingredient: pure Arabica, freeze-dried. No chicory, no fillers. Just smooth caramel and chocolate notes in a clean glass jar from Purity Beans. Check your jar today. https://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=thr_20261214 #coffee"
+        "One jar. Purica lists one ingredient: pure Arabica, freeze-dried. No chicory, no fillers. Just smooth caramel and chocolate notes in a clean glass jar from Purity Beans. Check your jar today. https://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=thr_20261214 #coffee",
+        "brand: ['product truth: competitor knock (other jars hide ...); state our own verified facts only']",
+        "The copy opens with a classic challenge hook that transitions well into Purica's freeze-dried Arabica profile. Brand clarity is strong, accurately detailing pure coffee with zero chicory. To elevate shareability and saveability further, tie the final question directly to a high-intent comment trigge"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1192,27 +1192,27 @@
     },
     {
       "code": "aesthetic",
-      "count": 40,
-      "feedback": "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating artifacts rather than a rich, textured, premium environment.; static_background:motion=11.1",
+      "count": 41,
+      "feedback": "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish and pasted on; static_background:motion=11.1",
       "first_seen": "2026-12-07",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
       "gate": "youtube_short_visual_gate",
       "id": "yt_short|youtube_short_visual_gate|aesthetic",
       "label": "yt_short",
       "last_seen": "2026-12-14",
       "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating",
+      "reason": "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish an",
       "recent_samples": [
-        "aesthetic_below_8.0:4.0; The layout feels dated and resembles an amateur banner ad rather than a premium D2C coffee brand on Instagram.; The body copy ('Subscribe for daily pure coffee craft...') is small, hard to read, and feels transactional rather than brand-building.; The color palette lacks ric",
         "aesthetic_below_8.0:5.0; Excessive text overlay at the top makes it read like a text poster/infographic rather than a premium lifestyle asset.; Brand inconsistency: Jar label reads \"Purity Beans\" while body copy references \"Purica\".; Product occupies a small portion of the frame due to heavy text hi",
-        "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating"
+        "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating",
+        "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish an"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
       "code": "aesthetic",
-      "count": 37,
+      "count": 38,
       "feedback": "pale_background:sat=0.12; washed_out_background:luma=197; pale_background:sat=0.15; washed_out_background:luma=187; pale_background:sat=0.15; washed_out_background:luma=184",
       "first_seen": "2026-12-07",
       "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. High-contrast headline (cream on espresso or espresso on cream).",
@@ -1270,7 +1270,7 @@
     },
     {
       "code": "generic_hook",
-      "count": 34,
+      "count": 35,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-09",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -1279,7 +1279,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:myth_vs_fact: aesthetic_below_8.0:5.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily top-weighted with a large amount of empty negative space in the lower half, making the composition feel unbalanced.; The headline 'Shop Purity Beans' is a generic call-to-action rather than a compelling, scroll-stopping hook.",
+      "reason": "ad_creator_visual_gate:myth_vs_fact: aesthetic_below_8.0:5.0; The product jar is too small relative to the frame, failing to provide a strong focal point for a fast feed.; The headline 'Shop Purity Beans' is a generic call-to-action rather than a compelling hook or benefit-driven statement.; The layout feels like a standard text poster with a small product image rather than a premium, immersive brand moment.",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -1467,6 +1467,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 22,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-14",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 21,
       "feedback": "aesthetic_below_8.0:7.0; The image is a vertical layout with a large amount of empty white space on the right side, which is inefficient for a square Instagram feed tile.; The headline 'FREEZE-DRIED PURE ROBUSTA' is a bit long and stacked, reducing its immediate impact as a 'few words' hook.; The background gradient, while rich, is a bit generic and lacks a unique brand signature or texture that w",
@@ -1504,24 +1522,6 @@
         "Slide 1 body is overloaded \u2014 five distinct product facts in one paragraph destroys retention. Split into two slides: (A) the universal mistake + the process/weight principle, (B) the four pairings as a quick map. Slide 4 contains a factual error: it claims 'Purica is freeze-dried pure Arabica' while"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 21,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-14",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1622,6 +1622,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 11,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "static_fallback_visual_gate",
+      "id": "reel_1|static_fallback_visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-14",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:4.0; The headline 'Your Arabica Jar Lists One Line' is a 7-word sentence that reads like a text poster, capping the thumb-stop score.; The background lacks rich depth, premium lighting, and lifestyle context, feeling more like a flat digital mockup than a top-tier D2C coffee ad.;",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 10,
       "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed'] \u2014 best draft kept (editorial 7.6, viral not scored)",
@@ -1715,24 +1733,6 @@
         "The hook effectively targets everyday consumer habits and successfully opens a curiosity loop. The body builds good narrative trust around the Purica freeze-dried process and clean label without violating compliance rules. To push scores above 8, strengthen the emotional tension in the second paragr"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 10,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "static_fallback_visual_gate",
-      "id": "reel_1|static_fallback_visual_gate|aesthetic",
-      "label": "reel_1",
-      "last_seen": "2026-12-14",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; The headline 'Your Arabica Jar Lists One Line' is too long and complex, capping the thumb-stop potential.; The background lacks rich color depth and texture, feeling a bit flat and muddy rather than a premium coffee aesthetic.; Product is isolated with a generic drop shadow",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
