@@ -457,7 +457,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 642,
+      "count": 651,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -476,7 +476,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 596,
+      "count": 605,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -535,7 +535,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 234,
+      "count": 237,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -553,7 +553,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 222,
+      "count": 224,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -572,7 +572,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 189,
+      "count": 192,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -590,7 +590,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 189,
+      "count": 192,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -648,16 +648,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 125,
+      "count": 127,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Stand the jar on a visible surface with a soft contact shadow.",
       "gate": "aesthetic",
       "id": "reel_1|aesthetic|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is too long and reads like a descriptive caption rather than a punchy hook ('STEAM RISING FROM THE MUG, WARM GOLD LIGHT' caps thumb_stop at 6); Product jar is relatively small in the frame, failing to act as a dominant visual focal point",
+      "reason": "aesthetic_below_8.0:4.0; Headline is too long ('STEAM RISING FROM THE MUG, WARM GOLD LIGHT' violates the short hook rule and caps thumb_stop at 6); Cluttered composition with too many text elements competing (top bar, main headline, subheadline, pill tag, and bottom CTA button); The floating coffee",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -908,7 +908,7 @@
     },
     {
       "code": "provider:pexels",
-      "count": 63,
+      "count": 64,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -926,7 +926,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 63,
+      "count": 64,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -935,7 +935,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; thumb_stop:5.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily top-weighted with a large amount of empty negative space in the middle, making the composition feel unbalanced.",
+      "reason": "ad_creator_visual_gate:myth_vs_fact: aesthetic_below_8.0:5.0; thumb_stop:5.0; Text-heavy header competes with the product for attention; Low-contrast gold typography on dark green reduces legibility in a fast feed",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -1212,7 +1212,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 38,
+      "count": 39,
       "feedback": "pale_background:sat=0.12; washed_out_background:luma=197; pale_background:sat=0.15; washed_out_background:luma=187; pale_background:sat=0.15; washed_out_background:luma=184",
       "first_seen": "2026-12-07",
       "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. High-contrast headline (cream on espresso or espresso on cream).",
@@ -1251,6 +1251,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 36,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-09",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "reel_1|visual_gate|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-14",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; thumb_stop:5.0; Top third reads as a text poster with three stacked text blocks competing with the jar, splitting the focal point; Headline 'Shop Purity Beans' is a generic brand name with no benefit or curiosity hook, plus a long sub-headline caps thumb-stop",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:hf_ltx",
       "count": 35,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -1266,24 +1284,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 35,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-09",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "reel_1|visual_gate|generic_hook",
-      "label": "reel_1",
-      "last_seen": "2026-12-14",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:myth_vs_fact: aesthetic_below_8.0:5.0; The product jar is too small relative to the frame, failing to provide a strong focal point for a fast feed.; The headline 'Shop Purity Beans' is a generic call-to-action rather than a compelling hook or benefit-driven statement.; The layout feels like a standard text poster with a small product image rather than a premium, immersive brand moment.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1623,16 +1623,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 11,
+      "count": 12,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
       "gate": "static_fallback_visual_gate",
       "id": "reel_1|static_fallback_visual_gate|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-14",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; The headline 'Your Arabica Jar Lists One Line' is a 7-word sentence that reads like a text poster, capping the thumb-stop score.; The background lacks rich depth, premium lighting, and lifestyle context, feeling more like a flat digital mockup than a top-tier D2C coffee ad.;",
+      "reason": "aesthetic_below_8.0:4.0; Headline is too long ('Your Arabica Jar Lists One Line'), capping thumb-stop potential.; Background gradient is muddy and lacks rich color depth, looking flat and amateurish.; Product is floating without a grounded surface or realistic shadow interaction.",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
