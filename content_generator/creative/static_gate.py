@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 import os
 
 logger = logging.getLogger(__name__)
@@ -113,10 +114,110 @@ def _reason(verdict: dict) -> str:
     return "; ".join(reasons)[:300] or "visual gate failed"
 
 
+def content_type(label: str) -> str:
+    """'instagram_post_day347' -> 'instagram_post' so the lesson reaches that type's prompt."""
+    import re
+    base = re.sub(r"_day\d+.*$", "", str(label or ""))
+    return base or str(label or "")
+
+
+HOLDS_FILE = "static_gate_holds.json"
+
+
+def _holds_path() -> str:
+    return os.path.join(os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative")), HOLDS_FILE)
+
+
+def _scores(verdict: dict) -> dict:
+    out: dict = {}
+    vision = verdict.get("vision") if isinstance(verdict, dict) else None
+    if isinstance(vision, dict):
+        for k in ("score", "thumb_stop"):
+            if vision.get(k) is not None:
+                out[k] = vision.get(k)
+    for r in verdict.get("reasons") or []:
+        m = re.search(r"^(aesthetic_below_[\d.]+|thumb_stop):([\d.]+)", str(r))
+        if m:
+            out["aesthetic" if m.group(1).startswith("aesthetic") else "thumb_stop"] = float(m.group(2))
+            if m.group(1).startswith("aesthetic"):
+                out["threshold"] = float(m.group(1).split("_")[-1])
+    return out
+
+
+def record_hold_reason(path: str | None, label: str, verdict: dict) -> None:
+    """Remember why a render was held, keyed by its file name, after the file is deleted.
+
+    13/14 Dec: the held instagram_post render was deleted, so publishing later
+    found no file and the ledger said "no_images" instead of the visual hold.
+    """
+    try:
+        hp = _holds_path()
+        os.makedirs(os.path.dirname(hp) or ".", exist_ok=True)
+        try:
+            data = json.loads(open(hp, encoding="utf-8").read())
+        except Exception:
+            data = {}
+        if not isinstance(data, dict):
+            data = {}
+        key = os.path.basename(str(path or label))
+        data[key] = {"label": str(label), "content_type": content_type(label),
+                     "reason": _reason(verdict), "scores": _scores(verdict)}
+        if len(data) > 200:
+            data = dict(list(data.items())[-200:])
+        with open(hp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=1)
+    except Exception as exc:
+        logger.debug("[static-gate] hold reason not recorded: %s", type(exc).__name__)
+
+
+def held_render_reason(prefixes: tuple[str, ...] | list[str]) -> dict | None:
+    """The recorded hold for a missing render whose file name starts with one of prefixes."""
+    try:
+        data = json.loads(open(_holds_path(), encoding="utf-8").read())
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    for key, row in reversed(list(data.items())):
+        # Prefix match, but day3 must not match day34.
+        if isinstance(row, dict) and any(
+                re.match(re.escape(p) + r"(?!\d)", str(name))
+                for p in prefixes for name in (key, row.get("label") or "")):
+            return dict(row, file=key)
+    return None
+
+
+def visual_hold_for_missing(prefixes, label: str) -> dict | None:
+    """Publish-time result when the image is missing because the 8.0 gate held it."""
+    row = held_render_reason(tuple(prefixes))
+    if not row:
+        return None
+    reason = str(row.get("reason") or "visual gate failed")
+    scores = row.get("scores") or {}
+    score_txt = "; ".join(f"{k} {v}" for k, v in scores.items())
+    full = reason + (f" [{score_txt}]" if score_txt and not any(str(v) in reason for v in scores.values()) else "")
+    try:
+        from content_generator.core.obstacle_lessons import platform_for, record
+        ct = content_type(label)
+        record(platform_for(ct), ct, "publish", "static_fallback_visual_gate", full,
+               "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path.")
+    except Exception:
+        logger.debug("[static-gate] publish-time lesson not recorded for %s", label)
+    logger.error("[static-gate] %s has no image because the render was held below the 8.0 visual gate: %s",
+                 label, full)
+    return {
+        "success": False, "media_id": "", "post_id": "", "url": "", "permalink": "",
+        "attempted": False, "skipped": True, "held": True,
+        "error": "prepublish_gate:visual_gate:" + full,
+        "hold_reason": full, "visual_scores": scores,
+    }
+
+
 def _lesson(label: str, reason: str) -> None:
     try:
         from content_generator.core.obstacle_lessons import platform_for, record
-        record(platform_for(label), label, "publish", "static_fallback_visual_gate", reason,
+        ct = content_type(label)
+        record(platform_for(ct), ct, "publish", "static_fallback_visual_gate", reason,
                "A static fallback that misses the 8.0 visual gate stays held and is not posted.")
     except Exception:
         logger.debug("[static-gate] lesson not recorded for %s", label)
@@ -158,5 +259,6 @@ def gate_render(path: str | None, *, label: str, meta: dict | None = None) -> st
     reason = _reason(verdict)
     logger.error("[static-gate] %s render held below the 8.0 visual gate: %s", label, reason)
     _lesson(label, reason)
+    record_hold_reason(path, label, verdict)
     clear(path)
     return None

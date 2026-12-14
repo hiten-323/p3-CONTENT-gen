@@ -138,6 +138,21 @@ def post_content(content: dict, day: int = 0) -> dict:
     # rendered MP4 here used to steal it, then the evening slot posted it again.
     images = _find_carousel_images(content)
 
+    if not images and not content.get("carousel"):
+        # 13/14 Dec: instagram_post had no file because its render was held by the
+        # 8.0 visual gate and deleted. Report that hold and its scores, not "no_images".
+        try:
+            from content_generator.creative import static_gate as _sg
+            _day = int(content.get("day_number") or 0)
+            prefixes = ([f"instagram_post_day{_day}", f"feed_post_day{_day}"] if _day
+                        else [f"instagram_post_", f"feed_post_"])
+            hold = _sg.visual_hold_for_missing(prefixes, f"instagram_post_day{_day}" if _day else "instagram_post")
+        except Exception as exc:
+            logger.debug("[instagram] visual hold lookup skipped: %s", type(exc).__name__)
+            hold = None
+        if hold:
+            return hold
+
     if not images:
         logger.warning("[instagram] No images found — skipping Instagram post")
         return {"success": False, "media_id": "", "permalink": "", "error": "no_images"}
