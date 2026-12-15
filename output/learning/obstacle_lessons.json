@@ -356,6 +356,43 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 228,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-15",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "permission",
+      "count": 1,
+      "feedback": "Learning uses likes and comments only until the token is re-issued with insights access.",
+      "first_seen": "2026-12-15",
+      "fix": "Re-issue the Instagram token with instagram_manage_insights.",
+      "gate": "permission",
+      "id": "instagram|permission|permission",
+      "label": "instagram_insights",
+      "last_seen": "2026-12-15",
+      "platform": "instagram",
+      "reason": "Instagram media insights refused: token lacks instagram_manage_insights",
+      "recent_samples": [
+        "Learning uses likes and comments only until the token is re-issued with insights access."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 1925,
       "feedback": "Facebook audience expects native, conversational content that feels personal, not like a repurposed blog. The caption currently reads like a blog post with a late product reveal and a generic follow line. It also introduces a 'crema' concept that does not align with instant coffee physics, risking credibility. The hook line is strong, but the rest of the copy dilutes its impact with corporate tone",
@@ -549,25 +586,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 227,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-14",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -9462,26 +9480,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "payoff",
-      "count": 9620,
-      "feedback": "The hook is strong because it corrects a widespread misconception, which triggers curiosity and authority. However, the audio direction ('Quiet kitchen ambience, no music bed') is risky for retention; without a sonic anchor, viewers may scroll if the voiceover lacks energy. The transition from general education to product placement is smooth, but the final line 'Bold is pure coffee. Pure coffee.'",
-      "first_seen": "2026-10-24",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "instagram|aesthetic|payoff",
-      "label": "reel_1",
-      "last_seen": "2026-12-06",
-      "platform": "instagram",
-      "reason": "The hook is strong because it corrects a widespread misconception, which triggers curiosity and authority. However, the audio direction ('Quiet kitchen ambience, no music bed') is risky for retention; without a sonic anchor, viewers may scroll if the voiceover lacks energy. The transition from gener",
-      "recent_samples": [
-        "HOOK/PAYOFF MISMATCH (The carousel teaches well but does not provoke a share. The hook promises a 'silent residue test' but slides 2-4 describe loose observations (ring, aroma, bitterness) rather than a single, repeatable at-home test the viewer can perform tonight \u2014 so the curiosity gap opens but n",
-        "Hook is too abstract \u2014 'first word determines your morning' makes the viewer work to decode it. On Reels, ambiguity kills retention in the first 0.5s. Replace with a betrayal/curiosity-gap hook: 'Your instant coffee jar is hiding something. Turn it over.' Frame 1 spoken line 'Pick up your jar and tu",
-        "The hook is strong because it corrects a widespread misconception, which triggers curiosity and authority. However, the audio direction ('Quiet kitchen ambience, no music bed') is risky for retention; without a sonic anchor, viewers may scroll if the voiceover lacks energy. The transition from gener"
-      ],
-      "stage": "generation",
       "status": "gate_holding"
     }
   ],
