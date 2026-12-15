@@ -457,21 +457,21 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 677,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+      "count": 686,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
       "gate": "provider",
       "id": "growth_reel|provider|provider:hf_wan",
       "label": "growth_reel",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "hf_wan:router_quota",
+      "reason": "hf_wan:empty_result_or_missing_file",
       "recent_samples": [
         "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
-      "stage": "video_provider",
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -496,21 +496,21 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 627,
-      "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
+      "count": 636,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
-      "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
       "gate": "provider",
       "id": "growth_reel|provider|provider:hf_ltx",
       "label": "growth_reel",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "hf_ltx:router_quota",
+      "reason": "hf_ltx:empty_result_or_missing_file",
       "recent_samples": [
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
         "Use the next provider in the configured fallback ladder; do not invent a jar or package."
       ],
-      "stage": "video_provider",
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -555,7 +555,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 251,
+      "count": 254,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -593,7 +593,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 234,
+      "count": 236,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -612,7 +612,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 198,
+      "count": 201,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -630,7 +630,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 198,
+      "count": 201,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -668,16 +668,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 135,
+      "count": 137,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. No platform badges, part counters or metadata strips on the frame.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Stand the jar on a visible surface with a soft contact shadow.",
       "gate": "aesthetic",
       "id": "reel_1|aesthetic|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; The product jar is a poorly executed digital cut-out with flat lighting that doesn't integrate naturally into the background scene.; The composition feels cluttered with too many floating pill badges and overlapping text layers ('SAVE THIS', subheadings, tags, and follow CTA",
+      "reason": "aesthetic_below_8.0:4.0; The product jar is floating in mid-air, violating the requirement for a sharp jar sitting on a surface.; The glass pour-over carafe overlaps the product jar, obscuring the label and breaking the 'nothing overlapping it' rule.; The product is too small relative to the frame t",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -948,7 +948,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 69,
+      "count": 70,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -957,7 +957,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:pov_ritual: aesthetic_below_8.0:5.0; thumb_stop:5.0; Header text competes with the product for visual dominance; Website pill looks like a marketplace watermark, hurting premium perception",
+      "reason": "ad_creator_visual_gate:ugc_clean_label_v2: aesthetic_below_8.0:5.0; Product presentation lacks realistic grounding or lighting integration (jar looks artificially pasted onto the dark gradient background).; Text layout is somewhat cluttered with multiple distinct font styles and sizes stacked closely near the top.; URL badge feels dated and lowers the premium D2C aesthetic.",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -1214,20 +1214,20 @@
     },
     {
       "code": "aesthetic",
-      "count": 43,
-      "feedback": "aesthetic_below_8.0:3.0; Image is a packaging mockup close-up rather than a designed Instagram ad creative, lacking lifestyle context or atmospheric lighting.; Aesthetic feels flat and dated, resembling budget grocery store packaging rather than a high-end D2C brand.; Unusual pastel purple color palette does not evoke rich, premium coffee.",
+      "count": 44,
+      "feedback": "aesthetic_below_8.0:2.0; Severe layout error: The image is a vertical crop that duplicates the product label, creating a disjointed, broken composition rather than a single cohesive shot.; Zero breathing room: The product fills the entire frame edge-to-edge with no negative space, making it feel cramped and unpolished.; Lacks a scroll-stopping hook: There is no overlay typography or headline to gr",
       "first_seen": "2026-12-07",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "fix": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
       "gate": "local_ffmpeg_visual_gate",
       "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
-      "label": "reel_1_video",
+      "label": "reel_1",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; Image is a packaging mockup close-up rather than a designed Instagram ad creative, lacking lifestyle context or atmospheric lighting.; Aesthetic feels flat and dated, resembling budget grocery store packaging rather than a high-end D2C brand.; Unusual pastel purple color pal",
+      "reason": "aesthetic_below_8.0:2.0; Severe layout error: The image is a vertical crop that duplicates the product label, creating a disjointed, broken composition rather than a single cohesive shot.; Zero breathing room: The product fills the entire frame edge-to-edge with no negative space, making it feel cra",
       "recent_samples": [
-        "aesthetic_below_8.0:3.0; thumb_stop:3.0; Extreme macro crop of a product label rather than an Instagram-native creative; Lacks any lifestyle context, staging, or engaging coffee moment",
         "aesthetic_below_8.0:2.0; Severe layout error: the image is vertically duplicated, showing two different crops of the same jar stacked on top of each other.; Product presentation is broken; the jar is cut off at the top and bottom, and the duplication makes it look like a glitch rather than a premium",
-        "aesthetic_below_8.0:3.0; Image is a packaging mockup close-up rather than a designed Instagram ad creative, lacking lifestyle context or atmospheric lighting.; Aesthetic feels flat and dated, resembling budget grocery store packaging rather than a high-end D2C brand.; Unusual pastel purple color pal"
+        "aesthetic_below_8.0:3.0; Image is a packaging mockup close-up rather than a designed Instagram ad creative, lacking lifestyle context or atmospheric lighting.; Aesthetic feels flat and dated, resembling budget grocery store packaging rather than a high-end D2C brand.; Unusual pastel purple color pal",
+        "aesthetic_below_8.0:2.0; Severe layout error: The image is a vertical crop that duplicates the product label, creating a disjointed, broken composition rather than a single cohesive shot.; Zero breathing room: The product fills the entire frame edge-to-edge with no negative space, making it feel cra"
       ],
       "stage": "render",
       "status": "gate_holding"
@@ -1254,7 +1254,7 @@
     },
     {
       "code": "generic_hook",
-      "count": 39,
+      "count": 40,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-09",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -1263,7 +1263,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; Generic purple nebula background is off-brand for bold coffee and provides no real coffee moment, beans, steam or warmth; Top third reads as a text poster: three competing type styles plus a p3online.in pill dilute hierarchy and trust; Headline is long and generic with no short benefit hook, offer or clear CTA to drive follow or buy",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; Headline 'Shop Purity Beans' acts more like a generic e-commerce banner than a high-end brand hook.; The URL pill ('p3online.in') feels cluttered and cheapens the premium D2C aesthetic.; Lighting and background lack sophisticated depth and texture; it looks slightly amateurish rather than a top-agency production.",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -1619,16 +1619,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 14,
+      "count": 15,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. Keep the whole jar inside the frame with margin on every side.",
+      "fix": "Stand the jar on a visible surface with a soft contact shadow. Keep the whole jar inside the frame with margin on every side.",
       "gate": "static_fallback_visual_gate",
       "id": "reel_1|static_fallback_visual_gate|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-15",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; Jar is cropped at the bottom and floats with no surface, shadow or grounding; Jar and headline are pushed to the edges with no breathing room; two competing focal points split attention; Flat orange gradient background with thin template arcs lacks rich depth or a real coffe",
+      "reason": "aesthetic_below_8.0:4.0; The image is a chaotic collage of multiple overlapping crops of the same product, creating a disjointed and unprofessional layout.; The primary product shot is cut off at the bottom, failing to show the jar sitting on a surface as required.; The composition lacks a single cl",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
