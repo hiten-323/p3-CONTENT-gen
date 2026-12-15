@@ -357,7 +357,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 228,
+      "count": 229,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -372,6 +372,44 @@
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 42,
+      "feedback": "aesthetic_below_8.0:4.0; Looks like a generic informational flyer or YouTube thumbnail rather than a high-end D2C Instagram ad; Body copy is far too long and cluttered ('Subscribe to our channel...', website URL, CTA all crammed together); Flat, muddy brown background lacks richness, depth, and lifestyle context; static_background:motion=11.1",
+      "first_seen": "2026-12-07",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. No URL or link on the image; at most the bare domain in the footer.",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-15",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; Looks like a generic informational flyer or YouTube thumbnail rather than a high-end D2C Instagram ad; Body copy is far too long and cluttered ('Subscribe to our channel...', website URL, CTA all crammed together); Flat, muddy brown background lacks richness, depth, and life",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating",
+        "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish an",
+        "aesthetic_below_8.0:4.0; Looks like a generic informational flyer or YouTube thumbnail rather than a high-end D2C Instagram ad; Body copy is far too long and cluttered ('Subscribe to our channel...', website URL, CTA all crammed together); Flat, muddy brown background lacks richness, depth, and life"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 25,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-15",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Completely lacks product presentation (no jar, bag, or real coffee moment); Reads entirely like a text poster or slide rather than a high-end D2C Instagram ad",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1210,26 +1248,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 41,
-      "feedback": "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish and pasted on; static_background:motion=11.1",
-      "first_seen": "2026-12-07",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-14",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish an",
-      "recent_samples": [
-        "aesthetic_below_8.0:5.0; Excessive text overlay at the top makes it read like a text poster/infographic rather than a premium lifestyle asset.; Brand inconsistency: Jar label reads \"Purity Beans\" while body copy references \"Purica\".; Product occupies a small portion of the frame due to heavy text hi",
-        "aesthetic_below_8.0:4.0; Looks like a generic informational graphic or YouTube thumbnail rather than a high-end D2C coffee brand ad.; Small body copy block ('Subscribe to our channel...') lacks hierarchy and hurts legibility in a fast feed.; Background is a simple, flat radial gradient with floating",
-        "aesthetic_below_8.0:4.0; Flat, muddy background with muddy brown tones lacking rich depth and premium D2C aesthetics; Sub-headline text is way too small, dense, and feels like a low-tier YouTube call-to-action rather than an Instagram ad; Lighting and drop shadow on the coffee jar look amateurish an"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 40,
       "feedback": "pale_background:sat=0.12; washed_out_background:luma=197; pale_background:sat=0.15; washed_out_background:luma=187; pale_background:sat=0.15; washed_out_background:luma=184",
       "first_seen": "2026-12-07",
@@ -1402,24 +1420,6 @@
         "brand: ['product truth: competitor knock (other jars and roasted chicory root); state our own verified facts only']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 24,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-14",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:2.0; thumb_stop:2.0; Missing product presentation entirely (no jar or coffee shown); Reads like a text poster or slide rather than a high-end D2C Instagram ad",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {

@@ -1,22 +1,5 @@
 [
   {
-    "date": "2026-12-05",
-    "day_number": 338,
-    "slot": "morning",
-    "platform": "instagram",
-    "asset": "instagram_post",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-05T16:23:24+00:00",
-    "results": {
-      "instagram": {
-        "success": true,
-        "media_id": "18114907919216426",
-        "url": "https://www.instagram.com/p/Dgksx7KGsXi/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
     "date": "2026-12-07",
     "day_number": 340,
     "results": {
@@ -5687,6 +5670,92 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-14T22:35:05"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "day_number": 347,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "held",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 5,
+        "duration_ms": 23562
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:viral_readiness_failed",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "viral_readiness_failed",
+          "checks": {
+            "editorial": true,
+            "viral_readiness": {
+              "score": 63.0,
+              "passes": false,
+              "dimensions": {
+                "hook": 11.0,
+                "novelty": 15.0,
+                "retention": 7.0,
+                "payoff": 0.0,
+                "share_reason": 10.0,
+                "follow_reason": 4.0,
+                "platform_nativeness": 6.0,
+                "truth_and_integrity": 10.0
+              },
+              "reasons": [
+                "high factual novelty (8 specific details)",
+                "payoff deficit: delivers no knowledge, test, comparison or action",
+                "Threads post contains promotional link (penalized by algorithm)"
+              ],
+              "basis": "pre-publication creative viral-readiness evaluation"
+            }
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 5,
+        "duration_ms": 3582
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-15T16:54:50"
     }
   }
 ]
