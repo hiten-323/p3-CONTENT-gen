@@ -497,53 +497,49 @@
       },
       "published": false
     },
-    "needs_regen": true,
-    "regen_round": 9,
+    "regen_round": 11,
     "viral_advisory": {
       "miss": true,
-      "viral": 7.64,
+      "viral": 7.86,
       "pass_mark": 9.0,
       "weakest": [
         "shareability",
-        "comment_trigger"
+        "curiosity_gap"
       ]
     },
     "viral_readiness_score": 79.0,
+    "needs_regen": true,
     "editorial_score": {
-      "shareability": 8.5,
-      "saveability": 9.0,
-      "emotion_pull": 8.0,
-      "hook_strength": 9.0,
-      "brand_clarity": 9.5,
-      "overall": 8.8,
+      "shareability": 7.5,
+      "saveability": 8.2,
+      "emotion_pull": 7.0,
+      "hook_strength": 8.5,
+      "brand_clarity": 9.0,
+      "overall": 8.2,
       "verdict": "PASS",
-      "feedback": "The post effectively leverages tangible sensory comparison (crystals vs. powder) to educate the consumer, maintaining strict compliance with product rules (Bold as agglomerated pure coffee). Strong saveability due to the educational takeaway. To push higher, ensure the visual prompt explicitly highlights the crystal texture in the palm against the exact Purity Beans reference jar.",
-      "retention_audit": "Line 1 ('Two jars of instant coffee can look completely different in your palm.') immediately establishes a physical, tactile curiosity gap. Body lines cleanly differentiate spray-dried vs freeze-dried/agglomerated without violating brand truth. CTA cleanly drives to website and specifies the exact product SKU."
+      "feedback": "Strong educational hook that immediately differentiates product types. The body fact about crystals/powder is checkable and saves well. Consider adding a direct reply prompt like 'Comment CRYSTALS for the link' to convert engagement into follows, which would raise follow_conversion slightly.",
+      "retention_audit": ""
     },
     "viral_potential": {
       "scores": {
-        "hook": 8.5,
+        "hook": 9.0,
         "curiosity_gap": 8.0,
-        "relatability": 8.5,
-        "shareability": 7.5,
-        "comment_trigger": 8.0,
+        "relatability": 8.0,
+        "shareability": 6.0,
+        "comment_trigger": 7.0,
         "format_fit": 9.0,
-        "follow_cta": 8.5
+        "follow_cta": 9.0
       },
-      "overall": 8.29,
+      "overall": 7.86,
       "weakest": [
         "shareability"
       ],
-      "feedback": "The caption and hook are strong, but shareability can be improved by directly challenging the reader to compare their current kitchen jar instantly. Ensure the comment trigger is phrased tightly as a direct question.",
-      "better_hook": "Pour a spoonful of your current instant coffee into your palm right now and look closely.",
+      "feedback": "shareability 6.0: The caption needs a stronger, more explicit 'send this to someone' prompt. Add a tag or a specific scenario that forces the reader to think of a friend. Also, the body text is a dense block; breaking it into two lines improves mobile readability and hook strength. The hook is good but slightly passive; making it more direct increases impact.",
+      "better_hook": "Is this the only instant coffee jar you own? Compare the crystals before you pour.",
       "passed": false,
       "honesty": [],
       "pass_mark": 9.0
-    },
-    "ladder_exhausted": true,
-    "publish_blocked": "ladder_exhausted",
-    "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: Overall score below the mandatory 8.0 threshold. The shareability score of 7.3 is penalized by the absence of an explicit share trigger in the caption. The saveability score of 7.8 is strong due to the 'check your jar' prompt, but needs a complementary share ask to maximize forward momentum. The emotion_pull of 7.1 reflects valid pride/awareness triggers but could be deepened with a sharper contrast. The hook_strength of 8.2 is effective, but the body text contains a r"
+    }
   },
   "carousel": {
     "id": "carousel_2",
@@ -1784,8 +1780,8 @@
     "funnel_objective": "top",
     "growth_plan": "Discovery",
     "hashtags": "#PurityBeans #BoldPureCoffee #InstantCoffee #CoffeeLoversIndia #CoffeeRitual",
-    "hook": "*CLINK* — That sound means your coffee isn't air. Tap yours.",
-    "hook_text": "*CLINK* — That sound means your coffee isn't air. Tap yours.",
+    "hook": "*CLINK* — That sound means your coffee isn't filler. Tap yours.",
+    "hook_text": "*CLINK* — That sound means your coffee isn't filler. Tap yours.",
     "ladder_exhausted": false,
     "product": "Bold",
     "publish_blocked": false,
@@ -1797,8 +1793,8 @@
         "type": "problem",
         "duration_s": 3.0,
         "on_screen": "THE JAR THUD TEST",
-        "spoken": "Tap your instant coffee jar. A dull thud means air and fillers are hiding inside.",
-        "visual_direction": "Close-up of a hand tapping a generic instant coffee jar on a wooden counter; dull thud sound effect, dark powder visible, slight motion blur"
+        "spoken": "Tap your instant coffee jar. A dull thud hides fillers inside.",
+        "visual_direction": "Close-up of a hand tapping a Purity Beans Bold glass jar on a dark marble counter; muted thud sound effect, slight motion blur"
       },
       {
         "scene": 2,
@@ -1806,7 +1802,7 @@
         "duration_s": 4.0,
         "on_screen": "THE CLINK COMPARISON",
         "spoken": "Now tap a jar that sounds sharp and crisp — that dense, pure coffee ring.",
-        "visual_direction": "Cut to tapping a glass jar; sharp clear clink, fine granules catching light, premium amber glow on label"
+        "visual_direction": "Cut to tapping the Purity Beans Bold jar; sharp clear clink, fine granules catching light, premium amber glow on label"
       },
       {
         "scene": 3,
@@ -1830,7 +1826,7 @@
         "duration_s": 3.0,
         "on_screen": "SHOP P3 ONLINE",
         "spoken": "Shop Bold at p3online.in. Read the jar. Bold is agglomerated pure coffee. Zero chicory. Purity Beans.",
-        "visual_direction": "Screen overlay text: https://p3online.in/products/bold-pure-coffee?utm_source=youtube&utm_medium=post&utm_campaign=202610. Jar sits centered. Fade to black."
+        "visual_direction": "Screen overlay text: https://p3online.in/products/bold-pure-coffee?utm_source=youtube&utm_medium=&utm_medium=post&utm_campaign=202610"
       }
     ],
     "share_trigger": "Share with a friend who always settles for whatever coffee is left in the pantry.",
@@ -1844,20 +1840,21 @@
     ],
     "target": "Urban Indian coffee drinkers 22-45 who brew instant coffee at home and love that sharp coffee sound",
     "editorial_score": {
-      "shareability": 7.2,
+      "shareability": 7.5,
       "saveability": 7.0,
-      "emotion_pull": 7.5,
-      "hook_strength": 6.8,
-      "brand_clarity": 8.5,
-      "overall": 7.4,
+      "emotion_pull": 8.0,
+      "hook_strength": 8.5,
+      "brand_clarity": 8.0,
+      "overall": 7.8,
       "verdict": "REJECT",
-      "feedback": "Facebook policy violation: post reads like a blog, reveals jar too late, uses generic follow line. The hook '*CLINK* — That sound means your coffee isn't air. Tap yours.' lacks specificity for Indian audience and does not position Purity Beans as the immediate solution. The 'sound test' concept is diluted by generic jar tapping without immediate brand connection. The description over-explains before showing the product, causing attention drop. The 'zero chicory' claim appears only in scene 4, breaking narrative flow. The post structure violates the 'jar late' rule.",
-      "retention_audit": "[0-3s] Hook is vague — 'tap yours' without context loses Indian consumer in first 2s. [3-7s] Generic 'dull thud' sound test without immediate Purity Beans reference. [7-10s] Tension scene cuts to generic glass jar, no brand presence. [10-15s] Value scene introduces Purity Beans Bold late. [15-19s] Payoff scene finally shows jar but by attention is fragmented. [19-22s] Follow scene uses website overlay instead of organic CTA integration. Overall: narrative buries the product; jar appears at 60% of video, failing Facebook 'jar early' compliance."
+      "feedback": "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggressive attack — this keeps the tone confident and trustworthy. Consider adding a subtle 'read the jar' CTA overlay in scene 5 to reinforce the transparency message without breaking the flow.",
+      "retention_audit": "Scene 1: Strong visual start; the tap sound effect is clear. Scene 2: Comparison is effective but ensure the 'sharp clink' isn't exaggerated to 'magical' — keep it grounded in real coffee texture. Scene 3: Label texture and amber light are well-described; the line about 'clink like real coffee should' is a good bridge. Scene 4: Pull-back to steam and evening light provides nice pacing. Scene 5: Overlay text is readable"
     },
     "title": "The Sound Your Coffee Jar Should Make — And Probably Doesn't",
     "loop_note": "End on the jar clinking — loopable for Reels",
     "loop_ending_scene": 5,
-    "editorial_error": "editorial time budget reached before this piece passed — best draft kept (editorial 7.4, viral not scored)"
+    "format": "yt_short",
+    "editorial_error": "editorial time budget reached before this piece passed — best draft kept (editorial 7.8, viral not scored)"
   },
   "growth_reel": {
     "featured_product": "bold",
@@ -2090,44 +2087,44 @@
     "share_trigger": "Share with someone who starts every morning with coffee.",
     "hook": "Your instant coffee jar lists chicory before coffee.",
     "editorial_score": {
-      "shareability": 8.5,
-      "saveability": 8.0,
-      "emotion_pull": 9.0,
-      "hook_strength": 9.5,
+      "shareability": 7.5,
+      "saveability": 7.2,
+      "emotion_pull": 8.5,
+      "hook_strength": 9.0,
       "brand_clarity": 9.5,
-      "overall": 8.9,
+      "overall": 8.1,
       "verdict": "PASS",
-      "feedback": "The hook immediately leverages the betrayal trigger regarding chicory placement, pulling the reader into a direct ingredient comparison. Brand clarity is strong as Bold is accurately highlighted as pure coffee without chicory. To maximize retention, ensure the transition from the problem statement to Bold's solution maintains a punchy rhythm.",
-      "retention_audit": "Hook hits instantly in under 2 seconds by challenging ingredient transparency. Middle section cleanly contrasts the label realities without violating blend rules. CTA successfully drives comment engagement."
+      "feedback": "The hook successfully challenges ingredient transparency, which is a strong attention-grabber for coffee-aware consumers. Brand clarity is excellent — Bold is correctly positioned as pure coffee. To push scores higher, sharpen the middle transition so the contrast between the jar's listed chicory and Bold's pure coffee flows with more rhythm. Adding a single, quick tip (e.g., 'Mix with cold water for a smoother sip') right before the CTA can also boost shareability and saveability without breaking the honest positioning.",
+      "retention_audit": "Hook hits instantly under 2s. Middle section cleanly contrasts label realities without violating blend rules. CTA successfully drives comment engagement. Minor pacing tweak recommended to sustain attention through the ingredient comparison."
     },
     "viral_potential": {
       "scores": {
-        "hook": 8.0,
-        "curiosity_gap": 7.0,
-        "relatability": 8.0,
+        "hook": 4.0,
+        "curiosity_gap": 5.0,
+        "relatability": 6.0,
         "shareability": 7.0,
-        "comment_trigger": 9.0,
-        "format_fit": 9.0,
-        "follow_cta": 8.0
+        "comment_trigger": 7.0,
+        "format_fit": 5.0,
+        "follow_cta": 6.0
       },
-      "overall": 8.0,
+      "overall": 5.0,
       "weakest": [
-        "curiosity_gap",
-        "shareability"
+        "hook",
+        "format_fit"
       ],
-      "feedback": "The hook is strong, but the curiosity gap feels under‑developed—there’s no clear promise of a reveal inside the post. The shareability score drops because the content lacks a concrete, actionable tip or myth‑buster that people would feel compelled to save or forward. Tighten the narrative by explicitly stating what the reader will learn (e.g., ‘you’ll see how a single ingredient can ruin your cup’) and add a quick, useful tip (e.g., ‘mix with cold water for a smoother sip’) to boost the save/share hooks. Also consider trimming the URL to a shorter link or using a branded short link to keep the",
-      "better_hook": "Your instant coffee jar lists chicory before coffee—here’s why that matters for every morning brew.",
+      "feedback": "The hook 'Your instant coffee jar lists chicory before coffee' is passive and descriptive, not a hot take. Threads users scroll fast; you need a bold statement or direct challenge. Format_fit is low because the piece reads like an Instagram caption rather than a Threads-native hot take. It lacks the snappy, reply-inviting structure that performs on Threads. The product mention (Bold) is correct, but the framing needs to be sharper and more contrarian.",
+      "better_hook": "Your instant coffee jar lists chicory BEFORE coffee. Bold is the only one that doesn't. Which one are you drinking?",
       "passed": false,
       "honesty": [],
       "pass_mark": 9.0
     },
     "viral_advisory": {
       "miss": true,
-      "viral": 8.0,
+      "viral": 5.0,
       "pass_mark": 9.0,
       "weakest": [
-        "curiosity_gap",
-        "shareability"
+        "hook",
+        "format_fit"
       ]
     },
     "hook_text": "Your instant coffee jar lists chicory before coffee.",
@@ -4143,6 +4140,56 @@
       {
         "status": "exhausted",
         "reason": "Overall score below the mandatory 8.0 threshold. The shareability score of 7.3 is penalized by the absence of an explicit share trigger in the caption. The saveability score of 7.8 is strong due to the 'check your jar' prompt, but needs a complementary share ask to maximize forward momentum. The emo"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 7.86 < 9.0 (weakest: shareability, curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7.5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. To push this"
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "The hook is too generic and doesn’t create a clear moment of surprise or curiosity that would make an Indian coffee lover stop scrolling. The body repeats the same factual information without a narrative arc or a strong emotional cue. The CTA is a simple link, missing a compelling reason to follow o"
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "Overall score is 7.81, below the mandatory threshold of 8. The hook is strong, but the content lacks a compelling reason to share or save beyond the initial fact. The shareability score needs to be higher to pass validation."
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 7.86 < 9.0 (weakest: shareability). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. add a concrete save/share reason in the caption, "
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "viral: score 5.71 < 9.0 (weakest: curiosity_gap, shareability, comment_trigger). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]."
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "Overall score 7.78 < 8.0 threshold. Hook lands strong with the 'two jars' contrast, but the body over-explains and loses momentum. The caption attempts to cover all variants at once, which creates cognitive overload. The phrase 'Pure coffee. Bold is agglomerated pure coffee' repeats without adding n"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "viral: score 7.86 < 9.0 (weakest: shareability). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. shareability 6.0: The caption needs a stronger, m"
+      },
+      {
+        "attempt": 5,
+        "rung": "from_scratch",
+        "feedback": "viral: score 5.71 < 9.0 (weakest: curiosity_gap, shareability, comment_trigger). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]."
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "Content is well-structured and meets factual accuracy standards. The hook is clear and sensory. To push overall score above 8.0, consider adding a subtle share or save prompt within the body text, and ensure the visual emphasizes the crystal/powder contrast more sharply."
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "Caption violates brand rules. Mentions 'spray dried' process for general powder, but Purity Beans Bold is agglomerated, not spray dried. Calling any process 'hot air' or contrasting with 'fine powder' risks mislabeling Bold. Also, caption reads like a blog, reveals jar late ('before the water goes i"
       }
     ],
     "linkedin_post": [
@@ -4467,6 +4514,54 @@
       {
         "status": "advisory_publish",
         "reason": "editorial 8.9, viral 8.00 < 9.0"
+      },
+      {
+        "attempt": 1,
+        "rung": "feedback",
+        "feedback": "viral: score 5.0 < 9.0 (weakest: hook, format_fit). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The hook 'Your instant coffe"
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "The hook 'Your instant coffee jar lists chicory before coffee' is functional but generic. It could apply to any brand, which limits hook_strength. The opening line causes a mild attention drop because it states a common fact without a surprising twist or emotional wedge. The text flows logically but"
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "Facebook posts that read like a blog, reveal the product late, or use generic follow lines score below 8. The current text buries the product mention in a long paragraph. The first line is a statement that could apply to any brand, weakening hook_strength. The website URL appears after a lengthy pre"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "Generic safe opening. Bold lists only coffee line feels like filler and does not stop scroll. First ingredient question lands too late. Blog-like reads like an article, not a social post. Last line generic follow. Product revealed late in caption text rather than visual first. Shareability low becau"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "The content references chicory and implies Bold is the pure alternative, which triggers anti-chicory attacks and roasted root filler warnings per brand guidelines. Comparing Bold to chicory frames it as a filler/impurity, which is prohibited. The hook 'You have been drinking chicory your entire life"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "The hook 'This is what pure coffee looks like: Bold, Zero chicory, Strong kick' is generic and safe. It could apply to any premium instant coffee brand, which penalizes hook_strength. The text 'What is actually inside your instant coffee jar?' sits too late in the copy; readers may drop off before r"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "The hook 'This is what pure coffee looks like' is a generic statement that does not differentiate Purity Beans from competitors. It fails the subject test and does not create a curiosity gap or stop-the-scroll moment. The text feels like a blog post rather than a social media asset. The CTA 'Comment"
+      },
+      {
+        "attempt": 8,
+        "rung": "feedback",
+        "feedback": "Generic safe copy that could apply to any coffee brand. The opening line is a description, not a hook — it does not stop the scroll in under 2 seconds. Comment BOLD prompt is overused and feels like a standard engagement post, not a bold statement. The jar reveal is missing entirely; the post reads "
+      },
+      {
+        "status": "exhausted",
+        "reason": "The hook 'This is what pure coffee looks like' is a generic description that does not stop the scroll. Real Indian consumers scroll past ordinary statements. The opening line fails the 2-second stop-test. 'Comment BOLD if you demand a jar with nothing hidden inside' is a safe comment bait that does "
+      },
+      {
+        "status": "advisory_publish",
+        "reason": "editorial 8.1, viral 5.00 < 9.0"
       }
     ],
     "yt_short": [
@@ -4681,6 +4776,36 @@
         "attempt": 6,
         "rung": "evergreen",
         "feedback": "Facebook policy violation: post reads like a blog, reveals jar too late, uses generic follow line. The hook '*CLINK* — That sound means your coffee isn't air. Tap yours.' lacks specificity for Indian audience and does not position Purity Beans as the immediate solution. The 'sound test' concept is d"
+      },
+      {
+        "attempt": 1,
+        "rung": "feedback",
+        "feedback": "The hook '*CLINK* — That sound means your coffee isn't air. Tap yours.' is too generic and could apply to any premium instant coffee jar. It lacks a Purity Beans-specific reference, which penalizes hook_strength. The opening line does not stop the scroll in under 2 seconds for a Purity Beans audienc"
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "The hook '*CLINK* — That sound means your coffee isn't air. Tap yours.' is punchy and stops the scroll instantly. The 'thud vs clink' comparison is a strong differentiator for Bold. The description reinforces zero chicory without badmouthing competitors. The product mention and CTA are clear. Minor:"
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "Content is strong on sound-therapy mechanics and bold positioning. The 'tap test' concept is distinctive and relatable. Slightly reduce the spoken word density in scene 3 to let the visual texture of the label breathe. The transition from 'thud' to 'clink' is the emotional peak — protect that rhythm"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "Good retention arc; the 'tap test' is a strong differentiator. The payoff lands well. Ensure the 'zero chicory' line does not drift into competitor bashing to stay on the safe side of brand guidelines."
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "The hook '*CLINK* — That sound means your coffee isn't filler. Tap yours.' is strong and arresting. The 'tap test' concept is relatable and differentiates Bold effectively. The audio description of warm kitchen ambience supports the ASMR theme. The narrative arc from problem (dull thud) to value (sh"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggr"
       }
     ],
     "growth_reel_fb": [
@@ -6325,7 +6450,7 @@
     "asset_count": 16
   },
   "mandatory_regen_rounds": {
-    "instagram_post": 9
+    "instagram_post": 11
   },
   "_posted_snapshots": {
     "facebook_post": {
