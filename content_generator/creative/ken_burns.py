@@ -170,6 +170,76 @@ def _cover(path: str, size: tuple[int, int], dest: str) -> str:
     return dest
 
 
+# Nightly 16 Dec (runs 49684394479 / 49746352406): cover-cropping the jar photo to
+# 9:16 filled the frame with a cropped label. The zoompan punch-in reaches 1.12,
+# so the contained jar keeps a margin that survives that crop.
+KB_MAX_ZOOM = 1.12
+KB_JAR_HEIGHT_FRAC = 0.56
+KB_BASE_FRAC = 0.80
+
+
+def _sku_from_path(path: str) -> str:
+    try:
+        from content_generator.creative.approved_photos import _norm_sku
+        parts = os.path.normpath(str(path)).split(os.sep)
+        for part in reversed(parts[:-1]):
+            sku = _norm_sku(part)
+            if sku:
+                return sku
+        return _norm_sku(os.path.basename(str(path))) or ""
+    except Exception:
+        return ""
+
+
+def _contain_jar(path: str, size: tuple[int, int], dest: str, sku: str = "", backdrop: str | None = None) -> str:
+    """Whole real jar contain-fit on a surface with a contact shadow and a bottom margin."""
+    from PIL import Image, ImageDraw, ImageFilter
+    tw, th = size
+    sku = sku or _sku_from_path(path)
+    pal = None
+    try:
+        from content_generator.creative import premium_cards as pc
+        if sku in pc.PALETTES:
+            pal = pc.PALETTES[sku][0]
+    except Exception:
+        pal = None
+    if backdrop:
+        canvas = Image.open(backdrop).convert("RGB").resize((tw, th), Image.LANCZOS)
+        canvas = Image.blend(canvas, Image.new("RGB", (tw, th), (12, 8, 6)), 0.45)
+    elif pal is not None:
+        canvas, _ = pc.background(tw, th, pal, seed=3, light=(0.5, 0.32))
+        canvas = canvas.convert("RGB")
+    else:
+        canvas = Image.new("RGB", (tw, th), (46, 24, 60))
+    canvas = canvas.convert("RGBA")
+    # surface plane in the lower part of the frame
+    base_y = int(th * KB_BASE_FRAC)
+    plane = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    deep = tuple(int(c * 0.5) for c in (pal or {}).get("deep", (20, 12, 24)))
+    ImageDraw.Draw(plane).rectangle((0, base_y, tw, th), fill=deep + (90,))
+    canvas.alpha_composite(plane.filter(ImageFilter.GaussianBlur(max(4, th // 120))))
+    try:
+        from content_generator.creative.real_jar_composer import knockout_white
+        jar = knockout_white(Image.open(path))
+    except Exception:
+        jar = Image.open(path).convert("RGBA")
+    bbox = jar.getchannel("A").getbbox() if jar.mode == "RGBA" else None
+    if bbox:
+        jar = jar.crop(bbox)
+    target_h = int(th * KB_JAR_HEIGHT_FRAC)
+    scale = min(target_h / jar.height, (tw * 0.72) / jar.width)
+    jar = jar.resize((max(1, int(jar.width * scale)), max(1, int(jar.height * scale))), Image.LANCZOS)
+    x0, y0 = (tw - jar.width) // 2, base_y - jar.height
+    shadow = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.ellipse((x0 - jar.width * 0.12, base_y - jar.height * 0.03, x0 + jar.width * 1.12,
+                base_y + jar.height * 0.06), fill=(0, 0, 0, 185))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(max(6, jar.width // 11))))
+    canvas.alpha_composite(jar, (x0, y0))
+    canvas.convert("RGB").save(dest, quality=88)
+    return dest
+
+
 def _stack(top: str, bottom: str, dest: str) -> str:
     """Top half is b-roll or a second photo. Bottom half is the real jar."""
     from PIL import Image
@@ -224,23 +294,23 @@ def _bed() -> str | None:
     return None
 
 
-def _assemble(photos: list[str], plates: list[str], plan: list[dict], work: str) -> list[str]:
-    """One exact 1080x1920 still per shot. The opening still is a split when asked."""
+def _assemble(photos: list[str], plates: list[str], plan: list[dict], work: str, sku: str = "") -> list[str]:
+    """One exact 1080x1920 still per shot. Jar photos are contain-fit, never cover-cropped."""
     inputs = []
     jar = photos[0]
     for shot in plan:
         dest = os.path.join(work, f"shot_{shot['index']}_{len(inputs)}.jpg")
         if shot.get("split"):
-            top_src = plates[0] if plates else photos[min(1, len(photos) - 1)]
-            top = _cover(top_src, (W, H // 2), os.path.join(work, f"top_{len(inputs)}.jpg"))
-            bottom = _cover(jar, (W, H // 2), os.path.join(work, f"bot_{len(inputs)}.jpg"))
-            inputs.append(_stack(top, bottom, dest))
+            # Opening: b-roll (or a second photo) behind one whole jar on its surface.
+            top_src = plates[0] if plates else None
+            inputs.append(_contain_jar(jar, (W, H), dest, sku, backdrop=top_src))
             continue
         if plates and shot["index"] % 2 == 0:
             source = plates[shot["index"] % len(plates)]
-        else:
-            source = photos[shot["index"] % len(photos)]
-        inputs.append(_cover(source, (W, H), dest))
+            inputs.append(_cover(source, (W, H), dest))
+            continue
+        source = photos[shot["index"] % len(photos)]
+        inputs.append(_contain_jar(source, (W, H), dest, sku))
     return inputs
 
 
@@ -287,7 +357,7 @@ def render_reel(reel: dict, day: int, label: str, on_date, *, fast: bool = False
     plan = shot_plan(duration, len(photos), split=split and len(photos) >= 2)
     work = tempfile.mkdtemp(prefix="kenburns-")
     plates = broll_stills(label, work, date_str) if use_broll else []
-    inputs = _assemble(photos, plates, plan, work)
+    inputs = _assemble(photos, plates, plan, work, sku or "")
     graph_plan = [{**shot, "split": False} for shot in plan]
     graph = filtergraph(len(inputs), graph_plan, _words(reel), _font())
     if "xfade" in graph:
