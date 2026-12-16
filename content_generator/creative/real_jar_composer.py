@@ -1652,17 +1652,31 @@ def _compose_carousel_slide_impl(
     return path
 
 
+import contextvars as _contextvars
+
+# Set while a reel thumbnail renders, so its held-render retry drops the FOLLOW pill.
+_REEL_THUMB = _contextvars.ContextVar("pb_reel_thumb", default=False)
+
+
 def compose_reel_thumbnail(reel: dict, day: int, label: str = "reel_1") -> str | None:
     """9:16 thumbnail from the reel's hook text + a real jar photo."""
     headline = str(reel.get("hook_text") or reel.get("hook") or "READ THE LABEL")
-    return compose_post_image(
-        headline=headline, body="", day=day, idx=7, product=reel.get("product"),
-        width=1080, height=1920, label=f"{label}_thumb_day{day}",
-    )
+    token = _REEL_THUMB.set(True)
+    try:
+        return compose_post_image(
+            headline=headline, body="", day=day, idx=7, product=reel.get("product"),
+            width=1080, height=1920, label=f"{label}_thumb_day{day}",
+        )
+    finally:
+        _REEL_THUMB.reset(token)
 
 
 def _static_label(args, kwargs) -> str:
     return str(kwargs.get("label") or (args[7] if len(args) > 7 else "brand_post"))
+
+
+def _is_reel_thumb(label) -> bool:
+    return bool(_REEL_THUMB.get()) or "thumb" in str(label or "").lower()
 
 
 def _constrained_hero_retry(args, kwargs, label: str) -> str | None:
@@ -1683,7 +1697,8 @@ def _constrained_hero_retry(args, kwargs, label: str) -> str | None:
     for bump in range(len(_hc.LAYOUTS)):
         path = _hc.render_fallback(hook, day=day, idx=idx + bump + 1, width=width, height=height,
                                    product=product, label=label,
-                                   cta=("FOLLOW @PUREPANTRYPROVISIONS" if tall else None), out_dir=_OUT_DIR)
+                                   cta=("FOLLOW @PUREPANTRYPROVISIONS" if tall and not _is_reel_thumb(label)
+                                        else None), out_dir=_OUT_DIR)
         if path and (not _sg.enabled() or _sg.check(path).get("passed") is True):
             logger.info("[real_jar] %s held render regenerated with hero layout constraints: %s", label, path)
             return path

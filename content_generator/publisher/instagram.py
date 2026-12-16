@@ -1227,6 +1227,29 @@ def prepare_feed_image(path: str) -> str | None:
         target = 4 / 5
         if height <= 0 or width <= 0:
             return None
+        if (width / height) < target and "thumb" in os.path.basename(path).lower():
+            # Nightly 16 Dec (run 49746352406): center-cropping the 9:16 reel thumbnail
+            # to 4:5 cut the jar at the bottom and clipped the headline at the top.
+            # Contain-fit the whole card, uncropped, on a blurred fill of itself.
+            out = os.path.splitext(path)[0] + "_feed45.jpg"
+            from PIL import ImageFilter
+            resample_ = getattr(getattr(Image, "Resampling", Image), "LANCZOS")
+            cover = max(1080 / width, 1350 / height)
+            bg = im.resize((int(width * cover) + 1, int(height * cover) + 1), resample_)
+            bg = bg.crop(((bg.width - 1080) // 2, (bg.height - 1350) // 2,
+                          (bg.width - 1080) // 2 + 1080, (bg.height - 1350) // 2 + 1350))
+            bg = bg.filter(ImageFilter.GaussianBlur(36))
+            fit = min(1080 / width, 1350 / height)
+            fg = im.resize((max(1, int(round(width * fit))), max(1, int(round(height * fit)))), resample_)
+            bg.paste(fg, ((1080 - fg.width) // 2, (1350 - fg.height) // 2))
+            bg.save(out, "JPEG", quality=90)
+            logger.info("[instagram] rendered feed-safe 4:5 image %s (contained, nothing cropped)", out)
+            try:
+                from content_generator.creative.jar_provenance import inherit_provenance
+                inherit_provenance(out, source_path=path)
+            except Exception:
+                pass
+            return out
         if (width / height) < target:
             new_h = int(round(width / target))
             top = max(0, (height - new_h) // 2)

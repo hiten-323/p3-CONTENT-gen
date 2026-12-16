@@ -433,17 +433,32 @@ def _github_models(b64):
         "https://models.github.ai/inference/chat/completions", key, m, b64, {"max_tokens": 1024}))
 
 
+# Free OpenRouter vision slugs seen live on 17 Dec 2026, used when discovery is empty.
+_OPENROUTER_FREE_VISION_DEFAULTS = (
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+)
+
+
 def _openrouter_models(key):
     env = [m for m in [os.getenv("OPENROUTER_VISION_MODEL", "")] if m]
 
     def ls():
         listed = _get_json("https://openrouter.ai/api/v1/models", {"Authorization": f"Bearer {key}"})
+        found = []
         for m in listed.get("data") or []:
             mid = str(m.get("id", ""))
             mods = ((m.get("architecture") or {}).get("input_modalities") or [])
             if mid.endswith(":free") and "image" in mods:
-                yield mid
-    return list(dict.fromkeys(env + _listed("openrouter", ls)))[:4]
+                found.append(mid)
+        # Prefer general instruct VLMs over reasoning variants, which often spend the
+        # reply on reasoning and return no JSON score.
+        return sorted(found, key=lambda m: ("reasoning" in m or "omni" in m, m))
+    found = _listed("openrouter", ls)
+    models = list(dict.fromkeys(env + list(found) + list(_OPENROUTER_FREE_VISION_DEFAULTS)))
+    return models[:5]
 
 
 def _openrouter(b64):
@@ -455,15 +470,29 @@ def _openrouter(b64):
         "https://openrouter.ai/api/v1/chat/completions", key, m, b64))
 
 
+# Nightly 16 Dec (run 49864744492): Qwen/Qwen2.5-VL-7B-Instruct has no live HF
+# Inference Provider any more and answered HTTP 400. These vision models were
+# served by a live provider on 17 Dec 2026.
+_HF_VISION_DEFAULTS = (
+    "Qwen/Qwen3-VL-8B-Instruct",
+    "google/gemma-3-12b-it",
+    "google/gemma-4-31B-it",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+)
+
+
+def _hf_models():
+    env = os.getenv("HF_VISION_MODEL", "").strip()
+    return list(dict.fromkeys(([env] if env else []) + list(_HF_VISION_DEFAULTS)))
+
+
 def _huggingface(b64):
     """Hugging Face Inference Providers vision fallback using the existing HF_TOKEN."""
     key = os.getenv("HF_TOKEN", "").strip()
-    model = os.getenv("HF_VISION_MODEL", "Qwen/Qwen2.5-VL-7B-Instruct").strip()
     if not key:
         return None
-    return _try_models("huggingface", [model], lambda m: _openai_vision(
+    return _try_models("huggingface", _hf_models(), lambda m: _openai_vision(
         "https://router.huggingface.co/v1/chat/completions", key, m, b64))
-
 
 
 def _nvidia_models(key):

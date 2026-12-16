@@ -593,7 +593,11 @@ def _render_impl(surface: str, width: int, height: int, headline: str = "", body
             # counts against the grid nor is blocked by it (DCG-26).
             grid = (not hero) or is_grid_tile(label)
             recent = visual_gate.recent_layouts() if grid else []
-            final = surface in ("ig_story", "reel_thumb") or "cta" in str(label).lower() or "final" in str(label).lower()
+            # Nightly 16 Dec: the reel-thumbnail feed fallback was held with a FOLLOW pill
+            # stacked under the headline ("text poster"). Follow CTA stays in the caption.
+            reel_thumb = surface == "reel_thumb" or "thumb" in str(label).lower()
+            final = (surface == "ig_story" or "cta" in str(label).lower() or "final" in str(label).lower()) \
+                and not reel_thumb
             meta = premium_cards.render_until_pass(
                 sku, headline or SKU_COPY.get(sku, ("", ""))[0], _strip_shop(body) or SKU_COPY.get(sku, ("", ""))[1],
                 width=width, height=height, seed=day * 3 + idx, recent_layouts=recent,

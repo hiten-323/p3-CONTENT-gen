@@ -40,6 +40,8 @@ _DEFAULT_FIX = {
     "tension": "State what goes wrong for the viewer before the answer.",
     "payoff": "Pay off the hook's promise before any CTA.",
     "ladder_exhausted": "Change the angle entirely; do not polish the rejected premise.",
+    "process_match": "Freeze-dried only Purica/Purista; agglomerated only Bold/Prima.",
+    "schema": "Return every required field with the exact names and types.",
 }
 
 
@@ -191,7 +193,14 @@ def _fix_key(text: str) -> str:
 
 
 def _row_scope(row: dict) -> str:
-    return str(row.get("id") or "").split("|")[0].lower()
+    # Nightly 16 Dec: rows still keyed "ig_story|..." (or labelled ig_story) are Story
+    # lessons; map them to the "stories" feedback key like obstacle_lessons does.
+    scope = str(row.get("id") or "").split("|")[0].lower()
+    scope = _TYPE_ALIAS.get(scope, scope)
+    if scope not in PIECE_TYPES:
+        label = str(row.get("label") or "").lower()
+        scope = _TYPE_ALIAS.get(label, scope)
+    return scope
 
 
 def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> list[str]:
@@ -242,8 +251,12 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
             continue
         if fix:
             seen_fixes.add(_fix_key(fix))
+        if not fix:
+            # Nightly 16 Dec: an empty-fix lesson is filled with a neutral action line
+            # rather than injected (or dropped) without a fix.
+            fix = "Address this gate's feedback before the next draft."
         seen.add(code)
-        lines.append(f"- {code}" + (f": {fix}" if fix else ""))
+        lines.append(f"- {code}: {fix}")
         if len(seen) >= 3:
             break
     return lines
@@ -256,6 +269,7 @@ def build_feedback_block(platform: str, today: str | None = None) -> str:
     gate lessons; measured results still come from its platform's posts.
     """
     raw = str(platform or "").strip().lower()
+    raw = _TYPE_ALIAS.get(raw, raw)  # "ig_story" / "story" -> "stories"
     label = raw if raw in PIECE_TYPES else ""
     plat = raw
     if label in ("growth_reel_fb",):
