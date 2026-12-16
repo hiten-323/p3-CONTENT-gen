@@ -36635,7 +36635,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 05:47:52 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A-LzWyBy0sPuCT84I3wKCxJ\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 06:53:45 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9XxhfB6Rd5dQfUDtogDIHB\"}}",
       "history": [
         {
           "at": "2026-12-15T18:51:19+00:00",
@@ -36686,25 +36686,30 @@
           "at": "2026-12-16T13:47:52+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 05:47:52 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A-LzWyBy0sPuCT84I3wKCxJ\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-16T14:53:45+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 06:53:45 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9XxhfB6Rd5dQfUDtogDIHB\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-16T13:47:52+00:00",
-      "next_retry_at": "2026-12-16T13:47:52+00:00",
+      "last_attempt_at": "2026-12-16T14:53:45+00:00",
+      "next_retry_at": "2026-12-16T14:53:45+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-16T13:47:52+00:00",
+      "updated_at": "2026-12-16T14:53:45+00:00",
       "url": ""
     },
     "2026-12-16|generate|threads|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 15-Dec-26 13:32:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AKh2MFzo704cYupB8iRxMNx\"}}",
+      "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
       "history": [
         {
           "at": "2026-12-15T21:32:55+00:00",
@@ -36720,20 +36725,75 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T15:15:42+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T15:15:45+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-15T21:32:55+00:00",
+      "last_attempt_at": "2026-12-16T15:15:42+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 15-Dec-26 13:32:57 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AKh2MFzo704cYupB8iRxMNx\"}}",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-15T21:37:58+00:00",
+      "next_retry_at": "2026-12-16T15:15:45+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-15T21:32:58+00:00",
+      "updated_at": "2026-12-16T15:15:45+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-16|generate|youtube|pb_a058e1819c": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-16",
+      "content_id": "pb_a058e1819c",
+      "day_number": 349,
+      "error": "visual_gate_hold_or_vision_unavailable",
+      "history": [
+        {
+          "at": "2026-12-16T15:15:28+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T15:15:42+00:00",
+          "attempt": 1,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-16T15:15:28+00:00",
+      "last_result": {
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "success": false
+      },
+      "next_retry_at": null,
+      "platform": "youtube",
+      "published": false,
+      "remote_id": "",
+      "slot": "generate",
+      "status": "SKIPPED",
+      "updated_at": "2026-12-16T15:15:42+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -36996,11 +37056,11 @@
     },
     "2026-12-16|morning|instagram_story|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 7,
+      "attempt_count": 8,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The product packaging design looks amateurish and lacks the sophisticated aesthetic expected of a premium D2C brand.; The background gradient is muddy and lacks rich color depth or texture, making the overall tile feel flat.; Too much small secondary text ('Stop pouring boil",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'The 85C Brew Tip' is too small to function as a high-impact hook in a fast feed; it reads more like a sub-headline.; The 'p3online.in' URL in the sub-headline is a significant trust and brand consistency killer for a premium D2C brand, making it look like a thi",
       "history": [
         {
           "at": "2026-12-16T00:58:07+00:00",
@@ -37106,20 +37166,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T15:17:49+00:00",
+          "attempt": 8,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T15:20:43+00:00",
+          "attempt": 8,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'The 85C Brew Tip' is too small to function as a high-impact hook in a fast feed; it reads more like a sub-headline.; The 'p3online.in' URL in the sub-headline is a significant trust and brand consistency killer for a premium D2C brand, making it look like a thi",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T14:13:50+00:00",
+      "last_attempt_at": "2026-12-16T15:17:49+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The product packaging design looks amateurish and lacks the sophisticated aesthetic expected of a premium D2C brand.; The background gradient is muddy and lacks rich color depth or texture, making the overall tile feel flat.; Too much small secondary text ('Stop pouring boil",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'The 85C Brew Tip' is too small to function as a high-impact hook in a fast feed; it reads more like a sub-headline.; The 'p3online.in' URL in the sub-headline is a significant trust and brand consistency killer for a premium D2C brand, making it look like a thi",
         "success": false
       },
-      "next_retry_at": "2026-12-16T14:16:19+00:00",
+      "next_retry_at": "2026-12-16T15:20:43+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-16T14:16:19+00:00",
+      "updated_at": "2026-12-16T15:20:43+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
