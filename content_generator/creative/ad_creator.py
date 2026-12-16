@@ -44,6 +44,14 @@ SW, SH = 1296, 2304          # still size: 1.2x so motion never reveals an edge
 FPS = 30
 ACCENT = "0xC8962E"
 STORE = "https://p3online.in/"
+# Nightly 16 Dec (runs 49684394479 / 49746352406): the end card was held for a jar cut
+# off at the bottom. zoompan crops up to (1 - 1/1.16) of the still on one side
+# (tilt_up starts top-aligned), so the jar base, its contact shadow and the
+# reflection start must sit above that line, and the jar top below the top line.
+MAX_ZOOM = 1.16
+SAFE_BASE_FRAC = round(1.0 - (1.0 - 1.0 / MAX_ZOOM) - 0.05, 4)   # ~0.812
+SAFE_TOP_FRAC = round((1.0 - 1.0 / MAX_ZOOM) + 0.02, 4)          # ~0.158
+MAX_JAR_SCALE = round(SAFE_BASE_FRAC - SAFE_TOP_FRAC, 4)
 VIDEO_LABELS = ("growth_reel", "reel_1", "yt_short")
 RETIRE_RATIO = 0.60
 RETIRE_MIN_N = 3
@@ -359,7 +367,8 @@ def caption_events(script: dict, shots: list[dict], keyword: str = "") -> list[d
                            "accent": any(_is_accent(w, keyword) for w in chunk.split()), "y": y})
     end_a, end_b = shots[-1]["start"], shots[-1]["start"] + shots[-1]["seconds"]
     events.append({"text": script["cta"], "start": cta_shot["start"], "end": end_a, "style": "cta"})
-    events.append({"text": "Shop p3online.in", "start": end_a, "end": end_b, "style": "shop"})
+    # Nightly 16 Dec: the end card carries the piece's own short hook, never a shop line.
+    events.append({"text": script.get("end_hook") or script["hook"], "start": end_a, "end": end_b, "style": "shop"})
     return events
 
 
@@ -383,6 +392,29 @@ def _sku_key(product: str | None) -> str:
         return _norm_sku(product or "") or ""
     except Exception:
         return ""
+
+
+def _surface_line(canvas, base_y: int, pal: dict) -> None:
+    """A soft surface plane under the jar so it reads as standing, not floating."""
+    from PIL import Image, ImageDraw, ImageFilter
+    Wd, Hd = canvas.size
+    plane = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(plane)
+    tone = tuple(int(c * 0.55) for c in pal.get("deep", (20, 10, 30)))
+    d.rectangle((0, base_y + int(Hd * 0.004), Wd, Hd), fill=tone + (70,))
+    d.line((0, base_y + int(Hd * 0.004), Wd, base_y + int(Hd * 0.004)), fill=(255, 236, 200, 40), width=3)
+    canvas.alpha_composite(plane.filter(ImageFilter.GaussianBlur(6)))
+
+
+def end_card_hook(piece: dict, sku: str = "") -> str:
+    """The piece's own hook, 4 words or fewer, for the end card (never a shop line or URL)."""
+    from content_generator.creative.hero_cards import short_hook
+    hook = script_from_piece(piece).get("hook") or ""
+    out = _clean(short_hook(hook, sku or None))
+    words = out.split()
+    if len(words) > 4:
+        out = " ".join(words[:4])
+    return out or short_hook("", sku or None)
 
 
 def _render_stills(sku: str, shots: list[dict], work: str, seed: int, plates: list[str]) -> list[str]:
@@ -411,9 +443,15 @@ def _render_stills(sku: str, shots: list[dict], work: str, seed: int, plates: li
         return jar_cache[h]
 
     def hero(idx: int, scale: float, cx_frac: float, base_frac: float, t: float, clean: bool = False):
+        """Whole real jar, contain-fit above a bottom margin, standing on the backdrop's surface."""
         canvas = backdrop(idx, t, clean).convert("RGBA")
-        j = jar(int(SH * scale))
-        box = pc.place_jar(canvas, j, int(SW * cx_frac), int(SH * base_frac), palettes[idx % len(palettes)])
+        j = jar(int(SH * min(scale, MAX_JAR_SCALE)))
+        base = min(base_frac, SAFE_BASE_FRAC)
+        # Never let the jar top run above the safe top line either.
+        if base - j.height / SH < SAFE_TOP_FRAC:
+            j = jar(int(SH * (base - SAFE_TOP_FRAC)))
+        box = pc.place_jar(canvas, j, int(SW * cx_frac), int(SH * base), palettes[idx % len(palettes)])
+        _surface_line(canvas, int(SH * base), palettes[idx % len(palettes)])
         return canvas.convert("RGB"), box
 
     for n, shot in enumerate(shots):
@@ -445,13 +483,9 @@ def _render_stills(sku: str, shots: list[dict], work: str, seed: int, plates: li
             img = img.resize((int(img.width * scale) + 1, int(img.height * scale) + 1), Image.LANCZOS)
             img = img.crop(((img.width - SW) // 2, (img.height - SH) // 2, (img.width - SW) // 2 + SW, (img.height - SH) // 2 + SH))
         elif kind == "hook_split":
-            top = (Image.open(plates[0]).convert("RGB") if plates else backdrop(n + 1, t + 3))
-            top = top.resize((SW, SH // 2), Image.LANCZOS)
-            bottom, _ = hero(n, 0.66, 0.5, 0.97, t)
-            bottom = bottom.resize((SW, SH // 2), Image.LANCZOS)
-            img = Image.new("RGB", (SW, SH))
-            img.paste(top, (0, 0))
-            img.paste(bottom, (0, SH // 2))
+            # Nightly 16 Dec: squeezing the full jar frame into the bottom half made a
+            # squashed jar. The hook frame is one whole jar on its surface instead.
+            img, _ = hero(n, 0.60, 0.5, 0.86, t)
         elif kind == "hook_text":
             img, _ = hero(n, 0.56, 0.5, 0.97, t)
         else:  # texture (or broll without a plate)
@@ -570,8 +604,13 @@ def _pil_font(name: str, size: int):
     return ImageFont.load_default()
 
 
-def end_card_overlay(tagline: str, out_png: str) -> str:
-    """Premium end card: serif lock-up, auto-fit lines, soft spotlight shade, no outlines."""
+def end_card_overlay(tagline: str, out_png: str, hook: str = "") -> str:
+    """Premium end card: the piece's own hook (4 words or fewer), serif lock-up, soft spotlight.
+
+    Nightly 16 Dec: the hardcoded "Shop Purity Beans" headline and the p3online.in
+    URL pill made the last frame read as a dated text poster. The hook replaces
+    them; the follow CTA stays in the caption.
+    """
     from PIL import Image, ImageDraw, ImageFilter
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # spotlight: darker top band and side margins, open centre where the jar sits
@@ -602,20 +641,16 @@ def end_card_overlay(tagline: str, out_png: str) -> str:
     y = int(H * 0.085)
     d.line([(W / 2 - 70, y), (W / 2 + 70, y)], fill=gold, width=3)
     y += 40
-    head = "Shop Purity Beans"
+    from content_generator.core.onscreen_text import strip_links
+    head = " ".join(strip_links(str(hook or "")).split()[:4]) or " ".join(str(tagline or "").split()[:4])
+    head = _clean(head)
     centre(y, head, fit("IBMPlexSerif-Bold.ttf", 104, head), gold)
     y += 132
-    sub = str(tagline or "").replace("'", "\u2019").strip()
-    for line in _wrap(sub, 28)[:2]:
-        centre(y, line, fit("IBMPlexSerif-Italic.ttf", 58, line), cream)
-        y += 74
-    y += 30
-    url = "p3online.in"
-    f_url = _pil_font("IBMPlexSerif-SemiBold.ttf", 50)
-    w = d.textlength(url, font=f_url)
-    d.rounded_rectangle([(W - w) / 2 - 44, y - 14, (W + w) / 2 + 44, y + 74], radius=44,
-                        outline=(226, 184, 92, 210), width=2, fill=(12, 9, 6, 130))
-    centre(y, url, f_url, cream)
+    sub = str(tagline or "").replace("'", "’").strip()
+    if sub and sub.lower() != head.lower():
+        for line in _wrap(sub, 28)[:2]:
+            centre(y, line, fit("IBMPlexSerif-Italic.ttf", 58, line), cream)
+            y += 74
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shadow.paste((0, 0, 0, 150), (0, 6), text.split()[3])
     img = Image.alpha_composite(img, shadow.filter(ImageFilter.GaussianBlur(10)))
@@ -677,6 +712,7 @@ def render(piece: dict, out_path: str, *, label: str = "reel_1", day: int = 0, t
     shots = plan_timeline(tid, beat)
     total = round(shots[-1]["start"] + shots[-1]["seconds"], 3)
     script = script_from_piece({**piece, "ad_template_id": tid})
+    script["end_hook"] = end_card_hook({**piece, "ad_template_id": tid}, sku)
     events = caption_events(script, shots, spec["keyword"])
     work = tempfile.mkdtemp(prefix="adcreator-")
     try:
@@ -695,7 +731,8 @@ def render(piece: dict, out_path: str, *, label: str = "reel_1", day: int = 0, t
             rc.reset_sku(token)
         overlay = None
         try:
-            overlay = end_card_overlay(end_tagline(sku), os.path.join(work, "end_overlay.png"))
+            overlay = end_card_overlay(end_tagline(sku), os.path.join(work, "end_overlay.png"),
+                                       hook=script["end_hook"])
             for ev in events:
                 if ev["style"] == "shop":
                     ev["overlay"] = True
