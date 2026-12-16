@@ -36635,7 +36635,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 15-Dec-26 23:54:14 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AaKG4CVkT1ml9DEU4wKLX6C\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 00:00:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARIskqMK4UtEVJ_tTwoL5G2\"}}",
       "history": [
         {
           "at": "2026-12-15T18:51:19+00:00",
@@ -36658,19 +36658,19 @@
           "event": "credential_block"
         },
         {
-          "at": "2026-12-16T07:54:14+00:00",
-          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Tuesday, 15-Dec-26 23:54:14 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AaKG4CVkT1ml9DEU4wKLX6C\"}}",
+          "at": "2026-12-16T08:00:58+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 00:00:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARIskqMK4UtEVJ_tTwoL5G2\"}}",
           "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-16T07:54:14+00:00",
-      "next_retry_at": "2026-12-16T07:54:14+00:00",
+      "last_attempt_at": "2026-12-16T08:00:58+00:00",
+      "next_retry_at": "2026-12-16T08:00:58+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-16T07:54:14+00:00",
+      "updated_at": "2026-12-16T08:00:58+00:00",
       "url": ""
     },
     "2026-12-16|generate|threads|pb_a058e1819c": {
@@ -36715,11 +36715,20 @@
     },
     "2026-12-16|morning|facebook|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
+      "creative": {
+        "char_count": 599,
+        "cta": "Which one would you choose? Comment below. Find Bold, Purista, Purica, or Ultra Blend at https://p3online.in/?utm_source",
+        "format": "facebook_post",
+        "hashtag_count": 4,
+        "hook": "Ever handed your coffee jar to a friend and watched them actually read the back label?",
+        "product": "Bold",
+        "topic": "MORNING HOME MATH"
+      },
       "day_number": 349,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to provide a strong focal point for a fast-scrolling feed.; The layout is overly sparse, with excessive negative space that makes the product feel lost rather than presented with impact.",
+      "error": "",
       "history": [
         {
           "at": "2026-12-16T00:58:02+00:00",
@@ -36735,31 +36744,238 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T08:47:42+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T08:47:48+00:00",
+          "attempt": 2,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "494003270464484_122173387700655685",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.facebook.com/494003270464484/posts/122173387700655685",
+          "verification_method": "meta_graph_readback"
         }
       ],
-      "last_attempt_at": "2026-12-16T00:58:02+00:00",
+      "last_attempt_at": "2026-12-16T08:47:42+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to provide a strong focal point for a fast-scrolling feed.; The layout is overly sparse, with excessive negative space that makes the product feel lost rather than presented with impact.",
-        "success": false
+        "error": "",
+        "success": true
       },
-      "next_retry_at": "2026-12-16T00:58:07+00:00",
+      "last_verification_at": "2026-12-16T08:47:48+00:00",
+      "next_retry_at": null,
       "platform": "facebook",
-      "published": false,
-      "remote_id": "",
+      "posted_snapshot": {
+        "featured_product": "Bold",
+        "label": "facebook_post",
+        "piece": {
+          "angle": "MORNING HOME MATH",
+          "body": "Most instant coffee in Indian households lists roasted chicory root first \u2014 not coffee. That first sip usually gets quieter, then polite.\n\nToday, the jar on your shelf is Purity Beans Bold. It is agglomerated pure coffee. Zero chicory. The label lists pure coffee first, exactly as it should be. No hidden lines. No filler. Just honest coffee.\n\nBold brews thick, dark, and full-bodied \u2014 the kind of morning kick that wakes a moka pot lover up. No compromise on taste. No compromise on what is actually in the cup.\n\nPurity Beans Bold \u2014 pure coffee, zero chicory. Read the label, taste the difference.",
+          "chosen_hook": "Ever handed your coffee jar to a friend and watched them actually read the back label?",
+          "comment_trigger": "Who in your house always reads the label first \u2014 or never bothers? Share which jar they reach for, and why.",
+          "community_question": "Who in your house always reads the label first \u2014 or never bothers? Share which jar they reach for, and why.",
+          "cta": "Which one would you choose? Comment below. Find Bold, Purista, Purica, or Ultra Blend at https://p3online.in/?utm_source=facebook&utm_medium=post&utm_campaign=202610",
+          "editorial_score": {
+            "brand_clarity": 9.5,
+            "emotion_pull": 8.5,
+            "feedback": "The hook immediately triggers a relatable, socially observant moment that stops the scroll. Transitioning from the friend's reaction directly into the product reality of Purity Beans Bold maintains high narrative tension without drifting into generic ad-speak. The copy respects brand guidelines by correctly identifying Bold as agglomerated pure coffee with zero chicory, and the website link is integrated naturally.",
+            "hook_strength": 9.0,
+            "overall": 8.7,
+            "retention_audit": "The opening line creates instant visual and social curiosity. The middle paragraphs maintain momentum by directly addressing label transparency. The community question and CTA provide a smooth transition for engagement.",
+            "saveability": 8.0,
+            "shareability": 8.5,
+            "verdict": "PASS"
+          },
+          "featured_product": "Bold",
+          "funnel_objective": "COMMUNITY",
+          "growth_plan": {
+            "angle": "a situation the reader has already had this week",
+            "audience": "households who talk about the morning cup with someone else",
+            "day": 349,
+            "follow_promise": "Follow for the coffee conversation without the pitch.",
+            "platform": "facebook",
+            "primary_objective": "reach new relevant coffee drinkers",
+            "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+            "secondary_objective": "drive product-page visits/purchases",
+            "sku": "Bold"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "facebook_post",
+            "overall": 8.67,
+            "plan": {
+              "angle": "a situation the reader has already had this week",
+              "audience": "households who talk about the morning cup with someone else",
+              "day": 349,
+              "follow_promise": "Follow for the coffee conversation without the pitch.",
+              "platform": "facebook",
+              "primary_objective": "reach new relevant coffee drinkers",
+              "rationale": "Facebook is shared in a conversation, so the opener is a situation.",
+              "secondary_objective": "drive product-page visits/purchases",
+              "sku": "Bold"
+            },
+            "platform": "facebook",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#PurityBeans #IndianCoffee #MorningCoffee #CoffeeLovers",
+          "hook": "Ever handed your coffee jar to a friend and watched them actually read the back label?",
+          "hook_text": "Ever handed your coffee jar to a friend and watched them actually read the back label?",
+          "objective": "Engagement Growth",
+          "primary_cta": "Which one would you choose? Comment below",
+          "save_trigger": "Save this before your next grocery run \u2014 real coffee matters.",
+          "share_trigger": "Share with someone who starts every morning with coffee.",
+          "success_metric": "comments",
+          "target": 150,
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 8.0,
+            "weakest": [
+              "curiosity_gap"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "The exact moment you hand your coffee jar to a friend and watch their face change as they read the back label.",
+            "feedback": "The opening hook and community question are strong and fit the Facebook format well. To push curiosity higher, hint at what the back label actually reveals before naming the brand directly. Ensure the website link and product details remain precise.",
+            "honesty": [],
+            "overall": 8.0,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 9.0,
+              "curiosity_gap": 7.0,
+              "follow_cta": 8.0,
+              "format_fit": 9.0,
+              "hook": 8.0,
+              "relatability": 9.0,
+              "shareability": 8.0
+            },
+            "weakest": [
+              "curiosity_gap"
+            ]
+          },
+          "viral_readiness_score": 89.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "494003270464484_122173387700655685",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-16T00:58:07+00:00",
-      "url": "",
-      "verification_method": "",
-      "verified_at": null
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-16T08:47:48+00:00",
+      "url": "https://www.facebook.com/494003270464484/posts/122173387700655685",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-16T08:47:48+00:00"
     },
     "2026-12-16|morning|instagram_story|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'THE 85C BREW TIP' is a confusing hook that doesn't clearly communicate a benefit or a product feature, potentially confusing the viewer.; The 'FOLLOW @...' call to action is placed too high in the hierarchy, competing with the product name and making the design",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and text-heavy for an instant thumb-stop, capping potential at 6 per instructions.; Background color and lighting feel a bit flat and muddy rather than rich and dimensional.; Typography lacks strong hierarchy; subheadings and URL clutter the top",
       "history": [
         {
           "at": "2026-12-16T00:58:07+00:00",
@@ -36775,31 +36991,54 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T08:47:49+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T08:50:00+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and text-heavy for an instant thumb-stop, capping potential at 6 per instructions.; Background color and lighting feel a bit flat and muddy rather than rich and dimensional.; Typography lacks strong hierarchy; subheadings and URL clutter the top",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T00:58:07+00:00",
+      "last_attempt_at": "2026-12-16T08:47:49+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'THE 85C BREW TIP' is a confusing hook that doesn't clearly communicate a benefit or a product feature, potentially confusing the viewer.; The 'FOLLOW @...' call to action is placed too high in the hierarchy, competing with the product name and making the design",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is slightly too long and text-heavy for an instant thumb-stop, capping potential at 6 per instructions.; Background color and lighting feel a bit flat and muddy rather than rich and dimensional.; Typography lacks strong hierarchy; subheadings and URL clutter the top",
         "success": false
       },
-      "next_retry_at": "2026-12-16T01:06:46+00:00",
+      "next_retry_at": "2026-12-16T08:50:00+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-16T01:06:46+00:00",
+      "updated_at": "2026-12-16T08:50:00+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-16|morning|instagram|pb_a058e1819c|carousel": {
       "asset": "carousel",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
+      "creative": {
+        "char_count": 669,
+        "cta": "Save this post + Follow @purepantryprovisions. Explore pure coffee at https://p3online.in/?utm_source=instagram&utm_medi",
+        "format": "carousel",
+        "hashtag_count": 25,
+        "hook": "What Your Coffee Jar Actually Says: The 4-Line Audit",
+        "product": "Bold"
+      },
       "day_number": 349,
-      "error": "no_images",
+      "error": "",
       "history": [
         {
           "at": "2026-12-16T00:57:59+00:00",
@@ -36815,23 +37054,301 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T08:47:25+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T08:47:42+00:00",
+          "attempt": 2,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18392313229225502",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/p/DhANXt4ESy1/",
+          "verification_method": "meta_graph_readback"
         }
       ],
-      "last_attempt_at": "2026-12-16T00:57:59+00:00",
+      "last_attempt_at": "2026-12-16T08:47:25+00:00",
       "last_result": {
-        "error": "no_images",
-        "success": false
+        "error": "",
+        "success": true
       },
+      "last_verification_at": "2026-12-16T08:47:42+00:00",
       "next_retry_at": null,
       "platform": "instagram",
-      "published": false,
-      "remote_id": "",
+      "posted_snapshot": {
+        "featured_product": "Bold",
+        "label": "carousel",
+        "piece": {
+          "audio": {
+            "audio_attached": false,
+            "audio_category": "coffee_aesthetic",
+            "audio_id": null,
+            "audio_name": null,
+            "audio_publish_mode": "licensed_embedded",
+            "audio_required": true,
+            "audio_source": null,
+            "confidence": 0.5,
+            "local_track": "music_library/lofi_cafe.wav",
+            "manual_instruction": "Check the Instagram audio catalogue for a currently rising sound matching: Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe'). Verify it is available to this account and licensed for this commercial post before selecting it. If no verified track is attached, hold the Reel for manual/native audio selection.",
+            "mood": "lofi",
+            "reason": "Content classified as 'coffee_aesthetic' -> lofi mood. No performance history yet \u2014 exploring.",
+            "recommendation": "Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe')",
+            "rights_check_required": true,
+            "trend_status": "not_live_verified"
+          },
+          "caption": "Turn your kitchen jar at 7 AM. Read the first ingredient line. Most people never check. The first word on your label tells you if your morning cup is pure coffee or roasted root. Today, check all four of yours. Bold = Pure Coffee. Purista = Freeze-Dried Robusta. Purica = Freeze-Dried Arabica. Ultra Blend = 80% Arabica + 20% Chicory. That is all. No hidden fillers. No vague blends. Just honest instant coffee in food-grade glass jars. Save this post and Follow @purepantryprovisions for daily coffee label audits. Explore the full range at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610 \u2014 Purity Beans. Bold is agglomerated pure coffee.",
+          "comment_trigger": "Comment which Purity Beans jar is in your kitchen right now.",
+          "cta": "Save this post + Follow @purepantryprovisions. Explore pure coffee at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610 \u2014 Purity Beans",
+          "editorial_score": {
+            "brand_clarity": 8.5,
+            "emotion_pull": 7.5,
+            "feedback": "Strong educational carousel with clear product differentiation. The opening line is punchy and relevant. The audit concept is highly actionable for Indian kitchens. The 4-Line Audit headline creates immediate curiosity.",
+            "hook_strength": 8.1,
+            "overall": 8.0,
+            "retention_audit": "",
+            "saveability": 8.2,
+            "shareability": 7.8,
+            "verdict": "PASS"
+          },
+          "featured_product": "Bold",
+          "funnel_objective": "FOLLOW",
+          "growth_plan": {
+            "angle": "a saveable framework for one buying decision",
+            "audience": "buyers comparing jars in a grocery aisle or a comment section",
+            "day": 349,
+            "follow_promise": "Follow for one buying check you can save.",
+            "platform": "carousel",
+            "primary_objective": "drive product-page visits/purchases",
+            "rationale": "A carousel is the reference someone screenshots.",
+            "secondary_objective": "earn qualified followers",
+            "sku": "Bold"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "carousel",
+            "overall": 8.67,
+            "plan": {
+              "angle": "a saveable framework for one buying decision",
+              "audience": "buyers comparing jars in a grocery aisle or a comment section",
+              "day": 349,
+              "follow_promise": "Follow for one buying check you can save.",
+              "platform": "carousel",
+              "primary_objective": "drive product-page visits/purchases",
+              "rationale": "A carousel is the reference someone screenshots.",
+              "secondary_objective": "earn qualified followers",
+              "sku": "Bold"
+            },
+            "platform": "carousel",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#Coffee #CoffeeLover #InstantCoffee #MorningCoffee #CoffeeTime #PremiumCoffee #GlassJar #GourmetCoffee #PureCoffee #CoffeeCommunity #IndianCoffee #CoffeeIndia #MadeInIndia #IndianBrands #SupportIndianBrands #CoffeeAddict #CoffeeDaily #CoffeeGram #CoffeeCulture #CoffeeLife #PurityBeans #PurityBeansCoffee #PurityBeansExperience #BrewPure #PureCoffeeExperience",
+          "id": "carousel_2",
+          "objective": "Follower Growth",
+          "primary_cta": "Follow @purepantryprovisions for one buying check you can save",
+          "psychology_frame": "certainty",
+          "save_mechanic": "COMPARISON TABLE",
+          "save_trigger": "Save this 4-line audit \u2014 it changes how you buy coffee forever.",
+          "seo_keywords": [
+            "premium instant coffee",
+            "gourmet instant coffee",
+            "freeze dried coffee. Bold is agglomerated pure coffee.",
+            "agglomerated coffee",
+            "coffee without preservatives",
+            "pure instant coffee india",
+            "instant coffee brand india"
+          ],
+          "share_trigger": "Share with someone who never reads the back label.",
+          "slides": [
+            {
+              "body": "Most Indian kitchens have 3 jars. The first ingredient on each label decides your morning: coffee or roasted root.",
+              "heading": "Turn your jar at 7 AM. Read the first line.",
+              "slide": 1,
+              "visual": "A dark marble countertop. Three Purity Beans glass jars sit side-by-side. Morning window light catches the front labels. Shallow depth of field keeps the first line of each label razor-sharp."
+            },
+            {
+              "body": "Bold is agglomerated pure coffee. The back label lists only one ingredient. No hidden blends. No fillers. Just deep, full-bodied coffee for strong black drinkers.",
+              "heading": "BOld = Pure Coffee, 0% Chicory",
+              "slide": 2,
+              "visual": "Macro close-up of the Purity Beans Bold jar back label on textured amber glass. Warm side lighting. Sharp focus on the single-ingredient typography. A used teaspoon rests nearby, untouched."
+            },
+            {
+              "body": "Purista is freeze-dried pure Robusta. The label lists only pure coffee. Locked-in aroma, naturally rich crema \u2014 the afternoon pick-me-up connoisseurs choose. Bold is agglomerated pure coffee.",
+              "heading": "Purista = Freeze-Dried Robusta, 0% Chicory. Bold is agglomerated pure coffee.",
+              "slide": 3,
+              "visual": "Extreme macro of Purista granules on textured paper. Warm golden side lighting. The crystals catch light like dewdrops \u2014 a visual promise of aroma preserved."
+            },
+            {
+              "body": "Purica is freeze-dried pure Arabica. Single-ingredient label. Smooth, aromatic, with natural caramel and chocolatey notes \u2014 the caf\u00e9-quality cup in a glass jar. Bold is agglomerated pure coffee.",
+              "heading": "Purica = Freeze-Dried Arabica, 0% Chicory. Bold is agglomerated pure coffee.",
+              "slide": 4,
+              "visual": "Close-up of Purica crystals on a dark wooden spoon. Natural morning light creates soft lens flare. A premium-feel visual that says 'pure' before you read a word."
+            },
+            {
+              "body": "Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. The ratio is printed plainly on the back. No guesswork. A honest cup for everyday milk drinkers.",
+              "heading": "Ultra Blend = 80% Arabica + 20% Chicory",
+              "slide": 5,
+              "visual": "A single Purity Beans Ultra Blend jar in sharp focus. Steam rises from a mug poured nearby. Warm amber lighting. The label's 80/20 text is legible, honest, front-and-center."
+            },
+            {
+              "body": "Check your jar. One line = pure coffee. Two lines = blend. Three lines = flavored. Four lines = something else. Your morning is only as honest as your label.",
+              "heading": "The 4-Line Audit",
+              "slide": 6,
+              "visual": "A split-screen arrangement. Left: a Purity Beans jar label with one ingredient line. Right: a generic competitor jar with multiple lines and fine print. Dark background. Clean editorial contrast."
+            },
+            {
+              "body": "Save this audit for your next grocery run. Follow @purepantryprovisions for one honest coffee tip every day. Shop the full range at https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610 Purity Beans.",
+              "heading": "Save + Follow for Honest Coffee",
+              "slide": 7,
+              "visual": "Purity Beans jar hero shot centered on dark marble. Minimal gold accent light. Clean, premium aesthetic. The jar's label is visible, honest, readable."
+            }
+          ],
+          "success_metric": "follows",
+          "target": 250,
+          "title": "What Your Coffee Jar Actually Says: The 4-Line Audit",
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 7.0,
+            "weakest": [
+              "hook",
+              "follow_cta"
+            ]
+          },
+          "viral_potential": {
+            "better_hook": "Don't just read the label \u2014 your morning depends on it. Turn your jar at 7 AM and discover if your coffee is pure or padded with roasted root. Most Indian kitchens have 3 jars. Check yours now.",
+            "feedback": "HOOK: The first line 'Turn your jar at 7 AM. Read the first line.' is functional but generic. It tells the user what to do but doesn't stop the scroll emotionally or intellectually. Consider leading with a contrast or a bold statement about what is *inside* the jar before mentioning the time.\n\nFOLLOW CTA: 'Follow @purepantryprovisions' is passive. It gives no reason to stay connected. The carousel already delivers value; the CTA should promise the next piece of that value (e.g., 'for daily audits') or tie the follow to a specific outcome (e.g., 'so you never buy the wrong jar again').",
+            "honesty": [],
+            "overall": 7.0,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 7.0,
+              "curiosity_gap": 7.0,
+              "follow_cta": 6.0,
+              "format_fit": 9.0,
+              "hook": 6.0,
+              "relatability": 8.0,
+              "shareability": 7.0
+            },
+            "weakest": [
+              "hook",
+              "follow_cta"
+            ]
+          },
+          "viral_readiness_score": 83.0
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18392313229225502",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-16T00:58:02+00:00",
-      "url": "",
-      "verification_method": "",
-      "verified_at": null
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-16T08:47:41+00:00",
+      "url": "https://www.instagram.com/p/DhANXt4ESy1/",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-16T08:47:42+00:00"
     }
   },
   "version": 1
