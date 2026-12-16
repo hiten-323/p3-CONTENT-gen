@@ -451,7 +451,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 299,
+      "count": 302,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -489,7 +489,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 272,
+      "count": 274,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -544,16 +544,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 158,
+      "count": 159,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
-      "fix": "Stand the jar on a visible surface with a soft contact shadow.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. No platform badges, part counters or metadata strips on the frame.",
       "gate": "aesthetic",
       "id": "reel_1|aesthetic|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-16",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; The product jar is not sitting on a surface; it is floating in mid-air in front of the bottle, which looks like a rendering error or a bad composite.; The background bottle is a blurry, out-of-focus element that creates visual clutter and distracts from the main product.; Th",
+      "reason": "aesthetic_below_8.0:4.0; The layout heavily resembles a generic text poster rather than a premium product shot.; Too many competing text blocks and pills ('REEL \u2022 PURITY BEANS', 'SAVE THIS', subheadline, pill badge, handle pill).; The product jar is relatively small in the frame, failing to dominate",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -720,7 +720,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 76,
+      "count": 77,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -729,7 +729,7 @@
       "label": "reel_1",
       "last_seen": "2026-12-16",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; Purple monochromatic color scheme lacks natural warmth and appetite appeal associated with premium coffee.; Typography feels dated and generic, lacking refined D2C aesthetic (heavy drop shadows, basic serif headline).; URL pill and multiple subheadings crowd the top space, reducing visual polish.",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; The background gradient looks muddy and flat rather than rich and dimensional, lacking professional studio lighting or atmosphere.; Typography at the top ('Shop Purity Beans' and subheadline) feels cluttered and generic, lacking the refined editorial typography expected from top D2C coffee brands.; The URL pill ('p3online.in') floating in the middle of the negative space disrupts the visual flow and looks like a cheap web banner",
       "recent_samples": [
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
@@ -856,20 +856,20 @@
     },
     {
       "code": "aesthetic",
-      "count": 47,
-      "feedback": "aesthetic_below_8.0:5.0; Pale flat lavender lacks premium richness and depth; Reads like a product label/text poster rather than a scroll-stopping social tile; Multiple text blocks compete (brand, variant, descriptor, net weight); no single punchy high-contrast hook",
+      "count": 48,
+      "feedback": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Low contrast on headline 'BOLD' (dark purple on lavender lacks punch for a fast feed); Reads like an e-commerce product label rather than a social-first creative",
       "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. High-contrast headline (cream on espresso or espresso on cream).",
+      "fix": "High-contrast headline (cream on espresso or espresso on cream).",
       "gate": "local_ffmpeg_visual_gate",
       "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-16",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; Pale flat lavender lacks premium richness and depth; Reads like a product label/text poster rather than a scroll-stopping social tile; Multiple text blocks compete (brand, variant, descriptor, net weight); no single punchy high-contrast hook",
+      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Low contrast on headline 'BOLD' (dark purple on lavender lacks punch for a fast feed); Reads like an e-commerce product label rather than a social-first creative",
       "recent_samples": [
-        "aesthetic_below_8.0:2.0; thumb_stop:2.0; No clear focal point; the frame is split between a cropped jar and a flat label graphic, creating visual confusion; Lacks a 'real coffee moment' or lifestyle context; it reads as a flat product mockup rather than a premium brand asset",
         "aesthetic_below_8.0:4.0; thumb_stop:4.0; Main headline 'BOLD' is low contrast (dark purple on lavender); Reads like a product label/text poster with excess copy (net weight, descriptor)",
-        "aesthetic_below_8.0:5.0; Pale flat lavender lacks premium richness and depth; Reads like a product label/text poster rather than a scroll-stopping social tile; Multiple text blocks compete (brand, variant, descriptor, net weight); no single punchy high-contrast hook"
+        "aesthetic_below_8.0:5.0; Pale flat lavender lacks premium richness and depth; Reads like a product label/text poster rather than a scroll-stopping social tile; Multiple text blocks compete (brand, variant, descriptor, net weight); no single punchy high-contrast hook",
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Low contrast on headline 'BOLD' (dark purple on lavender lacks punch for a fast feed); Reads like an e-commerce product label rather than a social-first creative"
       ],
       "stage": "render",
       "status": "gate_holding"
@@ -949,6 +949,24 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 41,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-09",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "reel_1|visual_gate|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-16",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:pov_ritual: aesthetic_below_8.0:4.2; Headline is a generic transactional CTA ('Shop Purity Beans') rather than an arresting, high-contrast hook that builds curiosity or appetite.; Monochromatic artificial purple background lacks richness, warmth, and sensory connection to premium coffee culture.; Product presentation resembles a basic 3D pack mockup rather than tactile, high-end editorial tabletop photography.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1107,16 +1125,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 18,
+      "count": 19,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
       "gate": "static_fallback_visual_gate",
       "id": "reel_1|static_fallback_visual_gate|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-16",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:7.0; The product jar is relatively small in the frame, failing to dominate the visual space as required for a top-tier thumb stop.; The headline 'Turn Your Jar Around' is a bit long and reads more like a text poster than a punchy, high-impact hook.; The background is a flat, gene",
+      "reason": "aesthetic_below_8.0:4.0; Excessive empty headroom creates a vast dead space above the headline, making the composition feel unbalanced.; The brown-on-brown gradient background lacks depth, texture, and premium richness, resulting in a flat and uninspiring atmosphere.; The typography ('Turn Your Jar",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
@@ -1304,6 +1322,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 5,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
+      "first_seen": "2026-12-16",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Stand the jar on a visible surface with a soft contact shadow. No platform badges, part counters or metadata strips on the frame.",
+      "gate": "aesthetic",
+      "id": "reel_1|aesthetic|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-16",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:4.0; Generic instructional text ('SAVE THIS') instead of a compelling product or lifestyle hook; Derivative template look with excessive pill badges and framing lines; Product jar is relatively small in the frame and competes with too many floating text elements",
+      "recent_samples": [
+        "Use a different layout and the next background provider. Do not repeat a failed plate."
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "aesthetic",
       "count": 4,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
@@ -1358,24 +1394,6 @@
         "Overall score 7.5 is below the 8.0 threshold. The auditory hook (*CLINK*) is strong for a Short but the script lacks a 'save-worthy' educational payoff \u2014 viewers learn Bold is agglomerated but not why that matters for cup quality (extraction consistency, less dust, no clumping). Shareability suffers"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 4,
-      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
-      "first_seen": "2026-12-16",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
-      "gate": "aesthetic",
-      "id": "reel_1|aesthetic|generic_hook",
-      "label": "reel_1",
-      "last_seen": "2026-12-16",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small and positioned too low in the frame to serve as a strong focal point in a fast feed.; The headline 'SAVE THIS' is a generic engagement hook that lacks specific brand value or product benefit.",
-      "recent_samples": [
-        "Use a different layout and the next background provider. Do not repeat a failed plate."
-      ],
-      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -2204,24 +2222,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 40,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-09",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "reel_1|visual_gate|generic_hook",
-      "label": "reel_1",
-      "last_seen": "2026-12-15",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; Headline 'Shop Purity Beans' acts more like a generic e-commerce banner than a high-end brand hook.; The URL pill ('p3online.in') feels cluttered and cheapens the premium D2C aesthetic.; Lighting and background lack sophisticated depth and texture; it looks slightly amateurish rather than a top-agency production.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {

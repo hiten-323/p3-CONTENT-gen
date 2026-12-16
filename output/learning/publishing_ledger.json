@@ -37964,6 +37964,31 @@
       "verification_detail": "remote object ID confirmed",
       "verification_method": "meta_graph_readback",
       "verified_at": "2026-12-16T08:47:42+00:00"
+    },
+    "2026-12-17|generate|threads|credential_block": {
+      "asset": "credential_block",
+      "attempt_count": 0,
+      "content_date": "2026-12-17",
+      "content_id": "credential_block",
+      "credential_block": true,
+      "day_number": 0,
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 10:54:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Az8T8FtpPzfXyYuTrQS-SeU\"}}",
+      "history": [
+        {
+          "at": "2026-12-16T18:54:18+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 10:54:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Az8T8FtpPzfXyYuTrQS-SeU\"}}",
+          "event": "credential_block"
+        }
+      ],
+      "last_attempt_at": "2026-12-16T18:54:18+00:00",
+      "next_retry_at": "2026-12-16T18:54:18+00:00",
+      "platform": "threads",
+      "published": false,
+      "remote_id": "",
+      "slot": "generate",
+      "status": "FAILED",
+      "updated_at": "2026-12-16T18:54:18+00:00",
+      "url": ""
     }
   },
   "version": 1
