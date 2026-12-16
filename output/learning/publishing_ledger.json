@@ -36635,7 +36635,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 06:53:45 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9XxhfB6Rd5dQfUDtogDIHB\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 07:58:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AwbHv7LwHJL1dVbQoAJFHVH\"}}",
       "history": [
         {
           "at": "2026-12-15T18:51:19+00:00",
@@ -36691,21 +36691,26 @@
           "at": "2026-12-16T14:53:45+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 06:53:45 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9XxhfB6Rd5dQfUDtogDIHB\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-16T15:58:17+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 07:58:16 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AwbHv7LwHJL1dVbQoAJFHVH\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-16T14:53:45+00:00",
-      "next_retry_at": "2026-12-16T14:53:45+00:00",
+      "last_attempt_at": "2026-12-16T15:58:17+00:00",
+      "next_retry_at": "2026-12-16T15:58:17+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-16T14:53:45+00:00",
+      "updated_at": "2026-12-16T15:58:17+00:00",
       "url": ""
     },
     "2026-12-16|generate|threads|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
@@ -36740,27 +36745,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T16:10:02+00:00",
+          "attempt": 3,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T16:10:05+00:00",
+          "attempt": 3,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T15:15:42+00:00",
+      "last_attempt_at": "2026-12-16T16:10:02+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-16T15:15:45+00:00",
+      "next_retry_at": "2026-12-16T16:10:05+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-16T15:15:45+00:00",
+      "updated_at": "2026-12-16T16:10:05+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-16|generate|youtube|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
@@ -36780,9 +36800,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T16:09:52+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T16:10:02+00:00",
+          "attempt": 2,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T15:15:28+00:00",
+      "last_attempt_at": "2026-12-16T16:09:52+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -36793,7 +36828,7 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-16T15:15:42+00:00",
+      "updated_at": "2026-12-16T16:10:02+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -37056,11 +37091,11 @@
     },
     "2026-12-16|morning|instagram_story|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 8,
+      "attempt_count": 9,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'The 85C Brew Tip' is too small to function as a high-impact hook in a fast feed; it reads more like a sub-headline.; The 'p3online.in' URL in the sub-headline is a significant trust and brand consistency killer for a premium D2C brand, making it look like a thi",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Top third is text-heavy and competes with the product focal point, risking a text-poster feel.; Social handle (@purepantryprovisions) does not match brand name (Purity Beans), creating confusion.",
       "history": [
         {
           "at": "2026-12-16T00:58:07+00:00",
@@ -37181,20 +37216,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T16:20:37+00:00",
+          "attempt": 9,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T16:23:20+00:00",
+          "attempt": 9,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Top third is text-heavy and competes with the product focal point, risking a text-poster feel.; Social handle (@purepantryprovisions) does not match brand name (Purity Beans), creating confusion.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T15:17:49+00:00",
+      "last_attempt_at": "2026-12-16T16:20:37+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:7.0; The headline 'The 85C Brew Tip' is too small to function as a high-impact hook in a fast feed; it reads more like a sub-headline.; The 'p3online.in' URL in the sub-headline is a significant trust and brand consistency killer for a premium D2C brand, making it look like a thi",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; Top third is text-heavy and competes with the product focal point, risking a text-poster feel.; Social handle (@purepantryprovisions) does not match brand name (Purity Beans), creating confusion.",
         "success": false
       },
-      "next_retry_at": "2026-12-16T15:20:43+00:00",
+      "next_retry_at": "2026-12-16T16:23:20+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-16T15:20:43+00:00",
+      "updated_at": "2026-12-16T16:23:20+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
