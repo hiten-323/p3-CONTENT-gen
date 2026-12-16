@@ -210,7 +210,8 @@ def test_empty_fix_lessons_are_filled_or_skipped():
     assert "- process_match: The poll headline risks being generic." in "\n".join(lines)
     unknown = dict(li, id="linkedin_post|weird|weird_code", code="weird_code", gate="weird")
     lines = df._gate_lines([unknown], "linkedin", today, "linkedin_post")
-    assert not any(l.startswith("- weird_code") for l in lines)
+    weird = [l for l in lines if l.startswith("- weird_code")]
+    assert weird == ["- weird_code: Address this gate's feedback before the next draft."]
 
 
 def test_obstacle_prompt_block_maps_ig_story_and_fills_empty_fix(tmp_path, monkeypatch):

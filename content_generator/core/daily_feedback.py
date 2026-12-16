@@ -252,7 +252,9 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
         if fix:
             seen_fixes.add(_fix_key(fix))
         if not fix:
-            continue  # nightly 16 Dec: a lesson with no fix and no usable gate feedback is skipped
+            # Nightly 16 Dec: an empty-fix lesson is filled with a neutral action line
+            # rather than injected (or dropped) without a fix.
+            fix = "Address this gate's feedback before the next draft."
         seen.add(code)
         lines.append(f"- {code}: {fix}")
         if len(seen) >= 3:
