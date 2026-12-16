@@ -432,8 +432,28 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 250,
+      "feedback": "The hook 'Your instant coffee jar lists Chicory first' is strong but generic \u2014 it could apply to any pure coffee brand. To hit 8+, make it specific to the Indian market reality: 'Flip your Nescafe / Bru / Continental jar. First ingredient: Chicory.' Naming the category leaders creates instant recognition and betrayal. The body 'Bold lists Coffee first. Pure coffee. Zero chicory. Nothing to hide.'",
+      "first_seen": "2026-12-07",
+      "fix": "Lift comment_trigger, follow_cta, curiosity_gap: Hook is decent but generic \u2014 'marketing vs ingredient list' is a known trope. Curiosity gap collapses immediately because the answer (Bold = pure coffee, zero chicory) is given in line 2, leaving no open loop. Relatability is low: no Indian morning ritual, office cup, or chai-vs-coffee texture. Shareability is weak \u2014 no myth-busted, no usable tip, no 'send this' reason. Comment trigger ('first word you see') is a low-effort game, not a conversatio",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|generic_hook",
+      "label": "threads_post",
+      "last_seen": "2026-12-16",
+      "platform": "threads",
+      "reason": "The hook 'Your instant coffee jar lists Chicory first' is strong but generic \u2014 it could apply to any pure coffee brand. To hit 8+, make it specific to the Indian market reality: 'Flip your Nescafe / Bru / Continental jar. First ingredient: Chicory.' Naming the category leaders creates instant recogn",
+      "recent_samples": [
+        "The hook 'Your coffee jar says pure coffee' is generic \u2014 it could be any brand making a purity claim. It fails the betrayal/curiosity test because it doesn't name the deception (chicory) upfront. The body text reveals the conflict too late (line 3), causing an attention drop before the payoff. 'Bold",
+        "The hook 'What is the first word on your ingredient list?' is generic \u2014 it could apply to any food brand, not just coffee, and fails the 2-second scroll-stop test. The body reveals the product (Bold) only at the end, after a flat declarative sentence that offers zero tension, education, or surprise.",
+        "The hook 'Your instant coffee jar lists Chicory first' is strong but generic \u2014 it could apply to any pure coffee brand. To hit 8+, make it specific to the Indian market reality: 'Flip your Nescafe / Bru / Continental jar. First ingredient: Chicory.' Naming the category leaders creates instant recogn"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "metrics_gap",
-      "count": 237,
+      "count": 238,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -507,6 +527,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "llm_viral",
+      "count": 94,
+      "feedback": "viral: score 4.71 < 9.0 (weakest: comment_trigger, follow_cta, relatability, shareability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. The piece is technically competent ASMR but emotionally flat. It sells a texture test, n",
+      "first_seen": "2026-12-07",
+      "fix": "Lift comment_trigger, follow_cta, relatability: The piece is technically competent ASMR but emotionally flat. It sells a texture test, not a better morning. The 'thud vs clink' hook is a pattern interrupt but lacks stakes \u2014 nobody wakes up worrying about granule density. Relatability is low because the kitchen feels staged, not lived-in (no hurry, no sleepy face, no chai vs coffee tension). Shareability is low: 'granules bounce' is not a tip, myth-bust, or 'send to a friend' moment. The comment",
+      "gate": "llm_viral",
+      "id": "yt_short|llm_viral|llm_viral",
+      "label": "yt_short",
+      "last_seen": "2026-12-16",
+      "platform": "youtube",
+      "reason": "viral: score 4.71 < 9.0 (weakest: comment_trigger, follow_cta, relatability, shareability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L",
+      "recent_samples": [
+        "viral: score 7.14 < 9.0 (weakest: comment_trigger, hook). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The ASMR macro style a",
+        "The ASMR macro concept fits YouTube Shorts natively and avoids banned claims. To elevate it, sharpen the curiosity gap in the first 1.5 seconds by directly challenging a common instant coffee assumption rather than just describing a sound.",
+        "viral: score 4.71 < 9.0 (weakest: comment_trigger, follow_cta, relatability, shareability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
       "code": "aesthetic",
       "count": 89,
       "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
@@ -542,6 +582,26 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 60,
+      "feedback": "The hook 'front is a billboard, back is the truth' is a strong concept but the execution loses tension immediately. Line 2 ('Your kitchen jar probably lists chicory as ingredient') contains a grammatical error ('ingredient' missing article/number) that breaks reading flow and kills credibility. The CTA 'Check the back of your jar right now' is good but the transition to the founder sign-off and li",
+      "first_seen": "2026-12-07",
+      "fix": "Lift curiosity_gap, shareability: The text contains a minor grammatical typo ('ingredient .') where a number or word was missed. Ensure the comment trigger ties directly to the reader checking their own kitchen jar. Stronger hook: Unpopular opinion: The front of your coffee jar is marketing. The back is the lie.",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|product_truth",
+      "label": "threads_post",
+      "last_seen": "2026-12-16",
+      "platform": "threads",
+      "reason": "The hook 'front is a billboard, back is the truth' is a strong concept but the execution loses tension immediately. Line 2 ('Your kitchen jar probably lists chicory as ingredient') contains a grammatical error ('ingredient' missing article/number) that breaks reading flow and kills credibility. The",
+      "recent_samples": [
+        "The hook is the strongest line \u2014 it triggers betrayal and curiosity instantly. However, the body copy drops tension by jumping straight to the product name without proving the claim. 'Purica lists one thing' is passive; it does not visually contrast the two labels. The comment trigger asks for a bin",
+        "The hook is vague and could apply to any coffee brand, so it doesn\u2019t instantly stop the scroll. The message doesn\u2019t evoke a strong emotional response\u2014no betrayal or pride angle is present. Brand clarity is moderate because the product is mentioned, but the copy does not position Purity Beans as the ",
+        "The hook 'front is a billboard, back is the truth' is a strong concept but the execution loses tension immediately. Line 2 ('Your kitchen jar probably lists chicory as ingredient') contains a grammatical error ('ingredient' missing article/number) that breaks reading flow and kills credibility. The "
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -603,6 +663,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "llm_viral",
+      "count": 23,
+      "feedback": "viral: score 5.0 < 9.0 (weakest: follow_cta, comment_trigger, shareability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand",
+      "first_seen": "2026-12-07",
+      "fix": "Lift follow_cta, comment_trigger, shareability: Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; widen the gap: \"Why do 90% of instant coffees sound hollow?\" Relatability is the strongest beat \u2014 morning kitchen, used spoon, water ring \u2014 keep that text",
+      "gate": "generic_hook",
+      "id": "yt_short|generic_hook|llm_viral",
+      "label": "yt_short",
+      "last_seen": "2026-12-16",
+      "platform": "youtube",
+      "reason": "viral: score 5.0 < 9.0 (weakest: follow_cta, comment_trigger, shareability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L",
+      "recent_samples": [
+        "viral: score 7.71 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The 85\u00b0C water t",
+        "viral: score 6.4 < 9.0 (weakest: hook, shareability, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+",
+        "viral: score 5.0 < 9.0 (weakest: follow_cta, comment_trigger, shareability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "aesthetic",
       "count": 21,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
@@ -618,6 +698,83 @@
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
       "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 3,
+      "feedback": "The ASMR concept is sound but the execution is sterile. The hook focuses on 'sound' in a silent-feed format without a visual proxy for audio (no waveform, no reaction shot). Scenes 1-2 are static macro shots with zero human presence \u2014 fails the Human Anchor rule and UGC realism requirements. No lived-in details (crumb, spoon, fingerprint) make it look like a 3D render. The script describes audio t",
+      "first_seen": "2026-12-10",
+      "fix": "Lift curiosity_gap, relatability: The ASMR macro concept fits YouTube Shorts natively and avoids banned claims. To elevate it, sharpen the curiosity gap in the first 1.5 seconds by directly challenging a common instant coffee assumption rather than just describing a sound. Stronger hook: Drop your instant coffee on a saucer. If it sounds like dust, you're not drinking coffee.",
+      "gate": "process_match",
+      "id": "yt_short|process_match|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-16",
+      "platform": "youtube",
+      "reason": "The ASMR concept is sound but the execution is sterile. The hook focuses on 'sound' in a silent-feed format without a visual proxy for audio (no waveform, no reaction shot). Scenes 1-2 are static macro shots with zero human presence \u2014 fails the Human Anchor rule and UGC realism requirements. No live",
+      "recent_samples": [
+        "The content scores below the 8.0 threshold due to pacing mismatch (script totals 23s vs 20s target), weak CTA framing ('Subscribe for the next coffee truth' feels generic), and an attention drop in Scene 3 where 'spray-dried blends' introduces a technical comparison without visual proof. The nostalg",
+        "The concept is strong but execution has three attention drops. Scene 1 spoken line ('received 85\u00b0C water at the exact same second') is passive and clinical \u2014 loses the viewer before the visual pays off. Rewrite to active stakes: 'I poured 85\u00b0C water into two jars. One failed instantly.' Scene 2 'Han",
+        "The ASMR concept is sound but the execution is sterile. The hook focuses on 'sound' in a silent-feed format without a visual proxy for audio (no waveform, no reaction shot). Scenes 1-2 are static macro shots with zero human presence \u2014 fails the Human Anchor rule and UGC realism requirements. No live"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 3,
+      "feedback": "Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; widen the gap: \"Why do 90% of instant coffees sound hollow?\" Relatability is the strongest beat \u2014 morn",
+      "first_seen": "2026-12-11",
+      "fix": "Lift follow_cta, comment_trigger, shareability: Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; widen the gap: \"Why do 90% of instant coffees sound hollow?\" Relatability is the strongest beat \u2014 morning kitchen, used spoon, water ring \u2014 keep that text",
+      "gate": "llm_viral",
+      "id": "yt_short|llm_viral|generic_hook",
+      "label": "yt_short",
+      "last_seen": "2026-12-16",
+      "platform": "youtube",
+      "reason": "viral advisory miss: 5.0/9.0, published anyway; lift the weakest dimensions",
+      "recent_samples": [
+        "The hook is strong and immediately addresses the target audience\u2019s ritual, but the curiosity gap is only partially closed\u2014audience still wonders why the 20% chicory is important beyond the label reveal. Tighten the narrative so the mystery (why the ratio matters) is answered in the first 5\u2011second be",
+        "Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to b",
+        "Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; wi"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
+      "code": "generic_hook",
+      "count": 2,
+      "feedback": "Hook is decent but generic \u2014 'marketing vs ingredient list' is a known trope. Curiosity gap collapses immediately because the answer (Bold = pure coffee, zero chicory) is given in line 2, leaving no open loop. Relatability is low: no Indian morning ritual, office cup, or chai-vs-coffee texture. Shareability is weak \u2014 no myth-busted, no usable tip, no 'send this' reason. Comment trigger ('first wor",
+      "first_seen": "2026-12-10",
+      "fix": "Lift comment_trigger, follow_cta, curiosity_gap: Hook is decent but generic \u2014 'marketing vs ingredient list' is a known trope. Curiosity gap collapses immediately because the answer (Bold = pure coffee, zero chicory) is given in line 2, leaving no open loop. Relatability is low: no Indian morning ritual, office cup, or chai-vs-coffee texture. Shareability is weak \u2014 no myth-busted, no usable tip, no 'send this' reason. Comment trigger ('first word you see') is a low-effort game, not a conversatio",
+      "gate": "llm_viral",
+      "id": "threads_post|llm_viral|generic_hook",
+      "label": "threads_post",
+      "last_seen": "2026-12-16",
+      "platform": "threads",
+      "reason": "viral advisory miss: 4.0/9.0, published anyway; lift the weakest dimensions",
+      "recent_samples": [
+        "The piece reads like a product ad, not a Threads-native hot take. Hook is generic ('isn't all coffee' applies to every instant brand). Zero curiosity gap \u2014 you state the product and claims upfront with no open loop. No Indian coffee-life texture (no morning ritual, office pantry, filter-coffee home,",
+        "Hook is decent but generic \u2014 'marketing vs ingredient list' is a known trope. Curiosity gap collapses immediately because the answer (Bold = pure coffee, zero chicory) is given in line 2, leaving no open loop. Relatability is low: no Indian morning ritual, office cup, or chai-vs-coffee texture. Shar"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 1,
+      "feedback": "The hook 'Your coffee jar says pure coffee' creates curiosity but lacks a betrayal trigger \u2014 it feels like a statement, not a revelation. Line 2 ('The back says chicory') is the real hook but buried. Move it to line 1. 'Bold is agglomerated pure coffee' reads like a spec sheet; reframe as a consumer win: 'Bold is 100% coffee, zero chicory, nothing to hide.' The question 'What is the first word on",
+      "first_seen": "2026-12-16",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "threads_post|product_truth|banned_claim:100%",
+      "label": "threads_post",
+      "last_seen": "2026-12-16",
+      "platform": "threads",
+      "reason": "The hook 'Your coffee jar says pure coffee' creates curiosity but lacks a betrayal trigger \u2014 it feels like a statement, not a revelation. Line 2 ('The back says chicory') is the real hook but buried. Move it to line 1. 'Bold is agglomerated pure coffee' reads like a spec sheet; reframe as a consumer",
+      "recent_samples": [
+        "The hook 'Your coffee jar says pure coffee' creates curiosity but lacks a betrayal trigger \u2014 it feels like a statement, not a revelation. Line 2 ('The back says chicory') is the real hook but buried. Move it to line 1. 'Bold is agglomerated pure coffee' reads like a spec sheet; reframe as a consumer"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -762,26 +919,6 @@
     },
     {
       "code": "generic_hook",
-      "count": 244,
-      "feedback": "viral: score 4.86 < 9.0 (weakest: follow_cta, relatability, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 4 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. Hook is a generic challenge, not a specific pattern interrupt. Curiosity gap isn't paid off",
-      "first_seen": "2026-12-07",
-      "fix": "Lift follow_cta, relatability, curiosity_gap: Hook is a generic challenge, not a specific pattern interrupt. Curiosity gap isn't paid off \u2014 the 'one line' ingredient list is described but not shown or quoted. Relatability is low; no Indian coffee-life texture (morning rush, office pantry, filter-coffee home). Format_fit misses Threads native mechanics: no line-breathing for reply-threads, hashtag block kills reach, link placement feels promotional. Follow_cta is absent \u2014 no reason to follow the",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|generic_hook",
-      "label": "threads_post",
-      "last_seen": "2026-12-15",
-      "platform": "threads",
-      "reason": "viral: score 4.86 < 9.0 (weakest: follow_cta, relatability, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 4 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT",
-      "recent_samples": [
-        "The content is generic and forgettable. The hook 'Your morning coffee is lying on the back label' could apply to any coffee brand, causing hook_strength to suffer. The passive tone and late jar reveal (after 3 sentences) creates an attention drop. The content reads like a blog, not a scroll-stopping",
-        "The hook 'Your morning coffee is lying on the back label' is strong and specific, but the body immediately resolves the tension by naming Purica and listing its ingredient in sentence two. This kills the curiosity gap before the reader invests attention. The line 'Check your jar today' is a generic ",
-        "viral: score 4.86 < 9.0 (weakest: follow_cta, relatability, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 4 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
       "count": 183,
       "feedback": "viral: score 5.0 < 9.0 (weakest: hook, comment_trigger). Dimension scores: hook: 3 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. HOOK: The first line 'Your morning coffee should not be a guessing game' is too generic and passive. It doesn't stop the sc",
       "first_seen": "2026-10-24",
@@ -899,26 +1036,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 93,
-      "feedback": "The ASMR macro concept fits YouTube Shorts natively and avoids banned claims. To elevate it, sharpen the curiosity gap in the first 1.5 seconds by directly challenging a common instant coffee assumption rather than just describing a sound.",
-      "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap, relatability: The ASMR macro concept fits YouTube Shorts natively and avoids banned claims. To elevate it, sharpen the curiosity gap in the first 1.5 seconds by directly challenging a common instant coffee assumption rather than just describing a sound. Stronger hook: Drop your instant coffee on a saucer. If it sounds like dust, you're not drinking coffee.",
-      "gate": "llm_viral",
-      "id": "yt_short|llm_viral|llm_viral",
-      "label": "yt_short",
-      "last_seen": "2026-12-15",
-      "platform": "youtube",
-      "reason": "viral advisory miss: 7.9/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "viral: score 7.86 < 9.0 (weakest: curiosity_gap, relatability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The ASMR macro concept",
-        "viral: score 7.14 < 9.0 (weakest: comment_trigger, hook). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The ASMR macro style a",
-        "The ASMR macro concept fits YouTube Shorts natively and avoids banned claims. To elevate it, sharpen the curiosity gap in the first 1.5 seconds by directly challenging a common instant coffee assumption rather than just describing a sound."
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
     },
     {
       "code": "llm_viral",
@@ -2345,26 +2462,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "product_truth",
-      "count": 59,
-      "feedback": "The hook is vague and could apply to any coffee brand, so it doesn\u2019t instantly stop the scroll. The message doesn\u2019t evoke a strong emotional response\u2014no betrayal or pride angle is present. Brand clarity is moderate because the product is mentioned, but the copy does not position Purity Beans as the definitive solution or highlight the zero\u2011chicory claim in a compelling way. To improve, start with",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|product_truth",
-      "label": "threads_post",
-      "last_seen": "2026-12-14",
-      "platform": "threads",
-      "reason": "The hook is vague and could apply to any coffee brand, so it doesn\u2019t instantly stop the scroll. The message doesn\u2019t evoke a strong emotional response\u2014no betrayal or pride angle is present. Brand clarity is moderate because the product is mentioned, but the copy does not position Purity Beans as the",
-      "recent_samples": [
-        "The hook 'Your office coffee jar lists chicory before coffee' is strong and specific \u2014 it passes the betrayal/curiosity test. However, the body copy drops tension immediately by pivoting to Purica's label without visual proof or a 'show, don't tell' moment. The CTA 'Comment ARABICA if your jar says ",
-        "The hook is the strongest line \u2014 it triggers betrayal and curiosity instantly. However, the body copy drops tension by jumping straight to the product name without proving the claim. 'Purica lists one thing' is passive; it does not visually contrast the two labels. The comment trigger asks for a bin",
-        "The hook is vague and could apply to any coffee brand, so it doesn\u2019t instantly stop the scroll. The message doesn\u2019t evoke a strong emotional response\u2014no betrayal or pride angle is present. Brand clarity is moderate because the product is mentioned, but the copy does not position Purity Beans as the "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "aesthetic",
       "count": 57,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
@@ -2418,26 +2515,6 @@
         "The hook 'You have been drinking coffee your entire life' is generic and applies to any coffee brand. It fails the anti-chicory test and does not create curiosity about Purity Beans' purity. 'Freeze-dried granules lock in aroma' is a standard descriptor, not a differentiator. The post reads like a g",
         "REJECTED AS SALES-LED (The hook 'Purista Gourmet Robunda granules lock in crema deeper flavor from the first sip' is a generic benefit claim that could apply to any coffee brand. It stops scrolling for zero seconds. The hook must use a proven pattern like betrayal, curiosity gap, or identity challen",
         "The hook 'Your office coffee jar lists chicory before coffee' is generic \u2014 it could be any anti-chicory brand. It fails the 'only Purity Beans could say this' test. The body reveals Purica too late (line 3) without visual proof or sensory contrast. 'Turn your Purica jar around' assumes the reader al"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 22,
-      "feedback": "viral: score 6.4 < 9.0 (weakest: hook, shareability, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The hook relies on a multi-step instruction rather than a sharp pattern interrupt in the first 2",
-      "first_seen": "2026-12-07",
-      "fix": "Lift hook, shareability, comment_trigger: The hook relies on a multi-step instruction rather than a sharp pattern interrupt in the first 2 seconds. The shareability and comment triggers are slightly generic and need more friction to drive engagement. Ensure the CTA explicitly prompts a YouTube subscription rather than mixed actions. Stronger hook: Stop pouring boiling water over your coffee \u2014 you're burning the aroma before it even hits your cup.",
-      "gate": "generic_hook",
-      "id": "yt_short|generic_hook|llm_viral",
-      "label": "yt_short",
-      "last_seen": "2026-12-14",
-      "platform": "youtube",
-      "reason": "viral: score 6.4 < 9.0 (weakest: hook, shareability, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+",
-      "recent_samples": [
-        "viral: score 5.7 < 9.0 (weakest: comment_trigger, shareability, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. Hoo",
-        "viral: score 7.71 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The 85\u00b0C water t",
-        "viral: score 6.4 < 9.0 (weakest: hook, shareability, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -3726,25 +3803,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 2,
-      "feedback": "The concept is strong but execution has three attention drops. Scene 1 spoken line ('received 85\u00b0C water at the exact same second') is passive and clinical \u2014 loses the viewer before the visual pays off. Rewrite to active stakes: 'I poured 85\u00b0C water into two jars. One failed instantly.' Scene 2 'Hand stirs weakly' introduces a confusing variable \u2014 why stir one and not the other? Remove stirring en",
-      "first_seen": "2026-12-10",
-      "fix": "Lift comment_trigger: The hook and visual contrast (85\u00b0C water test) are exceptionally strong for a YouTube Short, creating an immediate sensory curiosity gap. Relatability is high for home coffee drinkers, and the format pacing matches short-form mechanics well. To push comment performance higher, add a specific prompt asking viewers to comment on what their current instant coffee smells like when boiling water hits it. Stronger hook: Pour 85\u00b0C water over your instant coffee right now. If it sm",
-      "gate": "process_match",
-      "id": "yt_short|process_match|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-13",
-      "platform": "youtube",
-      "reason": "The concept is strong but execution has three attention drops. Scene 1 spoken line ('received 85\u00b0C water at the exact same second') is passive and clinical \u2014 loses the viewer before the visual pays off. Rewrite to active stakes: 'I poured 85\u00b0C water into two jars. One failed instantly.' Scene 2 'Han",
-      "recent_samples": [
-        "The content scores below the 8.0 threshold due to pacing mismatch (script totals 23s vs 20s target), weak CTA framing ('Subscribe for the next coffee truth' feels generic), and an attention drop in Scene 3 where 'spray-dried blends' introduces a technical comparison without visual proof. The nostalg",
-        "The concept is strong but execution has three attention drops. Scene 1 spoken line ('received 85\u00b0C water at the exact same second') is passive and clinical \u2014 loses the viewer before the visual pays off. Rewrite to active stakes: 'I poured 85\u00b0C water into two jars. One failed instantly.' Scene 2 'Han"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "brand",
       "count": 2,
       "feedback": "Overall score 7.8 is below the 8.0 publish threshold. The opening hook (\"YOUR GRANULE SINKS. OURS BLOOMS.\") is strong and brand-specific, but the reel structure has two critical retention drops: (1) Frame 6 repeats the Frame 1 hook verbatim purely to serve the loop, creating a dead 2-second stretch where the viewer expects new information but gets a rewind \u2014 this kills completion rate on repeat vi",
@@ -3780,25 +3838,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 2,
-      "feedback": "Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to beat 1. Relatability is the strongest dimension \u2014 the 7 AM ritual, chipped mug, and generic powder ar",
-      "first_seen": "2026-12-11",
-      "fix": "Lift hook, follow_cta: Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to beat 1. Relatability is the strongest dimension \u2014 the 7 AM ritual, chipped mug, and generic powder are universally Indian. Shareability works via the smell-test comparison but sa",
-      "gate": "llm_viral",
-      "id": "yt_short|llm_viral|generic_hook",
-      "label": "yt_short",
-      "last_seen": "2026-12-13",
-      "platform": "youtube",
-      "reason": "viral advisory miss: 6.9/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "The hook is strong and immediately addresses the target audience\u2019s ritual, but the curiosity gap is only partially closed\u2014audience still wonders why the 20% chicory is important beyond the label reveal. Tighten the narrative so the mystery (why the ratio matters) is answered in the first 5\u2011second be",
-        "Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to b"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
     },
     {
       "code": "editorial",
@@ -6455,24 +6494,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 1,
-      "feedback": "The piece reads like a product ad, not a Threads-native hot take. Hook is generic ('isn't all coffee' applies to every instant brand). Zero curiosity gap \u2014 you state the product and claims upfront with no open loop. No Indian coffee-life texture (no morning ritual, office pantry, filter-coffee home, chai-vs-coffee dynamic). Comment trigger ('first word on the jar label') is a weak gamification tha",
-      "first_seen": "2026-12-10",
-      "fix": "Lift curiosity_gap, relatability, follow_cta: The piece reads like a product ad, not a Threads-native hot take. Hook is generic ('isn't all coffee' applies to every instant brand). Zero curiosity gap \u2014 you state the product and claims upfront with no open loop. No Indian coffee-life texture (no morning ritual, office pantry, filter-coffee home, chai-vs-coffee dynamic). Comment trigger ('first word on the jar label') is a weak gamification that doesn't spark opinion or identity. CTA ('Which one w",
-      "gate": "llm_viral",
-      "id": "threads_post|llm_viral|generic_hook",
-      "label": "threads_post",
-      "last_seen": "2026-12-10",
-      "platform": "threads",
-      "reason": "viral advisory miss: 3.6/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "The piece reads like a product ad, not a Threads-native hot take. Hook is generic ('isn't all coffee' applies to every instant brand). Zero curiosity gap \u2014 you state the product and claims upfront with no open loop. No Indian coffee-life texture (no morning ritual, office pantry, filter-coffee home,"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
     },
     {
       "code": "editorial",
@@ -9471,24 +9492,6 @@
       "reason": "The hook works well for attention, but the opening line could be tighter to stop the scroll instantly. The 'dull means air and filler' metaphor is clever but requires a moment to decode. Consider sharpening the first 2 seconds. The education on Ultra Blend's 80/20 blend is clear and honest, which bu",
       "recent_samples": [
         "The hook works well for attention, but the opening line could be tighter to stop the scroll instantly. The 'dull means air and filler' metaphor is clever but requires a moment to decode. Consider sharpening the first 2 seconds. The education on Ultra Blend's 80/20 blend is clear and honest, which bu"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "salesy_follow",
-      "count": 1,
-      "feedback": "REJECTED AS SALES-LED (The content fails the primary engagement metric (Follows) because it is a transactional ad disguised as education. The hook ('commercial blends are engineered for black water') is a weak accusation that does not validate the user's pain point sufficiently to force a save or follow. It lacks the 'smart buyer' identity trigger required for this audience. The price reveal is go",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "salesy_follow",
-      "id": "reel_1|salesy_follow|salesy_follow",
-      "label": "reel_1",
-      "last_seen": "2026-12-07",
-      "platform": "instagram",
-      "reason": "REJECTED AS SALES-LED (The content fails the primary engagement metric (Follows) because it is a transactional ad disguised as education. The hook ('commercial blends are engineered for black water') is a weak accusation that does not validate the user's pain point sufficiently to force a save or fo",
-      "recent_samples": [
-        "REJECTED AS SALES-LED (The content fails the primary engagement metric (Follows) because it is a transactional ad disguised as education. The hook ('commercial blends are engineered for black water') is a weak accusation that does not validate the user's pain point sufficiently to force a save or fo"
       ],
       "stage": "generation",
       "status": "gate_holding"
