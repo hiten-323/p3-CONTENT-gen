@@ -36635,7 +36635,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 01:29:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AxZcYZQ3fHwtHfbxB-lR7jc\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 02:37:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Aiinq62_Kn1LkRdg3yVZ4BY\"}}",
       "history": [
         {
           "at": "2026-12-15T18:51:19+00:00",
@@ -36666,16 +36666,21 @@
           "at": "2026-12-16T09:29:18+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 01:29:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AxZcYZQ3fHwtHfbxB-lR7jc\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-16T10:37:10+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Wednesday, 16-Dec-26 02:37:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Aiinq62_Kn1LkRdg3yVZ4BY\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-16T09:29:18+00:00",
-      "next_retry_at": "2026-12-16T09:29:18+00:00",
+      "last_attempt_at": "2026-12-16T10:37:10+00:00",
+      "next_retry_at": "2026-12-16T10:37:10+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-16T09:29:18+00:00",
+      "updated_at": "2026-12-16T10:37:10+00:00",
       "url": ""
     },
     "2026-12-16|generate|threads|pb_a058e1819c": {
@@ -36976,11 +36981,11 @@
     },
     "2026-12-16|morning|instagram_story|pb_a058e1819c": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-16",
       "content_id": "pb_a058e1819c",
       "day_number": 349,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline 'THE 85C BREW TIP' feels a bit generic and text-poster heavy, lacking a strong visual context for what that actually means.; Background is a flat purple gradient lacking rich textures, lighting depth, or tactile coffee atmosphere.; Too many competing elements near t",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Top third is text-heavy and reads like an informational poster rather than a visual hero; Bottom CTA banner clutters the composition and competes with the product; Label design is busy with bean illustrations, reducing premium sharpness",
       "history": [
         {
           "at": "2026-12-16T00:58:07+00:00",
@@ -37026,20 +37031,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-16T11:04:54+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-16T11:08:45+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Top third is text-heavy and reads like an informational poster rather than a visual hero; Bottom CTA banner clutters the composition and competes with the product; Label design is busy with bean illustrations, reducing premium sharpness",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-16T10:01:08+00:00",
+      "last_attempt_at": "2026-12-16T11:04:54+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline 'THE 85C BREW TIP' feels a bit generic and text-poster heavy, lacking a strong visual context for what that actually means.; Background is a flat purple gradient lacking rich textures, lighting depth, or tactile coffee atmosphere.; Too many competing elements near t",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Top third is text-heavy and reads like an informational poster rather than a visual hero; Bottom CTA banner clutters the composition and competes with the product; Label design is busy with bean illustrations, reducing premium sharpness",
         "success": false
       },
-      "next_retry_at": "2026-12-16T10:03:31+00:00",
+      "next_retry_at": "2026-12-16T11:08:45+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-16T10:03:31+00:00",
+      "updated_at": "2026-12-16T11:08:45+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null

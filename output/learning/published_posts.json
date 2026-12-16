@@ -14574,10 +14574,11 @@
     "fetch_attempts_by_window": {
       "early": 5,
       "24h": 5,
-      "72h": 3
+      "72h": 5
     },
     "failed_windows": [
       "24h",
+      "72h",
       "early"
     ],
     "measurement_status": "pending",
@@ -14938,7 +14939,21 @@
     "ledger_key": "2026-12-16|morning|instagram|pb_a058e1819c|carousel",
     "publication_status": "VERIFIED_LIVE",
     "insights_recorded": false,
-    "measurement_snapshots": [],
+    "measurement_snapshots": [
+      {
+        "window": "early",
+        "target_hours": 2,
+        "measured_at": "2026-12-16T11:03:02",
+        "metrics": {
+          "views": null,
+          "reach": 2,
+          "saves": 0,
+          "shares": 0,
+          "comments": 0,
+          "likes": 0
+        }
+      }
+    ],
     "fetch_attempts_by_window": {},
     "failed_windows": [],
     "measurement_status": "pending",
@@ -14960,7 +14975,23 @@
     "ledger_key": "2026-12-16|morning|facebook|pb_a058e1819c",
     "publication_status": "VERIFIED_LIVE",
     "insights_recorded": false,
-    "measurement_snapshots": [],
+    "measurement_snapshots": [
+      {
+        "window": "early",
+        "target_hours": 2,
+        "measured_at": "2026-12-16T11:03:04+00:00",
+        "actual_age_hours": 2.25,
+        "metrics": {
+          "likes": 0,
+          "comments": 0,
+          "views": 0,
+          "reach": 0,
+          "clicks": 0,
+          "video_views": 0
+        },
+        "source": "facebook_native_api"
+      }
+    ],
     "fetch_attempts_by_window": {},
     "failed_windows": [],
     "measurement_status": "pending",
