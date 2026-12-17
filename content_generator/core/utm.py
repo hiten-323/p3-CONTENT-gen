@@ -40,7 +40,7 @@ _SOURCE = {
     "instagram_post": "instagram", "carousel": "instagram", "reel_1": "instagram",
     "growth_reel": "instagram", "stories": "instagram", "story": "instagram",
     "instagram_story": "instagram", "instagram": "instagram",
-    "facebook_post": "facebook", "facebook": "facebook",
+    "facebook_post": "facebook", "facebook": "facebook", "growth_reel_fb": "facebook",
     "threads_post": "threads", "threads": "threads",
     "linkedin_post": "linkedin", "linkedin": "linkedin",
     "yt_short": "youtube", "evening_yt_short": "youtube", "youtube": "youtube",

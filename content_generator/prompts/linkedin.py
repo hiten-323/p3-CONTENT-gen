@@ -40,6 +40,7 @@ CONTENT CONSTRAINTS & COMPLIANCE:
 - Single B2B CTA only: invite businesses to request a B2B office sample pack or discuss corporate pantry pricing (e.g., "Comment 'PANTRY' or DM us for a B2B office sample pack"). Samples are for businesses only; never offer free samples to consumers and never use the word free.
 - NEVER mention any Instagram handle or "follow us" line; LinkedIn has no consumer follow CTA.
 - Do NOT include external URLs or website links in the post body (links belong exclusively in the first comment).
+- HARD RULE — NO INVENTED ANECDOTES: never write a story, quote, meeting, complaint, request or conversation involving a buyer, retailer, shopkeeper, distributor, co-packer, supplier, customer, café owner, office client, or family member (mother, father, dadi, nani, grandmother, cousin). Do not invent a city, a person, a quote in quotation marks, or a past event such as "we scrapped the print queue". Only use a personal or third-party story the founder has confirmed in writing; otherwise teach the point with checkable product, label and process facts.
 - Strict truthfulness: No unverified retail anecdotes, no fabricated co-packer disputes, no knocking competitors, no health claims, no invented prices, stock, reviews, metrics, or urgency.
 - Never write a hundred-percent claim (no "100" followed by a percent sign), fresh, lab tested, single-origin, bean/beans (except the brand name Purity Beans), or "factory in Punjab" ("factory rates" is fine).
 - Name Purity Beans at least once in the body or brand_bridge.

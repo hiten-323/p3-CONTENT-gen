@@ -807,6 +807,48 @@ def render_for(piece: dict, render_label: str, day: int, on_date=None) -> str | 
         return None
 
 
+def passed_copy_path(out_path: str) -> str:
+    """Sidecar that keeps the last render which passed the 8.0 visual gate."""
+    base = out_path[:-4] if out_path.endswith(".mp4") else out_path
+    return base + "_passed.mp4"
+
+
+def _keep_passed_copy(out_path: str) -> None:
+    """Nightly 17 Dec: growth_reel passed at 8.0, then the upload failed (400).
+
+    Later retries re-rendered into the same _ad.mp4 and the new renders missed
+    the gate, so the passed video was lost. Keep a copy for upload retries.
+    """
+    try:
+        import shutil
+        shutil.copy2(out_path, passed_copy_path(out_path))
+    except Exception as exc:
+        logger.warning("[ad_creator] could not keep passed copy: %s", type(exc).__name__)
+
+
+def reuse_passed_render(render_label: str, day: int, on_date=None, gate=None) -> str | None:
+    """The kept passed render, only if it clears the unchanged 8.0 visual gate again."""
+    ds = on_date.isoformat() if hasattr(on_date, "isoformat") else str(on_date or "")[:10]
+    out_dir = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
+    kept = passed_copy_path(os.path.join(out_dir, f"{render_label}_day{day}_{ds or 'today'}_ad.mp4"))
+    if not os.path.isfile(kept) or os.path.getsize(kept) < 10_000:
+        return None
+    if gate is None:
+        from content_generator.creative import visual_gate
+        gate = lambda path: visual_gate.evaluate_video(path, {"requires_jar": False}, visual_gate.recent_layouts())
+    try:
+        verdict = gate(kept) or {}
+    except Exception as exc:
+        logger.warning("[ad_creator] kept render re-check failed: %s", type(exc).__name__)
+        return None
+    if verdict.get("passed"):
+        logger.info("[ad_creator] reusing kept %s render; it passed the 8.0 visual gate again", render_label)
+        return kept
+    logger.warning("[ad_creator] kept %s render no longer clears the 8.0 visual gate: %s",
+                   render_label, [str(r) for r in (verdict.get("reasons") or [])][:4])
+    return None
+
+
 def render_until_pass(piece: dict, out_path: str, *, label: str, day: int = 0, on_date: str = "",
                       gate=None, max_tries: int | None = None) -> str | None:
     """Render, gate at the unchanged 8.0 bar, try the next template on a miss; log every miss."""
@@ -826,6 +868,7 @@ def render_until_pass(piece: dict, out_path: str, *, label: str, day: int = 0, o
             continue
         verdict = gate(out_path) or {}
         if verdict.get("passed"):
+            _keep_passed_copy(out_path)
             stamp(piece, tid, label)
             piece["video_render"] = {k: meta[k] for k in ("template", "grade", "duration", "shots", "music")}
             logger.info("[ad_creator] %s %s passed the 8.0 visual gate", label, tid)

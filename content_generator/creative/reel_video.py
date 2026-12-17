@@ -214,6 +214,15 @@ def build_reel_video(reel: dict, day: int, label: str = "reel_video", on_date=No
     except Exception as exc:
         logger.debug("[reel_video] product reel lookup skipped: %s", exc)
     fast_cut = isinstance(reel, dict) and reel.get("growth_template_id") == "fast_cut_curiosity"
+    # Nightly 17 Dec: a reel whose upload failed is retried with the render that
+    # already passed 8.0, re-checked at the same gate, instead of a fresh render.
+    try:
+        from content_generator.creative.ad_creator import reuse_passed_render
+        kept = reuse_passed_render(label, day, on_date)
+        if kept:
+            return kept
+    except Exception as exc:
+        logger.debug("[reel_video] kept render lookup skipped: %s", exc)
     # Ad-creator edit first: beat-synced 1-3s cuts, motion, kinetic captions,
     # grade and CTA end card on the real jar cutouts. Same 8.0 gate; on a miss
     # the existing cinematic and real-photo paths below still run.

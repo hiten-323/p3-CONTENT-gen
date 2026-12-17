@@ -372,6 +372,14 @@ def enforce_portfolio(content: dict, regenerate=None, max_retries: int | None = 
             improved = regenerate(label, current, asset.get("feedback") or "")
             if isinstance(improved, dict) and improved:
                 merged = {**current, **improved, "_growth_attempts": current["_growth_attempts"]}
+                if label == "growth_reel_fb":
+                    # Nightly 17 Dec: a growth rewrite brought back an untagged
+                    # https://p3online.in caption link. Tag caption links (never on-screen text).
+                    try:
+                        from content_generator.scheduler.daily import _inject_brand_into_piece
+                        _inject_brand_into_piece(label, merged)
+                    except Exception:
+                        pass
                 _place(content, label, merged)
         summary = review_portfolio(content, max_retries=budget)
         rounds += 1

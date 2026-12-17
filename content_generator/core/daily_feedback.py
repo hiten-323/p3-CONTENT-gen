@@ -203,6 +203,42 @@ def _row_scope(row: dict) -> str:
     return scope
 
 
+_TRUTH_CODES = ("product_truth", "brand", "banned_claim")
+# Praise or suggested hooks that push an invented founder / buyer / retailer story.
+_LINKEDIN_STORY_PRAISE = re.compile(
+    r"founder stor|founder-story|retailer|co-packer|distributor anecdote|buyer|anecdote|"
+    r"cafe[- ]owner|café owner|customer (?:told|asked)|told us|asked us",
+    re.I,
+)
+_LINKEDIN_TRUTH_FIX = (
+    "Remove any buyer, retailer, co-packer, customer or family anecdote or quote; "
+    "use only checkable label, process and product facts."
+)
+
+
+def _is_truth_row(row: dict) -> bool:
+    code = str(row.get("code") or row.get("gate") or "").lower()
+    gate = str(row.get("gate") or "").lower()
+    return any(code.startswith(c) or gate.startswith(c) for c in _TRUTH_CODES)
+
+
+def _truth_reason(row: dict) -> str:
+    """The actual brand / product-truth rejection text for a lesson row."""
+    cands = [str(row.get("reason") or "")] + [str(x) for x in (row.get("recent_samples") or [])] + [str(row.get("feedback") or "")]
+    brand = [c for c in cands if "brand:" in c or "product truth:" in c or "banned claim" in c.lower()
+             or "prohibited" in c.lower() or "utm_" in c]
+    text = " ".join((brand[0] if brand else cands[0]).split())
+    text = re.sub(r"^brand:\s*", "", text)
+    return text[:220]
+
+
+def _linkedin_clean(fix: str) -> str:
+    """Drop LinkedIn feedback sentences that praise or suggest founder/buyer anecdotes."""
+    parts = re.split(r"(?<=[.!?])\s+", str(fix or ""))
+    kept = [p for p in parts if not _LINKEDIN_STORY_PRAISE.search(p)]
+    return " ".join(kept).strip()
+
+
 def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> list[str]:
     """Most recent recurring gate holds (last 3 days), each with its fix. No raw counts.
 
@@ -230,12 +266,33 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
     def newest(rows):
         return sorted(rows, key=lambda r: (str(r.get("last_seen") or ""), int(r.get("count") or 0)), reverse=True)
     recent = newest(own) + newest(legacy)
+    truth_first: list[dict] = []
+    if label == "growth_reel_fb":
+        # Nightly 17 Dec: growth_reel_fb was rejected by brand / product truth
+        # ("fresh", medical claim, link without utm_source/utm_medium) but its
+        # feedback listed only generic_hook and llm_viral. Truth holds from the
+        # last 7 days go first, with the actual rejection text.
+        cutoff7 = (today - dt.timedelta(days=7)).isoformat()
+        pool = [r for r in lessons if isinstance(r, dict) and _row_scope(r) == "growth_reel_fb"
+                and str(r.get("last_seen") or "") >= cutoff7 and r.get("status") != "external" and _is_truth_row(r)]
+        truth_first = newest(pool)[:2]
+        recent = truth_first + [r for r in recent if r not in truth_first]
     if not recent:
         return []
     seen_fixes: set[str] = set()
     lines = ["GATE HOLDS IN THE LAST 3 DAYS (fix these first):"]
     seen = set()
+    truth_ids = {id(r) for r in truth_first}
     for row in recent:
+        if id(row) in truth_ids:
+            code = str(row.get("code") or row.get("gate") or "product_truth")
+            if code in seen:
+                continue
+            reason = _truth_reason(row)[:120]
+            fix = "Fix the rejection; tag every link with utm_source, utm_medium, utm_campaign."
+            lines.append(f"- {code}: rejected for: {reason} {fix}" if reason else f"- {code}: {fix}")
+            seen.add(code)
+            continue
         code = str(row.get("code") or row.get("gate") or "")
         if not code or code in seen:
             continue
@@ -255,10 +312,21 @@ def _gate_lines(lessons: list, plat: str, today: dt.date, label: str = "") -> li
             # Nightly 16 Dec: an empty-fix lesson is filled with a neutral action line
             # rather than injected (or dropped) without a fix.
             fix = "Address this gate's feedback before the next draft."
+        if label == "linkedin_post":
+            # Nightly 17 Dec: LinkedIn feedback praised the "founder story angle",
+            # which steers the writer back to unverifiable anecdotes.
+            fix = _linkedin_clean(fix)
+            if not fix:
+                fix = _LINKEDIN_TRUTH_FIX if code in ("product_truth", "brand") else _DEFAULT_FIX.get(code, "")
+                fix = _linkedin_clean(fix) or "Lead with a checkable label, process or product fact."
         seen.add(code)
         lines.append(f"- {code}: {fix}")
         if len(seen) >= 3:
             break
+    if label == "linkedin_post":
+        lines = [ln for ln in lines if ln.startswith("GATE HOLDS") or not _LINKEDIN_STORY_PRAISE.search(ln)]
+        if len(lines) == 1:
+            lines.append(f"- product_truth: {_LINKEDIN_TRUTH_FIX}")
     return lines
 
 

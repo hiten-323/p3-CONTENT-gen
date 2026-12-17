@@ -725,8 +725,25 @@ def _post_direct_binary(video_path: str, init_params: dict, *, label: str) -> di
             "offset": "0",
             "file_size": str(file_size),
         }
-        with open(video_path, "rb") as fh:
-            up_resp = requests.post(upload_uri, headers=headers, data=fh, timeout=120)
+        up_resp = None
+        transfer_tries = max(1, int(os.getenv("IG_UPLOAD_TRANSFER_TRIES", "3")))
+        for transfer_try in range(transfer_tries):
+            try:
+                with open(video_path, "rb") as fh:
+                    up_resp = requests.post(upload_uri, headers=headers, data=fh, timeout=120)
+            except requests.RequestException as exc:
+                up_resp = None
+                logger.warning("[instagram] %s upload transfer error: %s", label, type(exc).__name__)
+            if up_resp is not None and up_resp.status_code in (200, 201):
+                break
+            if transfer_try + 1 < transfer_tries:
+                import time as _time
+                logger.warning("[instagram] %s upload transfer failed (%s); retrying %d/%d",
+                               label, getattr(up_resp, "status_code", "network"), transfer_try + 2, transfer_tries)
+                if not os.getenv("PYTEST_CURRENT_TEST"):
+                    _time.sleep(5 * (transfer_try + 1))
+        if up_resp is None:
+            return {"success": False, "media_id": "", "error": "resumable_transfer_failed: network"}
         if up_resp.status_code not in (200, 201):
             return {"success": False, "media_id": "", "error": f"resumable_transfer_failed: {up_resp.status_code}"}
 

@@ -758,6 +758,16 @@ def main() -> int:
         if due:
             log.warning("Evening backstop: %s still missing %s; publishing them now.", y, due)
             date, ist_hour, only = y, 23, set(due)
+    if not override:
+        # Nightly 17 Dec: after 22:05 IST, dispatch daily slot=evening when no
+        # evening run has started. Needs a token with actions:write in env.
+        try:
+            from content_generator.scheduler import evening_backstop
+            verdict = evening_backstop.maybe_dispatch(now_ist)
+            if not verdict.startswith("skip:before"):
+                log.warning("[retry] evening backstop: %s", verdict)
+        except Exception as exc:
+            log.warning("[retry] evening backstop skipped: %s", exc)
     content, why = _load_content(date)
     if content is None:
         log.info("No pack for %s yet (%s); carry-over waits for today's generate.", date, why)
@@ -776,6 +786,16 @@ def main() -> int:
         log.info("Nothing unposted (or all in backoff) for %s.", date)
         return 0
     log.warning("Unposted today: %s", todo)
+
+    # 0a. Nightly 17 Dec: regenerate pieces brand validation rejects (linkedin_post
+    # anecdote loop, growth_reel_fb truth/UTM rejections), reasons fed back.
+    try:
+        if regenerate_brand_rejected(content, records):
+            content, _why = _load_content(date)
+            if content is None:
+                return 0
+    except Exception as exc:
+        log.warning("[retry] brand-rejection regen skipped: %s", exc)
 
     # 0. A piece held only by the 9.0 viral score is publishable (advisory flag).
     if release_viral_only_holds(content):
@@ -912,6 +932,117 @@ def main() -> int:
             log.exception("[retry] failure alert could not be delivered")
         return 1
     return 0
+
+
+
+# Nightly 17 Dec: brand validation rejects a piece (e.g. linkedin_post with an
+# unverifiable buyer / co-packer / family anecdote) but the publisher only logs
+# "Skipping linkedin_post — held; not attempted" and writes no ledger row, so
+# labels_to_regen never queued it. LinkedIn also drops out of todo outside its
+# 08:00-10:30 IST window. These labels are regenerated when brand validation
+# rejects them, whatever the posting window; publishing still goes through the
+# unchanged gates and the normal LinkedIn window.
+BRAND_REGEN_LABELS = ("linkedin_post", "growth_reel_fb")
+BRAND_REGEN_TARGET = {"linkedin_post": "linkedin", "growth_reel_fb": "evening_fb"}
+BRAND_REGEN_MAX_ROUNDS = int(os.getenv("BRAND_REGEN_MAX_ROUNDS", "3"))
+
+
+def brand_rejection_reasons(label: str, piece: dict) -> list[str]:
+    """Brand-validation errors for a saved piece ([] when it passes or cannot be checked)."""
+    if not isinstance(piece, dict) or not piece:
+        return []
+    try:
+        from content_generator.core.brand_validator import validate_asset
+        ok, errs = validate_asset(label, piece)
+    except Exception as exc:
+        log.warning("[retry] brand check for %s failed to run: %s", label, exc)
+        return []
+    if ok:
+        return []
+    return [str(e) for e in (errs or [])] or ["brand validation rejected the piece"]
+
+
+def _target_live(records: list[dict], target: str) -> bool:
+    slot, platforms, _labels, _hour = TARGETS[target]
+    return any(_row_covers(r, target, slot, platforms) for r in records or [])
+
+
+def brand_rejected_labels(content: dict, records: list[dict]) -> dict[str, list[str]]:
+    """{label: rejection reasons} for unposted pieces that brand validation rejects."""
+    out: dict[str, list[str]] = {}
+    if not isinstance(content, dict):
+        return out
+    active = active_targets()
+    try:
+        from content_generator.core.live_piece_guard import live_labels
+        live = set(live_labels(content, records))
+    except Exception:
+        live = set()
+    rounds = content.get("brand_regen_rounds") or {}
+    for label in BRAND_REGEN_LABELS:
+        target = BRAND_REGEN_TARGET[label]
+        if target not in active or label in live or _target_live(records, target):
+            continue
+        if int(rounds.get(label) or 0) >= BRAND_REGEN_MAX_ROUNDS:
+            continue
+        piece = _piece_slot(content, label)[2]
+        reasons = brand_rejection_reasons(label, piece or {})
+        if reasons:
+            out[label] = reasons
+    return out
+
+
+def regenerate_brand_rejected(content: dict, records: list[dict]) -> list[str]:
+    """Regenerate brand-rejected pieces from scratch with the rejection reasons fed back.
+
+    The editorial loop re-runs schema, brand validation, the 8.0 editorial score
+    and the viral check on every new draft; nothing here approves or publishes.
+    """
+    rejected = brand_rejected_labels(content, records)
+    if not rejected:
+        return []
+    if "growth_reel_fb" in rejected and isinstance(content.get("growth_reel_fb"), dict):
+        # Deterministic fix first: tag caption/CTA store links with UTM (never on-screen text).
+        try:
+            from content_generator.scheduler.daily import _inject_brand_into_piece
+            _inject_brand_into_piece("growth_reel_fb", content["growth_reel_fb"])
+        except Exception as exc:
+            log.warning("[retry] growth_reel_fb UTM tagging skipped: %s", exc)
+        left = brand_rejection_reasons("growth_reel_fb", content["growth_reel_fb"])
+        if not left:
+            log.info("[retry] growth_reel_fb brand rejection cleared by UTM tagging; gates re-checked at publish")
+            rejected.pop("growth_reel_fb")
+            from content_generator.pipeline.generator import save_content as _save_tagged
+            _save_tagged(content)
+            if not rejected:
+                return ["growth_reel_fb"]
+        else:
+            rejected["growth_reel_fb"] = left
+    rounds = content.setdefault("brand_regen_rounds", {})
+    notes = content.setdefault("brand_regen_feedback", {})
+    for label, reasons in rejected.items():
+        rounds[label] = int(rounds.get(label) or 0) + 1
+        notes[label] = ("Previous draft REJECTED by brand validation: " + " | ".join(reasons))[:900]
+        log.warning("[retry] %s rejected by brand validation; regenerating (round %d/%d) with reasons: %s",
+                    label, rounds[label], BRAND_REGEN_MAX_ROUNDS, reasons[:4])
+    labels = list(rejected)
+    mark_fresh(content, labels)
+    for label in labels:
+        piece = _piece_slot(content, label)[2]
+        if isinstance(piece, dict):
+            piece["regen_feedback"] = notes[label]
+    from content_generator.scheduler.daily import _do_editorial
+    _do_editorial(content, only=set(labels))
+    from content_generator.pipeline.generator import save_content
+    save_content(content)
+    for label in labels:
+        piece = _piece_slot(content, label)[2] or {}
+        still = brand_rejection_reasons(label, piece)
+        if still:
+            log.warning("[retry] %s still rejected by brand validation after regen: %s", label, still[:4])
+        else:
+            log.info("[retry] %s passes brand validation after regen (all gates still apply)", label)
+    return labels
 
 
 def growth_reel_window_open_now(date: str, now_ist: dt.datetime | None = None) -> bool:
