@@ -473,7 +473,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 888,
+      "count": 909,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -492,7 +492,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 838,
+      "count": 859,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -511,27 +511,27 @@
     },
     {
       "code": "aesthetic",
-      "count": 415,
-      "feedback": "layout_overused_in_last_9:hero_split",
+      "count": 427,
+      "feedback": "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed look and lacks modern premium D2C aesthetic; Flat, pale cream background color feels washed out and unappetizing; Product image looks like a heavily cropped, pasted cutout rather than a natural, sharp jar sitting on a real surface",
       "first_seen": "2026-12-10",
-      "fix": "Use a layout not seen in the last nine grid tiles.",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. One single hero shot; no split screen or duplicate jar. Keep the whole jar inside the frame with margin on every side.",
       "gate": "visual_gate_rejected",
       "id": "stories|visual_gate_rejected|aesthetic",
       "label": "ig_story",
       "last_seen": "2026-12-17",
       "platform": "instagram_story",
-      "reason": "layout_overused_in_last_9:hero_split",
+      "reason": "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed look and lacks modern premium D2C aesthetic; Flat, pale cream background color feels washed out and unappetizing; Product image looks like a heavily cropped, pasted cutout rather than a natural, sharp jar sitting on a real sur",
       "recent_samples": [
-        "layout_overused_in_last_9:hero_mirror",
-        "same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
-        "layout_overused_in_last_9:hero_split"
+        "aesthetic_below_8.0:4.0; Jar cutout is amateurish and unpolished, floating awkwardly against the background without proper shadows or grounding on a surface; Flat, muddy brown background gradient lacks the rich lighting and depth expected of a premium D2C brand; Typography and layout feel cramped an",
+        "layout_overused_in_last_9:hero_side",
+        "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed look and lacks modern premium D2C aesthetic; Flat, pale cream background color feels washed out and unappetizing; Product image looks like a heavily cropped, pasted cutout rather than a natural, sharp jar sitting on a real sur"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 328,
+      "count": 335,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -549,7 +549,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 286,
+      "count": 289,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -568,7 +568,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 267,
+      "count": 274,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -586,7 +586,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 267,
+      "count": 274,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -604,16 +604,16 @@
     },
     {
       "code": "aesthetic",
-      "count": 168,
+      "count": 171,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
-      "fix": "No platform badges, part counters or metadata strips on the frame.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
       "gate": "aesthetic",
       "id": "reel_1|aesthetic|aesthetic",
       "label": "reel_1",
       "last_seen": "2026-12-17",
       "platform": "instagram",
-      "reason": "weak_hierarchy:60/41",
+      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Product jar is too small in the frame to dominate as the hero; Headline 'SAVE FOR LATER' is a passive hook, not a craving driver",
       "recent_samples": [
         "The hook is strong and immediately highlights a pain point. Keep the opening line crisp; consider adding a visual cue in the first 2 seconds (e.g., a quick close\u2011up of the competing label) to reinforce the shock. Reduce repetition of Ultra Blend mention \u2013 one disclosure is enough. Tighten the captio",
         "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -664,22 +664,40 @@
     },
     {
       "code": "aesthetic",
-      "count": 109,
+      "count": 110,
       "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-09",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. High-contrast headline (cream on espresso or espresso on cream).",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow. No URL or link on the image; at most the bare domain in the footer.",
       "gate": "aesthetic",
       "id": "stories|aesthetic|aesthetic",
       "label": "stories",
       "last_seen": "2026-12-17",
       "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Too many copy blocks (top tag, headline, subhead, bottom CTA) make it read like a text poster rather than a visual stop.; Subhead copy is low contrast and too small for fast-feed legibility.",
+      "reason": "aesthetic_below_8.0:4.0; The background gradient is muddy and flat, lacking rich depth or premium texture.; Too much text clutter at the top (pill tag, main headline, and subheadline/URL string) competing for attention.; The jar feels artificially composited with a harsh drop shadow rather than rest",
       "recent_samples": [
         "A story frame that misses the 8.0 visual gate stays held and is not posted.",
         "Good educational content with clear water temperature guidance. The hook is serviceable but could be punchier. The poll integration increases dwell time effectively. Ensure water temperature visual demonstration is prominent - show the pouring action and cooling effect clearly.",
         "Use a different layout and the next background provider. Do not repeat a failed plate."
       ],
       "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:pexels",
+      "count": 109,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-07",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pexels",
+      "label": "growth_reel",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "pexels:rejected_after_visual_gate",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -743,24 +761,6 @@
       "status": "advisory_published"
     },
     {
-      "code": "provider:pexels",
-      "count": 104,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-07",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pexels",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "pexels:rejected_after_visual_gate",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 103,
       "feedback": "viral: score 8.0 < 9.0 (weakest: format_fit). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The piece has strong sensory details and excellent Indian morning context. To maximize format fit for a fast-paced growth reel, ensure the on-scre",
@@ -781,6 +781,24 @@
       "status": "advisory_published"
     },
     {
+      "code": "aesthetic",
+      "count": 95,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "growth_reel|visual_gate|aesthetic",
+      "label": "growth_reel",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; thumb_stop:5.0; Two-line headline at the top reads like a text poster/catalog listing rather than a scroll-stopping hook; Copy is not big or high-contrast enough to register at thumbnail size",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 94,
       "feedback": "brand: ['product truth: invented product claim', 'product truth: invented product claim']",
@@ -798,24 +816,6 @@
         "brand: ['product truth: invented product claim', 'product truth: invented product claim']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 91,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "growth_reel|visual_gate|aesthetic",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "ad_creator_visual_gate:pov_ritual: aesthetic_below_8.0:4.0; The background looks muddy and lacks rich color depth or sophisticated lighting.; Typography feels dated with awkward font choices and lacks strong, modern contrast.; The jar appears floating rather than sitting naturally on a defined, polished surface.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -839,6 +839,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 83,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "reel_1|visual_gate|aesthetic",
+      "label": "reel_1",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:5.0; thumb_stop:5.0; Gold headline lacks sufficient contrast against the dark background for quick readability at thumbnail size.; Label copy is illegible at small scale; the image relies on a pack shot rather than a hero close-up of the product.",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 82,
       "feedback": "The piece hits a very authentic Indian household nerve with the filter coffee vs. instant debate. To elevate it further, widen the curiosity gap in the second line so the reader wonders how Purista solves the compromise without losing strength.",
@@ -859,21 +877,60 @@
       "status": "advisory_published"
     },
     {
-      "code": "aesthetic",
-      "count": 81,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "reel_1|visual_gate|aesthetic",
-      "label": "reel_1",
+      "code": "provider:hf_cogvideo",
+      "count": 74,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-08",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_cogvideo",
+      "label": "growth_reel",
       "last_seen": "2026-12-17",
       "platform": "instagram",
-      "reason": "ad_creator_visual_gate:asmr_macro: aesthetic_below_8.0:5.0; thumb_stop:5.0; Headline is too long and reads like a catalog caption rather than a scroll-stopping hook.; Typographic hierarchy is weak; top serif text competes with the label and lacks high contrast for fast feeds.",
+      "reason": "hf_cogvideo:empty_result_or_missing_file",
       "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+        "This video provider failed. Use the next source. Do not generate a jar or a package.",
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
-      "stage": "video_render",
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:hf_hunyuan",
+      "count": 74,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-08",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_hunyuan",
+      "label": "growth_reel",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "hf_hunyuan:empty_result_or_missing_file",
+      "recent_samples": [
+        "This video provider failed. Use the next source. Do not generate a jar or a package.",
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "provider:hf_wan_i2v",
+      "count": 74,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-08",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:hf_wan_i2v",
+      "label": "growth_reel",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "hf_wan_i2v:empty_result_or_missing_file",
+      "recent_samples": [
+        "This video provider failed. Use the next source. Do not generate a jar or a package.",
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
       "status": "gate_holding"
     },
     {
@@ -917,63 +974,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "provider:hf_cogvideo",
-      "count": 66,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-08",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_cogvideo",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "hf_cogvideo:empty_result_or_missing_file",
-      "recent_samples": [
-        "This video provider failed. Use the next source. Do not generate a jar or a package.",
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:hf_hunyuan",
-      "count": 66,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-08",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_hunyuan",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "hf_hunyuan:empty_result_or_missing_file",
-      "recent_samples": [
-        "This video provider failed. Use the next source. Do not generate a jar or a package.",
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider:hf_wan_i2v",
-      "count": 66,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-08",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:hf_wan_i2v",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "hf_wan_i2v:empty_result_or_missing_file",
-      "recent_samples": [
-        "This video provider failed. Use the next source. Do not generate a jar or a package.",
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 60,
       "feedback": "The story flows very well across frames with clear tap-forward tension and excellent native interactive poll placement. Frame 1 hook is strong ('You are burning your coffee') but can be punchier to immediately halt the skip reflex. Ensure the poll sticker placement on frame 3 or 4 sits comfortably above the bottom UI elements so tap zones do not trigger accidental profile visits.",
@@ -995,22 +995,40 @@
     },
     {
       "code": "aesthetic",
-      "count": 58,
-      "feedback": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product cutout is poorly executed with rough, jagged edges visible around the jar and cap.; Completely lacks typographic hierarchy, hook, or headline \u2014 entirely missing copy to drive engagement or communicate value.; static_background:motion=8.5",
+      "count": 60,
+      "feedback": "aesthetic_below_8.0:5.0; thumb_stop:5.0; No scroll-stopping hook headline overlaid on the image; Label typography is too small to read on mobile feeds; static_background:motion=8.5",
       "first_seen": "2026-12-07",
-      "fix": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
       "gate": "local_ffmpeg_visual_gate",
       "id": "growth_reel|local_ffmpeg_visual_gate|aesthetic",
       "label": "growth_reel",
       "last_seen": "2026-12-17",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product cutout is poorly executed with rough, jagged edges visible around the jar and cap.; Completely lacks typographic hierarchy, hook, or headline \u2014 entirely missing copy to drive engagement or communicate value.; static_background:motion=8.5",
+      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; No scroll-stopping hook headline overlaid on the image; Label typography is too small to read on mobile feeds; static_background:motion=8.5",
       "recent_samples": [
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlay hook or headline for social feed; Label copy is too small to read as a scroll-stopping message; static_background:motion=8.5",
-        "aesthetic_below_8.0:4.0; Product cutout is poorly executed with rough, jagged edges visible around the jar and lid.; Completely lacks typographic hierarchy or a hook/headline; there is no text outside the product label.; Lighting and background lack sophistication, looking like a basic gradient drop",
-        "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product cutout is poorly executed with rough, jagged edges visible around the jar and cap.; Completely lacks typographic hierarchy, hook, or headline \u2014 entirely missing copy to drive engagement or communicate value.; static_background:motion=8.5"
+        "aesthetic_below_8.0:3.0; thumb_stop:3.0; Product cutout is poorly executed with rough, jagged edges visible around the jar and cap.; Completely lacks typographic hierarchy, hook, or headline \u2014 entirely missing copy to drive engagement or communicate value.; static_background:motion=8.5",
+        "aesthetic_below_8.0:3.0; thumb_stop:3.0; Extremely basic product cutout on a flat gradient background, lacks professional studio lighting, depth, and rich environment; Zero typography or hook text\u2014relies entirely on the tiny, unreadable text on the jar label itself; static_background:motion=8.5",
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; No scroll-stopping hook headline overlaid on the image; Label typography is too small to read on mobile feeds; static_background:motion=8.5"
       ],
       "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 59,
+      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
+      "first_seen": "2026-12-07",
+      "fix": "Try a different template/grade; never use an AI jar.",
+      "gate": "visual_gate",
+      "id": "yt_short|visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-17",
+      "platform": "youtube",
+      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:6.0; Headline is too long and reads like a text poster rather than a social hook; Top typography is too small for mobile legibility and lacks high-contrast impact; Label copy is illegible at thumbnail size",
+      "recent_samples": [
+        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
+      ],
+      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1029,24 +1047,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 57,
-      "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
-      "first_seen": "2026-12-07",
-      "fix": "Try a different template/grade; never use an AI jar.",
-      "gate": "visual_gate",
-      "id": "yt_short|visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-17",
-      "platform": "youtube",
-      "reason": "ad_creator_visual_gate:fast_cut_curiosity: aesthetic_below_8.0:4.0; The typography is weak and dated, particularly the italic serif font used for the product subtitle.; The label design on the jar looks amateurish and lacks the sophisticated aesthetic expected of a premium D2C brand.; The background lacks real depth, texture, or context, relying on a generic blurred brown gradient and spotlight effect.",
-      "recent_samples": [
-        "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
-      ],
-      "stage": "video_render",
       "status": "gate_holding"
     },
     {
@@ -1091,20 +1091,20 @@
     },
     {
       "code": "aesthetic",
-      "count": 51,
-      "feedback": "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlaid hook or headline in big high-contrast type; Label text is too small to read at thumbnail size; static_background:motion=8.5",
+      "count": 52,
+      "feedback": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Functions as an e-commerce packshot rather than a native social creative; Lacks a bold, high-contrast headline overlay to act as a scroll-stopping hook; static_background:motion=8.5",
       "first_seen": "2026-12-07",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. High-contrast headline (cream on espresso or espresso on cream).",
+      "fix": "High-contrast headline (cream on espresso or espresso on cream).",
       "gate": "local_ffmpeg_visual_gate",
       "id": "reel_1|local_ffmpeg_visual_gate|aesthetic",
       "label": "reel_1_video",
       "last_seen": "2026-12-17",
       "platform": "instagram",
-      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlaid hook or headline in big high-contrast type; Label text is too small to read at thumbnail size; static_background:motion=8.5",
+      "reason": "aesthetic_below_8.0:5.0; thumb_stop:5.0; Functions as an e-commerce packshot rather than a native social creative; Lacks a bold, high-contrast headline overlay to act as a scroll-stopping hook; static_background:motion=8.5",
       "recent_samples": [
-        "aesthetic_below_8.0:4.0; No external hook or copy outside the packaging, relying entirely on the jar label; Flat lighting and basic digital cutout style lacking premium D2C depth or editorial atmosphere; Missing realistic surface interaction (shadows/reflections) to ground the jar naturally; static_",
         "aesthetic_below_8.0:5.0; thumb_stop:5.0; No big high-contrast hook text overlay for the feed; Label typography is illegible at thumbnail size; static_background:motion=8.5",
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlaid hook or headline in big high-contrast type; Label text is too small to read at thumbnail size; static_background:motion=8.5"
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlaid hook or headline in big high-contrast type; Label text is too small to read at thumbnail size; static_background:motion=8.5",
+        "aesthetic_below_8.0:5.0; thumb_stop:5.0; Functions as an e-commerce packshot rather than a native social creative; Lacks a bold, high-contrast headline overlay to act as a scroll-stopping hook; static_background:motion=8.5"
       ],
       "stage": "render",
       "status": "gate_holding"
@@ -1218,6 +1218,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:pixabay",
+      "count": 37,
+      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
+      "first_seen": "2026-12-08",
+      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
+      "gate": "provider",
+      "id": "growth_reel|provider|provider:pixabay",
+      "label": "growth_reel",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "pixabay:rejected_after_visual_gate",
+      "recent_samples": [
+        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
+      ],
+      "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 36,
       "feedback": "brand: ['product truth: invented product claim']",
@@ -1258,35 +1276,17 @@
       "status": "gate_holding"
     },
     {
-      "code": "provider:pixabay",
-      "count": 33,
-      "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
-      "first_seen": "2026-12-08",
-      "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
-      "gate": "provider",
-      "id": "growth_reel|provider|provider:pixabay",
-      "label": "growth_reel",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "pixabay:rejected_after_visual_gate",
-      "recent_samples": [
-        "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
-      ],
-      "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
       "code": "aesthetic",
-      "count": 29,
+      "count": 31,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
       "gate": "static_fallback_visual_gate",
       "id": "facebook_post|static_fallback_visual_gate|aesthetic",
       "label": "facebook_post",
       "last_seen": "2026-12-17",
       "platform": "facebook",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is positioned too low and is relatively small within the frame, failing to dominate the composition; Excessive flat brown background space creates a text-poster feel with poor breathing room and weak visual depth",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is too small in the frame, failing to command the visual weight needed for a premium D2C feel.; Excessive flat empty brown space above the headline and below the product creates poor framing and composition.",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
@@ -1370,6 +1370,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 14,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-15",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel_slide_1|static_fallback_visual_gate|aesthetic",
+      "label": "carousel_slide_1",
+      "last_seen": "2026-12-17",
+      "platform": "carousel_slide_1",
+      "reason": "aesthetic_below_8.0:6.0; thumb_stop:6.0; Headline is too long for a fast-feed hook (7 words across three lines); Product is a static packshot rather than a lifestyle moment filling the frame",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "process_match",
       "count": 13,
       "feedback": "The piece reads like a blog post pasted into Facebook, not a native social asset. The hook uses 'thirty-second jar' which is confusing phrasing (time vs product) and dilutes the pattern interrupt. The body front-loads process education (freeze-drying, granules, crema) before the emotional payoff, causing an attention drop at sentence 2. Price and jar specs belong in a comment reply or link, not th",
@@ -1431,24 +1449,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 12,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-15",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel_slide_1|static_fallback_visual_gate|aesthetic",
-      "label": "carousel_slide_1",
-      "last_seen": "2026-12-17",
-      "platform": "carousel_slide_1",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Headline is too long ('STOP USING ONE JAR FOR EVERY MOOD' spans two lines and uses 7 words instead of a punchy 2-4 word hook), capping the thumb-stop score.; The body copy is overly dense and hard to read at a glance in a fast feed.",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 9,
       "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
       "first_seen": "2026-12-08",
@@ -1486,6 +1486,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 8,
+      "feedback": "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path.",
+      "first_seen": "2026-12-15",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. No URL or link on the image; at most the bare domain in the footer.",
+      "gate": "static_fallback_visual_gate",
+      "id": "instagram_post|static_fallback_visual_gate|aesthetic",
+      "label": "instagram_post",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:6.0; Headline is too long and dominates the upper half, making it read like a text poster rather than a social hook; Product jar is too small in the frame; it does not fill a large portion of the tile as a single focal point; Bottom handle and footer URL create clutter and compet",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+        "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 6,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
@@ -1506,34 +1525,15 @@
     {
       "code": "aesthetic",
       "count": 6,
-      "feedback": "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path.",
-      "first_seen": "2026-12-15",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "instagram_post|static_fallback_visual_gate|aesthetic",
-      "label": "instagram_post",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:6.0; Headline is too long and dominates the upper third of the frame; Product jar is too small to act as the primary hero focal point; Layout reads like a text poster rather than a scroll-stopping visual",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-        "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 5,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-15",
-      "fix": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
       "gate": "static_fallback_visual_gate",
       "id": "reel_1_thumb|static_fallback_visual_gate|aesthetic",
       "label": "reel_1_thumb",
       "last_seen": "2026-12-17",
       "platform": "reel_1_thumb",
-      "reason": "aesthetic_below_8.0:4.0; The product image quality is low, looking like a poorly cutout PNG rather than a professional product shot integrated into the scene.; Excessive negative space dominates the middle of the frame, making the composition feel unbalanced and awkward.; The label design on the jar",
+      "reason": "aesthetic_below_8.0:5.0; The background feels flat and under-lit with a murky gradient instead of rich, premium depth.; Excessive empty dead space in the upper-middle section ruins the overall composition and balance.; The label design on the jar clashes stylistically with the dark, moody aesthetic",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
@@ -1613,6 +1613,25 @@
         "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar."
       ],
       "stage": "video_render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 2,
+      "feedback": "aesthetic_below_8.0:4.0; The background gradient is muddy and lacks rich color depth, looking amateurish rather than premium.; The typography at the top uses a long subheadline that reads like a text poster, violating the rules for a high thumb-stop score.; The call-to-action pill at the bottom ('PURE COFFEE \u2022 ZERO CHICORY') feels tacked on and clutters the composition.; static_background:motion=1",
+      "first_seen": "2026-12-16",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|product_truth",
+      "label": "yt_short",
+      "last_seen": "2026-12-17",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; The background gradient is muddy and lacks rich color depth, looking amateurish rather than premium.; The typography at the top uses a long subheadline that reads like a text poster, violating the rules for a high thumb-stop score.; The call-to-action pill at the bottom ('PU",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth, failing to deliver a premium D2C aesthetic.; Typography is cluttered at the top with a URL and secondary sub-headline copy, reading more like an informational poster than a high-end social ad.; The small callout",
+        "aesthetic_below_8.0:4.0; The background gradient is muddy and lacks rich color depth, looking amateurish rather than premium.; The typography at the top uses a long subheadline that reads like a text poster, violating the rules for a high thumb-stop score.; The call-to-action pill at the bottom ('PU"
+      ],
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -2442,24 +2461,6 @@
         "brand: ['Contains prohibited medical or weight loss claims', 'product truth: single-origin claim is prohibited', 'product truth: invented product claim']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 1,
-      "feedback": "aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth, failing to deliver a premium D2C aesthetic.; Typography is cluttered at the top with a URL and secondary sub-headline copy, reading more like an informational poster than a high-end social ad.; The small callout pill at the bottom ('PURE COFFEE - ZERO CHICORY') feels disconnected and poorly integrated.; static",
-      "first_seen": "2026-12-16",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. No URL or link on the image; at most the bare domain in the footer.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|product_truth",
-      "label": "yt_short",
-      "last_seen": "2026-12-16",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth, failing to deliver a premium D2C aesthetic.; Typography is cluttered at the top with a URL and secondary sub-headline copy, reading more like an informational poster than a high-end social ad.; The small callout",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth, failing to deliver a premium D2C aesthetic.; Typography is cluttered at the top with a URL and secondary sub-headline copy, reading more like an informational poster than a high-end social ad.; The small callout"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
