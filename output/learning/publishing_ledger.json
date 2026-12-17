@@ -38047,7 +38047,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 00:32:12 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ACrCKRqybC-GOPNqQ_2xob7\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 01:45:06 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AzFBccqZziG_AZtjWQAjQw-\"}}",
       "history": [
         {
           "at": "2026-12-16T18:54:18+00:00",
@@ -38083,25 +38083,30 @@
           "at": "2026-12-17T08:32:12+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 00:32:12 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ACrCKRqybC-GOPNqQ_2xob7\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-17T09:45:07+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 01:45:06 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AzFBccqZziG_AZtjWQAjQw-\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-17T08:32:12+00:00",
-      "next_retry_at": "2026-12-17T08:32:12+00:00",
+      "last_attempt_at": "2026-12-17T09:45:07+00:00",
+      "next_retry_at": "2026-12-17T09:45:07+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-17T08:32:12+00:00",
+      "updated_at": "2026-12-17T09:45:07+00:00",
       "url": ""
     },
     "2026-12-17|generate|threads|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 01:05:20 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9mET3zWZlb4J50pOUnVTVD\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 02:22:37 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoqbsoiQEQ51WUBQpBkpvbI\"}}",
       "history": [
         {
           "at": "2026-12-17T08:27:40+00:00",
@@ -38132,27 +38137,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:22:35+00:00",
+          "attempt": 3,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:22:39+00:00",
+          "attempt": 3,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 02:22:37 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoqbsoiQEQ51WUBQpBkpvbI\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:05:16+00:00",
+      "last_attempt_at": "2026-12-17T10:22:35+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 01:05:20 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9mET3zWZlb4J50pOUnVTVD\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 02:22:37 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoqbsoiQEQ51WUBQpBkpvbI\"}}",
         "success": false
       },
-      "next_retry_at": "2026-12-17T09:15:21+00:00",
+      "next_retry_at": null,
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-17T09:05:21+00:00",
+      "updated_at": "2026-12-17T10:22:39+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|generate|youtube|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
@@ -38187,9 +38207,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:22:27+00:00",
+          "attempt": 3,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:22:35+00:00",
+          "attempt": 3,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:05:08+00:00",
+      "last_attempt_at": "2026-12-17T10:22:27+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -38200,18 +38235,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-17T09:05:16+00:00",
+      "updated_at": "2026-12-17T10:22:35+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|facebook|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is positioned too low in the frame, lacking prominent scale and dominance; Background color palette feels flat and muddy rather than rich and dimensional",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; The background gradient is quite muddy and flat, lacking rich color depth and sophisticated lighting for a premium D2C brand.; Excessive empty negative space above the headline and below the product makes the layout feel unbalanced and disconnected.; The pill badges ('REEL \u2022",
       "history": [
         {
           "at": "2026-12-17T09:08:55+00:00",
@@ -38227,31 +38262,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:25:38+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:25:43+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; The background gradient is quite muddy and flat, lacking rich color depth and sophisticated lighting for a premium D2C brand.; Excessive empty negative space above the headline and below the product makes the layout feel unbalanced and disconnected.; The pill badges ('REEL \u2022",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:08:55+00:00",
+      "last_attempt_at": "2026-12-17T10:25:38+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is positioned too low in the frame, lacking prominent scale and dominance; Background color palette feels flat and muddy rather than rich and dimensional",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; The background gradient is quite muddy and flat, lacking rich color depth and sophisticated lighting for a premium D2C brand.; Excessive empty negative space above the headline and below the product makes the layout feel unbalanced and disconnected.; The pill badges ('REEL \u2022",
         "success": false
       },
-      "next_retry_at": "2026-12-17T09:09:02+00:00",
+      "next_retry_at": "2026-12-17T10:25:43+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T09:09:02+00:00",
+      "updated_at": "2026-12-17T10:25:43+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|instagram_story|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product label looks heavily photoshopped, flat, and lacks high-end D2C tactile polish; Background bokeh and lighting look artificial and cheap rather than rich and atmospheric; Too much clutter in the copy hierarchy (eyebrow, main headline, sub-headline, website URL, bottom ",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is too long and detailed, reducing instant legibility in a fast feed; Background has a flat, dated digital gradient rather than rich, tactile depth; Sub-headline and URL text are too small and crammed directly under the main title",
       "history": [
         {
           "at": "2026-12-17T09:09:02+00:00",
@@ -38267,27 +38317,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:25:43+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:28:19+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is too long and detailed, reducing instant legibility in a fast feed; Background has a flat, dated digital gradient rather than rich, tactile depth; Sub-headline and URL text are too small and crammed directly under the main title",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:09:02+00:00",
+      "last_attempt_at": "2026-12-17T10:25:43+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product label looks heavily photoshopped, flat, and lacks high-end D2C tactile polish; Background bokeh and lighting look artificial and cheap rather than rich and atmospheric; Too much clutter in the copy hierarchy (eyebrow, main headline, sub-headline, website URL, bottom ",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is too long and detailed, reducing instant legibility in a fast feed; Background has a flat, dated digital gradient rather than rich, tactile depth; Sub-headline and URL text are too small and crammed directly under the main title",
         "success": false
       },
-      "next_retry_at": "2026-12-17T09:11:20+00:00",
+      "next_retry_at": "2026-12-17T10:28:19+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T09:11:20+00:00",
+      "updated_at": "2026-12-17T10:28:19+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|instagram|pb_6eeed8b315|carousel": {
       "asset": "carousel",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
@@ -38307,9 +38372,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:25:31+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:25:34+00:00",
+          "attempt": 2,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:08:45+00:00",
+      "last_attempt_at": "2026-12-17T10:25:31+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -38320,18 +38400,18 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T09:08:50+00:00",
+      "updated_at": "2026-12-17T10:25:34+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|instagram|pb_6eeed8b315|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Excessive text makes the tile read like a banner ad or text poster rather than a lifestyle D2C brand creative.; The product jar is relatively small in the frame, failing to act as a dominant visual anchor.; Lack of authentic product context, lighting, or lifestyle imagery; t",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long and dominates the upper third of the frame; Product jar is too small to act as the primary hero focal point; Layout reads like a text poster rather than a scroll-stopping visual",
       "history": [
         {
           "at": "2026-12-17T09:08:50+00:00",
@@ -38347,20 +38427,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T10:25:34+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T10:25:38+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long and dominates the upper third of the frame; Product jar is too small to act as the primary hero focal point; Layout reads like a text poster rather than a scroll-stopping visual",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T09:08:50+00:00",
+      "last_attempt_at": "2026-12-17T10:25:34+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Excessive text makes the tile read like a banner ad or text poster rather than a lifestyle D2C brand creative.; The product jar is relatively small in the frame, failing to act as a dominant visual anchor.; Lack of authentic product context, lighting, or lifestyle imagery; t",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long and dominates the upper third of the frame; Product jar is too small to act as the primary hero focal point; Layout reads like a text poster rather than a scroll-stopping visual",
         "success": false
       },
-      "next_retry_at": "2026-12-17T09:08:55+00:00",
+      "next_retry_at": "2026-12-17T10:25:38+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T09:08:55+00:00",
+      "updated_at": "2026-12-17T10:25:38+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
