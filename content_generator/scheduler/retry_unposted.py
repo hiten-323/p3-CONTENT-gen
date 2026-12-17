@@ -991,6 +991,23 @@ def regenerate_brand_rejected(content: dict, records: list[dict]) -> list[str]:
     rejected = brand_rejected_labels(content, records)
     if not rejected:
         return []
+    if "growth_reel_fb" in rejected and isinstance(content.get("growth_reel_fb"), dict):
+        # Deterministic fix first: tag caption/CTA store links with UTM (never on-screen text).
+        try:
+            from content_generator.scheduler.daily import _inject_brand_into_piece
+            _inject_brand_into_piece("growth_reel_fb", content["growth_reel_fb"])
+        except Exception as exc:
+            log.warning("[retry] growth_reel_fb UTM tagging skipped: %s", exc)
+        left = brand_rejection_reasons("growth_reel_fb", content["growth_reel_fb"])
+        if not left:
+            log.info("[retry] growth_reel_fb brand rejection cleared by UTM tagging; gates re-checked at publish")
+            rejected.pop("growth_reel_fb")
+            from content_generator.pipeline.generator import save_content as _save_tagged
+            _save_tagged(content)
+            if not rejected:
+                return ["growth_reel_fb"]
+        else:
+            rejected["growth_reel_fb"] = left
     rounds = content.setdefault("brand_regen_rounds", {})
     notes = content.setdefault("brand_regen_feedback", {})
     for label, reasons in rejected.items():
