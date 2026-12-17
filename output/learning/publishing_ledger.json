@@ -38077,7 +38077,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:23:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AQh5hjLohtVz3LVP6VMaxRy\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:39:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AG4x92JaSD4YANkrngytkhh\"}}",
       "history": [
         {
           "at": "2026-12-16T18:54:18+00:00",
@@ -38138,25 +38138,30 @@
           "at": "2026-12-17T15:23:15+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:23:15 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AQh5hjLohtVz3LVP6VMaxRy\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-17T15:39:29+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:39:29 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AG4x92JaSD4YANkrngytkhh\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-17T15:23:15+00:00",
-      "next_retry_at": "2026-12-17T15:23:15+00:00",
+      "last_attempt_at": "2026-12-17T15:39:29+00:00",
+      "next_retry_at": "2026-12-17T15:39:29+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-17T15:23:15+00:00",
+      "updated_at": "2026-12-17T15:39:29+00:00",
       "url": ""
     },
     "2026-12-17|generate|threads|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 7,
+      "attempt_count": 8,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:24:09 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJWbB3-ERJtF-FvsgvDpmK-\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 08:37:55 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AosPTk8Zf4uWLOXPvR1kFEE\"}}",
       "history": [
         {
           "at": "2026-12-17T08:27:40+00:00",
@@ -38262,11 +38267,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:37:52+00:00",
+          "attempt": 8,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:37:56+00:00",
+          "attempt": 8,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 08:37:55 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AosPTk8Zf4uWLOXPvR1kFEE\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T15:24:06+00:00",
+      "last_attempt_at": "2026-12-17T16:37:52+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:24:09 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJWbB3-ERJtF-FvsgvDpmK-\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 08:37:55 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AosPTk8Zf4uWLOXPvR1kFEE\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -38275,14 +38295,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-17T15:24:10+00:00",
+      "updated_at": "2026-12-17T16:37:56+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|generate|youtube|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 7,
+      "attempt_count": 8,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
@@ -38392,9 +38412,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:37:19+00:00",
+          "attempt": 8,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:37:52+00:00",
+          "attempt": 8,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T15:23:35+00:00",
+      "last_attempt_at": "2026-12-17T16:37:19+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -38405,18 +38440,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-17T15:24:06+00:00",
+      "updated_at": "2026-12-17T16:37:52+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|facebook|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Excessive negative space at the top and bottom makes the composition feel unbalanced and amateurish.; The background gradient is flat and muddy rather than rich, warm, and inviting.",
+      "error": "prepublish_gate:visual_gate:vision_score_unavailable; gemini:circuit_open; groq:no live model; github_models:circuit_open; openrouter:no live model; huggingface:circuit_open; nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b:JSONDecodeError: Expecting ',' delimiter: line 1 column 494 (",
       "history": [
         {
           "at": "2026-12-17T09:08:55+00:00",
@@ -38492,31 +38527,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:38:08+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:38:28+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:vision_score_unavailable; gemini:circuit_open; groq:no live model; github_models:circuit_open; openrouter:no live model; huggingface:circuit_open; nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b:JSONDecodeError: Expecting ',' delimiter: line 1 column 494 (",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T14:46:19+00:00",
+      "last_attempt_at": "2026-12-17T16:38:08+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Excessive negative space at the top and bottom makes the composition feel unbalanced and amateurish.; The background gradient is flat and muddy rather than rich, warm, and inviting.",
+        "error": "prepublish_gate:visual_gate:vision_score_unavailable; gemini:circuit_open; groq:no live model; github_models:circuit_open; openrouter:no live model; huggingface:circuit_open; nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b:JSONDecodeError: Expecting ',' delimiter: line 1 column 494 (",
         "success": false
       },
-      "next_retry_at": "2026-12-17T14:46:25+00:00",
+      "next_retry_at": "2026-12-17T16:38:28+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T14:46:25+00:00",
+      "updated_at": "2026-12-17T16:38:28+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|instagram_story|pb_6eeed8b315": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is too long and detailed for a fast social feed, violating the thumb-stop rule; Background is muddy and lacks rich color depth or textural interest; Product label design looks dated and lacks premium D2C aesthetic polish",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Too much copy surrounding the product (top tag, headline, subhead, bottom CTA bar) makes it read like a text poster rather than a visual stop.; Headline and subhead compete with the jar for attention; no single dominant hook in big high-contrast type.",
       "history": [
         {
           "at": "2026-12-17T09:09:02+00:00",
@@ -38592,20 +38642,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:38:28+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:42:47+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Too much copy surrounding the product (top tag, headline, subhead, bottom CTA bar) makes it read like a text poster rather than a visual stop.; Headline and subhead compete with the jar for attention; no single dominant hook in big high-contrast type.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T14:46:25+00:00",
+      "last_attempt_at": "2026-12-17T16:38:28+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is too long and detailed for a fast social feed, violating the thumb-stop rule; Background is muddy and lacks rich color depth or textural interest; Product label design looks dated and lacks premium D2C aesthetic polish",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; thumb_stop:5.0; Too much copy surrounding the product (top tag, headline, subhead, bottom CTA bar) makes it read like a text poster rather than a visual stop.; Headline and subhead compete with the jar for attention; no single dominant hook in big high-contrast type.",
         "success": false
       },
-      "next_retry_at": "2026-12-17T14:49:34+00:00",
+      "next_retry_at": "2026-12-17T16:42:47+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T14:49:34+00:00",
+      "updated_at": "2026-12-17T16:42:47+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -38652,7 +38717,7 @@
     },
     "2026-12-17|morning|instagram|pb_6eeed8b315|carousel": {
       "asset": "carousel",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
@@ -38732,9 +38797,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:38:00+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:38:04+00:00",
+          "attempt": 6,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T14:46:09+00:00",
+      "last_attempt_at": "2026-12-17T16:38:00+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -38745,18 +38825,18 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T14:46:14+00:00",
+      "updated_at": "2026-12-17T16:38:04+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-17|morning|instagram|pb_6eeed8b315|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-17",
       "content_id": "pb_6eeed8b315",
       "day_number": 350,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is too long and dominates the frame, reading like a text poster rather than a scroll-stopping visual.; Product jar is too small relative to the canvas; it lacks hero status and visual weight.; No real coffee moment or lifestyle context\u2014just a pack shot on a dark voi",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed and reads like a text poster rather than native social creative.; Product is clear but not large or heroic enough to dominate the frame as the single focal point.; Copy at the top, middle, and bottom creates clutter and kills breathing ro",
       "history": [
         {
           "at": "2026-12-17T09:08:50+00:00",
@@ -38832,20 +38912,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-17T16:38:04+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-17T16:38:08+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed and reads like a text poster rather than native social creative.; Product is clear but not large or heroic enough to dominate the frame as the single focal point.; Copy at the top, middle, and bottom creates clutter and kills breathing ro",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-17T14:46:14+00:00",
+      "last_attempt_at": "2026-12-17T16:38:04+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:5.0; Headline is too long and dominates the frame, reading like a text poster rather than a scroll-stopping visual.; Product jar is too small relative to the canvas; it lacks hero status and visual weight.; No real coffee moment or lifestyle context\u2014just a pack shot on a dark voi",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; Headline is too long for a fast feed and reads like a text poster rather than native social creative.; Product is clear but not large or heroic enough to dominate the frame as the single focal point.; Copy at the top, middle, and bottom creates clutter and kills breathing ro",
         "success": false
       },
-      "next_retry_at": "2026-12-17T14:46:19+00:00",
+      "next_retry_at": "2026-12-17T16:38:08+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-17T14:46:19+00:00",
+      "updated_at": "2026-12-17T16:38:08+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
