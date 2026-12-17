@@ -2,40 +2,6 @@
   {
     "date": "2026-12-09",
     "day_number": 342,
-    "slot": "morning",
-    "platform": "instagram",
-    "asset": "instagram_post",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-09T05:10:13+00:00",
-    "results": {
-      "instagram": {
-        "success": true,
-        "media_id": "18052179821823736",
-        "url": "https://www.instagram.com/p/Dgty6qbnw2u/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "day_number": 342,
-    "slot": "morning",
-    "platform": "facebook",
-    "asset": "",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-09T05:10:20+00:00",
-    "results": {
-      "facebook": {
-        "success": true,
-        "media_id": "494003270464484_122172829088655685",
-        "url": "https://www.facebook.com/494003270464484/posts/122172829088655685",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "day_number": 342,
     "results": {
       "linkedin": {
         "success": true,
@@ -5724,6 +5690,130 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
       "published_platforms": [],
       "timestamp": "2026-12-17T14:43:13"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "day_number": 349,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 7,
+        "duration_ms": 14167
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 8,
+        "duration_ms": 4082
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-17T15:23:35"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "day_number": 350,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "held",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 7,
+        "duration_ms": 30653
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 07:24:09 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJWbB3-ERJtF-FvsgvDpmK-\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 7,
+        "duration_ms": 3885
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
+      "published_platforms": [],
+      "timestamp": "2026-12-17T15:24:10"
     }
   }
 ]
