@@ -511,20 +511,20 @@
     },
     {
       "code": "aesthetic",
-      "count": 455,
-      "feedback": "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed composition rather than a cohesive premium brand aesthetic.; The text panel on the left looks like a flat graphic poster rather than native social content.; Color palette feels washed out and lacks the rich, appetizing depth expected from a premium coffee brand.",
+      "count": 456,
+      "feedback": "low_contrast_text_5:3.7; layout_overused_in_last_9:hero_side",
       "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. One single hero shot; no split screen or duplicate jar.",
+      "fix": "High-contrast headline (cream on espresso or espresso on cream). Use a layout not seen in the last nine grid tiles.",
       "gate": "visual_gate_rejected",
       "id": "stories|visual_gate_rejected|aesthetic",
       "label": "ig_story",
       "last_seen": "2026-12-17",
       "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed composition rather than a cohesive premium brand aesthetic.; The text panel on the left looks like a flat graphic poster rather than native social content.; Color palette feels washed out and lacks the rich, appetizing depth e",
+      "reason": "low_contrast_text_5:3.7; layout_overused_in_last_9:hero_side",
       "recent_samples": [
-        "aesthetic_below_8.0:4.0; Jar cutout is poorly executed with rough, jagged edges visible against the background; Product is floating awkwardly without a grounded surface or realistic shadow casting; Typography on the right is tall and blocky, leaning towards text-poster territory rather than polished",
         "layout_overused_in_last_9:hero_side",
-        "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed composition rather than a cohesive premium brand aesthetic.; The text panel on the left looks like a flat graphic poster rather than native social content.; Color palette feels washed out and lacks the rich, appetizing depth e"
+        "aesthetic_below_8.0:4.0; Divided split-screen layout creates a disjointed composition rather than a cohesive premium brand aesthetic.; The text panel on the left looks like a flat graphic poster rather than native social content.; Color palette feels washed out and lacks the rich, appetizing depth e",
+        "low_contrast_text_5:3.7; layout_overused_in_last_9:hero_side"
       ],
       "stage": "visual_gate",
       "status": "gate_holding"
@@ -549,7 +549,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 299,
+      "count": 300,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -682,22 +682,22 @@
     },
     {
       "code": "aesthetic",
-      "count": 115,
-      "feedback": "A story frame that misses the 8.0 visual gate stays held and is not posted.",
+      "count": 117,
+      "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-09",
       "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. No URL or link on the image; at most the bare domain in the footer.",
       "gate": "aesthetic",
       "id": "stories|aesthetic|aesthetic",
-      "label": "stories",
+      "label": "ig_story",
       "last_seen": "2026-12-17",
       "platform": "instagram_story",
-      "reason": "aesthetic_below_8.0:4.0; The background gradient is somewhat muddy and lacks rich color depth or texture, looking a bit flat and amateur.; Typography at the top is overly cluttered with multiple small subheads, a pill tag, and a URL string, violating typographic hierarchy.; The jar looks cleanly cut",
+      "reason": "text_overlaps_jar_0; text_overlaps_jar_1",
       "recent_samples": [
         "A story frame that misses the 8.0 visual gate stays held and is not posted.",
         "Good educational content with clear water temperature guidance. The hook is serviceable but could be punchier. The poll integration increases dwell time effectively. Ensure water temperature visual demonstration is prominent - show the pouring action and cooling effect clearly.",
         "Use a different layout and the next background provider. Do not repeat a failed plate."
       ],
-      "stage": "publish",
+      "stage": "render",
       "status": "gate_holding"
     },
     {
@@ -1032,6 +1032,26 @@
       "status": "advisory_published"
     },
     {
+      "code": "aesthetic",
+      "count": 58,
+      "feedback": "aesthetic_below_8.0:4.0; Headline text is too long and reads like a text poster, violating the thumb-stop rule; Body text below the main hook is small, uninspired, and lacks strong typographic hierarchy; Background is flat and muddy brown without rich lighting depth or dynamic staging; static_background:motion=11.0",
+      "first_seen": "2026-12-07",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-17",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; Headline text is too long and reads like a text poster, violating the thumb-stop rule; Body text below the main hook is small, uninspired, and lacks strong typographic hierarchy; Background is flat and muddy brown without rich lighting depth or dynamic staging; static_backgr",
+      "recent_samples": [
+        "aesthetic_below_8.0:5.0; Top text block reads like a caption or text poster rather than a scroll-stopping hook; Instructional subtext is too long and dense for feed real estate; Background gradient is flat and lacks premium textural depth; static_background:motion=11.0",
+        "aesthetic_below_8.0:5.0; Top text block is too long and reads like a caption/poster rather than a visual hook; Product is a static jar shot, not a coffee moment filling the frame; Label typography is illegible at thumbnail size; static_background:motion=11.0",
+        "aesthetic_below_8.0:4.0; Headline text is too long and reads like a text poster, violating the thumb-stop rule; Body text below the main hook is small, uninspired, and lacks strong typographic hierarchy; Background is flat and muddy brown without rich lighting depth or dynamic staging; static_backgr"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:kaggle_bank",
       "count": 57,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -1047,26 +1067,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 57,
-      "feedback": "aesthetic_below_8.0:5.0; Top text block is too long and reads like a caption/poster rather than a visual hook; Product is a static jar shot, not a coffee moment filling the frame; Label typography is illegible at thumbnail size; static_background:motion=11.0",
-      "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-17",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:5.0; Top text block is too long and reads like a caption/poster rather than a visual hook; Product is a static jar shot, not a coffee moment filling the frame; Label typography is illegible at thumbnail size; static_background:motion=11.0",
-      "recent_samples": [
-        "aesthetic_below_8.0:5.0; thumb_stop:5.0; The headline 'SHOP P3ONLINE.IN' is a URL, not a compelling hook; it fails to create curiosity or desire.; The product jar is too small relative to the frame, making it difficult to read the label details at a glance.; static_background:motion=9.6",
-        "aesthetic_below_8.0:5.0; Top text block reads like a caption or text poster rather than a scroll-stopping hook; Instructional subtext is too long and dense for feed real estate; Background gradient is flat and lacks premium textural depth; static_background:motion=11.0",
-        "aesthetic_below_8.0:5.0; Top text block is too long and reads like a caption/poster rather than a visual hook; Product is a static jar shot, not a coffee moment filling the frame; Label typography is illegible at thumbnail size; static_background:motion=11.0"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1236,6 +1236,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 37,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
+      "gate": "static_fallback_visual_gate",
+      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
+      "label": "facebook_post",
+      "last_seen": "2026-12-17",
+      "platform": "facebook",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Excessive empty background space makes the layout feel sparse and unpolished.; Small product scale in the frame fails to command attention or project premium D2C quality.",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 36,
       "feedback": "brand: ['product truth: invented product claim']",
@@ -1253,24 +1271,6 @@
         "brand: ['product truth: invented product claim']"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 36,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "static_fallback_visual_gate",
-      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
-      "label": "facebook_post",
-      "last_seen": "2026-12-17",
-      "platform": "facebook",
-      "reason": "aesthetic_below_8.0:5.0; Background is muddy, flat, and lacks rich color depth or texture, looking more like a basic gradient than a premium D2C environment.; Excessive negative space around the small product and headline makes the composition feel empty rather than thoughtfully designed.; The headl",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1446,6 +1446,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 13,
+      "feedback": "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path.",
+      "first_seen": "2026-12-15",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "instagram_post|static_fallback_visual_gate|aesthetic",
+      "label": "instagram_post",
+      "last_seen": "2026-12-17",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:6.0; Headline is too long for a fast feed and reads like a text poster rather than native social creative.; Product is clear but not large or heroic enough to dominate the frame as the single focal point.; Copy at the top, middle, and bottom creates clutter and kills breathing ro",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+        "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "process_match",
       "count": 12,
       "feedback": "The copy bridges the classic filter-kaapi debate with a modern freeze-dried solution effectively, keeping compliance strict regarding Purista and pure Robusta. To elevate shareability, tighten the narrative arc in the body to make the contrast between waiting for a drip decoction and instant 30-second preparation feel more visceral.",
@@ -1483,25 +1502,6 @@
         "viral: score 7.5 < 9.0 (weakest: shareability, hook). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The story format fits Instagram "
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 12,
-      "feedback": "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path.",
-      "first_seen": "2026-12-15",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "static_fallback_visual_gate",
-      "id": "instagram_post|static_fallback_visual_gate|aesthetic",
-      "label": "instagram_post",
-      "last_seen": "2026-12-17",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:6.0; Headline is too long for a fast feed and reads like a text poster rather than native social creative.; Product is clear but not large or heroic enough to dominate the frame as the single focal point.; Copy at the top, middle, and bottom creates clutter and kills breathing ro",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-        "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
