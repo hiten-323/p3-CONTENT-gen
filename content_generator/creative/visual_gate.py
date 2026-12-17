@@ -229,9 +229,47 @@ def _jpeg_b64(path, max_side=768):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def _loads_tolerant(blob: str) -> dict:
+    """json.loads, then json-repair, then a regex read of score/thumb_stop.
+
+    Nightly 17 Dec: NVIDIA nemotron-vl replied with JSON that broke json.loads
+    (JSONDecodeError: Expecting ',' delimiter), so the last vision fallback
+    produced no score. A reply with no readable score still raises (hold).
+    """
+    try:
+        data = json.loads(blob)
+        if isinstance(data, dict):
+            return data
+    except ValueError:
+        pass
+    try:
+        from json_repair import repair_json
+        data = repair_json(blob, return_objects=True)
+        if isinstance(data, list):
+            data = next((d for d in data if isinstance(d, dict) and "score" in d), {})
+        if isinstance(data, dict) and data.get("score") is not None:
+            return data
+    except Exception:
+        pass
+    out: dict = {}
+    m = re.search(r"[\"']?score[\"']?\s*[:=]\s*[\"']?(\d+(?:\.\d+)?)", blob, re.I)
+    if m:
+        out["score"] = float(m.group(1))
+    t = re.search(r"[\"']?thumb_stop[\"']?\s*[:=]\s*[\"']?(\d+(?:\.\d+)?)", blob, re.I)
+    if t:
+        out["thumb_stop"] = float(t.group(1))
+    issues = re.search(r"[\"']?issues[\"']?\s*:\s*\[(.*?)\]", blob, re.S)
+    if issues:
+        out["issues"] = re.findall(r'"([^"\n]{3,200})"', issues.group(1))
+    return out
+
+
 def _parse(text):
-    mt = re.search(r"\{.*\}", text or "", re.S)
-    data = json.loads(mt.group(0)) if mt else {}
+    text = text or ""
+    mt = re.search(r"\{.*\}", text, re.S)
+    data = _loads_tolerant(mt.group(0) if mt else text)
+    if not isinstance(data, dict):
+        data = {}
     if data.get("score") is None:
         raise ValueError("no score in vision reply")
     score, issues = float(data.get("score")), [str(x) for x in data.get("issues") or []]
@@ -495,6 +533,12 @@ def _huggingface(b64):
         "https://router.huggingface.co/v1/chat/completions", key, m, b64))
 
 
+_NVIDIA_VISION_DEFAULTS = (
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+)
+
+
 def _nvidia_models(key):
     """Discover NVIDIA vision models; prefer the newest Nemotron VL (e.g. nemotron-3.5-super-vl)."""
     env = [m for m in [os.getenv("NVIDIA_VISION_MODEL", "")] if m]
@@ -506,7 +550,8 @@ def _nvidia_models(key):
         nemo = sorted([i for i in ids if "nemotron" in i and "vl" in i.lower()], reverse=True)
         other = [i for i in ids if i not in nemo and any(x in i.lower() for x in ("vision", "-vl", "vl-"))]
         return nemo + other
-    return list(dict.fromkeys(env + _listed("nvidia", ls)))[:3]
+    # Keep the other listed NVIDIA vision model (nemotron omni) as a fallback.
+    return list(dict.fromkeys(env + _listed("nvidia", ls) + list(_NVIDIA_VISION_DEFAULTS)))[:3]
 
 
 def _nvidia(b64):

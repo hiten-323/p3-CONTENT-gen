@@ -758,6 +758,16 @@ def main() -> int:
         if due:
             log.warning("Evening backstop: %s still missing %s; publishing them now.", y, due)
             date, ist_hour, only = y, 23, set(due)
+    if not override:
+        # Nightly 17 Dec: after 22:05 IST, dispatch daily slot=evening when no
+        # evening run has started. Needs a token with actions:write in env.
+        try:
+            from content_generator.scheduler import evening_backstop
+            verdict = evening_backstop.maybe_dispatch(now_ist)
+            if not verdict.startswith("skip:before"):
+                log.warning("[retry] evening backstop: %s", verdict)
+        except Exception as exc:
+            log.warning("[retry] evening backstop skipped: %s", exc)
     content, why = _load_content(date)
     if content is None:
         log.info("No pack for %s yet (%s); carry-over waits for today's generate.", date, why)
