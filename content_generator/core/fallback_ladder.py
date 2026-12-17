@@ -237,6 +237,14 @@ def scratch_prompt(label: str, piece: dict, feedback: str, threshold: float, bra
             craft = "\n\n" + craft_block(label)
         except Exception:
             craft = ""
+    if label == "linkedin_post":
+        # Nightly 17 Dec: from-scratch LinkedIn rewrites do not see the LinkedIn
+        # prompt, so repeat its hard ban on invented anecdotes here.
+        craft += (
+            "\n\nHARD RULE — NO INVENTED ANECDOTES: never write a story, quote, meeting, complaint or "
+            "conversation involving a buyer, retailer, shopkeeper, distributor, co-packer, supplier, customer, "
+            "or family member. Teach the point with checkable product, label and process facts only."
+        )
     prompt_base = (
         f"{brand}\n\n"
         f"TASK: Write a BRAND-NEW {label} from scratch for {featured}. It must pass schema and an "
