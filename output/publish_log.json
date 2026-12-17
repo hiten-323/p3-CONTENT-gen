@@ -5870,7 +5870,7 @@
   },
   {
     "date": "2026-12-17",
-    "day_number": 349,
+    "day_number": 350,
     "results": {
       "linkedin": {
         "success": false,
@@ -5878,7 +5878,7 @@
         "skipped": true,
         "error": "not_attempted",
         "piece": "linkedin_post",
-        "gate": "rejected",
+        "gate": "held",
         "post_id": "",
         "video_id": "",
         "url": ""
@@ -5901,27 +5901,19 @@
         "error": "visual_gate_hold_or_vision_unavailable",
         "held": true,
         "ledger_status": "SKIPPED",
-        "ledger_attempt_count": 6,
-        "duration_ms": 14499
+        "ledger_attempt_count": 1,
+        "duration_ms": 12155
       },
       "threads": {
         "success": false,
-        "attempted": false,
-        "skipped": true,
+        "attempted": true,
+        "skipped": false,
         "post_id": "",
         "url": "",
-        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
-        "gate": {
-          "allowed": false,
-          "asset_key": "threads_post",
-          "reason": "native_asset_missing_passing_editorial_score",
-          "checks": {
-            "editorial": false
-          }
-        },
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 00:27:42 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ak2L6G9Ggu7_QKk78Adm5G7\"}}",
         "ledger_status": "FAILED",
-        "ledger_attempt_count": 7,
-        "duration_ms": 4675
+        "ledger_attempt_count": 1,
+        "duration_ms": 3508
       },
       "blog": {
         "success": false,
@@ -5929,9 +5921,9 @@
         "skipped": true,
         "error": "blog_disabled"
       },
-      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
       "published_platforms": [],
-      "timestamp": "2026-12-17T07:18:08"
+      "timestamp": "2026-12-17T08:27:43"
     }
   }
 ]
