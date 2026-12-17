@@ -2,23 +2,6 @@
   {
     "date": "2026-12-09",
     "day_number": 342,
-    "slot": "generate",
-    "platform": "linkedin",
-    "asset": "",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-09T03:45:08+00:00",
-    "results": {
-      "linkedin": {
-        "success": true,
-        "media_id": "urn:li:share:7536274705947926528",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7536274705947926528/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "day_number": 342,
     "results": {
       "linkedin": {
         "success": true,
@@ -5883,6 +5866,72 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-16T19:09:59"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "day_number": 349,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 6,
+        "duration_ms": 14499
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 7,
+        "duration_ms": 4675
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-17T07:18:08"
     }
   }
 ]
