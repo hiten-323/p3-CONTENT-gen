@@ -4,23 +4,6 @@
     "day_number": 342,
     "slot": "morning",
     "platform": "instagram",
-    "asset": "carousel",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-09T05:09:55+00:00",
-    "results": {
-      "instagram": {
-        "success": true,
-        "media_id": "18124402696748238",
-        "url": "https://www.instagram.com/p/Dgty4gUja2X/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "day_number": 342,
-    "slot": "morning",
-    "platform": "instagram",
     "asset": "instagram_post",
     "source": "publish_with_ledger",
     "published_at": "2026-12-09T05:10:13+00:00",
@@ -5683,6 +5666,64 @@
       "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
       "published_platforms": [],
       "timestamp": "2026-12-17T13:08:51"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "day_number": 350,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "held",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 6,
+        "duration_ms": 15992
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Thursday, 17-Dec-26 06:43:11 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARUr_qlyA4jcyOLLe5o2bvm\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 6,
+        "duration_ms": 4960
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
+      "published_platforms": [],
+      "timestamp": "2026-12-17T14:43:13"
     }
   }
 ]
