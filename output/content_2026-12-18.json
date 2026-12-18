@@ -330,44 +330,30 @@
       },
       "published": false
     },
-    "needs_regen": true,
-    "regen_round": 3,
-    "editorial_score": {
-      "shareability": 7.5,
-      "saveability": 8.2,
-      "emotion_pull": 8.0,
-      "hook_strength": 7.8,
-      "brand_clarity": 8.5,
-      "overall": 8.0,
-      "verdict": "PASS",
-      "feedback": "Content is strong and well-structured. The hook lands effectively, brand clarity is high, and the educational angle is engaging. Minor adjustment: ensure the Norwegian study reference does not overshadow the product's zero-chicory promise in the caption text. The visual prompt correctly features the Purica jar with correct labeling and lived-in details, which supports saveability. All mandatory product rules are satisfied.",
-      "retention_audit": ""
-    },
-    "viral_potential": {
-      "scores": {
-        "hook": 9.0,
-        "curiosity_gap": 6.0,
-        "relatability": 7.0,
-        "shareability": 8.0,
-        "comment_trigger": 7.0,
-        "format_fit": 8.0,
-        "follow_cta": 9.0
-      },
-      "overall": 7.0,
+    "regen_round": 5,
+    "viral_readiness_score": 79.0,
+    "viral_advisory": {
+      "miss": true,
+      "viral": 8.4,
+      "pass_mark": 9.0,
       "weakest": [
-        "curiosity_gap"
-      ],
-      "feedback": "The curiosity gap fades after the first line. The piece tells the antioxidant fact immediately and never returns to a lingering 'why should I care' loop. Add a 'but wait' or 'here is why this matters for YOUR cup' pivot after the fact to re-open the loop. Also, the caption ends with a website link, which violates the instagram_post format rule that requires the CTA to be platform-native (Follow/Tag/Save) rather than a hard off-platform link in the body text.",
-      "better_hook": "Your morning coffee is doing something your blueberries never could — and it's not the taste. A Norwegian study just proved coffee delivers more total antioxidants than any food group. The roast curve",
-      "passed": false,
-      "honesty": [],
-      "pass_mark": 9.0
+        "relatability",
+        "comment_trigger"
+      ]
     },
-    "ladder_exhausted": true,
-    "publish_blocked": "ladder_exhausted",
-    "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: below threshold — best draft kept (editorial 8.0, viral 7.00 < 9.0)",
-    "viral_readiness_score": 79.0
+    "needs_regen": true,
+    "editorial_score": {
+      "shareability": 7.0,
+      "saveability": 8.0,
+      "emotion_pull": 6.5,
+      "hook_strength": 7.5,
+      "brand_clarity": 8.0,
+      "overall": 7.4,
+      "verdict": "REJECT",
+      "feedback": "Overall score 7.4 is below the 8.0 threshold. The hook is strong and specific to Purity Beans via the Purica product link, but the caption's length and density cause attention drops after the first paragraph. The scientific explanation (roast curves, freeze-drying vs spray drying) is valuable for saves but reads like a textbook — it lacks narrative momentum and emotional beats. The transition from 'Norwegian study' to 'roast curve decides what survives' to 'freeze-drying locks that profile in' is three consecutive education beats without a story anchor. The CTA cluster (Save, Follow, Link) at the end is stacked and dilutes action. To pass: 1) Cut the caption to ~120 words. 2) Insert a relatable moment after the study hook ('You drink it daily. That is why it wins.'). 3) Combine roast + freeze-dry into one tight sentence. 4) Use a single primary CTA (Save) with Follow as a soft nudge in the caption, not a command. 5) Move the UTM link to the very end, clean and alone.",
+      "retention_audit": "Line 1 (Hook): Strong — specific stat, named study, beats blueberries/wine. Holds attention.\nLine 2-3 (Context): Good — explains WHY coffee wins (volume + daily habit). Keeps reader.\nLine 4 (Compounds): First drop — 'chlorogenic acids and melanoidins' is jargon without a payoff sentence. Reader asks 'so what?'.\nLine 5-6 (Roast curve): Second drop — technical process talk with no consumer benefit attached. Feels like a lecture.\nLine 7 (Freeze-drying): Third drop — compares freeze-dry vs spray dry but doesn't explicitly say 'Purica uses freeze-drying' until the product line. Connect the dot earlier.\nLine 8 (Source citation): Credibility signal but kills momentum. Move to alt text or first comment.\nLine 9 (Product + CTA cluster): Product mention is clear (Purica, freeze-dried, zero chicory). But three CTAs in one breath (Save, Follow, Link) causes decision paralysis. One clear ask wins."
+    },
+    "editorial_error": "editorial time budget reached before this piece passed — best draft kept (editorial 7.4, viral not scored)"
   },
   "carousel": {
     "featured_product": "Purica",
@@ -2267,7 +2253,7 @@
     "viral_readiness_score": 91.0
   },
   "threads_post": {
-    "text": "Your coffee jar lists chicory as the second ingredient.\n\nCompare: Purica Gourmet Arabica Granules lists pure Arabica — zero chicory. Read the label. Know exactly what you drink.\n\nhttps://p3online.in/products/purica-gourmet-arabica-granules-100g?utm_source=threads&utm_medium=post&utm_campaign=202610\n\nPurity Beans. #IndianCoffee",
+    "text": "Your instant coffee jar lists chicory as the second ingredient. That's filler, not coffee.\n\nPurica is freeze-dried pure Arabica. Zero chicory. Nothing added.\n\nRead your label tomorrow. What does yours say?\n\nhttps://p3online.in/products/purica-gourmet-arabica-granules?utm_source=threads&utm_medium=post&utm_campaign=202610\n\nPurity Beans",
     "featured_product": "Purica",
     "objective": "Engagement Growth",
     "primary_cta": "Which one would you choose? Comment below",
@@ -2276,33 +2262,25 @@
     "comment_trigger": "Comment the first word you see on the jar label.",
     "save_trigger": "Save this before your next grocery run — real coffee matters.",
     "share_trigger": "Share with someone who starts every morning with coffee.",
-    "hook": "Your coffee jar lists chicory as the second ingredient.",
+    "hook": "Your instant coffee jar lists chicory as the second ingredient.",
     "editorial_score": {
-      "shareability": 7.2,
-      "saveability": 7.5,
-      "emotion_pull": 8.1,
-      "hook_strength": 7.8,
-      "brand_clarity": 6.9,
-      "overall": 7.5,
+      "shareability": 7.0,
+      "saveability": 7.0,
+      "emotion_pull": 7.5,
+      "hook_strength": 8.0,
+      "brand_clarity": 8.5,
+      "overall": 7.6,
       "verdict": "REJECT",
-      "feedback": "The content reveals the jar late and reads like a blog post, which violates the 'no blog-feed' rule and drops scores below 8. The opening line 'Your coffee jar lists chicory...' is safe but generic — it could apply to any brand, keeping hook_strength from reaching elite levels. The product link appears in the text body rather than feeling native to a social feed, causing attention drops. The hashtag '#IndianCoffee' is the only branded signal; the post lacks a distinct Purity Beans visual or hook that stops the scroll. The 'comment trigger' is weak and generic.",
-      "retention_audit": [
-        "Line 1: Hook is functional but lacks visual urgency — it reads like a label check, not a scroll-stopper.",
-        "Line 2: Comparison table is text-dense; on mobile, this causes immediate scroll past.",
-        "Link placement: URL in caption body breaks the native-feel; it should be a clean CTA at the end.",
-        "Hashtags: #IndianCoffee is broad; adding #PurityBeans front-and-center improves brand recall.",
-        "Comment trigger: 'Comment the first word you see' is vague and does not demand a specific action.",
-        "Save trigger: 'Real coffee matters' is vague; tie it to a concrete next step (e.g., grocery run, label check).",
-        "Share trigger: Standard forwarding prompt; add a relatable Indian morning moment to increase share likelihood."
-      ]
+      "feedback": "Hook is strong and specific (chicory as second ingredient). However, the body drops tension immediately by pivoting to product pitch without proving the problem first. The reader feels the betrayal but gets no validation — no relatable moment, no visual of the label, no 'I checked mine and here is what I found.' The CTA 'Which one would you choose?' is generic and does not leverage the comment_trigger provided. The comment_trigger ('Comment the first word you see on the jar label') is excellent — use it as the primary CTA instead. The save_trigger is strong but buried. Hashtag block is excessive and dilutes caption readability. Rewrite: keep hook, add one line of proof/relatability ('I checked three top-selling jars — all listed chicory before coffee'), then present Purica as the answer, then use the comment_trigger as the CTA. Trim hashtags to 5 high-signal tags.",
+      "retention_audit": "Line 1 (Hook): Strong — specific accusation stops scroll. Line 2 (Gap): 'That's filler, not coffee' — good label, but no evidence shown. Line 3 (Product): 'Purica is freeze-dried pure Arabica...' — solution arrives too fast; reader has not agreed the problem exists yet. Line 4 (CTA): 'Read your label tomorrow...' — passive, delayed action. Line 5 (Link): Functional but no urgency. Line 6 (Brand): Standard sign-off. Line 7 (Hashtags): 25 tags — kills readability and looks bot-like. Line 8 (Comment Trigger): Excellent trigger but not used as CTA. Line 9 (Save Trigger): Strong but passive placement. Line 10 (Share Trigger): Generic."
     },
     "ladder_exhausted": true,
     "publish_blocked": "ladder_exhausted",
     "needs_regen": true,
     "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: The hook 'What does your coffee actually say?' is too generic. It could apply to any coffee brand and fails the specificity test for Purity Beans. The content lacks a distinct Purity Beans positioning hook and reads like a generic coffee fact post rather than brand-specific education. The jar reveal is missing entirely; without the visual product presence, brand clarity drops. The caption text is a blog-style block; Facebook posts must be punchy, not prose. The hashtag",
-    "hook_text": "Your coffee jar lists chicory as the second ingredient.",
-    "chosen_hook": "Your coffee jar lists chicory as the second ingredient."
+    "hold_reason": "FALLBACK LADDER EXHAUSTED: The opening hook is strong (betrayal pattern) and brand clarity is solid, but the middle section drops attention after line 3. 'Purica is freeze-dried pure Arabica. Zero chicory. Nothing added.' reads like a spec sheet — no story, no sensory payoff, no 'so what' for the reader. The CTA 'Which one would you choose? Comment below' is generic and doesn't leverage the intent-comment mechanic (withhold price/variant fit to drive comments). The comment_trigger 'Comment the f",
+    "hook_text": "Your instant coffee jar lists chicory as the second ingredient.",
+    "chosen_hook": "Your instant coffee jar lists chicory as the second ingredient."
   },
   "facebook_post": {
     "featured_product": "Purica",
@@ -2448,35 +2426,38 @@
       },
       "published": false
     },
-    "regen_round": 2,
+    "regen_round": 3,
     "needs_regen": true,
     "editorial_score": {
-      "shareability": 7.8,
-      "saveability": 8.2,
-      "emotion_pull": 8.1,
-      "hook_strength": 9.3,
-      "brand_clarity": 8.7,
-      "overall": 8.3,
+      "shareability": 8.5,
+      "saveability": 8.0,
+      "emotion_pull": 8.5,
+      "hook_strength": 9.0,
+      "brand_clarity": 9.0,
+      "overall": 8.6,
       "verdict": "PASS",
-      "feedback": "Content is strong and well-structured. The hook is specific and stops the scroll. The body educates on water temperature, which adds value. The CTA is clear and drives engagement.",
-      "retention_audit": ""
+      "feedback": "The asset effectively calls out a ubiquitous morning routine habit (heavy sugar use to mask bitterness), creating an immediate psychological hook. Explaining the water temperature science and freeze-dried process provides tangible value that drives saves and shares. Clear alignment with Purica's freeze-dried Arabica profile.",
+      "retention_audit": "The opening line instantly targets the reader's daily experience. The transition from the problem (burnt coffee taste) to the technical solution (85°C water and freeze-drying) maintains high reader engagement without dipping into generic fluff."
     },
     "viral_potential": {
       "scores": {
-        "hook": 9.0,
-        "curiosity_gap": 8.0,
-        "relatability": 9.0,
-        "shareability": 9.0,
-        "comment_trigger": 9.0,
-        "format_fit": 8.0,
-        "follow_cta": 6.0
+        "hook": 6.0,
+        "curiosity_gap": 5.0,
+        "relatability": 8.0,
+        "shareability": 5.0,
+        "comment_trigger": 7.0,
+        "format_fit": 6.0,
+        "follow_cta": 2.0
       },
-      "overall": 8.29,
+      "overall": 5.57,
       "weakest": [
-        "follow_cta"
+        "follow_cta",
+        "curiosity_gap",
+        "shareability",
+        "hook"
       ],
-      "feedback": "Follow CTA scored 6 because the prompt does not include a follow promise or easy household question after the comment CTA. Add one sentence that invites a follow or asks a simple household coffee question to bump this to 9+.",
-      "better_hook": "Three spoons of sugar every morning just to make that instant coffee drinkable? (Same hook strength, already optimal. Consider: \"Why does your instant coffee need three spoons of sugar?\")",
+      "feedback": "Hook is relatable but not a pattern interrupt — it states a problem without a surprising twist. Curiosity gap is weak; the body answers 'why it's bitter' immediately, leaving no open loop to keep reading. Shareability is low because the tip (water temp) is generic coffee advice, not a Purity Beans–specific revelation. CTA asks for 'Comment SUGAR' which is a vanity engagement bait, not a conversation starter. Follow CTA is missing entirely — no reason to follow the page. Format fits Facebook's conversational style but reads like a product pitch, not a household conversation. Fix: open with a co",
+      "better_hook": "Your kettle is ruining more coffee than your beans — and it happens at 100°C.",
       "passed": false,
       "honesty": [],
       "pass_mark": 9.0
@@ -2484,7 +2465,7 @@
     "ladder_exhausted": true,
     "publish_blocked": "ladder_exhausted",
     "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: viral: score 6.4 < 9.0 (weakest: hook, format_fit, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. Hook is descriptive but not a pattern interrupt. Format feels like a blog caption rather than native Facebook post flow. Follow CTA is a long URL; Facebook users scroll fast and want a simp"
+    "hold_reason": "FALLBACK LADDER EXHAUSTED: The hook is functional but not scroll-stopping — it sounds like a personal diary entry rather than a revelation. 'I picked up my jar yesterday' centers the narrator, not the reader's curiosity. The body loses tension after the ingredient reveal; the pantry logistics (50g/100g placement) dilute the clean-label message. The Ultra Blend disclosure is honest but placed too late and too passively — it reads like a footnote. The community question is strong but buried at the"
   },
   "growth_reel_fb": {
     "id": "growth_reel_fb",
@@ -4139,6 +4120,51 @@
       {
         "status": "exhausted",
         "reason": "below threshold"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.4 < 9.0 (weakest: relatability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. The opening scientific fact is exceptio"
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.4 < 9.0 (weakest: relatability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. The opening scientific fact is exceptio"
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.4 < 9.0 (weakest: relatability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. The opening scientific fact is exceptio"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.4 < 9.0 (weakest: relatability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. The opening scientific fact is exceptio"
+      },
+      {
+        "attempt": 5,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.4 < 9.0 (weakest: relatability, comment_trigger). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 9 [KEEP]. The opening scientific fact is exceptio"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "The hook is strong and specific (Norwegian study, beats blueberries/wine/veg), which drives the 7 on hook_strength. However, the caption front-loads 120+ words of dense science before the product appears — readers drop off at 'The compounds are chlorogenic acids...' because it reads like a textbook "
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "Overall score 7.4 falls below the 8.0 threshold. The asset is education-heavy but lacks the emotional trigger (pride/betrayal/identity) that drives shares in this audience. Hook is strong on curiosity but generic — 'a Norwegian study' could be any brand. The Purica mention arrives late (paragraph 4)"
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "The hook 'Your morning coffee outranks blueberries...' is factually strong but emotionally flat — it reads like a nutrition abstract, not a scroll-stopper. No betrayal, identity challenge, or curiosity gap. The caption front-loads a 20-year-old study citation before mentioning Purica, causing an att"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "Overall score 7.4 is below the 8.0 threshold. The hook is strong and specific to Purity Beans via the Purica product link, but the caption's length and density cause attention drops after the first paragraph. The scientific explanation (roast curves, freeze-drying vs spray drying) is valuable for sa"
       }
     ],
     "linkedin_post": [
@@ -4310,6 +4336,50 @@
       {
         "status": "exhausted",
         "reason": "viral: score 6.4 < 9.0 (weakest: hook, format_fit, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. Hook is descript"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 5.57 < 9.0 (weakest: follow_cta, curiosity_gap, shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]"
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "The hook 'Ever wondered what a truly smooth cup of Arabica feels like?' is generic — it could apply to Starbucks, Blue Tokai, or any Arabica brand. It fails the 'identity challenge' or 'betrayal' test; no curiosity gap, no scroll-stop. The body reads like a product description, not a story. Prices ("
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "brand: ['product truth: Shopify price truth: price ₹399 is not a live Shopify price']"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "brand: ['product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: unverifiable family anecdote (my dadi / nani / mother / grandmother ...); use only facts the founder has confirmed']"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "Hook is strong and specific — the 'chemistry set vs morning cup' contrast stops the scroll. Body builds trust with transparent pricing and sensory detail. However, the CTA asks users to comment their ingredient, which creates friction (typing a long ingredient name) and kills shareability — people s"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "Hook is relatable but generic — 'science experiment' applies to any clean-label brand and lacks Purity Beans specificity. Body reveals the product too late (sentence 2) and reads like a blog paragraph; Facebook users scroll before the jar appears. Price detail (₹299/₹559) is a save trigger but burie"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "The hook is passive narration ('I picked up...') instead of a scroll-stopping confrontation. It lacks betrayal, curiosity gap, or identity challenge — it sounds like a diary entry, not a viral Facebook post. The body reads like a product description, not a share-worthy revelation; no myth-busting, n"
+      },
+      {
+        "attempt": 8,
+        "rung": "feedback",
+        "feedback": "The hook is functional but not scroll-stopping — it lacks a betrayal, curiosity-gap, or identity trigger. The body reads like a product description, not a story; it front-loads features (freeze-dried, 50g/100g) before the reader cares. The Ultra Blend disclosure is honest but placed too early, dilut"
+      },
+      {
+        "status": "exhausted",
+        "reason": "The hook is functional but not scroll-stopping — it sounds like a personal diary entry rather than a revelation. 'I picked up my jar yesterday' centers the narrator, not the reader's curiosity. The body loses tension after the ingredient reveal; the pantry logistics (50g/100g placement) dilute the c"
       }
     ],
     "threads_post": [
@@ -4489,6 +4559,50 @@
       {
         "status": "exhausted",
         "reason": "The hook 'What does your coffee actually say?' is too generic. It could apply to any coffee brand and fails the specificity test for Purity Beans. The content lacks a distinct Purity Beans positioning hook and reads like a generic coffee fact post rather than brand-specific education. The jar reveal"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "The hook 'Your coffee jar lists chicory as the second ingredient' is generic — it could be any brand calling out any competitor. It lacks the betrayal specificity that stops an Indian coffee drinker's thumb. The body compares against Purica but frames it as a passive label-reading exercise instead o"
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "The hook 'Your instant coffee jar lists chicory as the second ingredient' is a strong betrayal hook that stops the scroll (7.5), but the follow-through loses momentum. Line 2 ('That's not coffee — it's a 20% filler habit') is the attention drop: it assumes the reader's specific product is 20% chicor"
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "Hook is strong and specific (chicory as second ingredient). However, the body drops tension immediately by pivoting to product pitch without proving the problem first. The reader feels the betrayal but gets no validation — no relatable moment, no visual of the label, no 'I checked mine and here is w"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "Hook is strong — betrayal framing lands in under 2s. Line 2 ('Purica is freeze-dried pure Arabica...') works as the clean solution. Line 3 ('Read your label tomorrow...') is a weak CTA: it delays action, kills urgency, and the 'first word' prompt is low-effort bait that rarely drives meaningful comm"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "The hook 'Your instant coffee jar lists chicory as the second ingredient' is generic and unprovable — it accuses the reader of owning a specific product without evidence, causing immediate skepticicism and scroll-past. It lacks the betrayal/curiosity gap needed to stop a thumb. The body jumps straig"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "Hook is strong and specific to Purica. Line 2 establishes product clearly. Critical attention drop at 'Read your jar right now' — assumes the reader owns the product; non-buyers disengage instantly. 'What does the second ingredient say?' is a good curiosity trigger but arrives too late for non-owner"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "The hook 'Your instant coffee jar lists chicory as the second ingredient' is a strong betrayal hook (8/10) that stops the scroll. However, the transition to Purica is abrupt — line 2 reads like a product spec sheet, not a conversation. 'Purica is freeze-dried pure Arabica. Zero chicory. Nothing adde"
+      },
+      {
+        "attempt": 8,
+        "rung": "feedback",
+        "feedback": "The hook 'Your instant coffee jar lists chicory as the second ingredient' is a strong betrayal hook that stops the scroll (7.8). However, the body copy drops attention immediately after line 2. Line 3 ('Purica is freeze-dried pure Arabica. Zero chicory. Nothing added.') reads like a spec sheet — no "
+      },
+      {
+        "status": "exhausted",
+        "reason": "The opening hook is strong (betrayal pattern) and brand clarity is solid, but the middle section drops attention after line 3. 'Purica is freeze-dried pure Arabica. Zero chicory. Nothing added.' reads like a spec sheet — no story, no sensory payoff, no 'so what' for the reader. The CTA 'Which one wo"
       }
     ],
     "yt_short": [
@@ -6237,10 +6351,10 @@
     "asset_count": 22
   },
   "mandatory_regen_rounds": {
-    "threads_post": 4,
-    "instagram_post": 3,
+    "threads_post": 5,
+    "instagram_post": 5,
     "carousel": 3,
-    "facebook_post": 2,
+    "facebook_post": 3,
     "reel_1": 2
   },
   "_posted_snapshots": {
