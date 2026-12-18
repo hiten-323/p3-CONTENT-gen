@@ -154,7 +154,7 @@ def _providers() -> dict:
         "kaggle_bank": kaggle_bank.take,
         "hf_ltx": hf_video.ltx,
         "hf_wan": hf_video.wan,
-            "pexels": stock_video.pexels,
+        "pexels": stock_video.pexels,
         "pixabay": stock_video.pixabay,
         "hf_cogvideo": video_fallbacks.cogvideo,
         "hf_hunyuan": video_fallbacks.hunyuan,
