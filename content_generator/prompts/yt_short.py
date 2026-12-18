@@ -114,9 +114,9 @@ ABSOLUTE RULES:
 
 - 'Purity Beans' MUST appear in spoken script (payoff or CTA scene) AND in the description
 
-- '{WEBSITE_URL}' MUST appear in the description and the cta field. Do not put the URL in spoken lines. Never write Follow @purepantryprovisions or any Instagram handle
+- '{WEBSITE_URL}' MUST appear in the description only. Do not put any URL in the cta field or spoken lines. The publisher adds the tracked shop link to the description. The cta field is the spoken Subscribe cue only. Never write Follow @purepantryprovisions or any Instagram handle
 
-- CTA spoken line is a Subscribe cue (Subscribe for the next coffee truth). The shop link lives only in description/cta
+- CTA spoken line is a Subscribe cue (Subscribe for the next coffee truth). The shop link lives only in the description and is tagged by the publisher
 
 - Title: max 60 characters, searchable, include #Shorts. Description: Purity Beans, the shop URL, at most 3 hashtags plus #Shorts / #PurityBeans
 
@@ -156,11 +156,11 @@ ABSOLUTE RULES:
 
     {{"scene": 4, "type": "payoff",    "duration_s": 7, "on_screen": "4 WORDS MAX — the hook settles", "spoken": "Pay off the hook before any CTA. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee.", "visual_direction": "The payoff, then the jar only after the answer is clear"}},
 
-    {{"scene": 5, "type": "cta",       "duration_s": 5, "on_screen": "SUBSCRIBE FOR THE NEXT", "spoken": "Subscribe for the next coffee truth. p3online.in.", "visual_direction": "Hold the payoff image, subscribe cue last"}}
+    {{"scene": 5, "type": "cta",       "duration_s": 5, "on_screen": "SUBSCRIBE FOR THE NEXT", "spoken": "Subscribe for the next coffee truth.", "visual_direction": "Hold the payoff image, subscribe cue last"}}
 
   ],
 
-  "cta": "Subscribe for daily pure coffee craft. Explore pure coffee jars at {WEBSITE_URL}",
+  "cta": "Subscribe for the next coffee truth.",
 
   "title": "YouTube Shorts title — max 60 chars, includes SEO keyword",
 
