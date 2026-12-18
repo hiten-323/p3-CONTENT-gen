@@ -392,6 +392,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 306,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-18",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 1927,
       "feedback": "viral: score 7.1 < 9.0 (weakest: hook, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook relies too heavily on a generic office POV trend rather than an immediate pattern interrupt about coffee mechanics. To",
@@ -545,25 +564,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 305,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-17",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
