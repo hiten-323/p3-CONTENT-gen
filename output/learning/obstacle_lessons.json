@@ -509,7 +509,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 307,
+      "count": 308,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -524,6 +524,26 @@
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 301,
+      "feedback": "The hook 'Your instant coffee jar lists coffee \u2014 but which coffee?' is generic and brand-agnostic; it could be any coffee company asking. No betrayal, curiosity gap, or identity challenge \u2014 it fails the 2-second stop test. The body immediately pivots to a single-SKU pitch (Purica) without framing why the reader should care about freeze-dried vs agglomerated or why zero-chicory matters to them pers",
+      "first_seen": "2026-12-07",
+      "fix": "Lift hook, curiosity_gap, follow_cta: The hook 'Check the back of the Bold jar' is too generic and passive. It doesn't stop the scroll because it lacks a pattern interrupt or contradiction. The curiosity gap is weak - opening the jar and reading 'coffee' isn't surprising enough to sustain interest. The follow CTA is the weakest element: 'Which one would you choose? Comment below' is generic and doesn't leverage Threads' native reply mechanics. It also feels slightly sell-y for a growth post. The",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|generic_hook",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "The hook 'Your instant coffee jar lists coffee \u2014 but which coffee?' is generic and brand-agnostic; it could be any coffee company asking. No betrayal, curiosity gap, or identity challenge \u2014 it fails the 2-second stop test. The body immediately pivots to a single-SKU pitch (Purica) without framing wh",
+      "recent_samples": [
+        "Hook is strong betrayal framing but generic \u2014 could apply to any pure coffee brand. Line 2 ('Purica's reads...') is the first brand mention but arrives late; move brand proof to line 1. 'No fillers. No chicory.' is good but passive; make it active: 'Zero fillers. Zero chicory.' CTA 'Reply PURE' is l",
+        "The hook 'Freeze-dried Arabica smells like coffee' is a generic category fact, not a scroll-stopping pattern interrupt \u2014 it could be any brand's educational post. Line 2 ('Spray-dried powder smells like burnt dust') attacks a process not used by Purity Beans (Bold is agglomerated, not spray-dried), ",
+        "The hook 'Your instant coffee jar lists coffee \u2014 but which coffee?' is generic and brand-agnostic; it could be any coffee company asking. No betrayal, curiosity gap, or identity challenge \u2014 it fails the 2-second stop test. The body immediately pivots to a single-SKU pitch (Purica) without framing wh"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -779,6 +799,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 88,
+      "feedback": "viral: score 5.1 < 9.0 (weakest: comment_trigger, relatability, shareability, format_fit, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The piece is a competent brand ad, not a viral Short. Hook is generic 'ingred",
+      "first_seen": "2026-12-07",
+      "fix": "Lift comment_trigger, relatability, shareability: The piece is a competent brand ad, not a viral Short. Hook is generic 'ingredient list' fear-mongering without a specific, relatable Indian moment (e.g., the office pantry jar, the '100% coffee' marketing claim on the front vs. chicory on the back). Curiosity gap opens ('chicory is third') but pays off with a product pitch, not a revelation the viewer can use *without* buying. Relatability is near zero \u2014 no morning rush, no filter coffee comparis",
+      "gate": "generic_hook",
+      "id": "yt_short|generic_hook|generic_hook",
+      "label": "yt_short",
+      "last_seen": "2026-12-18",
+      "platform": "youtube",
+      "reason": "viral: score 5.1 < 9.0 (weakest: comment_trigger, relatability, shareability, format_fit, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follo",
+      "recent_samples": [
+        "viral: score 7.29 < 9.0 (weakest: shareability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The piece establishes strong re",
+        "The hook 'One spoon, 85\u00b0C water, wait 30 seconds' is a generic brewing instruction, not a curiosity gap. It fails the Subject Test \u2014 nobody wonders what happens when you put coffee in hot water. The script never creates tension about what's in the jar (chicory vs pure) before the label reveal. Scene",
+        "viral: score 5.1 < 9.0 (weakest: comment_trigger, relatability, shareability, format_fit, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follo"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 76,
       "feedback": "brand: ['product truth: chicory is 0% on the pure jars and 20% only in Ultra Blend', 'product truth: unverifiable personal, buyer or co-packer anecdote; use only facts the founder has confirmed', 'product truth: competitor knock (other jars hide ...); state our own verified facts only', 'product truth: competitor knock (other jars and roasted chicory root); state our own verified facts only', 'pro",
@@ -817,6 +857,26 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
+    },
+    {
+      "code": "product_truth",
+      "count": 71,
+      "feedback": "Hook is strong and brand-specific (chicory betrayal). However, the body pivots immediately to a single SKU (Purica) without acknowledging the rest of the zero-chicory range (Purista, Bold, Prima). This narrows the 'solution' feel and limits shareability \u2014 a Robusta drinker has no clear path. The CTA asks for ARABICA or ROBUSTA but only links to Purica, creating a friction gap: if they comment ROBU",
+      "first_seen": "2026-12-07",
+      "fix": "Lift hook, format_fit: The hook 'Your instant coffee jar lists chicory before coffee' is passive and descriptive, not a hot take. Threads users scroll fast; you need a bold statement or direct challenge. Format_fit is low because the piece reads like an Instagram caption rather than a Threads-native hot take. It lacks the snappy, reply-inviting structure that performs on Threads. The product mention (Bold) is correct, but the framing needs to be sharper and more contrarian. Stronger hook: Your i",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|product_truth",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "Hook is strong and brand-specific (chicory betrayal). However, the body pivots immediately to a single SKU (Purica) without acknowledging the rest of the zero-chicory range (Purista, Bold, Prima). This narrows the 'solution' feel and limits shareability \u2014 a Robusta drinker has no clear path. The CTA",
+      "recent_samples": [
+        "Hook is a weak curiosity question without a strong claim or visual trigger \u2014 applies to any instant coffee brand. 'Disappears in cold water' is a functional demo, not a betrayal or identity signal. Second line explains the product benefit but reads like a spec sheet; no emotional contrast (chicory v",
+        "The hook 'Your instant coffee dissolves in cold water because it is built to dissolve, not to taste' is a category-wide observation that applies to every instant coffee brand on the shelf \u2014 it does not single out Purity Beans as the solution. The body pivots to Purica's freeze-dried granules and zer",
+        "Hook is strong and brand-specific (chicory betrayal). However, the body pivots immediately to a single SKU (Purica) without acknowledging the rest of the zero-chicory range (Purista, Bold, Prima). This narrows the 'solution' feel and limits shareability \u2014 a Robusta drinker has no clear path. The CTA"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
     },
     {
       "code": "aesthetic",
@@ -897,6 +957,26 @@
       "status": "advisory_published"
     },
     {
+      "code": "aesthetic",
+      "count": 61,
+      "feedback": "aesthetic_below_8.0:6.0; The product jar is too small relative to the frame, failing to provide the necessary visual weight for a strong focal point.; The headline is too long and wraps to two lines, making it read like a text poster rather than a punchy visual hook.; The yellow headline color, while high contrast, feels dated and lacks the premium, sophisticated polish expected of a top-tier D2C",
+      "first_seen": "2026-12-07",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-18",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:6.0; The product jar is too small relative to the frame, failing to provide the necessary visual weight for a strong focal point.; The headline is too long and wraps to two lines, making it read like a text poster rather than a punchy visual hook.; The yellow headline color, whil",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; The background feels flat, muddy, and lacks rich color depth or high-end D2C atmosphere.; Too much body copy ('Comment below with the ingredient panel...') makes it read like a text poster rather than a clean visual ad.; The headline and subheadline structure clutters the to",
+        "aesthetic_below_8.0:4.0; Headline 'READ THE BACK PANEL' is text-poster heavy and instruction-driven rather than lifestyle-driven.; Subheadline copy is too long and dense, violating the minimal-hook rule for high thumb-stop rates.; Background gradient is muddy and lacks rich color depth or lifestyle ",
+        "aesthetic_below_8.0:6.0; The product jar is too small relative to the frame, failing to provide the necessary visual weight for a strong focal point.; The headline is too long and wraps to two lines, making it read like a text poster rather than a punchy visual hook.; The yellow headline color, whil"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:kaggle_bank",
       "count": 59,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -932,6 +1012,26 @@
         "aesthetic_below_8.0:4.0; Lacks a clear, high-contrast typographic hook to stop the scroll; Product presentation feels like a standard catalog shot rather than a premium D2C lifestyle moment; No visible surface or grounding for the jar, making the composition feel floaty and unfinished; static_backgr"
       ],
       "stage": "render",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 54,
+      "feedback": "Hook is strong and specific (85\u00b0C test, burnt-toast smell, chicory callout) \u2014 stops scroll. Visual direction is cinematic and UGC-real (iPhone 15, fingerprint smudge, pressure cooker whistle, charging cable). Emotion arc (AWE via betrayal\u2192relief) works. Three structural flaws pull scores down: 1) Scene 4 payoff line conflates the range \u2014 'Bold, Purista, Purica, and Prima are pure coffee. Ultra Ble",
+      "first_seen": "2026-12-07",
+      "fix": "Lift hook, relatability, follow_cta: Hook ('One spoon, 85\u00b0C water...') is instructional, not a pattern interrupt \u2014 it doesn't create immediate tension or stakes. Relatability is low: no Indian morning context (no steel tumbler, no filter-coffee aroma reference, no chai-vs-coffee household cue). Add a 1-second relatable beat: a hurried pour int",
+      "gate": "product_truth",
+      "id": "yt_short|product_truth|product_truth",
+      "label": "yt_short",
+      "last_seen": "2026-12-18",
+      "platform": "youtube",
+      "reason": "Hook is strong and specific (85\u00b0C test, burnt-toast smell, chicory callout) \u2014 stops scroll. Visual direction is cinematic and UGC-real (iPhone 15, fingerprint smudge, pressure cooker whistle, charging cable). Emotion arc (AWE via betrayal\u2192relief) works. Three structural flaws pull scores down: 1) Sc",
+      "recent_samples": [
+        "Good retention arc; the 'tap test' is a strong differentiator. The payoff lands well. Ensure the 'zero chicory' line does not drift into competitor bashing to stay on the safe side of brand guidelines.",
+        "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggr",
+        "Hook is strong and specific (85\u00b0C test, burnt-toast smell, chicory callout) \u2014 stops scroll. Visual direction is cinematic and UGC-real (iPhone 15, fingerprint smudge, pressure cooker whistle, charging cable). Emotion arc (AWE via betrayal\u2192relief) works. Three structural flaws pull scores down: 1) Sc"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -1085,6 +1185,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "llm_viral",
+      "count": 27,
+      "feedback": "viral: score 5.0 < 9.0 (weakest: shareability, comment_trigger, follow_cta, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 4 [LIFT TO 9+]. Hook is descriptive but not a pattern interrupt; it explains rather than shocks. Curiosi",
+      "first_seen": "2026-12-07",
+      "fix": "Lift shareability, comment_trigger, follow_cta: Hook is descriptive but not a pattern interrupt; it explains rather than shocks. Curiosity gap is weak \u2014 the 'mistake' is revealed immediately (chicory/filler) with no open loop. Shareability low: no usable tip, myth-bust is generic, no 'send to a coffee lover' trigger. Comment trigger is binary and low-stakes ('ARABICA or SAVE'); replace with a this-or-that taste preference or ritual question. Follow CTA is generic ('Subscribe for daily pure coffe",
+      "gate": "generic_hook",
+      "id": "yt_short|generic_hook|llm_viral",
+      "label": "yt_short",
+      "last_seen": "2026-12-18",
+      "platform": "youtube",
+      "reason": "viral: score 5.0 < 9.0 (weakest: shareability, comment_trigger, follow_cta, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 4 [L",
+      "recent_samples": [
+        "viral: score 4.86 < 9.0 (weakest: follow_cta, comment_trigger, shareability, relatability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L",
+        "viral: score 6.57 < 9.0 (weakest: hook, relatability, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Hook ('One sp",
+        "viral: score 5.0 < 9.0 (weakest: shareability, comment_trigger, follow_cta, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 4 [LIFT TO 9+], comment_trigger: 3 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 4 [L"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "generic_hook",
       "count": 26,
       "feedback": "This LinkedIn post fails on multiple dimensions. The hook 'What we get asked about shelf life' is generic B2B operations talk \u2014 it could apply to any FMCG brand (tea, biscuits, soap) and lacks the Purity Beans specific angle (pure coffee, zero chicory, freeze-dried vs agglomerated). The body reads like a procurement memo, not a founder-led insight post. It mentions Purica and Bold processes correc",
@@ -1120,6 +1240,26 @@
         "Content is well-structured and educational. The distinction between crystals (freeze-dried) and powder (spray-dried) is valuable for consumer awareness. The product mention on slide 6 is appropriate. The caption and CTA align with the educational tone. The content avoids generic motivational filler ",
         "The carousel is educationally strong and highly saveable (the spoon test mechanic is excellent), but it fails the shareability and emotion_pull thresholds required for a PASS. The content reads like a science textbook \u2014 precise but sterile. It lacks the 'betrayal', 'pride', or 'identity' triggers th",
         "The carousel is educationally strong but emotionally flat. Slide 1 hook ('Same Water. Same Spoon. Different Crystals.') is descriptive, not disruptive \u2014 it fails the 2-second scroll-stop test because it sounds like a textbook caption, not a revelation. Slide 3 heading is truncated (colon typo) and b"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "process_match",
+      "count": 20,
+      "feedback": "The hook 'Your instant coffee dissolves in cold water because it is built to dissolve, not to taste' is technically accurate but functionally weak \u2014 it describes a commodity behavior (solubility) rather than a betrayal or revelation. It could apply to Nescaf\u00e9, Bru, or any instant coffee, so hook_strength caps at 5. The body states 'Purica Gourmet Arabica Granules are freeze-dried pure Arabica. Zer",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|process_match",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "The hook 'Your instant coffee dissolves in cold water because it is built to dissolve, not to taste' is technically accurate but functionally weak \u2014 it describes a commodity behavior (solubility) rather than a betrayal or revelation. It could apply to Nescaf\u00e9, Bru, or any instant coffee, so hook_str",
+      "recent_samples": [
+        "The hook 'Agglomerated is not a compromise' is an internal process claim, not a consumer benefit \u2014 it fails the 2-second scroll stop test because it requires prior knowledge to care. The body reads like a spec sheet: 'granulated to lock in the kick' is vague and unprovable. No betrayal, curiosity ga",
+        "The hook 'You've been paying for wood root, not coffee' is a strong betrayal hook that triggers anger and curiosity \u2014 it passes the 2-second stop test. However, the body copy drops attention immediately by naming 'Bold' and its process (agglomerated) before the reader understands the stakes. The pri",
+        "The hook 'Your instant coffee dissolves in cold water because it is built to dissolve, not to taste' is technically accurate but functionally weak \u2014 it describes a commodity behavior (solubility) rather than a betrayal or revelation. It could apply to Nescaf\u00e9, Bru, or any instant coffee, so hook_str"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1320,6 +1460,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "product_truth",
+      "count": 7,
+      "feedback": "The hook 'Your instant coffee label lists chicory first' is strong and specific \u2014 it passes the betrayal/curiosity test. However, the body drops attention immediately after line 1. The comparison 'Purica lists pure freeze-dried Arabica. Nothing else' is factually correct but reads like a spec sheet, not a revelation. It lacks the emotional payoff (relief, pride, identity) that makes someone forwar",
+      "first_seen": "2026-12-07",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "threads_post|ladder_exhausted|product_truth",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "The hook 'Your instant coffee label lists chicory first' is strong and specific \u2014 it passes the betrayal/curiosity test. However, the body drops attention immediately after line 1. The comparison 'Purica lists pure freeze-dried Arabica. Nothing else' is factually correct but reads like a spec sheet,",
+      "recent_samples": [
+        "The hook 'Read the back of your coffee jar' is a solid curiosity prompt but not sharp enough to stop a scroll \u2014 it reads like a PSA, not a revelation, and could apply to any FMCG brand. The body copy is clean and truthful (one ingredient, agglomerated, 0% chicory) and Bold is correctly positioned, b",
+        "The hook 'Agglomerated is not a shortcut' fails the subject test \u2014 it explains a process, not a problem the consumer feels. Indian coffee drinkers don't wake up wondering about agglomeration; they worry they're drinking chicory filler. The body states facts (\u20b9329, 100g, zero chicory) but creates zer",
+        "The hook 'Your instant coffee label lists chicory first' is strong and specific \u2014 it passes the betrayal/curiosity test. However, the body drops attention immediately after line 1. The comparison 'Purica lists pure freeze-dried Arabica. Nothing else' is factually correct but reads like a spec sheet,"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "payoff",
       "count": 5,
       "feedback": "The hook 'That brown ring on your coaster is not just stain. It is chemistry you can see.' is observant but not urgent \u2014 it lacks the betrayal/curiosity gap that stops a scroll in <2s. The caption opens with a poetic observation rather than a revelatory truth the audience feels they've been denied. The Norwegian study citation is credible but buried after two sentences; lead with the 'single great",
@@ -1400,6 +1560,46 @@
       "status": "gate_holding"
     },
     {
+      "code": "generic_hook",
+      "count": 4,
+      "feedback": "Hook ('One spoon, 85\u00b0C water...') is instructional, not a pattern interrupt \u2014 it doesn't create immediate tension or stakes. Open with the betrayal: the generic coffee failing the 85\u00b0C test (burnt-toast scent, aggressive foam) so the viewer feels the problem before the solution. Relatability is low: no Indian morning context (no steel tumbler, no filter-coffee aroma reference, no chai-vs-coffee ho",
+      "first_seen": "2026-12-11",
+      "fix": "Lift hook, relatability, follow_cta: Hook ('One spoon, 85\u00b0C water...') is instructional, not a pattern interrupt \u2014 it doesn't create immediate tension or stakes. Relatability is low: no Indian morning context (no steel tumbler, no filter-coffee aroma reference, no chai-vs-coffee household cue). Add a 1-second relatable beat: a hurried pour int",
+      "gate": "llm_viral",
+      "id": "yt_short|llm_viral|generic_hook",
+      "label": "yt_short",
+      "last_seen": "2026-12-18",
+      "platform": "youtube",
+      "reason": "viral advisory miss: 6.6/9.0, published anyway; lift the weakest dimensions",
+      "recent_samples": [
+        "Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to b",
+        "Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; wi",
+        "Hook ('One spoon, 85\u00b0C water...') is instructional, not a pattern interrupt \u2014 it doesn't create immediate tension or stakes. Open with the betrayal: the generic coffee failing the 85\u00b0C test (burnt-toast scent, aggressive foam) so the viewer feels the problem before the solution. Relatability is low:"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
+      "code": "payoff",
+      "count": 4,
+      "feedback": "The content scores below the 8.0 threshold because it reads as a neutral educational snippet rather than a scroll-stopping, share-worthy moment. The hook is a literal instruction ('Tip a pinch...') that lacks tension, betrayal, or curiosity gap \u2014 it does not create an immediate reason to stop. The body states facts cleanly but without emotional stakes (no pride trigger, no 'you've been misled' ang",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "threads_post|product_truth|payoff",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "The content scores below the 8.0 threshold because it reads as a neutral educational snippet rather than a scroll-stopping, share-worthy moment. The hook is a literal instruction ('Tip a pinch...') that lacks tension, betrayal, or curiosity gap \u2014 it does not create an immediate reason to stop. The b",
+      "recent_samples": [
+        "The hook is strong and specific \u2014 'reading the front of the jar' creates curiosity. But the post loses momentum immediately after: 'The back page is where coffee tells the truth' is abstract and slows the read. The product line is factual but flat \u2014 it reads like a spec sheet, not a revelation. The ",
+        "Strong hook \u2014 'Turn your jar over' is specific, physical, and creates an instant open loop. But attention drops at the second paragraph: 'That is the whole back panel' is a weak payoff that reads like a spec sheet rather than a revelation. The CTA 'What is the first ingredient on your jar right now?",
+        "The content scores below the 8.0 threshold because it reads as a neutral educational snippet rather than a scroll-stopping, share-worthy moment. The hook is a literal instruction ('Tip a pinch...') that lacks tension, betrayal, or curiosity gap \u2014 it does not create an immediate reason to stop. The b"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "aesthetic",
       "count": 3,
       "feedback": "Overall 7.2 is below the 8.0 threshold. The asset is educationally accurate and brand-compliant but lacks emotional voltage and share-worthy tension. The 'palm test' hook is strong (visual, tactile, immediate) but the payoff is flat \u2014 it informs without provoking. Shareability suffers because there is no identity statement, myth-bust, or contrarian stance to make forwarding feel like doing a frien",
@@ -1475,6 +1675,46 @@
         "The hook relies on a nostalgic mother-memory which is emotionally strong (high emotion_pull) but takes too long to land the product \u2014 the Purity Beans Ultra Blend name arrives 22 words in. On Facebook, the first 3 lines are visible before 'See more'; currently line 1 is pure backstory with zero bran",
         "The hook is strong and the brand clarity is excellent, but the post reads too much like a blog essay and delays the jar reveal until the third paragraph. For Facebook, the jar and the single-ingredient fact must be visible in the first line and first image. The body is well-written but too long for ",
         "The hook 'The back of our Purica jar says one thing: Coffee \u2014 that is the whole ingredient list' is functionally descriptive but lacks tension, betrayal, or curiosity gap \u2014 it reads like a label claim, not a scroll-stopper. Any coffee brand could say this; hook_strength penalized to 5.0. Body front-"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "banned_claim:100%",
+      "count": 3,
+      "feedback": "The hook 'You have been drinking chicory your entire life' is a strong betrayal hook but feels accusatory without immediate proof or context, causing a trust drop at line 2. 'Zero chicory. Zero fillers.' reads as a generic claim any brand could make \u2014 it lacks the specificity (freeze-dried 100% Arabica, single-origin transparency) that makes Purity Beans the obvious authority. The CTA 'Comment BOL",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|banned_claim:100%",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "The hook 'You have been drinking chicory your entire life' is a strong betrayal hook but feels accusatory without immediate proof or context, causing a trust drop at line 2. 'Zero chicory. Zero fillers.' reads as a generic claim any brand could make \u2014 it lacks the specificity (freeze-dried 100% Arab",
+      "recent_samples": [
+        "The hook 'Your coffee has three ingredients. You only know one of them.' is strong and curiosity-driven, but it creates a false premise for Bold, which is 100% pure coffee \u2014 no third ingredient. This mismatch causes an immediate attention drop when the next line reveals '0% chicory' and 'nothing hid",
+        "Hook is strong and specific \u2014 'chicory before coffee' triggers betrayal. But the reveal line uses 'fully' which is a banned word per brand rules; it also implies a 100% claim that could misfire if audited. Replace 'fully' with '100% Arabica' or 'nothing but coffee'. The CTA 'Comment CHICORY if yours",
+        "The hook 'You have been drinking chicory your entire life' is a strong betrayal hook but feels accusatory without immediate proof or context, causing a trust drop at line 2. 'Zero chicory. Zero fillers.' reads as a generic claim any brand could make \u2014 it lacks the specificity (freeze-dried 100% Arab"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "brand",
+      "count": 3,
+      "feedback": "Hook is elite \u2014 betrayal framing stops the scroll instantly. Middle section (lines 3-5) is pure spec sheet: 'Purica is... Purista is... Bold is...' reads like a product page, kills momentum, and drops saveability. The CTA 'Comment ARABICA or ROBUSTA' creates a false binary (Bold drinkers have no answer) and the link points only to Purica, breaking brand clarity for a range post. Remove the spec li",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "threads_post|product_truth|brand",
+      "label": "threads_post",
+      "last_seen": "2026-12-18",
+      "platform": "threads",
+      "reason": "Hook is elite \u2014 betrayal framing stops the scroll instantly. Middle section (lines 3-5) is pure spec sheet: 'Purica is... Purista is... Bold is...' reads like a product page, kills momentum, and drops saveability. The CTA 'Comment ARABICA or ROBUSTA' creates a false binary (Bold drinkers have no ans",
+      "recent_samples": [
+        "The hook 'Your jar's ingredient list is one line. Or it's a paragraph.' is strong and specific, but the post loses momentum in the middle. The price block (50g for \u20b9239 or 100g for \u20b9369) reads like a product listing and kills the emotional thread \u2014 it belongs after the CTA or in a reply, not in the ",
+        "Overall below 8. The hook is brand-agnostic and could belong to any pure coffee brand, so it fails the identity test. The '50g or 100g' question is a weak engagement device \u2014 it asks about pack size, not about the reader's identity or values, so saveability and shareability suffer. The 'Read the bac",
+        "Hook is elite \u2014 betrayal framing stops the scroll instantly. Middle section (lines 3-5) is pure spec sheet: 'Purica is... Purista is... Bold is...' reads like a product page, kills momentum, and drops saveability. The CTA 'Comment ARABICA or ROBUSTA' creates a false binary (Bold drinkers have no ans"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1750,26 +1990,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 87,
-      "feedback": "The hook 'One spoon, 85\u00b0C water, wait 30 seconds' is a generic brewing instruction, not a curiosity gap. It fails the Subject Test \u2014 nobody wonders what happens when you put coffee in hot water. The script never creates tension about what's in the jar (chicory vs pure) before the label reveal. Scene 2's spoken line 'Most home brewers skip the most important step' is a lecture, not a revelation. Sc",
-      "first_seen": "2026-12-07",
-      "fix": "Lift hook, shareability: The 85\u00b0C water test creates a strong, tactile curiosity gap, and the dialogue respects brand rules without making false purity claims. To push higher, make the opening visual hook instantly isolate the multi-jar contrast within the first second, and ensure the shareability hinges on a direct comparison home brewers can test themselves. Stronger hook: We tested four kitchen coffee jars at 85\u00b0C\u2014only one kept its natural aroma.",
-      "gate": "generic_hook",
-      "id": "yt_short|generic_hook|generic_hook",
-      "label": "yt_short",
-      "last_seen": "2026-12-17",
-      "platform": "youtube",
-      "reason": "The hook 'One spoon, 85\u00b0C water, wait 30 seconds' is a generic brewing instruction, not a curiosity gap. It fails the Subject Test \u2014 nobody wonders what happens when you put coffee in hot water. The script never creates tension about what's in the jar (chicory vs pure) before the label reveal. Scene",
-      "recent_samples": [
-        "The hook '*CLINK* \u2014 That sound means your coffee isn't air. Tap yours.' is too generic and could apply to any premium instant coffee jar. It lacks a Purity Beans-specific reference, which penalizes hook_strength. The opening line does not stop the scroll in under 2 seconds for a Purity Beans audienc",
-        "viral: score 7.29 < 9.0 (weakest: shareability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The piece establishes strong re",
-        "The hook 'One spoon, 85\u00b0C water, wait 30 seconds' is a generic brewing instruction, not a curiosity gap. It fails the Subject Test \u2014 nobody wonders what happens when you put coffee in hot water. The script never creates tension about what's in the jar (chicory vs pure) before the label reveal. Scene"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "provider:hf_cogvideo",
       "count": 84,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -1864,26 +2084,6 @@
         "aesthetic_below_8.0:5.0; thumb_stop:5.0; No overlay hook or high-contrast headline to stop the scroll; Label copy is illegible at thumbnail size; static_background:motion=8.5"
       ],
       "stage": "render",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 60,
-      "feedback": "aesthetic_below_8.0:4.0; Headline 'READ THE BACK PANEL' is text-poster heavy and instruction-driven rather than lifestyle-driven.; Subheadline copy is too long and dense, violating the minimal-hook rule for high thumb-stop rates.; Background gradient is muddy and lacks rich color depth or lifestyle context.; static_background:motion=11.0",
-      "first_seen": "2026-12-07",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-17",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; Headline 'READ THE BACK PANEL' is text-poster heavy and instruction-driven rather than lifestyle-driven.; Subheadline copy is too long and dense, violating the minimal-hook rule for high thumb-stop rates.; Background gradient is muddy and lacks rich color depth or lifestyle",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; Headline text is too long and reads like a text poster, violating the thumb-stop rule; Body text below the main hook is small, uninspired, and lacks strong typographic hierarchy; Background is flat and muddy brown without rich lighting depth or dynamic staging; static_backgr",
-        "aesthetic_below_8.0:4.0; The background feels flat, muddy, and lacks rich color depth or high-end D2C atmosphere.; Too much body copy ('Comment below with the ingredient panel...') makes it read like a text poster rather than a clean visual ad.; The headline and subheadline structure clutters the to",
-        "aesthetic_below_8.0:4.0; Headline 'READ THE BACK PANEL' is text-poster heavy and instruction-driven rather than lifestyle-driven.; Subheadline copy is too long and dense, violating the minimal-hook rule for high thumb-stop rates.; Background gradient is muddy and lacks rich color depth or lifestyle "
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -2490,26 +2690,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 294,
-      "feedback": "REJECTED AS SALES-LED (The hook 'You're paying for chicory, not coffee' is a generic industry complaint that could come from any competitor \u2014 it fails the brand-specificity test. The body immediately pivots to a price point (\u20b9329) and UTM link without establishing why Bold's agglomerated process matters or what 'pure coffee' actually means in the cup. The ingredient-panel question is the only inte",
-      "first_seen": "2026-12-07",
-      "fix": "Lift hook, curiosity_gap, follow_cta: The hook 'Check the back of the Bold jar' is too generic and passive. It doesn't stop the scroll because it lacks a pattern interrupt or contradiction. The curiosity gap is weak - opening the jar and reading 'coffee' isn't surprising enough to sustain interest. The follow CTA is the weakest element: 'Which one would you choose? Comment below' is generic and doesn't leverage Threads' native reply mechanics. It also feels slightly sell-y for a growth post. The",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|generic_hook",
-      "label": "threads_post",
-      "last_seen": "2026-12-16",
-      "platform": "threads",
-      "reason": "REJECTED AS SALES-LED (The hook 'You're paying for chicory, not coffee' is a generic industry complaint that could come from any competitor \u2014 it fails the brand-specificity test. The body immediately pivots to a price point (\u20b9329) and UTM link without establishing why Bold's agglomerated process mat",
-      "recent_samples": [
-        "The hook 'Your jar says coffee' is generic \u2014 it could apply to Nescaf\u00e9, Bru, or any brand. No betrayal, curiosity gap, or identity trigger. The body reads like a product spec sheet, not a conversation. 'Bold Pure Coffee is agglomerated pure coffee \u2014 zero chicory' is feature-first, not feeling-first.",
-        "The hook 'Your coffee jar lists chicory before coffee' is generic \u2014 it could be any anti-chicory brand post and fails the 'only Purity Beans could say this' test. The body leads with process terminology ('agglomerated') before the consumer benefit, creating an attention drop at line 2. Price (\u20b9329) ",
-        "REJECTED AS SALES-LED (The hook 'You're paying for chicory, not coffee' is a generic industry complaint that could come from any competitor \u2014 it fails the brand-specificity test. The body immediately pivots to a price point (\u20b9329) and UTM link without establishing why Bold's agglomerated process mat"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 79,
       "feedback": "The piece reads like a sales post, not a Threads-native conversation starter. 1) Hook is a blunt accusation + immediate product pitch \u2014 no pattern interrupt, no conversation. 2) Zero curiosity gap: the price and product are revealed in line 2, so there's no open loop. 3) Relatability is absent \u2014 no Indian coffee-life moment (office pantry, filter-coffee home, chai-vs-coffee household). 4) Shareabi",
@@ -2528,26 +2708,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "product_truth",
-      "count": 66,
-      "feedback": "The hook 'Your coffee label starts with chicory' has high risk. It triggers immediate defensiveness in coffee drinkers. Many consume chicory blends unknowingly; attacking this creates resistance rather than curiosity. The line 'Bold Pure Coffee starts with: Coffee. Agglomerated. Zero chicory' reads like a technical data sheet, causing an attention drop. 'What does yours say?' is a weak close\u2014it do",
-      "first_seen": "2026-12-07",
-      "fix": "Lift hook, format_fit: The hook 'Your instant coffee jar lists chicory before coffee' is passive and descriptive, not a hot take. Threads users scroll fast; you need a bold statement or direct challenge. Format_fit is low because the piece reads like an Instagram caption rather than a Threads-native hot take. It lacks the snappy, reply-inviting structure that performs on Threads. The product mention (Bold) is correct, but the framing needs to be sharper and more contrarian. Stronger hook: Your i",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|product_truth",
-      "label": "threads_post",
-      "last_seen": "2026-12-16",
-      "platform": "threads",
-      "reason": "The hook 'Your coffee label starts with chicory' has high risk. It triggers immediate defensiveness in coffee drinkers. Many consume chicory blends unknowingly; attacking this creates resistance rather than curiosity. The line 'Bold Pure Coffee starts with: Coffee. Agglomerated. Zero chicory' reads",
-      "recent_samples": [
-        "Hook is strong and specific to the Indian instant coffee reality \u2014 it stops the scroll. However, the body copy drops attention after line 2 by switching to a product pitch ('Purity Beans Bold is pure coffee...') without bridging the betrayal emotion. The reader feels accused, then immediately sold t",
-        "The hook 'You have been drinking chicory your entire life' is a category-wide accusation that applies to every Indian coffee drinker regardless of brand \u2014 it does not distinguish Purity Beans and triggers defensiveness rather than curiosity. The body copy immediately pivots to Bold (agglomerated) bu",
-        "The hook 'Your coffee label starts with chicory' has high risk. It triggers immediate defensiveness in coffee drinkers. Many consume chicory blends unknowingly; attacking this creates resistance rather than curiosity. The line 'Bold Pure Coffee starts with: Coffee. Agglomerated. Zero chicory' reads "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
     },
     {
       "code": "product_truth",
@@ -2570,26 +2730,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "product_truth",
-      "count": 53,
-      "feedback": "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggressive attack \u2014 this keeps the tone confident and trustworthy. Consider adding a subtle 'read the ja",
-      "first_seen": "2026-12-07",
-      "fix": "Judge: Completed Scene 4 spoken line with clean payoff and loop hook. Added explicit Share Bait line in",
-      "gate": "product_truth",
-      "id": "yt_short|product_truth|product_truth",
-      "label": "yt_short",
-      "last_seen": "2026-12-16",
-      "platform": "youtube",
-      "reason": "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggr",
-      "recent_samples": [
-        "The hook '*CLINK* \u2014 That sound means your coffee isn't air. Tap yours.' is punchy and stops the scroll instantly. The 'thud vs clink' comparison is a strong differentiator for Bold. The description reinforces zero chicory without badmouthing competitors. The product mention and CTA are clear. Minor:",
-        "Good retention arc; the 'tap test' is a strong differentiator. The payoff lands well. Ensure the 'zero chicory' line does not drift into competitor bashing to stay on the safe side of brand guidelines.",
-        "The sound-test concept is engaging and taps into a real ritual behavior. The hook lands strongly in under 2 seconds. The narrative arc from problem to payoff is solid. To push scores higher, ensure the 'zero chicory' claim is phrased as an honest attribute ('zero hidden fillers') rather than an aggr"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "generic_hook",
       "count": 29,
       "feedback": "The hook 'Bold is agglomerated pure coffee \u2014 zero chicory, deep honest kick, glass jar' reads like a spec sheet, not a scroll-stopper. It lacks curiosity, betrayal, identity challenge, or visual contrast \u2014 any generic coffee brand could say this. The body copies the hook almost verbatim, creating an immediate attention drop at line 2. The comment trigger asks for a label-reading action but the ima",
@@ -2605,46 +2745,6 @@
         "The hook 'Your office coffee jar lists chicory before coffee' is generic \u2014 it could be any anti-chicory brand. It fails the 'only Purity Beans could say this' test. The body reveals Purica too late (line 3) without visual proof or sensory contrast. 'Turn your Purica jar around' assumes the reader al",
         "The hook 'You've been paying for filler, not coffee' is generic \u2014 it could apply to any coffee brand and doesn't leverage Purity Beans' specific differentiator (agglomerated pure coffee, zero chicory). The body states facts but lacks a story, comparison, or emotional stakes. No curiosity gap, no ide",
         "The hook 'Bold is agglomerated pure coffee \u2014 zero chicory, deep honest kick, glass jar' reads like a spec sheet, not a scroll-stopper. It lacks curiosity, betrayal, identity challenge, or visual contrast \u2014 any generic coffee brand could say this. The body copies the hook almost verbatim, creating an"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 25,
-      "feedback": "viral: score 4.86 < 9.0 (weakest: follow_cta, comment_trigger, shareability, relatability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. Hook relies on a sound metaphor (*CLINK*) that doesn't translate visually in a silent fe",
-      "first_seen": "2026-12-07",
-      "fix": "Lift follow_cta, comment_trigger, shareability: Hook relies on a sound metaphor (*CLINK*) that doesn't translate visually in a silent feed \u2014 first frame shows a hand tapping a jar, but the audio cue is the hook. Open with a visual pattern interrupt: extreme macro of granules hitting a surface with a visible bounce, or a split-frame of 'thud' powder vs 'clink' granules. Curiosity gap opens with 'dense granules' but pays off with process explanation (agglomeration) rather than a visceral consumer",
-      "gate": "generic_hook",
-      "id": "yt_short|generic_hook|llm_viral",
-      "label": "yt_short",
-      "last_seen": "2026-12-16",
-      "platform": "youtube",
-      "reason": "viral: score 4.86 < 9.0 (weakest: follow_cta, comment_trigger, shareability, relatability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L",
-      "recent_samples": [
-        "viral: score 5.0 < 9.0 (weakest: follow_cta, comment_trigger, shareability, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L",
-        "viral: score 7.0 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Hook is strong with",
-        "viral: score 4.86 < 9.0 (weakest: follow_cta, comment_trigger, shareability, relatability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 2 [L"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "process_match",
-      "count": 19,
-      "feedback": "The hook 'You've been paying for wood root, not coffee' is a strong betrayal hook that triggers anger and curiosity \u2014 it passes the 2-second stop test. However, the body copy drops attention immediately by naming 'Bold' and its process (agglomerated) before the reader understands the stakes. The price (\u20b9329) appears too early, making it feel transactional before emotional buy-in. The comment trigg",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|process_match",
-      "label": "threads_post",
-      "last_seen": "2026-12-16",
-      "platform": "threads",
-      "reason": "The hook 'You've been paying for wood root, not coffee' is a strong betrayal hook that triggers anger and curiosity \u2014 it passes the 2-second stop test. However, the body copy drops attention immediately by naming 'Bold' and its process (agglomerated) before the reader understands the stakes. The pri",
-      "recent_samples": [
-        "The hook 'You've been paying for freeze-dried marketing' is an attention drop \u2014 it attacks a process (freeze-drying) that Purity Beans uses for Purica and Purista, creating brand dissonance. The reader who knows Purica is freeze-dried feels confused, not intrigued. The body copy then pivots to Bold ",
-        "The hook 'Agglomerated is not a compromise' is an internal process claim, not a consumer benefit \u2014 it fails the 2-second scroll stop test because it requires prior knowledge to care. The body reads like a spec sheet: 'granulated to lock in the kick' is vague and unprovable. No betrayal, curiosity ga",
-        "The hook 'You've been paying for wood root, not coffee' is a strong betrayal hook that triggers anger and curiosity \u2014 it passes the 2-second stop test. However, the body copy drops attention immediately by naming 'Bold' and its process (agglomerated) before the reader understands the stakes. The pri"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -2887,26 +2987,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "generic_hook",
-      "count": 3,
-      "feedback": "Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; widen the gap: \"Why do 90% of instant coffees sound hollow?\" Relatability is the strongest beat \u2014 morn",
-      "first_seen": "2026-12-11",
-      "fix": "Lift follow_cta, comment_trigger, shareability: Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; widen the gap: \"Why do 90% of instant coffees sound hollow?\" Relatability is the strongest beat \u2014 morning kitchen, used spoon, water ring \u2014 keep that text",
-      "gate": "llm_viral",
-      "id": "yt_short|llm_viral|generic_hook",
-      "label": "yt_short",
-      "last_seen": "2026-12-16",
-      "platform": "youtube",
-      "reason": "viral advisory miss: 5.0/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "The hook is strong and immediately addresses the target audience\u2019s ritual, but the curiosity gap is only partially closed\u2014audience still wonders why the 20% chicory is important beyond the label reveal. Tighten the narrative so the mystery (why the ratio matters) is answered in the first 5\u2011second be",
-        "Hook is too wordy for a 1-second pattern interrupt on YouTube Shorts \u2014 'Your 7 AM instant coffee smells like burnt toast' takes ~2.5s to speak and lacks visual impossibility. Cut to 5 words max. Curiosity gap opens well (burnt toast vs caramel) but pays off late (scene 3); move the bloom visual to b",
-        "Hook is specific but audio-only (\"thud vs clink\") \u2014 the first visual frame shows a hand tapping a jar, which is low visual contrast. Add a split-frame or side-by-side visual in beat 1: a generic jar puffing dust vs Bold granules bouncing clean. Curiosity gap opens but payoff is only product demo; wi"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
     },
     {
       "code": "generic_hook",
@@ -5312,26 +5392,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "product_truth",
-      "count": 6,
-      "feedback": "The hook 'Agglomerated is not a shortcut' fails the subject test \u2014 it explains a process, not a problem the consumer feels. Indian coffee drinkers don't wake up wondering about agglomeration; they worry they're drinking chicory filler. The body states facts (\u20b9329, 100g, zero chicory) but creates zero tension or revelation. No betrayal, curiosity gap, or identity challenge. The comment trigger 'Com",
-      "first_seen": "2026-12-07",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "threads_post|ladder_exhausted|product_truth",
-      "label": "threads_post",
-      "last_seen": "2026-12-12",
-      "platform": "threads",
-      "reason": "The hook 'Agglomerated is not a shortcut' fails the subject test \u2014 it explains a process, not a problem the consumer feels. Indian coffee drinkers don't wake up wondering about agglomeration; they worry they're drinking chicory filler. The body states facts (\u20b9329, 100g, zero chicory) but creates zer",
-      "recent_samples": [
-        "The hook is genuinely good \u2014 'one line or a paragraph' is a real curiosity gap and earns the 2-second stop. But everything after it leaks attention. Line 2 dumps three claims in a row (pure coffee, agglomerated, 0% chicory) and 'nothing to decode' is a flat, abstract line that breaks the pattern the",
-        "The hook 'Read the back of your coffee jar' is a solid curiosity prompt but not sharp enough to stop a scroll \u2014 it reads like a PSA, not a revelation, and could apply to any FMCG brand. The body copy is clean and truthful (one ingredient, agglomerated, 0% chicory) and Bold is correctly positioned, b",
-        "The hook 'Agglomerated is not a shortcut' fails the subject test \u2014 it explains a process, not a problem the consumer feels. Indian coffee drinkers don't wake up wondering about agglomeration; they worry they're drinking chicory filler. The body states facts (\u20b9329, 100g, zero chicory) but creates zer"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "aesthetic",
       "count": 5,
       "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
@@ -6932,25 +6992,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "banned_claim:100%",
-      "count": 2,
-      "feedback": "Hook is strong and specific \u2014 'chicory before coffee' triggers betrayal. But the reveal line uses 'fully' which is a banned word per brand rules; it also implies a 100% claim that could misfire if audited. Replace 'fully' with '100% Arabica' or 'nothing but coffee'. The CTA 'Comment CHICORY if yours leads with filler' is good identity bait but the primary_cta field contradicts it ('Which one would",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|banned_claim:100%",
-      "label": "threads_post",
-      "last_seen": "2026-12-10",
-      "platform": "threads",
-      "reason": "Hook is strong and specific \u2014 'chicory before coffee' triggers betrayal. But the reveal line uses 'fully' which is a banned word per brand rules; it also implies a 100% claim that could misfire if audited. Replace 'fully' with '100% Arabica' or 'nothing but coffee'. The CTA 'Comment CHICORY if yours",
-      "recent_samples": [
-        "The hook 'Your coffee has three ingredients. You only know one of them.' is strong and curiosity-driven, but it creates a false premise for Bold, which is 100% pure coffee \u2014 no third ingredient. This mismatch causes an immediate attention drop when the next line reveals '0% chicory' and 'nothing hid",
-        "Hook is strong and specific \u2014 'chicory before coffee' triggers betrayal. But the reveal line uses 'fully' which is a banned word per brand rules; it also implies a 100% claim that could misfire if audited. Replace 'fully' with '100% Arabica' or 'nothing but coffee'. The CTA 'Comment CHICORY if yours"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "banned_claim:fresh",
       "count": 2,
       "feedback": "viral: score 7.0 < 9.0 (weakest: hook, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The math angle is refreshing and practical for urban Indian households, but the opening line ('Work out how long a jar lasts...'",
@@ -7906,26 +7947,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "payoff",
-      "count": 3,
-      "feedback": "Strong hook \u2014 'Turn your jar over' is specific, physical, and creates an instant open loop. But attention drops at the second paragraph: 'That is the whole back panel' is a weak payoff that reads like a spec sheet rather than a revelation. The CTA 'What is the first ingredient on your jar right now? Reply with it' is good intent-comment engineering but conflicts with the declared primary_cta ('Whi",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "threads_post|product_truth|payoff",
-      "label": "threads_post",
-      "last_seen": "2026-12-08",
-      "platform": "threads",
-      "reason": "Strong hook \u2014 'Turn your jar over' is specific, physical, and creates an instant open loop. But attention drops at the second paragraph: 'That is the whole back panel' is a weak payoff that reads like a spec sheet rather than a revelation. The CTA 'What is the first ingredient on your jar right now?",
-      "recent_samples": [
-        "The hook 'Flip your instant coffee jar' is decent and product-relevant, but it is a physical instruction rather than a psychological trigger \u2014 it competes with a hundred other 'check your label' posts and does not create a betrayal or curiosity gap by itself. The middle section is the weak point: 'T",
-        "The hook is strong and specific \u2014 'reading the front of the jar' creates curiosity. But the post loses momentum immediately after: 'The back page is where coffee tells the truth' is abstract and slows the read. The product line is factual but flat \u2014 it reads like a spec sheet, not a revelation. The ",
-        "Strong hook \u2014 'Turn your jar over' is specific, physical, and creates an instant open loop. But attention drops at the second paragraph: 'That is the whole back panel' is a weak payoff that reads like a spec sheet rather than a revelation. The CTA 'What is the first ingredient on your jar right now?"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "generic_hook",
       "count": 2,
       "feedback": "The hook raises curiosity but resolves into a generic B2B operations anecdote \u2014 margin vs. shelf life is a known trade-off, not a revelation. The Gujarat distributor dialogue feels plausible but lacks a specific, memorable detail (e.g., the exact SKU that failed, the dollar value of dead stock) that would make a reader forward it to a peer. Body paragraphs are functional but flat; no tension, no s",
@@ -8130,25 +8151,6 @@
       "recent_samples": [
         "The carousel is solid in structure and saves well as a reference guide, but overall it fails to clear the 8.0 threshold. Hook strength is capped at 7 because 'THE FRONT LABEL LIES' is strong but slide 1 body is soft and abstract ('decorated by brand design') \u2014 it does not name a concrete betrayal th",
         "The hook is strong \u2014 'The 82\u00b0C rule separates a silky cup from a scorched one' is specific, contrarian, and applies to any coffee brand equally, which caps hook_strength at 8.5 but still works. The core problem: slide 6 is a chaotic product dump that names too many variants (Purica, Purista, Bold, U"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "brand",
-      "count": 2,
-      "feedback": "Overall below 8. The hook is brand-agnostic and could belong to any pure coffee brand, so it fails the identity test. The '50g or 100g' question is a weak engagement device \u2014 it asks about pack size, not about the reader's identity or values, so saveability and shareability suffer. The 'Read the back panel' moment is the strongest trust beat but it arrives late. Rewrite the hook to a betrayal or i",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "threads_post|product_truth|brand",
-      "label": "threads_post",
-      "last_seen": "2026-12-08",
-      "platform": "threads",
-      "reason": "Overall below 8. The hook is brand-agnostic and could belong to any pure coffee brand, so it fails the identity test. The '50g or 100g' question is a weak engagement device \u2014 it asks about pack size, not about the reader's identity or values, so saveability and shareability suffer. The 'Read the bac",
-      "recent_samples": [
-        "The hook 'Your jar's ingredient list is one line. Or it's a paragraph.' is strong and specific, but the post loses momentum in the middle. The price block (50g for \u20b9239 or 100g for \u20b9369) reads like a product listing and kills the emotional thread \u2014 it belongs after the CTA or in a reply, not in the ",
-        "Overall below 8. The hook is brand-agnostic and could belong to any pure coffee brand, so it fails the identity test. The '50g or 100g' question is a weak engagement device \u2014 it asks about pack size, not about the reader's identity or values, so saveability and shareability suffer. The 'Read the bac"
       ],
       "stage": "generation",
       "status": "gate_holding"
