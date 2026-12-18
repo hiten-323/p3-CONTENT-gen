@@ -1,72 +1,6 @@
 [
   {
     "date": "2026-12-10",
-    "day_number": 342,
-    "results": {
-      "linkedin": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "linkedin_post",
-        "gate": "held",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "video_id": "",
-        "url": "",
-        "attempted": false,
-        "error": "visual_gate_hold_or_vision_unavailable",
-        "held": true,
-        "ledger_status": "SKIPPED",
-        "ledger_attempt_count": 19,
-        "duration_ms": 7963
-      },
-      "threads": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "post_id": "",
-        "url": "",
-        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
-        "gate": {
-          "allowed": false,
-          "asset_key": "threads_post",
-          "reason": "native_asset_missing_passing_editorial_score",
-          "checks": {
-            "editorial": false
-          }
-        },
-        "ledger_status": "FAILED",
-        "ledger_attempt_count": 19,
-        "duration_ms": 3495
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Threads, Blog",
-      "published_platforms": [],
-      "timestamp": "2026-12-10T06:53:23"
-    }
-  },
-  {
-    "date": "2026-12-10",
     "day_number": 343,
     "results": {
       "linkedin": {
@@ -6129,6 +6063,68 @@
         "linkedin"
       ],
       "timestamp": "2026-12-18T16:21:23"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "day_number": 351,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7539541225285013504",
+        "media_id": "urn:li:share:7539541225285013504",
+        "video_id": "urn:li:share:7539541225285013504",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539541225285013504/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7539541225285013504/",
+        "duration_ms": 6
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 13,
+        "duration_ms": 11978
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 09:08:00 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"APVX3PyN5Nn_srgcAz2xffi\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 14,
+        "duration_ms": 4811
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Blog | Failed: Threads",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-18T17:08:02"
     }
   }
 ]
