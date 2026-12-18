@@ -117,35 +117,33 @@ def test_pick_skips_a_layout_that_just_failed():
     assert second["layout"] != first["layout"]
 
 
-def test_failed_plate_is_skipped_on_the_next_fetch(tmp_path, monkeypatch):
-    from content_generator.creative import ai_backgrounds, hf_video, kaggle_bank
+def test_failed_free_stock_plate_is_skipped_on_the_next_fetch(tmp_path, monkeypatch):
+    from content_generator.creative import ai_backgrounds, stock_video
     ai_backgrounds.reset_session()
-    for name in ("HF_TOKEN", "PIXAZO_API_KEY", "RUNWAY_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY"):
-        monkeypatch.setenv(name, "present")
+    monkeypatch.setenv("PEXELS_API_KEY", "present")
+    monkeypatch.setenv("PIXABAY_API_KEY", "present")
     monkeypatch.setattr(ai_backgrounds, "load_frames", lambda *_a, **_k: [b"frame"])
-    monkeypatch.setattr(kaggle_bank, "available", lambda: True)
     calls = []
 
-    def take(*_a, **_k):
-        calls.append("kaggle_bank")
-        plate = tmp_path / "kaggle.mp4"
-        plate.write_bytes(b"k")
-        return {"path": str(plate), "id": "kaggle:1", "source": "kaggle_bank"}
+    def pexels(*_a, **_k):
+        calls.append("pexels")
+        plate = tmp_path / "pexels.mp4"
+        plate.write_bytes(b"p")
+        return {"path": str(plate), "id": "pexels:1", "source": "pexels"}
 
-    def ltx(*_a, **_k):
-        calls.append("hf_ltx")
-        plate = tmp_path / "ltx.mp4"
-        plate.write_bytes(b"h")
-        return str(plate)
+    def pixabay(*_a, **_k):
+        calls.append("pixabay")
+        plate = tmp_path / "pixabay.mp4"
+        plate.write_bytes(b"b")
+        return {"path": str(plate), "id": "pixabay:1", "source": "pixabay"}
 
-    monkeypatch.setattr(kaggle_bank, "take", take)
-    monkeypatch.setattr(hf_video, "ltx", ltx)
-    monkeypatch.setattr(hf_video, "wan", lambda *_a, **_k: None)
+    monkeypatch.setattr(stock_video, "pexels", pexels)
+    monkeypatch.setattr(stock_video, "pixabay", pixabay)
     choice = {"date": "2026-10-23", "format": "reel", "concept": "velvet_orbit"}
-    assert ai_backgrounds.fetch_background(choice, "lab", (8, 8), 5)[1] == "kaggle_bank"
-    ai_backgrounds.reject_source(choice, "kaggle_bank")
-    assert ai_backgrounds.fetch_background(choice, "lab", (8, 8), 5)[1] == "hf_ltx"
-    assert calls == ["kaggle_bank", "hf_ltx"]
+    assert ai_backgrounds.fetch_background(choice, "lab", (8, 8), 5)[1] == "pexels"
+    ai_backgrounds.reject_source(choice, "pexels")
+    assert ai_backgrounds.fetch_background(choice, "lab", (8, 8), 5)[1] == "pixabay"
+    assert calls == ["pexels", "pixabay"]
 
 
 def test_new_obstacle_phrases_become_lessons():

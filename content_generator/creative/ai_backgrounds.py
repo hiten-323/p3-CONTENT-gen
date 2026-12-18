@@ -1,10 +1,11 @@
 """Background plates for Shorts and Reels. The official jar is never generated.
 
-Provider order: Kaggle clip bank, Hugging Face LTX-Video, Hugging Face Wan,
-Pixazo, Runway, Pexels, Pixabay, then CogVideoX, HunyuanVideo, and Wan
-image-to-video. A missing secret skips that source. The reel renderer
-still has a local photo fallback after this plate chain. The Short and the Reel on the same day use different
-sources when another configured source can supply a plate.
+Free-only provider policy: Pexels and Pixabay stock-video APIs only. Do not
+route generation through Hugging Face inference routers, fal.ai, WaveSpeed,
+Pixazo, Runway, or any other metered/model-generation endpoint. If both
+free stock sources are unavailable or fail, return to the local procedural
+and approved-photo/FFmpeg paths; never silently fall back to a paid provider.
+The Short and the Reel on the same day use different sources when possible.
 
 Every prompt comes from the concept library and forbids jars, packaging, text
 and logos. cinematic_motion composites the real jar cutout on top and the
@@ -26,10 +27,11 @@ logger = logging.getLogger(__name__)
 _OUT = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
 
 
-PROVIDER_ORDER = (
-    "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
-    "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v",
-)
+# Hard allowlist: only free, licensed stock-video APIs are eligible for the
+# automated provider chain. Keep this separate from _providers() so adding a
+# new implementation cannot silently make it production-eligible.
+FREE_VIDEO_PROVIDER_ALLOWLIST = ("pexels", "pixabay")
+PROVIDER_ORDER = FREE_VIDEO_PROVIDER_ALLOWLIST
 
 _SESSION: dict[tuple[str, str], str] = {}
 _REJECTED: dict[tuple[str, str], set[str]] = {}
@@ -85,7 +87,10 @@ def _sibling_source(choice: dict) -> str | None:
 
 
 def _order(avoid: str | None) -> list[str]:
-    names = list(PROVIDER_ORDER)
+    # Intersect the configured order with the immutable free-only allowlist.
+    # This prevents an accidental future addition of a metered provider from
+    # becoming eligible merely by appearing in PROVIDER_ORDER.
+    names = [name for name in PROVIDER_ORDER if name in FREE_VIDEO_PROVIDER_ALLOWLIST]
     # Preserve the documented order exactly; only skip the sibling's source
     # when another provider is configured, rather than moving it to the tail.
     if avoid and avoid in names and any(_configured(name) and name != avoid for name in names):

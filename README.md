@@ -83,6 +83,21 @@ the system and change only through ADRs:
 - **Never-miss-a-day resilience** — LLM provider cascade, image fallbacks,
   emergency best-by-score publishing, per-slot run locks
 
+## Free-only video generation
+
+The automated background-video provider allowlist is limited to the Pexels and
+Pixabay stock-video APIs. Metered or routed generation providers (including
+Hugging Face inference routers, fal.ai / WaveSpeed routes, Pixazo, and Runway)
+are not eligible for automatic fallback. The Kaggle clip bank is also excluded
+until its cost, usage limits, and clip licensing are verified for the intended
+production volume.
+
+If neither free stock source is configured or available, the engine must use
+only its local procedural or approved-photo/FFmpeg paths, subject to the same
+visual quality gate. It must never silently switch to a paid generation
+provider. Adding a provider requires an explicit review of zero-cost usage,
+volume limits, and commercial-use licensing.
+
 ## Setup
 
 Required GitHub Secrets: LLM keys (`GROQ_API_KEY`, …), `INSTAGRAM_ACCOUNT_ID`,
