@@ -227,6 +227,11 @@ def post_content(content: dict, day: int = 0) -> dict:
     Returns:
         {"success": bool, "post_id": str, "url": str, "error": str|None, "attempted": bool}
     """
+    from content_generator.core.threads_pause import threads_paused, paused_result
+    if threads_paused():
+        logger.warning("[threads] PAUSED by owner — not attempting publish")
+        return paused_result()
+
     if not is_configured():
         logger.info("[threads] Not configured — THREADS_USER_ID or THREADS_ACCESS_TOKEN missing")
         return {
