@@ -3,23 +3,6 @@
     "date": "2026-12-09",
     "day_number": 342,
     "slot": "evening",
-    "platform": "instagram",
-    "asset": "reel_1",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-09T16:50:52+00:00",
-    "results": {
-      "instagram": {
-        "success": true,
-        "media_id": "18353426248252378",
-        "url": "https://www.instagram.com/p/DgvDGEBFw6C/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "day_number": 342,
-    "slot": "evening",
     "platform": "facebook",
     "asset": "",
     "source": "publish_with_ledger",
@@ -6055,6 +6038,68 @@
         "linkedin"
       ],
       "timestamp": "2026-12-18T12:20:45"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "day_number": 351,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7539541225285013504",
+        "media_id": "urn:li:share:7539541225285013504",
+        "video_id": "urn:li:share:7539541225285013504",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539541225285013504/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7539541225285013504/",
+        "duration_ms": 6
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 9,
+        "duration_ms": 8405
+      },
+      "threads": {
+        "success": false,
+        "attempted": true,
+        "skipped": false,
+        "post_id": "",
+        "url": "",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 05:16:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ATKJbTgIRBfjvHhugdQCJwV\"}}",
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 10,
+        "duration_ms": 3634
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Blog | Failed: Threads",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-18T13:16:59"
     }
   }
 ]
