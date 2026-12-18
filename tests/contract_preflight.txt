@@ -2,13 +2,13 @@
 # run these BEFORE anything publishes and stop the run if any fails (fail-closed).
 # Rules: no network, no LLM/API keys, no ffmpeg/fonts, no wall-clock dependence.
 # The full suite (tests/) still runs afterwards as a non-blocking warning.
-# Brand claims, FSSAI blanket "100%" ban, banned wording
+# Free-only video provider policy (no paid render API fallback)
+tests/test_free_video_provider_policy.py
+ "100%" ban, banned wording
 tests/test_banned_claim_wording.py
 tests/test_product_truth.py
 tests/test_product_truth_forbidden_claims.py
 tests/test_format_claims.py
-# Free-only video provider policy (no paid render API fallback)
-tests/test_free_video_provider_policy.py
 # 8.0 editorial / visual and 9.0 viral gates
 tests/test_viral_gate.py
 tests/test_viral_gate_coverage.py
