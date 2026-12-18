@@ -39444,7 +39444,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 00:17:04 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AMPm7XlWSrZ7XFuJzoeNUkO\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 01:47:31 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A3YyVr3TKyeASQpdKr--U6Q\"}}",
       "history": [
         {
           "at": "2026-12-17T19:18:55+00:00",
@@ -39500,21 +39500,26 @@
           "at": "2026-12-18T08:17:05+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 00:17:04 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AMPm7XlWSrZ7XFuJzoeNUkO\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-18T09:47:31+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 01:47:31 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A3YyVr3TKyeASQpdKr--U6Q\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-18T08:17:05+00:00",
-      "next_retry_at": "2026-12-18T08:17:05+00:00",
+      "last_attempt_at": "2026-12-18T09:47:31+00:00",
+      "next_retry_at": "2026-12-18T09:47:31+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-18T08:17:05+00:00",
+      "updated_at": "2026-12-18T09:47:31+00:00",
       "url": ""
     },
     "2026-12-18|generate|threads|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
@@ -39609,27 +39614,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T10:18:45+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T10:18:50+00:00",
+          "attempt": 7,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T08:54:08+00:00",
+      "last_attempt_at": "2026-12-18T10:18:45+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-18T08:54:13+00:00",
+      "next_retry_at": "2026-12-18T10:18:50+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-18T08:54:13+00:00",
+      "updated_at": "2026-12-18T10:18:50+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|generate|youtube|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
@@ -39709,9 +39729,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T10:17:51+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T10:18:45+00:00",
+          "attempt": 6,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T08:53:31+00:00",
+      "last_attempt_at": "2026-12-18T10:17:51+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -39722,18 +39757,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-18T08:54:08+00:00",
+      "updated_at": "2026-12-18T10:18:45+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|facebook|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth or texture, making it feel amateur rather than premium D2C.; The product presentation feels isolated and floating rather than grounded on a physical surface with realistic lighting and shadows.; The layout leans ",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is floating without a clear surface grounding or natural shadow, looking photoshopped onto the background; Background has a muddy, flat gradient that lacks rich color depth or texture, looking like a default dark brown fill with bokeh drops; Product size is too small",
       "history": [
         {
           "at": "2026-12-18T06:39:51+00:00",
@@ -39779,31 +39814,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T10:23:10+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T10:23:17+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is floating without a clear surface grounding or natural shadow, looking photoshopped onto the background; Background has a muddy, flat gradient that lacks rich color depth or texture, looking like a default dark brown fill with bokeh drops; Product size is too small",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T08:59:15+00:00",
+      "last_attempt_at": "2026-12-18T10:23:10+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The background gradient looks muddy and lacks rich color depth or texture, making it feel amateur rather than premium D2C.; The product presentation feels isolated and floating rather than grounded on a physical surface with realistic lighting and shadows.; The layout leans ",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Product is floating without a clear surface grounding or natural shadow, looking photoshopped onto the background; Background has a muddy, flat gradient that lacks rich color depth or texture, looking like a default dark brown fill with bokeh drops; Product size is too small",
         "success": false
       },
-      "next_retry_at": "2026-12-18T08:59:26+00:00",
+      "next_retry_at": "2026-12-18T10:23:17+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-18T08:59:26+00:00",
+      "updated_at": "2026-12-18T10:23:17+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|instagram_story|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The headline 'The 30-Second Pour Mistake' is somewhat long and starts to push into text-poster territory.; The sub-headline text 'You spent on Purity Beans Purica pure Arabica. \u2022 p30online.in' is awkwardly phrased and lacks visual polish.; The brown background vignette lacks",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0",
       "history": [
         {
           "at": "2026-12-18T08:59:26+00:00",
@@ -39819,31 +39869,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T10:23:17+00:00",
+          "attempt": 2,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T10:26:20+00:00",
+          "attempt": 2,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T08:59:26+00:00",
+      "last_attempt_at": "2026-12-18T10:23:17+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The headline 'The 30-Second Pour Mistake' is somewhat long and starts to push into text-poster territory.; The sub-headline text 'You spent on Purity Beans Purica pure Arabica. \u2022 p30online.in' is awkwardly phrased and lacks visual polish.; The brown background vignette lacks",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0",
         "success": false
       },
-      "next_retry_at": "2026-12-18T09:08:08+00:00",
+      "next_retry_at": "2026-12-18T10:26:20+00:00",
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-18T09:08:08+00:00",
+      "updated_at": "2026-12-18T10:26:20+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|instagram|pb_c879fbd599|carousel": {
       "asset": "carousel",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is placed too small in the bottom-left corner, failing to act as a strong focal point.; The headline 'SUBLIMATION AT MINUS FORTY' is overly technical and confusing for a direct-to-consumer coffee brand, reading more like a text poster than a s",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny, isolated in the bottom left corner, failing to serve as a strong focal point.; Headline 'SUBLIMATION AT MINUS FORTY' is overly scientific and abstract for an impulse D2C coffee buy.",
       "history": [
         {
           "at": "2026-12-18T06:39:45+00:00",
@@ -39889,20 +39954,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T10:23:00+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T10:23:10+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny, isolated in the bottom left corner, failing to serve as a strong focal point.; Headline 'SUBLIMATION AT MINUS FORTY' is overly scientific and abstract for an impulse D2C coffee buy.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T08:59:06+00:00",
+      "last_attempt_at": "2026-12-18T10:23:00+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is placed too small in the bottom-left corner, failing to act as a strong focal point.; The headline 'SUBLIMATION AT MINUS FORTY' is overly technical and confusing for a direct-to-consumer coffee brand, reading more like a text poster than a s",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny, isolated in the bottom left corner, failing to serve as a strong focal point.; Headline 'SUBLIMATION AT MINUS FORTY' is overly scientific and abstract for an impulse D2C coffee buy.",
         "success": false
       },
-      "next_retry_at": "2026-12-18T08:59:15+00:00",
+      "next_retry_at": "2026-12-18T10:23:10+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-18T08:59:15+00:00",
+      "updated_at": "2026-12-18T10:23:10+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
