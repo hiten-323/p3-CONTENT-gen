@@ -330,7 +330,8 @@ def _live_records(*missing_platforms: str) -> list[dict]:
     return [row for row in rows if row["platform"] not in missing_platforms]
 
 
-def test_regen_cap_drops_exhausted_native_targets_and_keeps_open_ones():
+def test_regen_cap_drops_exhausted_native_targets_and_keeps_open_ones(monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     content = {
         "mandatory_regen_rounds": {"facebook_post": 12, "threads_post": 3, "yt_short": 12},
         "facebook_post": {"ladder_exhausted": True, "held": True, "hold_reason": "FALLBACK LADDER EXHAUSTED: 6.0"},
