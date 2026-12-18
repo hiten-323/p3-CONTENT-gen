@@ -616,6 +616,18 @@ def generate_daily_content(
             "audit_error": str(exc),
         }
 
+    # YouTube Agent pass (adapted concepts, drafts/diagnostics only): hook
+    # scoring, title+cover lint, SEO suggestion and fact-bank check attached
+    # to the Shorts for owner review. Publishable fields are not mutated,
+    # and the pause + owner-approval gate still govern publishing.
+    try:
+        from content_generator.core.youtube_agent import enrich_yt_short
+        for _label in ("yt_short", "evening_yt_short"):
+            if isinstance(output.get(_label), dict) and output[_label]:
+                enrich_yt_short(output[_label], str(product))
+    except Exception as exc:
+        logger.debug("[pipeline] youtube-agent enrichment skipped: %s", exc)
+
     output["first_pass_report"] = first_pass_report
 
     try:
