@@ -508,6 +508,25 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 353,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-18",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:pixazo",
       "count": 351,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -541,25 +560,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 351,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-18",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -1271,7 +1271,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 53,
+      "count": 54,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
       "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
@@ -1280,7 +1280,7 @@
       "label": "facebook_post",
       "last_seen": "2026-12-18",
       "platform": "facebook",
-      "reason": "aesthetic_below_8.0:4.0; The jar feels floating and unsupported rather than sitting naturally on a surface, lacking realistic shadow grounding.; The background gradient is muddy and lacks rich color depth or texture, looking flat and amateurish.; Generic floating UI elements ('REEL' pill and bottom",
+      "reason": "aesthetic_below_8.0:4.0; The background feels flat and digitally muddy rather than rich and dimensional, lacking premium lighting or texture.; The product is floating without a grounded surface or realistic shadow, making it look hastily photoshopped.; The 'REEL \u2022 PURITY BEANS' pill at the top and t",
       "recent_samples": [
         "A static fallback that misses the 8.0 visual gate stays held and is not posted."
       ],
