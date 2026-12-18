@@ -40449,11 +40449,11 @@
     },
     "2026-12-18|generate|threads|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 15,
+      "attempt_count": 16,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 10:09:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AanhIvQcNSjz6956R74Ig6x\"}}",
+      "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 13:59:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AvndvaS1GU1gpvIjgdVFGNi\"}}",
       "history": [
         {
           "at": "2026-12-18T04:05:07+00:00",
@@ -40679,11 +40679,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T21:59:56+00:00",
+          "attempt": 16,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T22:00:00+00:00",
+          "attempt": 16,
+          "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 13:59:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AvndvaS1GU1gpvIjgdVFGNi\"}}",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T18:09:38+00:00",
+      "last_attempt_at": "2026-12-18T21:59:56+00:00",
       "last_result": {
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 10:09:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AanhIvQcNSjz6956R74Ig6x\"}}",
+        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 13:59:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AvndvaS1GU1gpvIjgdVFGNi\"}}",
         "success": false
       },
       "next_retry_at": null,
@@ -40692,18 +40707,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-18T18:09:42+00:00",
+      "updated_at": "2026-12-18T22:00:00+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|generate|youtube|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 14,
+      "attempt_count": 15,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "visual_gate_hold_or_vision_unavailable",
+      "error": "claim_unavailable",
       "history": [
         {
           "at": "2026-12-18T04:21:07+00:00",
@@ -40914,11 +40929,26 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T21:58:55+00:00",
+          "attempt": 15,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T21:59:56+00:00",
+          "attempt": 15,
+          "error": "claim_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T18:09:20+00:00",
+      "last_attempt_at": "2026-12-18T21:58:55+00:00",
       "last_result": {
-        "error": "visual_gate_hold_or_vision_unavailable",
+        "error": "claim_unavailable",
         "success": false
       },
       "next_retry_at": null,
@@ -40927,18 +40957,18 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-18T18:09:38+00:00",
+      "updated_at": "2026-12-18T21:59:56+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|facebook|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 13,
+      "attempt_count": 14,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Background is muddy and lacks rich color depth, feeling flat and dated rather than premium D2C.; The jar feels floating rather than naturally anchored on a surface with realistic lighting and shadows.; Small product scale in the center leaves excessive negative space at the ",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The jar feels floating and unsupported rather than sitting naturally on a surface, lacking realistic shadow grounding.; The background gradient is muddy and lacks rich color depth or texture, looking flat and amateurish.; Generic floating UI elements ('REEL' pill and bottom ",
       "history": [
         {
           "at": "2026-12-18T06:39:51+00:00",
@@ -41134,31 +41164,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T22:01:56+00:00",
+          "attempt": 14,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T22:02:47+00:00",
+          "attempt": 14,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The jar feels floating and unsupported rather than sitting naturally on a surface, lacking realistic shadow grounding.; The background gradient is muddy and lacks rich color depth or texture, looking flat and amateurish.; Generic floating UI elements ('REEL' pill and bottom ",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T19:56:01+00:00",
+      "last_attempt_at": "2026-12-18T22:01:56+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Background is muddy and lacks rich color depth, feeling flat and dated rather than premium D2C.; The jar feels floating rather than naturally anchored on a surface with realistic lighting and shadows.; Small product scale in the center leaves excessive negative space at the ",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; The jar feels floating and unsupported rather than sitting naturally on a surface, lacking realistic shadow grounding.; The background gradient is muddy and lacks rich color depth or texture, looking flat and amateurish.; Generic floating UI elements ('REEL' pill and bottom ",
         "success": false
       },
-      "next_retry_at": "2026-12-18T19:56:10+00:00",
+      "next_retry_at": "2026-12-18T22:02:47+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-18T19:56:10+00:00",
+      "updated_at": "2026-12-18T22:02:47+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|instagram_story|pb_c879fbd599": {
       "asset": "",
-      "attempt_count": 11,
+      "attempt_count": 12,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is slightly too long and complex ('The 30-Second Pour Mistake' + subheadline), pushing it toward text-poster territory.; Background gradient is somewhat flat and muddy rather than rich and dimensional.; The cutout/drop shadow around the jar looks amateurish and poor",
+      "error": "",
       "history": [
         {
           "at": "2026-12-18T08:59:26+00:00",
@@ -41324,31 +41369,36 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T22:02:47+00:00",
+          "attempt": 12,
+          "event": "attempt_started"
         }
       ],
-      "last_attempt_at": "2026-12-18T19:47:20+00:00",
+      "last_attempt_at": "2026-12-18T22:02:47+00:00",
       "last_result": {
         "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Headline is slightly too long and complex ('The 30-Second Pour Mistake' + subheadline), pushing it toward text-poster territory.; Background gradient is somewhat flat and muddy rather than rich and dimensional.; The cutout/drop shadow around the jar looks amateurish and poor",
         "success": false
       },
-      "next_retry_at": "2026-12-18T19:56:00+00:00",
+      "next_retry_at": null,
       "platform": "instagram_story",
       "published": false,
       "remote_id": "",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-18T19:56:00+00:00",
+      "status": "PUBLISHING",
+      "updated_at": "2026-12-18T22:02:47+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|instagram|pb_c879fbd599|carousel": {
       "asset": "carousel",
-      "attempt_count": 12,
+      "attempt_count": 13,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is way too small in the bottom left corner, violating the rule for a large focal point filling the frame.; Headline 'SUBLIMATION AT MINUS FORTY' reads like a technical text poster rather than a compelling coffee hook.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is tiny and relegated to the bottom-left corner, failing to serve as a strong visual focal point.; The main headline 'SUBLIMATION AT MINUS FORTY' sounds overly technical/scientific for a premium consumer D2C coffee brand rather than appetite-appealing",
       "history": [
         {
           "at": "2026-12-18T06:39:45+00:00",
@@ -41529,31 +41579,46 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T22:00:04+00:00",
+          "attempt": 13,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T22:00:55+00:00",
+          "attempt": 13,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is tiny and relegated to the bottom-left corner, failing to serve as a strong visual focal point.; The main headline 'SUBLIMATION AT MINUS FORTY' sounds overly technical/scientific for a premium consumer D2C coffee brand rather than appetite-appealing",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T18:09:44+00:00",
+      "last_attempt_at": "2026-12-18T22:00:04+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is way too small in the bottom left corner, violating the rule for a large focal point filling the frame.; Headline 'SUBLIMATION AT MINUS FORTY' reads like a technical text poster rather than a compelling coffee hook.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is tiny and relegated to the bottom-left corner, failing to serve as a strong visual focal point.; The main headline 'SUBLIMATION AT MINUS FORTY' sounds overly technical/scientific for a premium consumer D2C coffee brand rather than appetite-appealing",
         "success": false
       },
-      "next_retry_at": "2026-12-18T18:09:52+00:00",
+      "next_retry_at": "2026-12-18T22:00:55+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-18T18:09:52+00:00",
+      "updated_at": "2026-12-18T22:00:55+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-18|morning|instagram|pb_c879fbd599|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 8,
+      "attempt_count": 9,
       "content_date": "2026-12-18",
       "content_id": "pb_c879fbd599",
       "day_number": 351,
-      "error": "no_images",
+      "error": "claim_unavailable",
       "history": [
         {
           "at": "2026-12-18T11:22:52+00:00",
@@ -41674,11 +41739,26 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-18T22:00:55+00:00",
+          "attempt": 9,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-18T22:01:56+00:00",
+          "attempt": 9,
+          "error": "claim_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-18T18:09:53+00:00",
+      "last_attempt_at": "2026-12-18T22:00:55+00:00",
       "last_result": {
-        "error": "no_images",
+        "error": "claim_unavailable",
         "success": false
       },
       "next_retry_at": null,
@@ -41686,8 +41766,8 @@
       "published": false,
       "remote_id": "",
       "slot": "morning",
-      "status": "FAILED",
-      "updated_at": "2026-12-18T18:09:56+00:00",
+      "status": "SKIPPED",
+      "updated_at": "2026-12-18T22:01:56+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -41699,7 +41779,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 12:49:17 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A03OrcUSREfiH2plyrDcn-g\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 13:58:54 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoQ7kwn-KjVyNT2AVK3IiQ0\"}}",
       "history": [
         {
           "at": "2026-12-18T19:47:12+00:00",
@@ -41710,16 +41790,21 @@
           "at": "2026-12-18T20:49:17+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 12:49:17 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A03OrcUSREfiH2plyrDcn-g\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-18T21:58:54+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 13:58:54 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AoQ7kwn-KjVyNT2AVK3IiQ0\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-18T20:49:17+00:00",
-      "next_retry_at": "2026-12-18T20:49:17+00:00",
+      "last_attempt_at": "2026-12-18T21:58:54+00:00",
+      "next_retry_at": "2026-12-18T21:58:54+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-18T20:49:17+00:00",
+      "updated_at": "2026-12-18T21:58:54+00:00",
       "url": ""
     }
   },
