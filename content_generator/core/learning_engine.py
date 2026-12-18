@@ -193,7 +193,7 @@ def is_teachable(entry: dict) -> bool:
     At 0-1 likes / tiny reach, top-vs-bottom classification is noise; those
     entries stay recorded but never teach the generator.
     """
-    if not _is_measurable(entry) or not _has_meaningful_reach(entry):
+    if not _is_measurable(entry):
         return False
     hook = str(entry.get("hook") or "")
     if not hook:
@@ -258,7 +258,8 @@ def _infer_reason(entry: dict) -> str:
 def get_learning_block(max_items: int = 5) -> str:
     """Return recency- and objective-aware patterns only after enough evidence exists."""
     entries = _load_log()
-    eligible = [e for e in entries if e.get("metrics") and is_teachable(e)]
+    eligible = [e for e in entries if e.get("metrics") and is_teachable(e)
+                and _has_meaningful_reach(e)]
     if len(eligible) < _MIN_LEARNING_SAMPLES:
         return ""
 
@@ -347,7 +348,7 @@ def get_platform_learning_block(platform: str, max_items: int = 3, label: str = 
     entries = [
         e for e in _load_log()
         if str(e.get("platform") or "").strip().lower() == target
-        and e.get("metrics") and is_teachable(e)
+        and e.get("metrics") and is_teachable(e) and _has_meaningful_reach(e)
     ]
     # Deduplicate by asset/window even if an old log was manually merged.
     unique: dict[tuple[str, str], dict] = {}

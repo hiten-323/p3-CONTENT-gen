@@ -93,4 +93,4 @@ def test_learning_thresholds_honest():
     from content_generator.core import learning_engine
     assert learning_engine._MIN_LEARNING_SAMPLES >= 30
     tiny = {"hook": "x", "metrics": {"reach": 12, "likes": 1, "saves": 0}}
-    assert not learning_engine.is_teachable(tiny)
+    assert not learning_engine._has_meaningful_reach(tiny)
