@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 USER_AGENT = "PurityBeansBackground/1.0"
 
 ORDER = (
-    "kaggle_bank", "kaggle_gpu", "hf_ltx", "hf_wan", "pixazo", "runway",
+    "kaggle_bank", "kaggle_gpu", "hf_ltx", "hf_wan",
     "pexels", "pixabay", "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v", "coded",
 )
 
@@ -119,31 +119,6 @@ def _token_state(status, body: bytes) -> str:
     return "down"
 
 
-def _pixazo_state(call, key: str) -> tuple[str, str]:
-    """Probe the documented LTX 2.5 text-to-video routes.
-
-    The body uses duration 1, which the API rejects. That must not queue a render.
-    """
-    from content_generator.creative.ai_backgrounds import PIXAZO_TEXT_TO_VIDEO
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {key}",
-        "Ocp-Apim-Subscription-Key": key,
-    }
-    primary = os.getenv("PIXAZO_VIDEO_URL", PIXAZO_TEXT_TO_VIDEO)
-    urls = [primary]
-    if not os.getenv("PIXAZO_VIDEO_URL"):
-        urls.append("https://gateway.pixazo.ai/ltx-2-5-pro/v1/text-to-video")
-    last = "error"
-    for url in urls:
-        status, _body = call("POST", url, headers, 8, b'{"duration":1}')
-        last = status
-        if status == 404:
-            continue
-        return _http_state(status), f"http {status}"
-    return "down", f"http {last}"
-
-
 def probe_results(transport=None) -> list[dict]:
     """Return one row per source. Status is live, skipped, empty or down."""
     from content_generator.creative import hf_video, kaggle_bank
@@ -209,17 +184,7 @@ def probe_results(transport=None) -> list[dict]:
                 )
                 rows.append({"name": name, "status": _http_state(status), "detail": f"model http {status}"})
 
-    pixazo_key = _secret("PIXAZO_API_KEY")
-    if not pixazo_key:
-        rows.append({"name": "pixazo", "status": "skipped", "detail": "PIXAZO_API_KEY unset"})
-    else:
-        status, detail = _pixazo_state(call, pixazo_key)
-        rows.append({"name": "pixazo", "status": status, "detail": detail})
-
     checks = (
-        ("runway", "RUNWAY_API_KEY", "GET", "https://api.dev.runwayml.com/v1/organization", lambda key: {
-            "Authorization": f"Bearer {key}", "X-Runway-Version": "2024-11-06",
-        }),
         ("pexels", "PEXELS_API_KEY", "GET", "https://api.pexels.com/videos/search?query=coffee&per_page=1&orientation=portrait", lambda key: {
             "Authorization": key,
         }),
