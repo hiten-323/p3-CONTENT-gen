@@ -6,6 +6,12 @@ from content_generator.publisher import threads
 from content_generator.prompts import threads as threads_prompt
 
 
+@pytest.fixture(autouse=True)
+def _unpause_threads_for_existing_publisher_tests(monkeypatch):
+    # These tests exercise the publisher itself; the owner pause has dedicated coverage.
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
+
+
 def test_threads_is_configured(monkeypatch):
     monkeypatch.delenv("THREADS_USER_ID", raising=False)
     monkeypatch.delenv("THREADS_ACCESS_TOKEN", raising=False)

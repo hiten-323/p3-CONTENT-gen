@@ -24,6 +24,7 @@ def test_active_targets_include_blog_when_enabled(monkeypatch):
 
 
 def test_unposted_list_without_blog_when_disabled(monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     monkeypatch.delenv("BLOG_ENABLED", raising=False)
     monkeypatch.delenv("SHOPIFY_BLOG_ENABLED", raising=False)
     assert RU.unposted_targets([], 8) == ["linkedin", "youtube", "threads"]

@@ -204,8 +204,12 @@ def publish_all(content: dict, day_number: int = 0) -> dict:
         results["youtube"] = _attempt("youtube", lambda: yt_post(content, day=day_number))
 
     # ── Threads (Meta Threads API) ───────────────────────────────────────────
+    from content_generator.core.threads_pause import threads_paused, paused_result as threads_paused_result
     from content_generator.publisher.threads import is_configured as threads_ready, post_content as threads_post
-    if not threads_ready():
+    if threads_paused():
+        logger.info("[publisher] Threads paused by owner — not attempted")
+        results["threads"] = threads_paused_result()
+    elif not threads_ready():
         logger.info("[publisher] Threads not configured — skipping")
         results["threads"] = {"success": False, "attempted": False, "skipped": True, "error": "not_configured"}
     else:
