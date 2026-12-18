@@ -232,6 +232,11 @@ def _wrap(draw, text, font, max_w):
     return lines[:3]
 
 
+def _target_jar_height(height: int, available_jar_h: int) -> int:
+    """Keep the real product jar at >=52% of a vertical frame when safe space permits."""
+    return min(int(height * 0.52), max(300, int(available_jar_h)) - 20)
+
+
 def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
                             width=1080, height=1920, label="cine_frame",
                             format_type="reel", scene_idx=0, total_scenes=0,
@@ -353,7 +358,7 @@ def compose_cinematic_frame(headline, sub="", day=0, idx=0, product=None,
         available_jar_h = max(300, jar_bottom - min_jar_top)
         # Shorts: the jar is the hero (larger), the hook is 4 words or fewer.
         # Nightly 13 Dec: Story stills also carry a hero jar (about half the frame or more).
-        target_h = min(int(height * (0.52 if format_type in ("short", "story") else 0.40)), available_jar_h - 20)
+        target_h = _target_jar_height(height, available_jar_h)
 
         # Knock out studio jar with high-res LANCZOS resampling
         try:
