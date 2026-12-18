@@ -49,7 +49,7 @@ outrank every short-term metric (GOAL_HIERARCHY.md L0).
 | Publish at algorithm-optimal windows (08:00 / 20:00 IST for IG) | `scheduler/slots.py` + 3 cron triggers |
 | Never publish twice in one slot | Per-slot `RunLock`, locks committed across CI runs |
 | Never miss a day: < 2 valid assets → publish top-2 by score | `_best_assets_by_score` emergency fallback |
-| Hashtags: adaptive 25 from scored bank, never trimmed by caption limit | `hashtag_bank.select_hashtags` + `_assemble_caption` |
+| Hashtags: 3-5 per post (adaptive 5 from scored bank) | `hashtag_bank.select_hashtags` + `_assemble_caption` |
 | Only the highest-scoring hook publishes | `hook_selector.run_hook_ab` before editorial |
 
 ## Learning policies

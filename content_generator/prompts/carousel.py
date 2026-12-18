@@ -2,18 +2,12 @@
 from content_generator.prompts.brand import brand_block
 from content_generator.rotation import WEBSITE_URL, get_todays_viral_idea
 
-HASHTAG_25 = (
-    "#Coffee #CoffeeLover #InstantCoffee #MorningCoffee #CoffeeTime "
-    "#PremiumCoffee #GlassJar #GourmetCoffee #PureCoffee #CoffeeCommunity "
-    "#IndianCoffee #CoffeeIndia #MadeInIndia #IndianBrands #SupportIndianBrands "
-    "#CoffeeAddict #CoffeeDaily #CoffeeGram #CoffeeCulture #CoffeeLife "
-    "#PurityBeans #PurityBeansCoffee #PurityBeansExperience #BrewPure #PureCoffeeExperience"
-)
+HASHTAG_SET = "#PurityBeans #InstantCoffee #IndianCoffee #PureCoffee"
 
 
 # Carousels are the highest save/comment surface — run the value-unlock here
 # too, offset from the reel so the feed never has two "comment X" posts in a row.
-_UNLOCK_EVERY = 4
+_UNLOCK_EVERY = 14  # comment-a-word at most ~once a week across surfaces, real resource only
 _UNLOCK_OFFSET = 2
 
 
@@ -62,9 +56,9 @@ ABSOLUTE RULES:
 - NEVER make medical claims
 - Minimum 6 slides, maximum 8 slides
 - Final slide MUST include CTA + {WEBSITE_URL} + mention of Purity Beans
-- caption MUST be present and 200-300 words. An empty caption is invalid.
+- caption MUST be present and 40-90 words, with 3-5 hashtags. An empty caption is invalid.
 - The cover heading must stop a scroll in under 2 seconds. A generic title fails that test.
-- comment_trigger, save_trigger, share_trigger, hashtags, psychology_frame are MANDATORY
+- comment_trigger, save_trigger, share_trigger, hashtags, psychology_frame fields are required; outside the rare value-unlock carousel, comment_trigger must be a genuine question, NOT a comment-a-word CTA
 
 {{
   "id": "carousel_1",
@@ -80,13 +74,13 @@ ABSOLUTE RULES:
     {{"slide": 6, "heading": "Purity Beans Difference", "body": "Bold is agglomerated pure coffee, not freeze-dried. Purista is freeze-dried pure Robusta. Purica is freeze-dried pure Arabica. Prima is Premium Agglomerate and is not promoted while out of stock. Ultra Blend is 80% Arabica and 20% chicory — do not name a process for it. Shop {WEBSITE_URL}", "visual": "Product hero — full Purity Beans jar, cinematic, gold accent"}},
     {{"slide": 7, "heading": "Save & Follow", "body": "Save this guide for your next coffee run. Follow @purepantryprovisions for one buying check you can save. Visit {WEBSITE_URL}", "visual": "Brand CTA — dark bg, Purity Beans logo, minimal gold"}}
   ],
-  "caption": "HOOK LINE that stops the scroll.\\n\\nWhat you will learn in this carousel (preview the value). Teach the tension, the turn, and the payoff before any jar. Mention Purity Beans only in the soft end card. Ultra Blend is 80% Arabica and 20% chicory. Freeze-dried is only Purica and Purista. Agglomerated is only Bold and Prima. Do not promote Prima.\\n\\nThis is a 200-300 word paste-ready caption. Value first. No shop, price, or offer language.\\n\\nSave this post and Follow @purepantryprovisions for the next lesson. {WEBSITE_URL}",
+  "caption": "HOOK LINE that stops the scroll.\\n\\nWhat you will learn in this carousel (preview the value). Teach the tension, the turn, and the payoff before any jar. Mention Purity Beans only in the soft end card. Ultra Blend is 80% Arabica and 20% chicory. Freeze-dried is only Purica and Purista. Agglomerated is only Bold and Prima. Do not promote Prima.\\n\\nThis is a 40-90 word paste-ready caption. Value first. No shop, price, or offer language.\\n\\nSave this post and Follow @purepantryprovisions for the next lesson. {WEBSITE_URL}",
   "cta": "Save this post + Follow @purepantryprovisions. Explore pure coffee at {WEBSITE_URL}",
-  "comment_trigger": "Comment SAVE if you are switching to real coffee this week.",
+  "comment_trigger": "Which of these surprised you most?",
   "save_trigger": "Save this carousel — it will change how you buy coffee forever.",
   "share_trigger": "Share with someone who deserves to know what is really in their coffee.",
   "seo_keywords": ["premium instant coffee", "gourmet instant coffee", "freeze dried coffee", "agglomerated coffee", "coffee without preservatives", "pure instant coffee india", "instant coffee brand india"],
-  "hashtags": "{HASHTAG_25}"
+  "hashtags": "{HASHTAG_SET}"
 }}"""
     from content_generator.prompts.piece_craft import craft_block
     return prompt + "\n\n" + craft_block("carousel")

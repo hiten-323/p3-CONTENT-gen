@@ -57,53 +57,20 @@ POSITIONING = {
 # ── Hashtag sets by content type ──────────────────────────────────────────────
 
 HASHTAG_SETS = {
-    # Generic reel fallback
-    "reels": (
-        "#PurityBeans #PureCoffee #InstantCoffee #GlassJarCoffee #CoffeeLover "
-        "#IndianCoffee #CoffeeIndia #PremiumCoffee #CoffeeReels "
-        "#CoffeeOfTheDay #MorningCoffee"
-    ),
-    # Morning reel (7-9am slot) — used by generator.py → reels.build()
-    "reel_morning": (
-        "#PurityBeans #PureCoffee #MorningCoffee #CoffeeLover #InstantCoffee "
-        "#GlassJarCoffee #IndianCoffee #CoffeeIndia #MorningRoutine #CoffeeTime"
-    ),
-    # Night reel (8-10pm slot) — used by generator.py → reels.build()
-    "reel_night": (
-        "#PurityBeans #PureCoffee #EveningCoffee #CoffeeLover #InstantCoffee "
-        "#GlassJarCoffee #IndianCoffee #NightCoffee #CoffeeReels #CoffeeLovers"
-    ),
-    "viral_reel": (
-        "#PurityBeans #GlassJarCoffee #CoffeeTruth #InstantCoffee #CoffeeLover "
-        "#PureCoffee #IndianCoffee #CoffeeShorts #CoffeeReels #FoodFacts"
-    ),
-    "educational_reel": (
-        "#PurityBeans #CoffeeFacts #InstantCoffee #PureCoffee #GlassJarCoffee "
-        "#CoffeeEducation #IndianCoffee #CoffeeLover #KnowYourCoffee"
-    ),
-    "carousel": (
-        "#PurityBeans #PureCoffee #InstantCoffee #GlassJarCoffee #CoffeeLover "
-        "#IndianCoffee #PremiumCoffee #CoffeeCarousel #SaveThis #LearnWithCoffee"
-    ),
-    "linkedin": (
-        "#PurityBeans #D2CBrand #FoodBusiness #IndianStartup #PureCoffee "
-        "#CPGIndia #FMCGIndia #BrandBuilding #Entrepreneurship"
-    ),
-    "instagram": (
-        "#PurityBeans #PureCoffee #InstantCoffee #GlassJarCoffee #CoffeeLover "
-        "#IndianCoffee #CoffeeIndia #MorningBrew #CoffeeDaily"
-    ),
-    "story": (
-        "#PurityBeans #PureCoffee #InstantCoffee #GlassJarCoffee #CoffeeLover"
-    ),
+    "reels": "#PurityBeans #PureCoffee #InstantCoffee #IndianCoffee",
+    "reel_morning": "#PurityBeans #PureCoffee #MorningCoffee #IndianCoffee",
+    "reel_night": "#PurityBeans #PureCoffee #EveningCoffee #IndianCoffee",
+    "viral_reel": "#PurityBeans #CoffeeTruth #InstantCoffee #IndianCoffee",
+    "educational_reel": "#PurityBeans #CoffeeFacts #InstantCoffee #IndianCoffee",
+    "carousel": "#PurityBeans #PureCoffee #InstantCoffee #IndianCoffee",
+    "linkedin": "#PurityBeans #IndianStartup #PureCoffee #FMCGIndia",
+    "instagram": "#PurityBeans #PureCoffee #InstantCoffee #IndianCoffee",
+    "story": "#PurityBeans #PureCoffee #InstantCoffee",
     "blog": (
         "purity beans, pure instant coffee, glass jar instant coffee, "
         "instant coffee india, pure arabica instant coffee"
     ),
-    "b2b": (
-        "#PurityBeans #DistributorOpportunity #FMCGIndia #CPGIndia "
-        "#InstantCoffee #B2BCoffee #IndianBrand"
-    ),
+    "b2b": "#PurityBeans #FMCGIndia #InstantCoffee #IndianBrand",
 }
 
 # ── Content guardrails ────────────────────────────────────────────────────────

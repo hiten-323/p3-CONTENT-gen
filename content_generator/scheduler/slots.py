@@ -423,6 +423,16 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
 
     day = content.get("day_number", 0)
 
+    # Owner approval gate (fail closed): only pieces the owner approved
+    # exactly as written may publish, whatever auto_publish says.
+    try:
+        from content_generator.core.approval_gate import filter_to_owner_approved
+        content, _owner_approved = filter_to_owner_approved(content)
+        if not _owner_approved:
+            return _held(slot, day, content, "owner_approval_required")
+    except Exception:
+        return _held(slot, day, content, "owner_approval_required")
+
     if slot == "morning":
         # Carousel / feed post + Instagram Story — 10:00 IST (owner-chosen)
         from content_generator.core.editorial_engine import approved_assets

@@ -317,12 +317,19 @@ def format_catalog_for_prompt() -> str:
         "PRODUCTS:",
     ]
     for slug, p in SHOPIFY_PRODUCTS.items():
+        # Ultra Blend ratio is owner-confirmed 80/20 (2026-12-19). Its
+        # price/yield remain unconfirmed — omit those from prompts.
+        ultra = slug == "ultra_blend"
+        short_name = p['short_name']
+        bean = p['bean_type']
+        chicory = p['chicory']
         v_str = ", ".join(f"{v['weight']} (₹{v['price']})" for v in p.get("variants", []))
         stock = "promote" if p.get("in_stock", True) else "do not feature or tell people to buy it"
-        lines.append(f"• {p['short_name']} [{slug}] — {stock}:")
-        lines.append(f"  - Bean / Blend: {p['bean_type']} | Chicory: {p['chicory']}")
+        lines.append(f"• {short_name} [{slug}] — {stock}:")
+        lines.append(f"  - Bean / Blend: {bean} | Chicory: {chicory}")
         lines.append(f"  - Process: {p['process']}")
-        lines.append(f"  - Sizes & Prices: {v_str}")
+        if not ultra:
+            lines.append(f"  - Sizes & Prices: {v_str}")
         if "savings" in p:
             lines.append(f"  - Bundle Discount: {p['savings']}")
         lines.append(f"  - Best For: {', '.join(p.get('best_for', []))}")
@@ -337,16 +344,15 @@ def format_catalog_for_prompt() -> str:
         "Do not feature Prima or tell people to buy it.\n"
         "3b. Do not name a process for Ultra Blend. Do not call it freeze-dried or agglomerated.\n"
         "3c. " + _process_match_rule() + "\n"
-        "4. Ultra Blend is 80% Arabica and 20% chicory. A lower-caffeine description is allowed for Ultra Blend only. "
+        "4. Ultra Blend is 80% Arabica and 20% chicory (owner-confirmed). "
         "Never call Ultra Blend pure coffee, zero chicory, no chicory, no-chicory, zero-chicory, chicory-free, or 0% chicory.\n"
         "5. Variety Box is three pure coffee jars plus Ultra Blend. Do not call the box zero chicory.\n"
         "6. \"India's Cleanest Instant Coffee\" is approved. Never use it alongside a zero-chicory or no-chicory claim about Ultra Blend.\n"
         "7. Samples are only for businesses (cafes, offices, retailers, distributors). "
         "Consumer-facing content must not offer a sample. Point customers to the 50g Variety Box: "
         + product_page_url(SHOPIFY_PRODUCTS["variety_box"]) + "\n"
-        "8. The listed prices are live Shopify prices; never state any other ₹ figure. Per-cup cost exists ONLY for "
-        "Ultra Blend: " + _cup_line() + ". Give no per-cup or cup-count figure for any other jar. "
-        " Do not feature Prima or tell people to buy it. Never mention stock status, availability, "
+        "8. Never state any Ultra Blend price, per-cup cost or cup count (unconfirmed). "
+        "For other jars, only the listed prices may be stated. Never mention stock status, availability, "
         "waitlists, restocks, or 'out of stock' in any copy.\n"
         "9. Gourmet Duo Mini (Purista 50g + Purica 50g) and Gourmet Duo (100g + 100g) are pure coffee "
         "and zero chicory. Do not describe either duo as 20% chicory, lower caffeine, only Arabica, or only Robusta. "

@@ -41,11 +41,11 @@ def _history_path() -> str:
 _DEFAULTS = {
     "version": {"number": "1.0", "effective_date": "", "author": "Founder", "changes": []},
     "business": {"objective": "growth", "target_kpi": "followers"},
-    "content":  {"auto_publish": True, "reels_per_day": 2, "blogs_per_week": 7,
+    "content":  {"auto_publish": False, "require_owner_approval": True, "reels_per_day": 2, "blogs_per_week": 1,
                  "reel_slots": {"growth_reel": "09:53", "reel_1": "21:53"},
                  "retired_reels": ["reel_2"],
                  "require_real_jar": True,
-                 "enable_extended_content": True,
+                 "enable_extended_content": False,
                  "core_avatar": "Urban Indian coffee drinker, 22-40, who cares about what they consume",
                  "core_topic_lane": "The truth about instant coffee quality and how to drink better coffee"},
     "brand":    {"premium": True, "aggressive_sales": False, "educational": True,
@@ -56,7 +56,7 @@ _DEFAULTS = {
     "marketing": {"priority_segments": ["general"], "active_campaign_override": ""},
     "quality":  {"minimum_score": 8.0, "legal_risk_threshold": 0.25, "plagiarism_threshold": 0},
     "publishing": {"instagram": True, "facebook": True, "linkedin": True, "youtube": True, "threads": True,
-                   "max_daily_posts": {"instagram": 3, "facebook": 2, "linkedin": 1, "youtube": 1, "threads": 1}},
+                   "max_daily_posts": {"instagram": 1, "facebook": 1, "linkedin": 1, "youtube": 1, "threads": 1}},
     "experiments": {"enabled": True, "max_parallel": 2},
 }
 
@@ -65,6 +65,7 @@ _FLAT_MAP = {
     "target_kpi":             ("business", "target_kpi"),
     "objective":              ("business", "objective"),
     "auto_publish":           ("content", "auto_publish"),
+    "require_owner_approval": ("content", "require_owner_approval"),
     "require_real_jar":       ("content", "require_real_jar"),
     "enable_extended_content": ("content", "enable_extended_content"),
     "priority_segments":      ("marketing", "priority_segments"),

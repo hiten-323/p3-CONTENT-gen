@@ -308,6 +308,11 @@ def test_daily_publish_keeps_rejected_pieces_visible(monkeypatch):
         "content_generator.core.editorial_engine.get_valid_assets",
         lambda content: ["reel_1", "carousel"],
     )
+    monkeypatch.setenv("OWNER_APPROVAL_REQUIRED", "false")
+    monkeypatch.setattr(
+        "content_generator.core.founder_policy.policy",
+        lambda: {"auto_publish": True},
+    )
     monkeypatch.setattr(dispatcher, "publish_all", capture)
     linkedin_post = _rejected_linkedin()
     yt_short = _rejected_short()

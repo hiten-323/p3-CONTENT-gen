@@ -39,13 +39,13 @@ def test_same_ad_template_on_two_videos_collides():
     assert any(c["label"] == "reel_1" and "template" in c["reason"] for c in cols)
 
 
-def test_recent_repeat_on_same_platform_collides_but_other_platform_does_not():
+def test_recent_repeat_collides_cross_platform():
     history = [d.fingerprint("carousel", {"title": "Three gifting ideas for the coffee person in your office"}) | {"date": "2026-11-10"}]
     cols = d.find_collisions(_day(reels=[{"hook": "Milk first or coffee first? Let us settle it."}]), history=history)
     assert any(c["label"] == "carousel" and c["kind"] == "recent_repeat" for c in cols)
     history = [d.fingerprint("linkedin_post", {"hook": "Three gifting ideas for the coffee person in your office"}) | {"date": "2026-11-10"}]
     cols = d.find_collisions(_day(reels=[{"hook": "Milk first or coffee first? Let us settle it."}]), history=history)
-    assert not any(c["label"] == "carousel" for c in cols)
+    assert any(c["label"] == "carousel" and c["kind"] == "recent_repeat" for c in cols)
 
 
 def test_enforce_regenerates_and_rechecks_and_reports():
@@ -86,7 +86,7 @@ def test_novelty_prompt_lists_recent_openings_for_the_surface():
                d.fingerprint("instagram_post", {"hook": "The caramel note in your black coffee", "angle": "checklist"}) | {"date": "2026-11-11"}]
     text = d.novelty_prompt_block("carousel", history=history)
     assert "Three lines on your jar" in text and "checklist (2x)" in text
-    assert d.novelty_prompt_block("threads_post", history=history) == ""
+    assert "Three lines on your jar" in d.novelty_prompt_block("threads_post", history=history)
 
 
 def test_daily_wrapper_uses_normal_regenerator(monkeypatch):

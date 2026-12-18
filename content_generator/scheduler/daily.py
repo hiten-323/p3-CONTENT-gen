@@ -2387,6 +2387,21 @@ def _do_publish(content: dict, day_number: int) -> dict:
     except Exception as _e:
         logger.debug("[daily] optional step failed: %s", _e)
 
+    # Owner approval gate: auto_publish can never bypass exact-piece approval.
+    try:
+        from content_generator.core.approval_gate import filter_to_owner_approved
+        content, _owner_approved = filter_to_owner_approved(content)
+        if not _owner_approved:
+            logger.warning("[publish] owner approval required — no piece carries "
+                           "an owner_approval matching its exact caption/media; holding")
+            return {"skipped": True, "reason": "owner_approval_required",
+                    "published_platforms": [],
+                    "summary": "Held: owner approval of exact caption/media required"}
+    except Exception as _e:
+        logger.error("[publish] approval gate error (%s) — holding (fail closed)", type(_e).__name__)
+        return {"skipped": True, "reason": "owner_approval_required",
+                "published_platforms": [], "summary": "Held: approval gate unavailable"}
+
     # 1. Get validated assets
     valid_assets = get_valid_assets(content)
     logger.info("[editorial] Valid publishable assets found: %s", valid_assets)

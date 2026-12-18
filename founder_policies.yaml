@@ -10,8 +10,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 version:
-  number: "1.3"
-  effective_date: "2026-12-01"
+  number: "1.4"
+  effective_date: "2026-12-19"
   author: "Founder"
   changes:
     - "Initial domain-structured policy"
@@ -20,13 +20,15 @@ version:
     - "Editorial minimum aligned to the constitutional 8.0 threshold"
     - "enable_extended_content is a founder policy decision (not a workflow override)"
     - "Two reels a day (owner, 2 Nov 2026): growth_reel 09:53 IST, reel_1 21:53 IST; reel_2 retired"
+    - "Quick wins 1-3 (owner, 18-19 Dec 2026): autonomous publishing paused, auto_publish off, one Instagram post/day cap, other platforms repurposed natively from the approved idea"
 
 business:
   objective: growth            # growth | revenue | balance
   target_kpi: followers        # followers | engagement | revenue
 
 content:
-  auto_publish: true           # false = generate + save only (dry run)
+  auto_publish: false          # approval-first: generate + save only until owner approves exact caption/media
+  require_owner_approval: true # publish only pieces with owner_approval matching exact caption/media fingerprint; auto_publish cannot bypass
   # Two reels a day, spread across the day (owner, 2 Nov 2026). Must match
   # content_generator/core/reel_schedule.py and the daily.yml crons;
   # tests/test_reel_policy_drift.py fails if they drift apart.
@@ -35,12 +37,12 @@ content:
     growth_reel: "09:53"       # morning slot, IST
     reel_1: "21:53"            # evening slot, IST
   retired_reels: [reel_2]      # never published
-  blogs_per_week: 7
+  blogs_per_week: 1
   require_real_jar: true       # product images use real jar photos, never AI-invented
   # Extended assets (blog, stories, yt_short). Increases free-tier TPM load.
   # Change here — do not hardcode in the workflow. Env ENABLE_EXTENDED_CONTENT is
   # an emergency override only.
-  enable_extended_content: true
+  enable_extended_content: false
   # ALGORITHM CONSISTENCY (Kallaway): the algorithm rewards a NARROW, consistent
   # avatar + topic lane — it builds a strong "fit score" and pushes you to the
   # right non-followers. Mixing avatars/topics confuses it and you flop. Keep
@@ -75,8 +77,8 @@ publishing:
   youtube: true
   threads: true
   max_daily_posts:
-    instagram: 3
-    facebook: 2
+    instagram: 1
+    facebook: 1
     linkedin: 1
     youtube: 1
     threads: 1

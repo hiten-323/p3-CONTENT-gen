@@ -5,7 +5,7 @@ Instead of a fixed 25-tag set:
   - Maintain a bank of 300+ hashtags across 5 tiers
   - Attribute each published post's engagement to the hashtags it used
   - Score = weighted engagement per use (follows > shares > saves > comments)
-  - select_hashtags() returns today's 25: proven winners + exploration slots
+  - select_hashtags() returns today's 5 (3-5 hashtag policy): proven winners + exploration
   - Weak tags naturally stop being selected; strong ones get used more
 
 Scores persist in output/learning/hashtag_scores.json (committed by CI).
@@ -76,11 +76,11 @@ BANK = {
     ],
 }
 
-# How many of each tier make up the daily 25
-_TIER_QUOTA = {"broad": 5, "niche": 5, "indian": 5, "discovery": 5, "brand": 5}
+# How many of each tier make up the daily set (3-5 hashtags total)
+_TIER_QUOTA = {"broad": 1, "niche": 1, "indian": 1, "discovery": 1, "brand": 1}
 
 # Out of each non-brand tier's quota, how many slots explore unproven tags
-_EXPLORE_SLOTS = 1
+_EXPLORE_SLOTS = 0
 
 
 # ── Scoring ───────────────────────────────────────────────────────────────────
@@ -145,7 +145,7 @@ def _avg_score(tag: str, scores: dict) -> float | None:
 
 def select_hashtags(day: int = 0) -> str:
     """
-    Return today's 25 hashtags as a space-joined string.
+    Return today's 5 hashtags as a space-joined string.
 
     Per non-brand tier: (quota - explore) proven best performers +
     explore slots cycling through unproven tags so every tag eventually
@@ -182,19 +182,19 @@ def select_hashtags(day: int = 0) -> str:
                 chosen.append(t)
                 seen.add(t)
 
-    # Top up to exactly 25 if de-dup dropped any
-    if len(chosen) < 25:
+    # Top up to exactly 5 if de-dup dropped any
+    if len(chosen) < 5:
         for tier in ("discovery", "niche", "indian", "broad"):
             for t in BANK[tier]:
                 if t not in chosen:
                     chosen.append(t)
-                    if len(chosen) == 25:
+                    if len(chosen) == 5:
                         break
-            if len(chosen) == 25:
+            if len(chosen) == 5:
                 break
 
     from content_generator.core.knock_hashtags import strip_knock_hashtags
-    return strip_knock_hashtags(" ".join(chosen[:25]))
+    return strip_knock_hashtags(" ".join(chosen[:5]))
 
 
 def get_bank_report() -> dict:

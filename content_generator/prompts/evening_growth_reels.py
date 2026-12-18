@@ -118,7 +118,7 @@ Return ONLY a single valid JSON object with these keys:
   "hook": "Conversational opening sentence that poses an undeniable household coffee question",
   "chosen_hook": "Same hook line",
   "title": "Engaging question-style title for Facebook Video",
-  "caption": "150-250 words. Warm, conversational tone with paragraphs. Includes true coffee bean facts. Ends with community debate question.",
+  "caption": "40-90 words, 3-5 hashtags. Warm, conversational tone with paragraphs. Includes true coffee bean facts. Ends with community debate question.",
   "community_question": "One specific question that demands a quick comment (e.g. 'Do you boil your milk with the coffee, or pour it over? Tell me below.')",
   "cta": "Follow @purepantryprovisions for real coffee insights. Share this with the coffee lover in your house.",
   "hashtags": "#PurityBeans #IndianCoffeeLovers #CoffeeTalk #HomeBrewing #PureCoffee",

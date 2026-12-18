@@ -117,7 +117,7 @@ GROWTH_FORMATS = [
 
 # works because a REAL resource backs the promise (see assets/lead_magnets.py).
 
-_VALUE_UNLOCK_EVERY = 4
+_VALUE_UNLOCK_EVERY = 14  # comment-a-word at most ~once a week across surfaces, real resource only
 
 
 
