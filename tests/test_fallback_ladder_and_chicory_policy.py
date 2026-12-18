@@ -119,6 +119,7 @@ def _rec(slot, platform, status, **kw):
 
 
 def test_unposted_respects_timed_slots(monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     monkeypatch.delenv("BLOG_ENABLED", raising=False)
     monkeypatch.delenv("SHOPIFY_BLOG_ENABLED", raising=False)
     assert RU.unposted_targets([], 8) == ["linkedin", "youtube", "threads"]
@@ -143,7 +144,8 @@ def test_posted_and_uncertain_are_not_retried():
     assert "facebook" in todo
 
 
-def test_failed_is_retried():
+def test_failed_is_retried(monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     assert "threads" in RU.unposted_targets([_rec("generate", "threads", "FAILED")], 12)
 
 
