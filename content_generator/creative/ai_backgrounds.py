@@ -1,8 +1,8 @@
 """Background plates for Shorts and Reels. The official jar is never generated.
 
 Provider order: Kaggle clip bank, Hugging Face LTX-Video, Hugging Face Wan,
-Pixazo, Runway, Pexels, Pixabay, then CogVideoX, HunyuanVideo, and Wan
-image-to-video. A missing secret skips that source. The reel renderer
+Pexels, Pixabay, then CogVideoX, HunyuanVideo, and Wan image-to-video.
+Only free or no-additional-charge sources are eligible; paid render APIs are excluded. The reel renderer
 still has a local photo fallback after this plate chain. The Short and the Reel on the same day use different
 sources when another configured source can supply a plate.
 
@@ -27,7 +27,7 @@ _OUT = os.getenv("CREATIVE_OUTPUT_DIR", os.path.join("output", "creative"))
 
 
 PROVIDER_ORDER = (
-    "kaggle_bank", "hf_ltx", "hf_wan", "pixazo", "runway", "pexels", "pixabay",
+    "kaggle_bank", "hf_ltx", "hf_wan", "pexels", "pixabay",
     "hf_cogvideo", "hf_hunyuan", "hf_wan_i2v",
 )
 
@@ -60,8 +60,8 @@ def _configured(name: str) -> bool:
     if name == "kaggle_bank":
         return kaggle_bank.available()
     env = {
-        "hf_ltx": "HF_TOKEN", "hf_wan": "HF_TOKEN", "pixazo": "PIXAZO_API_KEY",
-        "runway": "RUNWAY_API_KEY", "pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY",
+        "hf_ltx": "HF_TOKEN", "hf_wan": "HF_TOKEN",
+        "pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY",
         "hf_cogvideo": "HF_TOKEN", "hf_hunyuan": "HF_TOKEN", "hf_wan_i2v": "HF_TOKEN",
     }.get(name)
     return bool(env and os.getenv(env, "").strip())
@@ -125,82 +125,6 @@ def _find_url(obj):
     return None
 
 
-# Documented text-to-video route. ltx-video/v1/generate returns 404.
-# https://www.pixazo.ai/models/ltx — LTX 2.5 Lite, then poll v2/requests/status.
-PIXAZO_TEXT_TO_VIDEO = "https://gateway.pixazo.ai/ltx-2-5-lite/v1/text-to-video"
-_PIXAZO_DURATIONS = (6, 8, 10, 12, 14, 16, 18, 20)
-
-
-def _pixazo_duration(seconds: int) -> int:
-    """Lite and Pro accept only these lengths. Shorter asks use the 6 second floor."""
-    for value in _PIXAZO_DURATIONS:
-        if int(seconds or 0) <= value:
-            return value
-    return _PIXAZO_DURATIONS[0]
-
-
-def _pixazo(prompt: str, label: str, seconds: int) -> str | None:
-    key = os.getenv("PIXAZO_API_KEY")
-    if not key:
-        return None
-    url = os.getenv("PIXAZO_VIDEO_URL", PIXAZO_TEXT_TO_VIDEO)
-    hdr = {"Ocp-Apim-Subscription-Key": key, "Authorization": f"Bearer {key}"}
-    body = {
-        "prompt": prompt,
-        "resolution": "720p",
-        "duration": _pixazo_duration(seconds),
-        "aspect_ratio": "9:16",
-        "generate_audio": False,
-    }
-    try:
-        res = _http_json(url, body, hdr, timeout=60)
-        vid = _find_url(res)
-        poll = ""
-        if isinstance(res, dict):
-            poll = res.get("polling_url") or ""
-            request_id = res.get("request_id") or ""
-            if not poll and request_id:
-                poll = f"https://gateway.pixazo.ai/v2/requests/status/{request_id}"
-            if str(res.get("status") or "").upper() == "ERROR":
-                logger.info("[ai_bg] pixazo status error")
-                return None
-        deadline = time.monotonic() + float(os.getenv("AI_BG_TIMEOUT_S", "240"))
-        while not vid and poll and time.monotonic() < deadline:
-            time.sleep(6)
-            res = _http_json(poll, None, hdr)
-            if isinstance(res, dict) and str(res.get("status") or "").upper() == "ERROR":
-                logger.info("[ai_bg] pixazo status error")
-                return None
-            vid = _find_url(res)
-        if not vid:
-            logger.info("[ai_bg] pixazo returned no video url")
-            return None
-        os.makedirs(_OUT, exist_ok=True)
-        out = os.path.join(_OUT, f"{label}_pixazo_bg.mp4")
-        req = urllib.request.Request(vid, headers={"User-Agent": "PurityBeansBackground/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as response:  # noqa: S310
-            data = response.read()
-        if len(data) < 1000:
-            return None
-        with open(out, "wb") as handle:
-            handle.write(data)
-        return out
-    except Exception as exc:
-        logger.info("[ai_bg] pixazo failed: %s", getattr(exc, "code", None) or type(exc).__name__)
-        return None
-
-
-def _runway(prompt: str, label: str, seconds: int) -> str | None:
-    try:
-        from content_generator.creative import runway_generator as rg
-        if not rg.is_configured():
-            return None
-        return rg.generate_video(prompt, duration_seconds=5 if seconds <= 5 else 10, label=f"{label}_runway_bg")
-    except Exception as exc:
-        logger.info("[ai_bg] runway failed: %s", type(exc).__name__)
-        return None
-
-
 def load_frames(path: str, size, max_frames: int = 240):
     """Decode, centre-crop to 9:16 and resize to `size` (w, h). Returns list of uint8 arrays."""
     import numpy as np
@@ -230,9 +154,7 @@ def _providers() -> dict:
         "kaggle_bank": kaggle_bank.take,
         "hf_ltx": hf_video.ltx,
         "hf_wan": hf_video.wan,
-        "pixazo": lambda choice, label, seconds: _pixazo(choice.get("ai_prompt") or "", label, seconds),
-        "runway": lambda choice, label, seconds: _runway(choice.get("ai_prompt") or "", label, seconds),
-        "pexels": stock_video.pexels,
+            "pexels": stock_video.pexels,
         "pixabay": stock_video.pixabay,
         "hf_cogvideo": video_fallbacks.cogvideo,
         "hf_hunyuan": video_fallbacks.hunyuan,
