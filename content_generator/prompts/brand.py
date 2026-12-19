@@ -1,7 +1,7 @@
 """
 Shared prompt blocks injected into every module prompt:
 - brand_block()       — brand context + psychology frames + banned phrases
-- build_avoid_block() — last-14-day repetition guard
+- build_avoid_block() — last-30-day repetition guard
 """
 import logging
 from content_generator.rotation import WEBSITE_URL
@@ -12,6 +12,16 @@ logger = logging.getLogger(__name__)
 def _get_brand_config():
     from config.brand_config import BRAND, POSITIONING, HASHTAG_SETS
     return BRAND, POSITIONING, HASHTAG_SETS
+
+
+def _verified_facts() -> str:
+    try:
+        from content_generator.core.verified_facts import verified_facts_block
+        return verified_facts_block()
+    except Exception:
+        return ("VERIFIED FACTS ONLY: never invent anecdotes, scenes, quotes or "
+                "statistics. Ultra Blend is 80% Arabica and 20% chicory; omit all "
+                "price/yield figures until the owner confirms them.")
 
 
 def brand_block() -> str:
@@ -35,15 +45,14 @@ def brand_block() -> str:
     return (
         f"BRAND: {BRAND['name']} (by {BRAND.get('company', 'Pure Pantry Provisions')}) — premium pure instant coffee, India.\n"
         f"USP: {POSITIONING['usp']}\n"
-        f"A cafe cup often costs about Rs{POSITIONING['cafe_price']}. "
-        f"Our per-cup yield is verified only for Ultra Blend "
-        f"(₹309/100g, at least 66 cups, about ₹5 a cup) and only in a sentence that names Ultra Blend. "
-        f"When the featured jar is Bold, Purista, Purica, Prima, or any other jar, omit every per-cup price and cup count.\n"
+        f"Omit every price and omit every per-cup price and cup count: those figures are "
+        f"unconfirmed until the owner verifies them from the physical jar.\n"
         f"Website: {WEBSITE_URL} | Tagline: \"{BRAND['tagline']}\"\n"
         f"Tone: Premium but human. Honest, not corporate. Indian in DNA.\n"
         f"\n"
         f"{catalog_block}\n"
         f"\n"
+        f"{_verified_facts()}\n\n"
         f"MANDATORY BRAND RULES — these are non-negotiable:\n"
         f"1. The brand name 'Purity Beans' MUST appear at least once in every caption, hook, body, and CTA.\n"
         f"2. The website '{WEBSITE_URL}' MUST appear in every caption and CTA.\n"
@@ -51,7 +60,7 @@ def brand_block() -> str:
         f"Prima / Premium Agglomerate is pure Arabica and agglomerated, not freeze-dried. "
         f"Purica is freeze-dried pure Arabica. Purista is freeze-dried pure Robusta. "
         f"Bold is agglomerated pure coffee, not freeze-dried. Do not name a process for Ultra Blend.\n"
-        f"4. Ultra Blend is 80% Arabica and 20% chicory. You may describe only that jar as lower caffeine or as a smooth milk coffee. "
+        f"4. Ultra Blend is 80% Arabica and 20% chicory (owner-confirmed). "
         f"Never call Ultra Blend pure coffee, zero chicory, no chicory, no-chicory, zero-chicory, chicory-free, or 0% chicory. "
         f"On every day, whichever jar is featured, do not attack chicory or roasted root "
         f"(filler, muddy, poison, or 'never drink roasted root'), and never compare zero-chicory jars with Ultra Blend. Tell Ultra Blend's 80/20 story positively and honestly.\n"
@@ -79,8 +88,8 @@ def brand_block() -> str:
     )
 
 
-def _recent_saved_content(days: int = 14) -> list[dict]:
-    """Last N days of committed content files. There is no engine.database."""
+def _recent_saved_content(days: int = 30) -> list[dict]:
+    """Last N days (default 30) of committed content files. There is no engine.database."""
     import datetime
     import json
     import re
@@ -117,7 +126,7 @@ def build_avoid_block() -> str:
     Last 14 days of saved content, so today's post does not repeat a slug,
     title, hook, or angle. Returns empty string when nothing has been saved.
     """
-    history = _recent_saved_content(days=14)
+    history = _recent_saved_content(days=30)
     if not history:
         return ""
 

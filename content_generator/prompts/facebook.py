@@ -226,7 +226,7 @@ PLATFORM INTENT (FACEBOOK 2026):
 {{
   "angle": "{angle[0]}",
   "hook": "Relatable 1-line hook that names today's jar for everyday Indian coffee drinkers.",
-  "body": "150-250 words. Warm and spoken, not a blog. Today's jar is named in the first two sentences. One concrete check pays off the hook. Clear paragraph breaks.",
+  "body": "40-90 words, native to Facebook (not an Instagram mirror). Warm and spoken, not a blog. Today's jar is named in the first two sentences. One concrete check pays off the hook. Clear paragraph breaks.",
   "community_question": "A friendly, conversational question that asks about their morning routine, favorite mug, or family coffee debate.",
   "cta": "Ask who checks the jar label in their house, then find the jar at {WEBSITE_URL}",
   "hashtags": "{FB_HASHTAGS}"

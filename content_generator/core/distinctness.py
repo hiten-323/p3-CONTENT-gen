@@ -6,8 +6,8 @@ video template:
 * same day — no two pieces may open the same way, share an opening phrase,
   or share an angle with an overlapping hook; two video pieces may not use the
   same ad template;
-* recent history — a piece may not repeat an opening used on the same
-  platform in the last ``NOVELTY_DAYS`` days (from the committed
+* recent history — a piece may not repeat an opening or concept used on
+  ANY platform in the last ``NOVELTY_DAYS`` days (30, cross-platform) (from the committed
   ``output/content_<date>.json`` files).
 
 A collision is regenerated with explicit feedback (which piece it collided
@@ -32,7 +32,7 @@ from content_generator.analytics.post_outcomes import (
 
 logger = logging.getLogger(__name__)
 
-NOVELTY_DAYS = int(os.getenv("NOVELTY_DAYS", "14"))
+NOVELTY_DAYS = int(os.getenv("NOVELTY_DAYS", "30"))
 SAME_DAY_HOOK_SIM = float(os.getenv("DISTINCT_SAME_DAY_SIM", "0.50"))
 SAME_ANGLE_HOOK_SIM = 0.30
 HISTORY_HOOK_SIM = float(os.getenv("DISTINCT_HISTORY_SIM", "0.55"))
@@ -176,11 +176,12 @@ def find_collisions(content: dict, history: list[dict] | None = None) -> list[di
             continue
         best = None
         for past in history or []:
-            if past.get("surface") != fp["surface"]:
-                continue
+            # Cross-platform: the same idea in new words on another platform
+            # is still a repeat for the audience that follows everywhere.
             sim = text_similarity(fp["hook"], past.get("hook", ""))
             same_open = bool(fp["opener"] and fp["opener"] == past.get("opener") and sim >= 0.35)
-            same_premise = bool(fp.get("concept") and fp.get("concept") == "founder_narrative" and past.get("concept") == "founder_narrative")
+            same_premise = bool(fp.get("concept") and past.get("concept") == fp.get("concept")
+                               and fp.get("concept") in ("founder_narrative", "chicory_blend", "label_reading"))
             if sim >= HISTORY_HOOK_SIM or same_open or same_premise:
                 if best is None or sim > best[0] or same_premise:
                     best = (sim, past, bool(same_open), bool(same_premise))
@@ -188,7 +189,9 @@ def find_collisions(content: dict, history: list[dict] | None = None) -> list[di
             sim, past, same_open, same_premise = best
             flagged.add(fp["label"])
             if same_premise:
-                why = "repeated founder narrative premise (7-day semantic lock)"
+                why = ("repeated founder narrative premise within 30 days (cross-platform)"
+                       if fp.get("concept") == "founder_narrative"
+                       else f"repeated {fp.get('concept')} concept within 30 days (cross-platform)")
             elif same_open and sim < HISTORY_HOOK_SIM:
                 why = "same opening words"
             else:
@@ -315,7 +318,7 @@ def novelty_prompt_block(label: str, history: list[dict] | None = None, max_hook
             history = load_history()
         except Exception:
             return ""
-    rows = [h for h in history if h.get("surface") == surface and h.get("hook")]
+    rows = [h for h in history if h.get("hook")]  # cross-platform, 30 days
     if not rows:
         return ""
     rows = sorted(rows, key=lambda h: h.get("date", ""), reverse=True)

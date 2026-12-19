@@ -2,13 +2,7 @@
 from content_generator.prompts.brand import brand_block
 from content_generator.rotation import COMMERCIAL_EMOTIONS, WEBSITE_URL
 
-HASHTAG_25 = (
-    "#Coffee #CoffeeLover #InstantCoffee #MorningCoffee #CoffeeTime "
-    "#PremiumCoffee #GlassJar #GourmetCoffee #PureCoffee #CoffeeCommunity "
-    "#IndianCoffee #CoffeeIndia #MadeInIndia #IndianBrands #SupportIndianBrands "
-    "#CoffeeAddict #CoffeeDaily #CoffeeGram #CoffeeCulture #CoffeeLife "
-    "#PurityBeans #PurityBeansCoffee #PurityBeansExperience #BrewPure #PureCoffeeExperience"
-)
+HASHTAG_SET = "#PurityBeans #InstantCoffee #IndianCoffee #PureCoffee"
 
 
 def build(day: int, avoid: str) -> str:
@@ -36,15 +30,15 @@ FOLLOW-GROWTH SLOT — value first:
 ABSOLUTE RULES:
 - NEVER invent statistics or percentages
 - NEVER make medical claims
-- Caption MUST be 150-250 words
+- Caption MUST be 40-90 words, with 3-5 hashtags
 - 'Purity Beans' MUST appear once, near the end
 - '{WEBSITE_URL}' may appear once in the soft end card, never as a shop command
-- comment_trigger, save_trigger, share_trigger, hashtags are MANDATORY
+- comment_trigger, save_trigger, share_trigger, hashtags fields are required; comment_trigger must be a genuine question, NOT a comment-a-word CTA (comment-a-word at most once a week, only with a real resource to send)
 
 {{
-  "caption": "HOOK LINE that names a specific coffee moment (max 12 words, no emoji).\\n\\nTeach the lesson first: the tension, the turn, then the payoff. A reader should be able to use the idea with any cup. Only after the payoff, one soft end card: Purity Beans, one true fact about today's jar (Ultra Blend is 80% Arabica and 20% chicory; freeze-dried is only Purica and Purista; agglomerated is only Bold and Prima). Do not promote Prima.\\n\\nFollow @purepantryprovisions for the next check you can use tomorrow.\\n\\nThis caption must be 150-250 words. Paste-ready. Value first. No shop language.",
+  "caption": "HOOK LINE that names a specific coffee moment (max 12 words, no emoji).\\n\\nTeach the lesson first: the tension, the turn, then the payoff. A reader should be able to use the idea with any cup. Only after the payoff, one soft end card: Purity Beans, one true fact about today's jar (Ultra Blend is 80% Arabica and 20% chicory; freeze-dried is only Purica and Purista; agglomerated is only Bold and Prima). Do not promote Prima.\\n\\nFollow @purepantryprovisions for the next check you can use tomorrow.\\n\\nThis caption must be 40-90 words. Paste-ready. Value first. No shop language.",
   "cta": "Follow @purepantryprovisions for the next coffee lesson. {WEBSITE_URL}",
-  "comment_trigger": "Comment LABEL if you want the next check for reading a coffee jar.",
+  "comment_trigger": "What does the ingredient list on your jar actually say?",
   "save_trigger": "Save this post before your next grocery run.",
   "share_trigger": "Share with someone who starts every morning with coffee.",
   "image_prompt": "Detailed image prompt — authentic Purity Beans jar photo from brand_assets/ (puritybeans_*.png), dark marble surface, warm amber studio light, premium editorial FMCG photography, 1080x1080. No text in image. Must strictly feature real jar photo, never generic coffee jars.",
@@ -53,7 +47,7 @@ ABSOLUTE RULES:
   "hook_line": "The first line of the caption repeated here — must stop scroll before the More button cuts it",
   "image_hook": "The on-image hook: 7 words or fewer, the sharpest part of hook_line, no URL, no price",
   "seo_keywords": ["premium instant coffee", "gourmet instant coffee", "freeze dried coffee", "coffee without preservatives", "pure instant coffee india", "instant coffee brand india"],
-  "hashtags": "{HASHTAG_25}"
+  "hashtags": "{HASHTAG_SET}"
 }}"""
     from content_generator.prompts.piece_craft import craft_block
     return prompt + "\n\n" + craft_block("instagram_post")

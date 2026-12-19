@@ -134,7 +134,7 @@ ABSOLUTE RULES:
 
 - NEVER use generic AI language
 
-- Caption MUST be 150-250 words
+- Caption MUST be 40-90 words, with 3-5 hashtags
 
 - Brand name 'Purity Beans' MUST appear in caption
 
@@ -198,7 +198,7 @@ ABSOLUTE RULES:
 
   "cta": "Save this for your next brew. Explore the jars at {WEBSITE_URL}",
 
-  "comment_trigger": "Comment COFFEE and tell us how you take your morning cup.",
+  "comment_trigger": "How do you take your morning cup, black or with milk?",
 
   "save_trigger": "Save this before your next grocery run so you never buy the wrong coffee again.",
 

@@ -1,6 +1,6 @@
 # Mission
 
-Build Purity Beans — India's cleanest instant coffee (100% coffee, zero chicory,
+Build Purity Beans — India's cleanest instant coffee (pure-coffee jars are 100% coffee; Ultra Blend is 80% Arabica and 20% chicory, owner-confirmed 2026-12-19,
 no fillers, by Pure Pantry Provisions) — into a trusted consumer brand by running
 an autonomous Growth Operating System that:
 

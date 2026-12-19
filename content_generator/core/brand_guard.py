@@ -575,41 +575,18 @@ Each format must feel native to its platform — never copy-pasted.
 
 ---
 
-## ENGAGEMENT ENGINEERING — MANDATORY IN EVERY ASSET
+## ENGAGEMENT — GENUINE, NOT ENGINEERED (quick wins 1-3, Dec 2026)
 
-**Comment Bait:** Ask a question OR give an identity statement that demands a response.
-Examples:
-- "Comment COFFEE if you refuse to drink chicory."
-- "Are you a real coffee person? Comment YES."
-- "Tag someone who needs to read this."
-
-**Intent-Comment Engineering (comment-to-lead mechanic):**
-Deliberately withhold ONE piece of information buyers want (price, where to buy,
-which variant fits them) and make commenting the way to get it. Each such
-comment is a high-intent lead AND an engagement signal the algorithm rewards.
-Examples:
-- "Comment PRICE and I will reply with the launch offer."
-- "Comment BOLD or SMOOTH and I will tell you which variant fits your taste."
-- "Want the corporate gifting rate card? Comment GIFT."
-Rule: the founder replies personally (Policy #001 — no mass auto-DM tools).
-
-**Reverse-Qualifier Hooks (exclusion triggers curiosity):**
-Telling part of the audience the content is NOT for them stops the scroll
-harder than inviting them, and pre-qualifies who engages.
-Examples:
-- "If you already drink single-origin coffee, skip this reel."
-- "This is not for people who enjoy chicory."
-- "Don't watch this if you're happy with your instant coffee."
-
-**Save Bait:** Give a reason to bookmark before posting.
-Examples:
-- "Save this before your next grocery run."
-- "You will want this when you buy coffee next."
-
-**Share Bait:** Make sharing feel like doing someone a favor.
-Examples:
-- "Share this with someone who drinks instant coffee daily."
-- "Tag the coffee lover in your life who deserves better."
+- Ask ONE genuine question a real person would answer (how they take their
+  coffee, what their jar label says). No comment bait, no identity tests.
+- Comment-a-word CTAs ("Comment LABEL/PRICE/COFFEE...") are allowed at most
+  ONCE A WEEK across all surfaces, and only when a real resource exists to
+  send and the founder has time to reply personally. Otherwise never.
+- Never withhold price, availability or variant-fit information to force a
+  comment. State it plainly or link to it.
+- Save/share prompts only when the piece genuinely earns them (a check worth
+  keeping, a fact worth forwarding) — not as mandatory bait in every asset.
+- Reverse-qualifier / exclusion hooks ("skip this if...") are retired.
 
 ---
 

@@ -126,7 +126,7 @@ _CROSS_OBJECTIVE_DISCOUNT = 0.4
 _MIN_OBSERVED_SIGNALS = 2
 # A single winner is an anecdote, not a learned rule. Keep the engine exploratory
 # until a mechanism has enough independent observations to support reuse.
-_MIN_LEARNING_SAMPLES = 5
+_MIN_LEARNING_SAMPLES = 30  # honest threshold: no top/bottom-20% teaching on noise
 
 
 def _entry_kpi(entry: dict) -> str | None:
@@ -175,8 +175,24 @@ def _objective_factor(entry: dict) -> float:
         return 1.0
 
 
+_MIN_MEANINGFUL_REACH = 200
+
+
+def _has_meaningful_reach(entry: dict) -> bool:
+    m = entry.get("metrics") or {}
+    for key in ("reach", "views", "impressions"):
+        value = m.get(key)
+        if isinstance(value, (int, float)) and value >= _MIN_MEANINGFUL_REACH:
+            return True
+    return False
+
+
 def is_teachable(entry: dict) -> bool:
-    """Exclude entries with rejected claims or insufficient measurement evidence."""
+    """Exclude rejected claims, thin measurement, and sub-meaningful reach.
+
+    At 0-1 likes / tiny reach, top-vs-bottom classification is noise; those
+    entries stay recorded but never teach the generator.
+    """
     if not _is_measurable(entry):
         return False
     hook = str(entry.get("hook") or "")
@@ -242,7 +258,8 @@ def _infer_reason(entry: dict) -> str:
 def get_learning_block(max_items: int = 5) -> str:
     """Return recency- and objective-aware patterns only after enough evidence exists."""
     entries = _load_log()
-    eligible = [e for e in entries if e.get("metrics") and is_teachable(e)]
+    eligible = [e for e in entries if e.get("metrics") and is_teachable(e)
+                and _has_meaningful_reach(e)]
     if len(eligible) < _MIN_LEARNING_SAMPLES:
         return ""
 
@@ -285,7 +302,7 @@ def get_learning_block(max_items: int = 5) -> str:
     lines = [
         "VIRAL MEMORY (this account's actual measured results — compounds over months):",
         "Use ONLY hook/topic structures similar to the TOP 20%. AVOID the bottom 20%.",
-        "Evidence rule: no mechanism is considered learned until it has at least 5 measured observations.",
+        "Evidence rule: no mechanism is considered learned until it has at least 30 measured observations with meaningful reach.",
         "TOP 20% — reuse these structures:",
     ]
     for e, _ in top[:max_items]:
@@ -319,7 +336,7 @@ def _with_daily_feedback(target: str, measured: str, label: str = "") -> str:
 
 
 def get_platform_learning_block(platform: str, max_items: int = 3, label: str = "") -> str:
-    """Return measured wins and cautions for one platform after 5 independent posts.
+    """Return measured wins and cautions for one platform after 30 independent posts.
 
     Daily feedback (gate digest, do-not-repeat, last-7-day top/bottom when
     there is a real audience signal) is appended and must never replace the
@@ -341,7 +358,13 @@ def get_platform_learning_block(platform: str, max_items: int = 3, label: str = 
     eligible = list(unique.values())
     if not eligible:
         return _with_daily_feedback(target, "", label)
-    if len(eligible) < _MIN_LEARNING_SAMPLES:
+    # Winner/caution claims require the full honest-learning threshold:
+    # 30 independent posts with meaningful reach. Below that, measured
+    # posts still surface as provisional diagnostics with no winner claims.
+    meaningful = [e for e in eligible if _has_meaningful_reach(e)]
+    if len(meaningful) >= _MIN_LEARNING_SAMPLES:
+        eligible = meaningful
+    if len(meaningful) < _MIN_LEARNING_SAMPLES:
         # Do not wait a week or five posts before the next generation can react.
         # Surface the actual observations immediately, but label them provisional
         # and forbid winner/loser claims until the independent sample threshold.

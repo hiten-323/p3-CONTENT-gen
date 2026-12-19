@@ -534,6 +534,11 @@ def publish_for_slot(content: dict, slot: str, day: int) -> dict:
     poster = str(piece.get("poster_path") or "")
     if piece.get("held") or not video or not poster:
         return {"skipped": True, "reason": piece.get("held") or "not_rendered"}
+    # Owner approval gate: a sales story is a publishable piece like any
+    # other; it needs the owner's approval of its exact copy/media.
+    from content_generator.core.approval_gate import owner_approved, require_owner_approval
+    if require_owner_approval() and not owner_approved(piece):
+        return {"skipped": True, "reason": "owner_approval_required"}
     if not (piece.get("visual_gate") or {}).get("passed") or not (piece.get("variety_gate") or {}).get("passed"):
         return {"skipped": True, "reason": "visual_gate"}
     spoken = " ".join(str(piece.get(k) or "") for k in ("caption", "headline", "sub", "cta"))

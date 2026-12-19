@@ -65,9 +65,9 @@ def test_publishing_defaults_on_and_only_pause_or_dry_run_hold_it(monkeypatch, t
     assert daily._publishing_enabled() is False
 
 
-def test_repo_pause_file_is_unpaused():
+def test_repo_pause_file_is_paused_for_approval_first_rebuild():
     import json
-    assert json.loads((ROOT / "config" / "publishing_pause.json").read_text())["paused"] is False
+    assert json.loads((ROOT / "config" / "publishing_pause.json").read_text())["paused"] is True
 
 
 def test_generate_dry_run_runs_pipeline_but_skips_publishing_and_commits():

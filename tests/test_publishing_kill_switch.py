@@ -22,7 +22,7 @@ def test_generate_slot_is_generation_only_when_publishing_is_paused(monkeypatch,
 
 def test_generate_slot_publishes_by_default_even_when_variable_is_false(monkeypatch):
     monkeypatch.delenv("DRY_RUN", raising=False)
-    monkeypatch.delenv("PUBLISHING_PAUSED", raising=False)
+    monkeypatch.setenv("PUBLISHING_PAUSED", "false")  # explicit unpause for this unit test; repo file is paused
     monkeypatch.setenv("PUBLISHING_ENABLED", "false")
     expected = {"published_platforms": ["linkedin"], "summary": "published"}
     calls = []

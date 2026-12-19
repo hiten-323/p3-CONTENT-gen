@@ -248,6 +248,13 @@ def test_publish_skips_until_gates_and_provenance_pass(prov, monkeypatch):
         "editorial_score": {"overall": 9.0, "verdict": "PASS"},
         "viral_potential": {"passed": True, "overall": 9.2, "honesty": []},
     })
+    # Owner approval gate: exact copy/media approved before it may publish.
+    from content_generator.core.approval_gate import piece_fingerprint
+    piece["owner_approval"] = {
+        "approved": True, "approved_by": "Hiten",
+        "approved_at": "2026-11-06T08:00:00+05:30",
+        "fingerprint": piece_fingerprint(piece),
+    }
     posted = {}
 
     def _post(poster_path, video_path):
@@ -326,7 +333,17 @@ def test_held_morning_feed_still_offers_the_sales_story(monkeypatch):
     import content_generator.scheduler.slots as sl
 
     day = dt.date(2026, 11, 6)
-    content = {"date": day.isoformat(), "day_number": 309, "sales_push": {"active": True}}
+    # Owner-approved story piece so the approval gate lets the slot proceed
+    # to the held-feed path; the sales story is still offered from there.
+    from content_generator.core.approval_gate import piece_fingerprint
+    story = {"caption": "Subah ki coffee, bina jhanjhat."}
+    story["owner_approval"] = {
+        "approved": True, "approved_by": "Hiten",
+        "approved_at": "2026-11-06T08:00:00+05:30",
+        "fingerprint": piece_fingerprint(story),
+    }
+    content = {"date": day.isoformat(), "day_number": 309,
+               "sales_push": {"active": True}, "stories": story}
     monkeypatch.setattr(sl, "_load_slot_content", lambda _day: content)
     monkeypatch.setattr(sl, "_morning_reel", lambda *_a, **_k: {"skipped": True})
     monkeypatch.setattr(ist, "content_date_for_slot", lambda _slot: day)

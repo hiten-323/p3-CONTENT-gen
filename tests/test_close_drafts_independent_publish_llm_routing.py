@@ -239,6 +239,8 @@ def test_held_evening_slot_does_not_mark_already_ran(tmp_path, monkeypatch):
     from content_generator.scheduler import slots
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(slots, "_measure_before_slot", lambda slot: None)
+    monkeypatch.setattr("content_generator.core.founder_policy.policy",
+                        lambda: {"auto_publish": True})
     day = dt.date(2026, 12, 3)
     monkeypatch.setattr(slots, "_execute_publish_slot",
                         lambda slot, on_date=None, only_asset="": slots._held(slot, 336, {}, "llm_viral_readiness_failed"))
