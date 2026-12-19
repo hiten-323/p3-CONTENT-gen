@@ -45,7 +45,7 @@ def brand_block() -> str:
     return (
         f"BRAND: {BRAND['name']} (by {BRAND.get('company', 'Pure Pantry Provisions')}) — premium pure instant coffee, India.\n"
         f"USP: {POSITIONING['usp']}\n"
-        f"Omit every price, per-cup cost and cup count: those figures are "
+        f"Omit every price and omit every per-cup price and cup count: those figures are "
         f"unconfirmed until the owner verifies them from the physical jar.\n"
         f"Website: {WEBSITE_URL} | Tagline: \"{BRAND['tagline']}\"\n"
         f"Tone: Premium but human. Honest, not corporate. Indian in DNA.\n"

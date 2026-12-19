@@ -189,7 +189,9 @@ def find_collisions(content: dict, history: list[dict] | None = None) -> list[di
             sim, past, same_open, same_premise = best
             flagged.add(fp["label"])
             if same_premise:
-                why = f"repeated {fp.get('concept')} concept within 30 days (cross-platform)"
+                why = ("repeated founder narrative premise within 30 days (cross-platform)"
+                       if fp.get("concept") == "founder_narrative"
+                       else f"repeated {fp.get('concept')} concept within 30 days (cross-platform)")
             elif same_open and sim < HISTORY_HOOK_SIM:
                 why = "same opening words"
             else:
