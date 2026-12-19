@@ -326,7 +326,19 @@ def run_publish_slot(slot: str, force_retry: bool = False, on_date: datetime.dat
                            "and posts nothing (dry run)", slot)
             return _skipped(slot, reason="auto_publish_disabled")
     except Exception as _e:
-        logger.debug("[slots] optional step failed: %s", _e)
+        # Fail closed: unreadable policy must never publish.
+        logger.error("[slots] policy unreadable (%s) — holding (fail closed)", type(_e).__name__)
+        return _skipped(slot, reason="policy_unavailable")
+
+    # Autonomous mode: one idea/day publishes in the generate+morning flow;
+    # the evening slot is a deliberate no-op (no second reel/short/story).
+    try:
+        from content_generator.core.autonomous_gate import autonomous_enabled
+        if autonomous_enabled() and slot == "evening":
+            logger.info("[slots] autonomous one-idea-per-day — evening slot skipped")
+            return _skipped(slot, reason="autonomous_one_idea_per_day")
+    except Exception:
+        return _skipped(slot, reason="policy_unavailable")
 
     lock = RunLock(lock_path=os.path.join("output", f".running_{slot}"), for_date=slot_date)
     lock.__enter__()
@@ -367,7 +379,7 @@ def run_publish_slot(slot: str, force_retry: bool = False, on_date: datetime.dat
 
 
 _FINISHED_HOLDS = ("already_published", "already published", "auto_publish_disabled",
-                   "auto_publish=false")
+                   "auto_publish=false", "autonomous_one_idea_per_day")
 
 
 def slot_finished(result: dict | None) -> bool:
@@ -423,13 +435,20 @@ def _execute_publish_slot(slot: str, on_date: datetime.date | None = None, only_
 
     day = content.get("day_number", 0)
 
-    # Owner approval gate (fail closed): only pieces the owner approved
-    # exactly as written may publish, whatever auto_publish says.
+    # Approval gate (fail closed). Autonomous mode: automated safety gate,
+    # one piece per platform. Otherwise: only owner-approved exact pieces.
     try:
-        from content_generator.core.approval_gate import filter_to_owner_approved
-        content, _owner_approved = filter_to_owner_approved(content)
-        if not _owner_approved:
-            return _held(slot, day, content, "owner_approval_required")
+        from content_generator.core.autonomous_gate import autonomous_enabled, filter_to_autonomous
+        if autonomous_enabled():
+            from content_generator.core.editorial_engine import approved_assets
+            content, _kept, _holds = filter_to_autonomous(content, set(approved_assets(content)))
+            if not _kept:
+                return _held(slot, day, content, "autonomous_gate_held")
+        else:
+            from content_generator.core.approval_gate import filter_to_owner_approved
+            content, _owner_approved = filter_to_owner_approved(content)
+            if not _owner_approved:
+                return _held(slot, day, content, "owner_approval_required")
     except Exception:
         return _held(slot, day, content, "owner_approval_required")
 
