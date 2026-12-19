@@ -328,6 +328,10 @@ def test_pipeline_hooks_are_wired():
 
 
 def test_held_morning_feed_still_offers_the_sales_story(monkeypatch):
+    # Approval-first behaviour; autonomous mode holds the sales push as an
+    # extra asset beyond the one idea/day (covered in test_autonomous_mode).
+    monkeypatch.setenv("AUTONOMOUS_MODE", "off")
+    monkeypatch.setenv("OWNER_APPROVAL_REQUIRED", "true")
     import content_generator.core.editorial_engine as ee
     import content_generator.core.ist_dates as ist
     import content_generator.scheduler.slots as sl

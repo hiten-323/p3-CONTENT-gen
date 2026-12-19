@@ -12,17 +12,23 @@ def _policy():
     return yaml.safe_load((ROOT / "founder_policies.yaml").read_text(encoding="utf-8"))
 
 
-def test_publishing_paused_and_approval_required():
+def test_autonomous_mode_with_kill_switch_present():
+    # Owner decision 19 Dec 2026 superseded approval-first: fully autonomous,
+    # 1 idea/day on 5 platforms, safety gates on. Kill switch file must exist.
     pause = json.loads((ROOT / "config/publishing_pause.json").read_text())
-    assert pause["paused"] is True
+    assert pause["paused"] is False
     content = _policy()["content"]
-    assert content["auto_publish"] is False
-    assert content["require_owner_approval"] is True
+    assert content["auto_publish"] is True
+    assert content["autonomous_mode"] is True
+    assert content["require_owner_approval"] is False
     assert _policy()["publishing"]["max_daily_posts"]["instagram"] == 1
     assert _policy()["publishing"]["max_daily_posts"]["facebook"] == 1
 
 
-def test_approval_gate_exact_piece_only():
+def test_approval_gate_exact_piece_only(monkeypatch):
+    # Approval-first gate still works when re-enabled; autonomous mode is the
+    # current policy, so force the switch on for this unit test.
+    monkeypatch.setenv("OWNER_APPROVAL_REQUIRED", "true")
     from content_generator.core.approval_gate import (
         filter_to_owner_approved, owner_approved, piece_fingerprint,
     )

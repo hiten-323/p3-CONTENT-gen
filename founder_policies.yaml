@@ -10,7 +10,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 version:
-  number: "1.4"
+  number: "1.5"
   effective_date: "2026-12-19"
   author: "Founder"
   changes:
@@ -21,14 +21,16 @@ version:
     - "enable_extended_content is a founder policy decision (not a workflow override)"
     - "Two reels a day (owner, 2 Nov 2026): growth_reel 09:53 IST, reel_1 21:53 IST; reel_2 retired"
     - "Quick wins 1-3 (owner, 18-19 Dec 2026): autonomous publishing paused, auto_publish off, one Instagram post/day cap, other platforms repurposed natively from the approved idea"
+    - "Fully autonomous (owner, 19 Dec 2026): 1 core idea/day adapted natively for Instagram, Facebook, Threads, YouTube Shorts, LinkedIn; no daily approval; safety gates on, fail-closed; publishing_pause kill switch stays"
 
 business:
   objective: growth            # growth | revenue | balance
   target_kpi: followers        # followers | engagement | revenue
 
 content:
-  auto_publish: false          # approval-first: generate + save only until owner approves exact caption/media
-  require_owner_approval: true # publish only pieces with owner_approval matching exact caption/media fingerprint; auto_publish cannot bypass
+  auto_publish: true           # autonomous (owner, 19 Dec 2026): publish without daily approval
+  require_owner_approval: false # superseded by automated safety gate (core/autonomous_gate.py)
+  autonomous_mode: true        # 1 idea/day, 5 native adaptations, gates fail-closed, kill switch stays
   # Two reels a day, spread across the day (owner, 2 Nov 2026). Must match
   # content_generator/core/reel_schedule.py and the daily.yml crons;
   # tests/test_reel_policy_drift.py fails if they drift apart.
@@ -42,7 +44,7 @@ content:
   # Extended assets (blog, stories, yt_short). Increases free-tier TPM load.
   # Change here — do not hardcode in the workflow. Env ENABLE_EXTENDED_CONTENT is
   # an emergency override only.
-  enable_extended_content: false
+  enable_extended_content: true  # threads/facebook/yt_short are core in autonomous 5-platform mode
   # ALGORITHM CONSISTENCY (Kallaway): the algorithm rewards a NARROW, consistent
   # avatar + topic lane — it builds a strong "fit score" and pushes you to the
   # right non-followers. Mixing avatars/topics confuses it and you flop. Keep

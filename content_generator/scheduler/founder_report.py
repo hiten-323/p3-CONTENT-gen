@@ -146,6 +146,7 @@ def _build_report(content: dict, pipeline_result: dict) -> str:
                 "instagram": pub.get("instagram", {}).get("permalink", ""),
                 "facebook":  pub.get("facebook", {}).get("url", ""),
                 "youtube":   pub.get("youtube", {}).get("url", ""),
+                "threads":   pub.get("threads", {}).get("url", "") or pub.get("threads", {}).get("permalink", ""),
             }
             for platform, url in url_map.items():
                 if url:
@@ -155,6 +156,13 @@ def _build_report(content: dict, pipeline_result: dict) -> str:
                         if isinstance(r, dict) and r.get("error") == "not_configured"]
             if not_conf:
                 lines += ["", f"Social: Not configured ({', '.join(p.title() for p in not_conf)})"]
+        # Holds / failures are alerts, not silence (autonomous daily report).
+        held = [(p, r.get("error")) for p, r in pub.items()
+                if isinstance(r, dict) and (r.get("held") or (r.get("success") is False and r.get("attempted")))]
+        if held:
+            lines += ["", "Held/failed: " + "; ".join(f"{p.title()} ({e})" for p, e in held)]
+        if pub.get("holds"):
+            lines += ["", f"Gate holds: {pub['holds']}"]
 
     lines += [
         "",
