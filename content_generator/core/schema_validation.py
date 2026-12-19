@@ -172,6 +172,7 @@ class YoutubeShortSchema(BaseModel):
     edit_pacing: Optional[str] = Field(None, min_length=1)
 
     title: Optional[str] = None
+    cover_text: Optional[str] = None
     description: Optional[str] = None
     tags: Optional[List[str]] = None
     objective: Optional[str] = None

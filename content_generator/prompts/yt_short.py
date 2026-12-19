@@ -162,7 +162,9 @@ ABSOLUTE RULES:
 
   "cta": "Subscribe for daily pure coffee craft. Explore pure coffee jars at {WEBSITE_URL}",
 
-  "title": "YouTube Shorts title — max 60 chars, includes SEO keyword",
+  "title": "YouTube Shorts title — max 60 chars, includes SEO keyword and #Shorts",
+
+  "cover_text": "Cover/thumbnail text — max 4 words, complements (never repeats) the title",
 
   "description": "Purity Beans. Bold, Purista, Purica, and Prima are pure coffee. Ultra Blend is a smooth 80% Arabica, 20% chicory milk coffee. Purica is freeze-dried. Prima is Premium Agglomerate. Shop now: {WEBSITE_URL} #PurityBeans #InstantCoffee #PureCoffee #CoffeeIndia",
 
@@ -174,5 +176,6 @@ ABSOLUTE RULES:
 
 }}"""
 
+    from content_generator.core.youtube_agent import prompt_block as _yt_agent_block
     from content_generator.prompts.piece_craft import craft_block
-    return prompt + "\n\n" + craft_block("yt_short")
+    return prompt + "\n\n" + _yt_agent_block(product) + "\n\n" + craft_block("yt_short")

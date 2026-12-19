@@ -83,6 +83,39 @@ the system and change only through ADRs:
 - **Never-miss-a-day resilience** — LLM provider cascade, image fallbacks,
   emergency best-by-score publishing, per-slot run locks
 
+## YouTube Agent pass (Shorts, drafts only)
+
+Concepts adapted from Jakeschincariol/youtube-agent-skill (MIT; see
+`NOTICE-youtube-agent.md`), reimplemented in
+`content_generator/core/youtube_agent.py` and wired into the daily flow:
+the `yt_short` prompt carries the pass, and the generator attaches a
+`youtube_agent` diagnostics block to each Short (publishable fields are
+never mutated by it, so owner-approval fingerprints stay exact).
+
+- **Hooks** — 5 hooks from distinct formulas, heuristically scored with
+  reasons; best selected with rationale. A ranking aid, not a views promise.
+- **Package lint** — title (≤60 chars, `#Shorts`) + cover text (≤4 words)
+  checked as one pairing for truncation, duplication and vagueness.
+- **Weekly plan** — one core idea/day across 7 pillars; chicory/label
+  angle capped at 1/week.
+- **Virality research** — ranks *supplied public* listings by views vs
+  channel median; missing data is excluded, never estimated. No login or
+  credential scraping.
+- **Comments** — triage into question/buying/praise/complaint/spam/other
+  with brand-voice **draft** replies. Drafts only; nothing auto-posts.
+- **SEO** — Shorts description/tags/queries from the verified fact bank
+  (Ultra Blend 80% Arabica / 20% chicory; 3–5 hashtags; no invented
+  price/yield/anecdote; no comment-a-word formula).
+- **Edit/retention/audit** — edit decision list and Shorts candidates from
+  a supplied transcript, biggest retention drop from a supplied Studio
+  export, and a channel audit that names one priority fix. Chapters are
+  stubbed: this engine is Shorts-first with no long-form path.
+
+Run the helpers directly, e.g.
+`python -c "from content_generator.core.youtube_agent import select_best_hook; print(select_best_hook(product='Ultra Blend'))"`.
+Everything here is diagnostics for owner review: the publishing pause and
+owner-approval gate still govern every publishable piece.
+
 ## Setup
 
 Required GitHub Secrets: LLM keys (`GROQ_API_KEY`, …), `INSTAGRAM_ACCOUNT_ID`,
