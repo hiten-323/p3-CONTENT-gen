@@ -118,6 +118,10 @@ def quiet_publish(monkeypatch, tmp_path):
     monkeypatch.setenv("ENABLE_TIMED_SLOTS", "true")
     monkeypatch.setenv("LEARNING_DIR", str(tmp_path / "learning"))
     monkeypatch.setattr(dispatcher, "_PUBLISH_LOG", str(tmp_path / "publish_log.json"))
+    # Autonomous platform-health pre-check: fake tokens in tests, health OK.
+    monkeypatch.setattr(
+        "content_generator.publisher.platform_health.verify_platform",
+        lambda platform: {"platform": platform, "ok": True, "reason": "ok", "detail": "test"})
 
 
 def _clause(summary, label):

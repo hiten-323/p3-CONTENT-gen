@@ -2385,18 +2385,34 @@ def _do_publish(content: dict, day_number: int) -> dict:
             return {"skipped": True, "reason": "auto_publish_disabled",
                     "published_platforms": [], "summary": "Dry run (auto_publish off)"}
     except Exception as _e:
-        logger.debug("[daily] optional step failed: %s", _e)
+        # Fail closed: unreadable policy must never publish.
+        logger.error("[publish] policy unreadable (%s) — holding (fail closed)", type(_e).__name__)
+        return {"skipped": True, "reason": "policy_unavailable",
+                "published_platforms": [], "summary": "Held: founder policy unavailable"}
 
-    # Owner approval gate: auto_publish can never bypass exact-piece approval.
+    # Autonomous mode (owner, 19 Dec 2026): automated safety gate replaces
+    # per-piece owner approval; one idea, five native adaptations.
     try:
-        from content_generator.core.approval_gate import filter_to_owner_approved
-        content, _owner_approved = filter_to_owner_approved(content)
-        if not _owner_approved:
-            logger.warning("[publish] owner approval required — no piece carries "
-                           "an owner_approval matching its exact caption/media; holding")
-            return {"skipped": True, "reason": "owner_approval_required",
-                    "published_platforms": [],
-                    "summary": "Held: owner approval of exact caption/media required"}
+        from content_generator.core.autonomous_gate import autonomous_enabled, filter_to_autonomous
+        if autonomous_enabled():
+            from content_generator.core.editorial_engine import approved_assets
+            content, _kept, _holds = filter_to_autonomous(content, set(approved_assets(content)))
+            if not _kept:
+                logger.warning("[publish] autonomous gate held everything: %s", _holds)
+                return {"skipped": True, "reason": "autonomous_gate_held",
+                        "published_platforms": [], "holds": _holds,
+                        "summary": "Held: no piece passed the automated safety gate"}
+            logger.info("[publish] autonomous gate kept %s; holds %s", _kept, _holds)
+        else:
+            # Owner approval gate: auto_publish can never bypass exact-piece approval.
+            from content_generator.core.approval_gate import filter_to_owner_approved
+            content, _owner_approved = filter_to_owner_approved(content)
+            if not _owner_approved:
+                logger.warning("[publish] owner approval required — no piece carries "
+                               "an owner_approval matching its exact caption/media; holding")
+                return {"skipped": True, "reason": "owner_approval_required",
+                        "published_platforms": [],
+                        "summary": "Held: owner approval of exact caption/media required"}
     except Exception as _e:
         logger.error("[publish] approval gate error (%s) — holding (fail closed)", type(_e).__name__)
         return {"skipped": True, "reason": "owner_approval_required",

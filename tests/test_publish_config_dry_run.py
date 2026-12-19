@@ -65,9 +65,13 @@ def test_publishing_defaults_on_and_only_pause_or_dry_run_hold_it(monkeypatch, t
     assert daily._publishing_enabled() is False
 
 
-def test_repo_pause_file_is_paused_for_approval_first_rebuild():
+def test_repo_pause_file_unpaused_for_autonomous_mode():
+    # Owner decision 19 Dec 2026: fully autonomous; kill switch file present
+    # and currently off. Setting paused=true stops all publishing instantly.
     import json
-    assert json.loads((ROOT / "config" / "publishing_pause.json").read_text())["paused"] is True
+    pause = json.loads((ROOT / "config" / "publishing_pause.json").read_text())
+    assert pause["paused"] is False
+    assert "kill switch" in pause["reason"].lower()
 
 
 def test_generate_dry_run_runs_pipeline_but_skips_publishing_and_commits():
