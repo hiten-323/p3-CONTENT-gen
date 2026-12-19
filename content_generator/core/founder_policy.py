@@ -41,7 +41,7 @@ def _history_path() -> str:
 _DEFAULTS = {
     "version": {"number": "1.0", "effective_date": "", "author": "Founder", "changes": []},
     "business": {"objective": "growth", "target_kpi": "followers"},
-    "content":  {"auto_publish": False, "require_owner_approval": True, "reels_per_day": 2, "blogs_per_week": 1,
+    "content":  {"auto_publish": False, "require_owner_approval": True, "autonomous_mode": False, "reels_per_day": 2, "blogs_per_week": 1,
                  "reel_slots": {"growth_reel": "09:53", "reel_1": "21:53"},
                  "retired_reels": ["reel_2"],
                  "require_real_jar": True,
@@ -66,6 +66,7 @@ _FLAT_MAP = {
     "objective":              ("business", "objective"),
     "auto_publish":           ("content", "auto_publish"),
     "require_owner_approval": ("content", "require_owner_approval"),
+    "autonomous_mode":        ("content", "autonomous_mode"),
     "require_real_jar":       ("content", "require_real_jar"),
     "enable_extended_content": ("content", "enable_extended_content"),
     "priority_segments":      ("marketing", "priority_segments"),
