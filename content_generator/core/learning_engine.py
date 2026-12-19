@@ -348,7 +348,7 @@ def get_platform_learning_block(platform: str, max_items: int = 3, label: str = 
     entries = [
         e for e in _load_log()
         if str(e.get("platform") or "").strip().lower() == target
-        and e.get("metrics") and is_teachable(e) and _has_meaningful_reach(e)
+        and e.get("metrics") and is_teachable(e)
     ]
     # Deduplicate by asset/window even if an old log was manually merged.
     unique: dict[tuple[str, str], dict] = {}
@@ -358,7 +358,13 @@ def get_platform_learning_block(platform: str, max_items: int = 3, label: str = 
     eligible = list(unique.values())
     if not eligible:
         return _with_daily_feedback(target, "", label)
-    if len(eligible) < _MIN_LEARNING_SAMPLES:
+    # Winner/caution claims require the full honest-learning threshold:
+    # 30 independent posts with meaningful reach. Below that, measured
+    # posts still surface as provisional diagnostics with no winner claims.
+    meaningful = [e for e in eligible if _has_meaningful_reach(e)]
+    if len(meaningful) >= _MIN_LEARNING_SAMPLES:
+        eligible = meaningful
+    if len(meaningful) < _MIN_LEARNING_SAMPLES:
         # Do not wait a week or five posts before the next generation can react.
         # Surface the actual observations immediately, but label them provisional
         # and forbid winner/loser claims until the independent sample threshold.
