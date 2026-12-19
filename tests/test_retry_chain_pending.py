@@ -129,6 +129,10 @@ def test_pending_keeps_preflight_no_images_retryable():
 
 def test_pending_probe_error_returns_nonzero(monkeypatch, capsys):
     import sys
+    from content_generator.core import publishing_pause
+    # Probe-error path only runs when publishing is not paused; the pause
+    # short-circuit (PENDING: empty, exit 0) is covered separately.
+    monkeypatch.setattr(publishing_pause, "publishing_paused", lambda: False)
     monkeypatch.setattr(ru, "pending_targets", lambda: (_ for _ in ()).throw(RuntimeError("probe broke")))
     monkeypatch.setattr(sys, "argv", ["retry_unposted.py", "--pending"])
     assert ru._cli() == 1
