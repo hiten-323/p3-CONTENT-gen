@@ -392,6 +392,81 @@
       "status": "gate_holding"
     },
     {
+      "code": "metrics_gap",
+      "count": 354,
+      "count_rebased": true,
+      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
+      "first_seen": "2026-11-16",
+      "fix": "Grant the read permission named in the reason.",
+      "gate": "metrics_gap",
+      "id": "linkedin|metrics_gap|metrics_gap",
+      "label": "linkedin_measurement",
+      "last_seen": "2026-12-19",
+      "platform": "linkedin",
+      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
+      "recent_samples": [
+        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
+      ],
+      "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 77,
+      "feedback": "aesthetic_below_8.0:4.0; Resembling a text poster with too much body copy and instructions at the top; Flat, monotone brown gradient background lacks rich color depth and premium D2C texture; Ineffective typographic hierarchy with clashing weights and low-end digital layout feel; static_background:motion=10.5",
+      "first_seen": "2026-12-07",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "youtube_short_visual_gate",
+      "id": "yt_short|youtube_short_visual_gate|aesthetic",
+      "label": "yt_short",
+      "last_seen": "2026-12-19",
+      "platform": "youtube",
+      "reason": "aesthetic_below_8.0:4.0; Resembling a text poster with too much body copy and instructions at the top; Flat, monotone brown gradient background lacks rich color depth and premium D2C texture; Ineffective typographic hierarchy with clashing weights and low-end digital layout feel; static_background:m",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Headline is too long and reads like a text poster or instructional ad rather than a punchy brand hook.; The background gradient is muddy and flat, lacking the rich color depth and lighting polish expected from a premium D2C brand.; Typography lacks sophistication; the yellow",
+        "aesthetic_below_8.0:4.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily text-driven, resembling a text poster rather than a premium visual showcase.; The yellow headline font is generic and lacks the sophisticated typographic hier",
+        "aesthetic_below_8.0:4.0; Resembling a text poster with too much body copy and instructions at the top; Flat, monotone brown gradient background lacks rich color depth and premium D2C texture; Ineffective typographic hierarchy with clashing weights and low-end digital layout feel; static_background:m"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 55,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "static_fallback_visual_gate",
+      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
+      "label": "facebook_post",
+      "last_seen": "2026-12-19",
+      "platform": "facebook",
+      "reason": "aesthetic_below_8.0:4.0; The background feels flat, muddy, and lacks rich color depth or texture, looking more like a simple gradient than a premium D2C environment.; The product presentation is basic; the jar is floating slightly without a grounded surface shadow interaction.; Multiple pill-shaped",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 38,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
+      "gate": "static_fallback_visual_gate",
+      "id": "carousel|static_fallback_visual_gate|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-19",
+      "platform": "instagram",
+      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Product jar is tiny and pushed down into the bottom-left corner, failing to act as a strong focal point.; Headline 'SUBLIMATION AT MINUS FORTY' is overly technical and confusing for a consumer-facing coffee ad, reading more like a text poster than a punchy ho",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 1918,
       "feedback": "The content is technically accurate and visually strong, but it lacks a viral 'share trigger' \u2014 it feels like a premium product demo rather than a discovery. The 'vanish vs bloom' hook is strong (8/10), but the payoff is purely functional. To hit 8+ overall: 1) Add a relatable 'morning ruin' moment in Scene 1 (e.g., 'That sad, flat cup that kills your momentum') to trigger emotional contrast. 2) I",
@@ -505,25 +580,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "metrics_gap",
-      "count": 353,
-      "count_rebased": true,
-      "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
-      "first_seen": "2026-11-16",
-      "fix": "Grant the read permission named in the reason.",
-      "gate": "metrics_gap",
-      "id": "linkedin|metrics_gap|metrics_gap",
-      "label": "linkedin_measurement",
-      "last_seen": "2026-12-18",
-      "platform": "linkedin",
-      "reason": "LinkedIn reactions/comments need LINKEDIN_ACCESS_TOKEN with r_member_social or organization social read access plus LINKEDIN_VERSION.",
-      "recent_samples": [
-        "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
-      ],
-      "stage": "measurement",
       "status": "gate_holding"
     },
     {
@@ -1095,26 +1151,6 @@
     },
     {
       "code": "aesthetic",
-      "count": 76,
-      "feedback": "aesthetic_below_8.0:4.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily text-driven, resembling a text poster rather than a premium visual showcase.; The yellow headline font is generic and lacks the sophisticated typographic hierarchy expected of a high-end D2C brand.; static_background:motion=10.5",
-      "first_seen": "2026-12-07",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it. On-screen hook of 4 words or fewer on one or two lines; no subhead stack.",
-      "gate": "youtube_short_visual_gate",
-      "id": "yt_short|youtube_short_visual_gate|aesthetic",
-      "label": "yt_short",
-      "last_seen": "2026-12-18",
-      "platform": "youtube",
-      "reason": "aesthetic_below_8.0:4.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily text-driven, resembling a text poster rather than a premium visual showcase.; The yellow headline font is generic and lacks the sophisticated typographic hier",
-      "recent_samples": [
-        "aesthetic_below_8.0:4.0; Resembles a text-heavy infographic or poster rather than a premium D2C coffee brand ad; Too much body copy and small instructional text cluttering the top half; Background gradient is muddy and flat, lacking rich texture or professional studio lighting depth; static_backgrou",
-        "aesthetic_below_8.0:4.0; Headline is too long and reads like a text poster or instructional ad rather than a punchy brand hook.; The background gradient is muddy and flat, lacking the rich color depth and lighting polish expected from a premium D2C brand.; Typography lacks sophistication; the yellow",
-        "aesthetic_below_8.0:4.0; The product jar is too small relative to the frame, failing to act as a dominant focal point.; The layout is heavily text-driven, resembling a text poster rather than a premium visual showcase.; The yellow headline font is generic and lacks the sophisticated typographic hier"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
       "count": 70,
       "feedback": "Strong educational hook with clear differentiation. The water test comparison is visually concrete and immediately relatable. The ingredient panel reveal is the moment of truth. Consider tightening the opening line to maximize the <2s stop. The CTA feels natural, not pushy.",
       "first_seen": "2026-12-07",
@@ -1270,24 +1306,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 54,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "static_fallback_visual_gate",
-      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
-      "label": "facebook_post",
-      "last_seen": "2026-12-18",
-      "platform": "facebook",
-      "reason": "aesthetic_below_8.0:4.0; The background feels flat and digitally muddy rather than rich and dimensional, lacking premium lighting or texture.; The product is floating without a grounded surface or realistic shadow, making it look hastily photoshopped.; The 'REEL \u2022 PURITY BEANS' pill at the top and t",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
       "code": "provider:hf_wan",
       "count": 51,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -1431,24 +1449,6 @@
         "The hook 'What if the most powerful antioxidant...' is intellectually strong but lacks visceral urgency for a cold Indian scroll. It feels like a LinkedIn carousel opener, not an Instagram feed stop. The caption front-loads a 2004 Norwegian citation \u2014 credible but dense \u2014 creating an attention cliff"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 37,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Make the real jar the hero: about half the frame height, centred, nothing overlapping it.",
-      "gate": "static_fallback_visual_gate",
-      "id": "carousel|static_fallback_visual_gate|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-18",
-      "platform": "instagram",
-      "reason": "aesthetic_below_8.0:4.0; thumb_stop:4.0; Product is tiny and relegated to the bottom-left corner, failing to serve as a strong visual focal point.; The main headline 'SUBLIMATION AT MINUS FORTY' sounds overly technical/scientific for a premium consumer D2C coffee brand rather than appetite-appealing",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
