@@ -42106,7 +42106,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 20:22:28 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AGM4kHq9PFg-VVoPk9rDyhJ\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 21:00:39 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A1BBbZrT8nSfU8De9yvCDUx\"}}",
       "history": [
         {
           "at": "2026-12-18T19:47:12+00:00",
@@ -42147,21 +42147,26 @@
           "at": "2026-12-19T04:22:28+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 20:22:28 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AGM4kHq9PFg-VVoPk9rDyhJ\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-19T05:00:40+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Friday, 18-Dec-26 21:00:39 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A1BBbZrT8nSfU8De9yvCDUx\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-19T04:22:28+00:00",
-      "next_retry_at": "2026-12-19T04:22:28+00:00",
+      "last_attempt_at": "2026-12-19T05:00:40+00:00",
+      "next_retry_at": "2026-12-19T05:00:40+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-19T04:22:28+00:00",
+      "updated_at": "2026-12-19T05:00:40+00:00",
       "url": ""
     },
     "2026-12-19|generate|threads|pb_fe4f765890": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -42211,27 +42216,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T05:10:56+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:10:59+00:00",
+          "attempt": 4,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T04:27:20+00:00",
+      "last_attempt_at": "2026-12-19T05:10:56+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-19T04:27:23+00:00",
+      "next_retry_at": "2026-12-19T05:10:59+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-19T04:27:23+00:00",
+      "updated_at": "2026-12-19T05:10:59+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-19|generate|youtube|pb_fe4f765890": {
       "asset": "",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -42281,9 +42301,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T05:10:49+00:00",
+          "attempt": 4,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:10:56+00:00",
+          "attempt": 4,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T04:27:12+00:00",
+      "last_attempt_at": "2026-12-19T05:10:49+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -42294,7 +42329,579 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-19T04:27:20+00:00",
+      "updated_at": "2026-12-19T05:10:56+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-19|morning|facebook|pb_fe4f765890": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-19",
+      "content_id": "pb_fe4f765890",
+      "day_number": 352,
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a focal point that fills a large part of the image.; The layout is heavily text-driven, making it read like a text poster rather than a visual-first creative.",
+      "history": [
+        {
+          "at": "2026-12-19T05:13:45+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:13:49+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a focal point that fills a large part of the image.; The layout is heavily text-driven, making it read like a text poster rather than a visual-first creative.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-19T05:13:45+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; thumb_stop:4.0; The product jar is too small relative to the frame, failing the requirement for a focal point that fills a large part of the image.; The layout is heavily text-driven, making it read like a text poster rather than a visual-first creative.",
+        "success": false
+      },
+      "next_retry_at": "2026-12-19T05:13:49+00:00",
+      "platform": "facebook",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-19T05:13:49+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-19|morning|instagram_story|pb_fe4f765890": {
+      "asset": "",
+      "attempt_count": 1,
+      "content_date": "2026-12-19",
+      "content_id": "pb_fe4f765890",
+      "day_number": 352,
+      "error": "prepublish_gate:visual_gate:vision_score_unavailable; vision_outage:all_providers_down",
+      "history": [
+        {
+          "at": "2026-12-19T05:13:49+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:19:18+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:vision_score_unavailable; vision_outage:all_providers_down",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-19T05:13:49+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:vision_score_unavailable; vision_outage:all_providers_down",
+        "success": false
+      },
+      "next_retry_at": "2026-12-19T05:19:18+00:00",
+      "platform": "instagram_story",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-19T05:19:18+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-19|morning|instagram_video|pb_fe4f765890|growth_reel": {
+      "asset": "growth_reel",
+      "attempt_count": 1,
+      "content_date": "2026-12-19",
+      "content_id": "pb_fe4f765890",
+      "creative": {
+        "char_count": 309,
+        "format": "growth_reel",
+        "hashtag_count": 5,
+        "hook": "1. The back of this Purity Beans Bold jar lists pure coffee and zero chicory in one single line.",
+        "product": "Ultra Blend"
+      },
+      "day_number": 352,
+      "error": "",
+      "history": [
+        {
+          "at": "2026-12-19T05:12:42+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:13:37+00:00",
+          "attempt": 1,
+          "error": "",
+          "event": "attempt_finished",
+          "remote_id": "18076117178784246",
+          "status": "VERIFIED_LIVE",
+          "url": "https://www.instagram.com/reel/DhHjLg2o7_v/",
+          "verification_method": "meta_graph_readback"
+        }
+      ],
+      "last_attempt_at": "2026-12-19T05:12:42+00:00",
+      "last_result": {
+        "error": "",
+        "success": true
+      },
+      "last_verification_at": "2026-12-19T05:13:37+00:00",
+      "next_retry_at": null,
+      "platform": "instagram_video",
+      "posted_snapshot": {
+        "featured_product": "Ultra Blend",
+        "label": "growth_reel",
+        "piece": {
+          "ad_cta_link": "https://p3online.in/?utm_source=instagram&utm_medium=growth_reel&utm_campaign=ad_pov_ritual&utm_content=ritual",
+          "ad_template_id": "pov_ritual",
+          "ai_image_prompts": [
+            "Vertical 9:16 frame. A dark wooden kitchen counter with a clear glass mug and the exact Purity Beans Bold glass jar sitting under window light. Slightly off-center framing. Hyperrealistic, photographic, natural skin texture on hand, one light source from upper-left, slight grain.",
+            "Vertical 9:16 frame. Tiny rising bubbles, warm amber lighting, natural steam over a clear mug. Hyperrealistic, photographic, shallow depth of field.",
+            "Vertical 9:16 frame. Hand pointing at the back ingredient panel of the exact Purity Beans Bold glass jar on a wooden surface. Soft natural side lighting, realistic paper label texture."
+          ],
+          "ai_video_prompts": [
+            "Subtle handheld sway. A stainless steel spoon gently stirs hot water in a ceramic mug. The camera pushes in slowly toward the Purity Beans glass jar. Slow, believable motion. Physics: liquid has weight, steam rises naturally."
+          ],
+          "alt_hook": "7. \"The smell vanishes in seconds. Here is why.\"",
+          "audio": {
+            "audio_attached": false,
+            "audio_category": "kitchen_ambient",
+            "audio_id": null,
+            "audio_name": null,
+            "audio_publish_mode": "licensed_embedded",
+            "audio_required": true,
+            "audio_source": null,
+            "local_track": "music_library/kitchen_morning.wav",
+            "mood": "calm",
+            "recommendation": "Soft Acoustic Kitchen Morning",
+            "trend_status": "not_live_verified"
+          },
+          "caption": "The back of this Purity Beans Bold jar lists pure coffee and zero chicory in one single line. Take five seconds to read your ingredient panel and know exactly what is in your morning cup. Visit https://p3online.in/?utm_source=instagram&utm_medium=post&utm_campaign=202610 to explore our pure coffee collection",
+          "chosen_hook": "1. The back of this Purity Beans Bold jar lists pure coffee and zero chicory in one single line.",
+          "comment_trigger": "Comment what sound your coffee jar makes when you tap it. We'll reply with the science behind it.",
+          "cta_options": [
+            "Follow @purepantryprovisions for daily honest coffee craft."
+          ],
+          "editorial_score": {
+            "brand_clarity": 9.5,
+            "emotion_pull": 8.0,
+            "feedback": "The hook immediately leverages specificity by pointing directly to the back label of the exact Purity Beans Bold jar, stopping the scroll for ingredient-conscious buyers. The progression from visual inspection to actionable advice maintains high viewer retention. The mention of Ultra Blend balances the portfolio accurately with transparent 80/20 labeling without attacking chicory.",
+            "hook_strength": 9.0,
+            "overall": 8.8,
+            "retention_audit": "0-2s beat grabs attention via physical back-panel focus. 2-6s beat maintains curiosity with clear blend specs. 15-25s and 25-35s beats sustain educational value without lagging. Final CTA drives engagement and follows naturally.",
+            "saveability": 9.0,
+            "shareability": 8.5,
+            "verdict": "PASS"
+          },
+          "emotion_created": "curiosity",
+          "featured_product": "Ultra Blend",
+          "frames": [
+            {
+              "on_screen": "AT 6:42 AM",
+              "spoken": "At 6:42 AM, your spoon taps a dull sound against your coffee jar."
+            },
+            {
+              "on_screen": "Why does this happen?",
+              "spoken": "Why does your morning cup go cloudy instantly? The truth is hiding in plain sight."
+            },
+            {
+              "on_screen": "The ingredient secret",
+              "spoken": "Many instant coffees use fillers and plant-based thickeners. They make the cup look bigger but the taste disappears fast."
+            },
+            {
+              "on_screen": "See the difference",
+              "spoken": "Look at the label. If the first ingredient isn't coffee, you're drinking a flavored drink, not coffee."
+            },
+            {
+              "on_screen": "What you're actually drinking",
+              "spoken": "That cloudy look? It's often starch and fillers, not coffee. Real coffee sinks. It dissolves cleanly."
+            },
+            {
+              "on_screen": "One simple check",
+              "spoken": "Turn your jar around. Is the first ingredient coffee? If not, it's time for a change."
+            },
+            {
+              "on_screen": "FOLLOW FOR MORE",
+              "spoken": "Follow @purepantryprovisions for more honest coffee guides. Turn your jar around today."
+            }
+          ],
+          "funnel_objective": "DISCOVERY",
+          "growth_plan": {
+            "angle": "visual discovery of one label fact",
+            "audience": "people who buy instant coffee and have never turned the jar around",
+            "day": 352,
+            "follow_promise": "Follow for the next thing the label is hiding.",
+            "platform": "reel",
+            "primary_objective": "reach new relevant coffee drinkers",
+            "rationale": "A Reel is discovery. The first frame has to stop a stranger.",
+            "secondary_objective": "earn qualified followers",
+            "sku": "Ultra Blend"
+          },
+          "growth_review": {
+            "attempts": 1,
+            "decision": "PASS",
+            "dimensions": [
+              {
+                "evidence": "Hook and body are both present.",
+                "hard_fail": false,
+                "name": "platform_fit",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook names a specific subject.",
+                "hard_fail": false,
+                "name": "hook",
+                "score": 9.0
+              },
+              {
+                "evidence": "The body contains a concrete coffee fact.",
+                "hard_fail": false,
+                "name": "retention",
+                "score": 8.0
+              },
+              {
+                "evidence": "The body continues the hook.",
+                "hard_fail": false,
+                "name": "payoff",
+                "score": 8.0
+              },
+              {
+                "evidence": "There is a reason to pass this on.",
+                "hard_fail": false,
+                "name": "shareability",
+                "score": 9.0
+              },
+              {
+                "evidence": "A checkable fact is worth saving.",
+                "hard_fail": false,
+                "name": "saveability",
+                "score": 8.0
+              },
+              {
+                "evidence": "The follow reason is specific.",
+                "hard_fail": false,
+                "name": "follow_conversion",
+                "score": 8.0
+              },
+              {
+                "evidence": "The featured jar or a verified next step is named.",
+                "hard_fail": false,
+                "name": "purchase_relevance",
+                "score": 8.0
+              },
+              {
+                "evidence": "No product-truth finding.",
+                "hard_fail": false,
+                "name": "brand_truth",
+                "score": 10.0
+              },
+              {
+                "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
+                "hard_fail": false,
+                "name": "visual_integrity",
+                "score": 8.0
+              },
+              {
+                "evidence": "No prohibited health or medical claim.",
+                "hard_fail": false,
+                "name": "claim_verification",
+                "score": 10.0
+              },
+              {
+                "evidence": "Hook and CTA are not copied from another asset today.",
+                "hard_fail": false,
+                "name": "originality",
+                "score": 9.0
+              },
+              {
+                "evidence": "The hook is short enough to read on a phone.",
+                "hard_fail": false,
+                "name": "mobile_readability",
+                "score": 9.0
+              },
+              {
+                "evidence": "One CTA field is present.",
+                "hard_fail": false,
+                "name": "cta_clarity",
+                "score": 9.0
+              },
+              {
+                "evidence": "No schema or length failure for this format.",
+                "hard_fail": false,
+                "name": "schema",
+                "score": 8.0
+              }
+            ],
+            "feedback": "",
+            "hard_fails": [],
+            "label": "growth_reel",
+            "overall": 8.67,
+            "plan": {
+              "angle": "visual discovery of one label fact",
+              "audience": "people who buy instant coffee and have never turned the jar around",
+              "day": 352,
+              "follow_promise": "Follow for the next thing the label is hiding.",
+              "platform": "reel",
+              "primary_objective": "reach new relevant coffee drinkers",
+              "rationale": "A Reel is discovery. The first frame has to stop a stranger.",
+              "secondary_objective": "earn qualified followers",
+              "sku": "Ultra Blend"
+            },
+            "platform": "reel",
+            "published": false,
+            "retry_limit": 8,
+            "threshold": 8.0
+          },
+          "hashtags": "#PurityBeans #CoffeeCulture #CoffeeTips #BrewGuide #IndianCoffee",
+          "hook": "At 6:42 AM, your spoon taps a dull sound against your coffee jar.",
+          "hook_ab": [
+            {
+              "hook": "8. \"Your morning routine is hiding a secret ingredient.\"",
+              "score": 74.0
+            },
+            {
+              "hook": "7. \"The smell vanishes in seconds. Here is why.\"",
+              "score": 66.0
+            },
+            {
+              "hook": "4. \"Turn your jar around. The first ingredient tells the truth.\"",
+              "score": 64.0
+            },
+            {
+              "hook": "9. \"Why does your coffee taste like cardboard at 4 PM?\"",
+              "score": 64.0
+            },
+            {
+              "hook": "10. \"The jar in your kitchen is lying to you.\"",
+              "score": 64.0
+            }
+          ],
+          "hook_options": [
+            "1. The back of this Purity Beans Bold jar lists pure coffee and zero chicory in one single line.",
+            "2. Watch how fast dry coffee granules sink versus how long fillers float on top.",
+            "3. Ultra Blend is 80% Arabica and 20% chicory."
+          ],
+          "hook_text": "At 6:42 AM, your spoon taps a dull sound against your coffee jar.",
+          "id": "growth_reel_2026_12_19_01_v3",
+          "loop_note": "The final frame of the jar sitting on the counter echoes back to the opening shot so the reel can loop seamlessly.",
+          "objective": "Engagement Growth",
+          "posting_time": "7:30 AM IST or 7:30 PM IST",
+          "predicted_weak_point": "Viewers who already check their labels may scroll past if they feel the information is familiar. The visual contrast must be strong enough on the first pass to stop the scroll for new viewers.",
+          "primary_cta": "Send this to someone who drinks instant coffee",
+          "psychology_used": [
+            "sensory contrast",
+            "revelation",
+            "social currency"
+          ],
+          "save_trigger": "Save this before your next grocery run \u2014 the jar test that reveals the truth.",
+          "script": [
+            {
+              "beat": "pattern interrupt",
+              "on_screen": "READ THE BACK PANEL",
+              "spoken": "The back of this Purity Beans Bold jar lists pure coffee and zero chicory in one single line.",
+              "time": "0-2s",
+              "visual": "Extreme macro shot of the exact Purity Beans Bold glass jar on a dark slate counter. Morning daylight catching the crisp white lettering on the back label. 85mm lens, shallow depth of field, subtle hand holding the jar gently."
+            },
+            {
+              "beat": "curiosity",
+              "on_screen": "AGGREGATED COFFEE PURE",
+              "spoken": "Ultra Blend is 80% Arabica and 20% chicory.",
+              "time": "2-6s",
+              "visual": "Ultra Blend is 80% Arabica and 20% chicory."
+            },
+            {
+              "beat": "story",
+              "on_screen": "SINK OR FLOAT TEST",
+              "spoken": "When hot water meets pure coffee granules, they sink cleanly without leaving heavy starches behind on the glass.",
+              "time": "6-15s",
+              "visual": "Boiling water pouring from a copper kettle into a clear glass mug containing dark coffee granules, creating a deep amber swirl."
+            },
+            {
+              "beat": "value",
+              "on_screen": "CHECK YOUR INGREDIENTS",
+              "spoken": "Taking five seconds to check your ingredient panel ensures you know exactly what is in your morning cup.",
+              "time": "15-25s",
+              "visual": "Fingertip slowly tracing the clean text on the back panel of the Purity Beans Bold jar in soft natural kitchen light."
+            },
+            {
+              "beat": "unexpected insight",
+              "on_screen": "YOUR MORNING CHOICE",
+              "spoken": "A clean morning routine starts with complete transparency on the back of the glass jar.",
+              "time": "25-35s",
+              "visual": "A gentle swirl of hot water inside a clear glass mug, turning deep amber as steam rises softly toward the window."
+            },
+            {
+              "beat": "payoff",
+              "on_screen": "COMMENT YOUR BREW STYLE",
+              "spoken": "Do you prefer a strong black cup or a smooth milk blend? Comment black or milk below.",
+              "time": "35-45s",
+              "visual": "The exact Purity Beans Bold glass jar sits upright on the wooden counter next to the steaming mug, perfectly still in natural morning daylight."
+            },
+            {
+              "beat": "soft CTA",
+              "on_screen": "FOLLOW @purepantryprovisions",
+              "spoken": "Save this video for your next grocery run and follow @purepantryprovisions for more honest coffee guides.",
+              "time": "45-55s",
+              "visual": "Warm amber gradient background fades in behind the stationary glass jar. Clean white text overlay: FOLLOW @purepantryprovisions."
+            }
+          ],
+          "seo_keywords": [
+            "why does my instant coffee taste bitter",
+            "how to read instant coffee label",
+            "coffee without chicory India",
+            "pure instant coffee India",
+            "best instant coffee for milk coffee"
+          ],
+          "share_trigger": "Share with the coffee lover in your life who never reads the back label.",
+          "shorts_version": "Tighter 30s cut. Title: 'Why Your Instant Coffee Sounds Different'. First frame: spoon tapping jar. Retain the sound-test hook and the label reveal. End with: 'Subscribe for the honest breakdown on what is in your coffee.'",
+          "sound_suggestion": "Kitchen ambient volume low; the spoon-tap is the one distinct sound-design moment at 0s.",
+          "story_version": "Cut into a 15s Instagram Story with a poll: 'Do you turn your coffee jar around?' Sticker: 'Yes / No / What is chicory?' and a 'Swipe Up' to the resource on reading labels.",
+          "success_metric": "shares",
+          "target": 500,
+          "text_overlay_style": "Bold white capital letters on a semi-transparent dark amber background. 'READ THE BACK PANEL' appears in the first second. 'COMMENT BLACK OR MILK' at 35s. 'FOLLOW @purepantryprovisions' at 45s.",
+          "title_options": [
+            "The Back Label Ingredient Test",
+            "How Pure Coffee Granules React in Hot Water",
+            "Read Your Coffee Jar Panel Today"
+          ],
+          "track": "growth",
+          "video_style": {
+            "cadence_s": [
+              1.5,
+              3.0
+            ],
+            "duration_s": 18.0,
+            "grade": "golden_hour",
+            "music": "calm_morning",
+            "template": "pov_ritual"
+          },
+          "viral_advisory": {
+            "miss": true,
+            "pass_mark": 9.0,
+            "viral": 7.29,
+            "weakest": [
+              "hook",
+              "format_fit"
+            ]
+          },
+          "viral_idea": "A close-up documentary look at why dry coffee crystals behave differently under hot water, teaching viewers how to read particle dissolve rates.",
+          "viral_potential": {
+            "better_hook": "Check the back label of your coffee jar right now \u2014 you might be surprised by what is actually in it.",
+            "feedback": "The hook relies on reading text which can slow down the initial 1-second scroll-stop on Reels; use a sharper visual or a more provocative opening spoken line. Ensure pacing strictly matches the 1-2 second cut rule to maintain high retention.",
+            "honesty": [],
+            "overall": 7.29,
+            "pass_mark": 9.0,
+            "passed": false,
+            "scores": {
+              "comment_trigger": 8.0,
+              "curiosity_gap": 7.0,
+              "follow_cta": 7.0,
+              "format_fit": 7.0,
+              "hook": 7.0,
+              "relatability": 8.0,
+              "shareability": 7.0
+            },
+            "weakest": [
+              "hook",
+              "format_fit"
+            ]
+          },
+          "viral_readiness_score": 90.0,
+          "why_this_can_go_viral": "This reel taps into a universal morning ritual \u2014 the first sip of coffee. The 'dull sound' hook is specific and checkable, triggering the 'turn your jar around' curiosity gap. The contrast between cloudy generic coffee and clear Purity Beans liquid is visually arresting. The hook lands in under 2 seconds and invites a behavior change (turn the jar), which feels personal and shareable. The founder reply in comments carries the only link, creating a comment-to-lead mechanic the algorithm rewards."
+        },
+        "source": ""
+      },
+      "published": true,
+      "remote_id": "18076117178784246",
+      "slot": "morning",
+      "status": "VERIFIED_LIVE",
+      "updated_at": "2026-12-19T05:13:37+00:00",
+      "url": "https://www.instagram.com/reel/DhHjLg2o7_v/",
+      "verification_detail": "remote object ID confirmed",
+      "verification_method": "meta_graph_readback",
+      "verified_at": "2026-12-19T05:13:37+00:00"
+    },
+    "2026-12-19|morning|instagram|pb_fe4f765890|carousel": {
+      "asset": "carousel",
+      "attempt_count": 1,
+      "content_date": "2026-12-19",
+      "content_id": "pb_fe4f765890",
+      "day_number": 352,
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:1.0; thumb_stop:1.0; No product present: the brief requires a sharp jar as the focal point, but the image is entirely text on a background.; Reads exactly like a text poster, which is explicitly disqualifying for a high thumb_stop score.",
+      "history": [
+        {
+          "at": "2026-12-19T05:13:37+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:13:42+00:00",
+          "attempt": 1,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:1.0; thumb_stop:1.0; No product present: the brief requires a sharp jar as the focal point, but the image is entirely text on a background.; Reads exactly like a text poster, which is explicitly disqualifying for a high thumb_stop score.",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-19T05:13:37+00:00",
+      "last_result": {
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:1.0; thumb_stop:1.0; No product present: the brief requires a sharp jar as the focal point, but the image is entirely text on a background.; Reads exactly like a text poster, which is explicitly disqualifying for a high thumb_stop score.",
+        "success": false
+      },
+      "next_retry_at": "2026-12-19T05:13:42+00:00",
+      "platform": "instagram",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-19T05:13:42+00:00",
+      "url": "",
+      "verification_method": "",
+      "verified_at": null
+    },
+    "2026-12-19|morning|instagram|pb_fe4f765890|instagram_post": {
+      "asset": "instagram_post",
+      "attempt_count": 1,
+      "content_date": "2026-12-19",
+      "content_id": "pb_fe4f765890",
+      "day_number": 352,
+      "error": "no_images",
+      "history": [
+        {
+          "at": "2026-12-19T05:13:42+00:00",
+          "attempt": 1,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T05:13:45+00:00",
+          "attempt": 1,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
+        }
+      ],
+      "last_attempt_at": "2026-12-19T05:13:42+00:00",
+      "last_result": {
+        "error": "no_images",
+        "success": false
+      },
+      "next_retry_at": null,
+      "platform": "instagram",
+      "published": false,
+      "remote_id": "",
+      "slot": "morning",
+      "status": "FAILED",
+      "updated_at": "2026-12-19T05:13:45+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null

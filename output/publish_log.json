@@ -2,23 +2,6 @@
   {
     "date": "2026-12-11",
     "day_number": 344,
-    "slot": "generate",
-    "platform": "linkedin",
-    "asset": "",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-11T17:15:54+00:00",
-    "results": {
-      "linkedin": {
-        "success": true,
-        "media_id": "urn:li:share:7537203516763783170",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7537203516763783170/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-11",
-    "day_number": 344,
     "results": {
       "linkedin": {
         "success": true,
@@ -6109,6 +6092,93 @@
         "linkedin"
       ],
       "timestamp": "2026-12-19T04:27:23"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "day_number": 352,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7539896921252003840",
+        "media_id": "urn:li:share:7539896921252003840",
+        "video_id": "urn:li:share:7539896921252003840",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539896921252003840/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7539896921252003840/",
+        "duration_ms": 4
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "video_id": "",
+        "url": "",
+        "attempted": false,
+        "error": "visual_gate_hold_or_vision_unavailable",
+        "held": true,
+        "ledger_status": "SKIPPED",
+        "ledger_attempt_count": 4,
+        "duration_ms": 6930
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "post_id": "",
+        "url": "",
+        "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+        "gate": {
+          "allowed": false,
+          "asset_key": "threads_post",
+          "reason": "native_asset_missing_passing_editorial_score",
+          "checks": {
+            "editorial": false
+          }
+        },
+        "ledger_status": "FAILED",
+        "ledger_attempt_count": 4,
+        "duration_ms": 3657
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Threads, Blog",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-19T05:10:59"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "day_number": 352,
+    "slot": "morning",
+    "platform": "instagram_video",
+    "asset": "growth_reel",
+    "source": "publish_with_ledger",
+    "published_at": "2026-12-19T05:13:37+00:00",
+    "results": {
+      "instagram_video": {
+        "success": true,
+        "media_id": "18076117178784246",
+        "url": "https://www.instagram.com/reel/DhHjLg2o7_v/",
+        "ledger_status": "VERIFIED_LIVE"
+      }
     }
   }
 ]
