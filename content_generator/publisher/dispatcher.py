@@ -131,8 +131,32 @@ def publish_all(content: dict, day_number: int = 0) -> dict:
     _generation_id = str(content.get("generation_id", "") if isinstance(content, dict) else "")
 
     def _attempt(platform: str, fn) -> dict:
-        """Run one publisher, timing it and recording structured diagnostics."""
+        """Run one publisher, timing it and recording structured diagnostics.
+
+        Autonomous mode: verify the platform connection read-only first;
+        an unhealthy platform is held and reported, never posted to.
+        """
         import time as _t
+        try:
+            from content_generator.core.autonomous_gate import autonomous_enabled
+            # No real network health calls under pytest (fake tokens there);
+            # production runs always verify before publishing.
+            _health_on = not (os.getenv("PYTEST_CURRENT_TEST")
+                              and os.getenv("PLATFORM_HEALTH_CHECK", "") != "1")
+            if autonomous_enabled() and _health_on:
+                from content_generator.publisher.platform_health import verify_platform
+                health = verify_platform(platform)
+                if not health.get("ok"):
+                    logger.warning("[publisher] %s held — platform health: %s %s",
+                                   platform, health.get("reason"), health.get("detail"))
+                    return {"success": False, "attempted": False, "skipped": True,
+                            "held": True, "error": f"platform_unhealthy:{health.get('reason')}",
+                            "platform_health": health}
+        except Exception as _he:
+            logger.error("[publisher] %s health check error (%s) — holding (fail closed)",
+                         platform, type(_he).__name__)
+            return {"success": False, "attempted": False, "skipped": True, "held": True,
+                    "error": "platform_unhealthy:check_error"}
         start = _t.perf_counter()
         exc = None
         try:
