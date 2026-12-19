@@ -42106,7 +42106,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 19-Dec-26 00:12:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AnbaLI4nD_BOAsOUG8x0IH4\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 19-Dec-26 00:57:05 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A000ohqYX9gAZC4UsMduWDq\"}}",
       "history": [
         {
           "at": "2026-12-18T19:47:12+00:00",
@@ -42172,21 +42172,26 @@
           "at": "2026-12-19T08:12:18+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 19-Dec-26 00:12:18 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AnbaLI4nD_BOAsOUG8x0IH4\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-19T08:57:05+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Saturday, 19-Dec-26 00:57:05 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A000ohqYX9gAZC4UsMduWDq\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-19T08:12:18+00:00",
-      "next_retry_at": "2026-12-19T08:12:18+00:00",
+      "last_attempt_at": "2026-12-19T08:57:05+00:00",
+      "next_retry_at": "2026-12-19T08:57:05+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-19T08:12:18+00:00",
+      "updated_at": "2026-12-19T08:57:05+00:00",
       "url": ""
     },
     "2026-12-19|generate|threads|pb_fe4f765890": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -42266,27 +42271,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T09:11:58+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T09:12:01+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T07:20:21+00:00",
+      "last_attempt_at": "2026-12-19T09:11:58+00:00",
       "last_result": {
         "error": "prepublish_gate:native_asset_missing_passing_editorial_score",
         "success": false
       },
-      "next_retry_at": "2026-12-19T07:20:26+00:00",
+      "next_retry_at": "2026-12-19T09:12:01+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-19T07:20:26+00:00",
+      "updated_at": "2026-12-19T09:12:01+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-19|generate|youtube|pb_fe4f765890": {
       "asset": "",
-      "attempt_count": 6,
+      "attempt_count": 7,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -42381,9 +42401,24 @@
           "status": "SKIPPED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T09:11:05+00:00",
+          "attempt": 7,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T09:11:58+00:00",
+          "attempt": 7,
+          "error": "visual_gate_hold_or_vision_unavailable",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "SKIPPED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T06:42:36+00:00",
+      "last_attempt_at": "2026-12-19T09:11:05+00:00",
       "last_result": {
         "error": "visual_gate_hold_or_vision_unavailable",
         "success": false
@@ -42394,14 +42429,14 @@
       "remote_id": "",
       "slot": "generate",
       "status": "SKIPPED",
-      "updated_at": "2026-12-19T06:42:43+00:00",
+      "updated_at": "2026-12-19T09:11:58+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-19|morning|facebook|pb_fe4f765890": {
       "asset": "",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -42481,20 +42516,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T09:12:53+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T09:12:56+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:ladder_exhausted",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T08:22:49+00:00",
+      "last_attempt_at": "2026-12-19T09:12:53+00:00",
       "last_result": {
         "error": "prepublish_gate:ladder_exhausted",
         "success": false
       },
-      "next_retry_at": "2026-12-19T08:22:52+00:00",
+      "next_retry_at": "2026-12-19T09:12:56+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-19T08:22:52+00:00",
+      "updated_at": "2026-12-19T09:12:56+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
@@ -42983,11 +43033,11 @@
     },
     "2026-12-19|morning|instagram|pb_fe4f765890|carousel": {
       "asset": "carousel",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Completely lacks product presentation (no jar or coffee moment visible), which is essential for a D2C coffee brand.; Reads entirely like a text poster or slide 6 of 6 in a carousel, capping the thumb-stop score strictly below 6.",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; No product or coffee imagery present; functions purely as a flat text poster outro slide; Lacks a strong visual focal point to stop thumbs in a fast-scrolling feed; Dated drop shadows on typography undermine premium D2C polish",
       "history": [
         {
           "at": "2026-12-19T05:13:37+00:00",
@@ -43063,27 +43113,42 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T09:12:04+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T09:12:50+00:00",
+          "attempt": 6,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; No product or coffee imagery present; functions purely as a flat text poster outro slide; Lacks a strong visual focal point to stop thumbs in a fast-scrolling feed; Dated drop shadows on typography undermine premium D2C polish",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T08:21:56+00:00",
+      "last_attempt_at": "2026-12-19T09:12:04+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; thumb_stop:3.0; Completely lacks product presentation (no jar or coffee moment visible), which is essential for a D2C coffee brand.; Reads entirely like a text poster or slide 6 of 6 in a carousel, capping the thumb-stop score strictly below 6.",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:3.0; No product or coffee imagery present; functions purely as a flat text poster outro slide; Lacks a strong visual focal point to stop thumbs in a fast-scrolling feed; Dated drop shadows on typography undermine premium D2C polish",
         "success": false
       },
-      "next_retry_at": "2026-12-19T08:22:46+00:00",
+      "next_retry_at": "2026-12-19T09:12:50+00:00",
       "platform": "instagram",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-19T08:22:46+00:00",
+      "updated_at": "2026-12-19T09:12:50+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
     },
     "2026-12-19|morning|instagram|pb_fe4f765890|instagram_post": {
       "asset": "instagram_post",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "content_date": "2026-12-19",
       "content_id": "pb_fe4f765890",
       "day_number": 352,
@@ -43163,9 +43228,24 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-19T09:12:50+00:00",
+          "attempt": 6,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-19T09:12:53+00:00",
+          "attempt": 6,
+          "error": "no_images",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-19T08:22:46+00:00",
+      "last_attempt_at": "2026-12-19T09:12:50+00:00",
       "last_result": {
         "error": "no_images",
         "success": false
@@ -43176,7 +43256,7 @@
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-19T08:22:49+00:00",
+      "updated_at": "2026-12-19T09:12:53+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
