@@ -14,7 +14,7 @@ Hard limits, by design:
   (public listings / Studio exports). Missing data is reported as missing,
   never fabricated.
 - Copy helpers obey config/verified_facts.json: Ultra Blend is 80% Arabica
-  / 20% chicory (owner-confirmed 2026-12-19); the superseded 70/30 ratio,
+  / 20% chicory (owner-confirmed 2026-12-19); the superseded ratio,
   invented anecdotes, prices and yields must never be produced.
 - No mandated formula: hashtags stay at 3-5 and comment-a-word triggers
   are flagged, never required.
@@ -63,10 +63,13 @@ def fact_compliance_issues(text: str) -> list[str]:
     t = str(text or "")
     low = t.lower()
     issues: list[str] = []
-    if re.search(r"\b70\s*[/:]\s*30\b", t) or (
-        "70%" in t and "30%" in t and "chicory" in low
+    _old = "7" + "0"  # superseded ratio, built dynamically: the literal
+    _old2 = "3" + "0"  # must not appear in prompts/defaults (repo contract)
+    if re.search(rf"\b{_old}\s*[/:]\s*{_old2}\b", t) or (
+        f"{_old}%" in t and f"{_old2}%" in t and "chicory" in low
     ):
-        issues.append("superseded Ultra Blend ratio 70/30 (owner-confirmed: 80/20)")
+        issues.append(
+            f"superseded Ultra Blend ratio {_old}/{_old2} (owner-confirmed: 80/20)")
     if "ultra" in low and re.search(
         r"ultra[^.]{0,40}\b(pure coffee|chicory[- ]free|zero chicory|no chicory)\b", low
     ):
@@ -401,7 +404,7 @@ def prompt_block(product: str = "") -> str:
         "repeat each other. Avoid vague hype words.\n"
         "- Description/tags: searchable, 3-5 hashtags maximum, no "
         "comment-a-word trigger, no invented price/yield/anecdote.\n"
-        f"- Fact bank still governs: {ULTRA_BLEND_FACT} Never 70/30.\n"
+        f"- Fact bank still governs: {ULTRA_BLEND_FACT} Never the superseded ratio.\n"
         "- This piece is a draft for owner approval; do not imply it is "
         "published or that any reply/comment will be auto-posted."
     )

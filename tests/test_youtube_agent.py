@@ -133,5 +133,5 @@ def test_enrich_attaches_diagnostics_without_mutating_publishable_fields():
 
 def test_prompt_block_keeps_guardrails():
     block = yt.prompt_block("Ultra Blend")
-    assert "80% Arabica" in block and "Never 70/30" in block
+    assert "80% Arabica" in block and "superseded ratio" in block
     assert "owner approval" in block and "comment-a-word" in block
