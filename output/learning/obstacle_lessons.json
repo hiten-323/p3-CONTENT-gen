@@ -629,7 +629,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 384,
+      "count": 386,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -1003,6 +1003,26 @@
       "status": "advisory_published"
     },
     {
+      "code": "llm_viral",
+      "count": 108,
+      "feedback": "viral: score 8.0 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The opening line is wonderfully grounded in Indian household behavior, making the post immediately relatable. The mention of Ultr",
+      "first_seen": "2026-12-07",
+      "fix": "Lift curiosity_gap, shareability: The opening line is wonderfully grounded in Indian household behavior, making the post immediately relatable. The mention of Ultra Blend correctly states its 80% Arabica and 20% chicory composition without using banned no-chicory claims. To push the score higher, make the curiosity gap sharper by contrasting what people assume is in their jar versus what is actually declared on the label. The community question is natural and drives comments well. Stronger hook:",
+      "gate": "llm_viral",
+      "id": "facebook_post|llm_viral|llm_viral",
+      "label": "facebook_post",
+      "last_seen": "2026-12-19",
+      "platform": "facebook",
+      "reason": "viral: score 8.0 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The opening line is wonderful",
+      "recent_samples": [
+        "viral: score 7.7 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The opening hook is str",
+        "viral: score 8.1 < 9.0 (weakest: curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece has a very strong, relatable open",
+        "viral: score 8.0 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The opening line is wonderful"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
       "code": "aesthetic",
       "count": 100,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
@@ -1019,26 +1039,6 @@
       ],
       "stage": "video_render",
       "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 100,
-      "feedback": "viral: score 8.7 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece is exceptionally relatable and hits the exact Indian household coffee dynamic. To improve, turn the curiosity gap into a sharper question a",
-      "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap, follow_cta: The piece is exceptionally relatable and hits the exact Indian household coffee dynamic. To improve, turn the curiosity gap into a sharper question about what people actually expect versus what the label says, and ensure the follow CTA feels even more natural to the conversation. Stronger hook: Have you ever watched someone pick up a coffee jar, turn it completely around, and read every single word on the back before opening it?",
-      "gate": "llm_viral",
-      "id": "facebook_post|llm_viral|llm_viral",
-      "label": "facebook_post",
-      "last_seen": "2026-12-19",
-      "platform": "facebook",
-      "reason": "viral: score 8.7 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece is exceptionally relatable and hits the",
-      "recent_samples": [
-        "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece hits a strong, relatable Indian househo",
-        "The content maintains complete honesty regarding Ultra Blend's 80/20 Arabica and chicory composition, completely avoiding any false zero-chicory claims. The hook successfully sparks curiosity about ingredient transparency. To elevate the score further, tighten the middle body paragraphs to quicken t",
-        "viral: score 8.7 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The piece is exceptionally relatable and hits the"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
     },
     {
       "code": "generic_hook",
@@ -2838,6 +2838,24 @@
       "reason": "The asset provides a transparent and honest breakdown of Ultra Blend, but the overall execution reads too much like a standard product post rather than scroll-stopping social content. The shareability and saveability metrics suffer because it lacks an unexpected insight, strong consumer debate, or h",
       "recent_samples": [
         "The asset provides a transparent and honest breakdown of Ultra Blend, but the overall execution reads too much like a standard product post rather than scroll-stopping social content. The shareability and saveability metrics suffer because it lacks an unexpected insight, strong consumer debate, or h"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "shareability",
+      "count": 1,
+      "feedback": "The asset has strong cultural resonance regarding kitchen habits in Indian households, but it falls short on high-intent shareability and saveability because the emotional trigger is slightly too passive. To improve, heighten the tension around transparency in everyday grocery choices and make the consumer feel validated for reading labels. Ensure the transition from the hook into the Ultra Blend",
+      "first_seen": "2026-12-19",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "facebook_post|ladder_exhausted|shareability",
+      "label": "facebook_post",
+      "last_seen": "2026-12-19",
+      "platform": "facebook",
+      "reason": "The asset has strong cultural resonance regarding kitchen habits in Indian households, but it falls short on high-intent shareability and saveability because the emotional trigger is slightly too passive. To improve, heighten the tension around transparency in everyday grocery choices and make the c",
+      "recent_samples": [
+        "The asset has strong cultural resonance regarding kitchen habits in Indian households, but it falls short on high-intent shareability and saveability because the emotional trigger is slightly too passive. To improve, heighten the tension around transparency in everyday grocery choices and make the c"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -9489,24 +9507,6 @@
       "reason": "The core concept \u2014 read the back panel, not the front \u2014 is saveable and useful, but it fails the 8.0 threshold on shareability, emotion, and hook strength because the opening line is a calm statement rather than a betrayal or accusation that forces a stop. 'Your coffee jar's second ingredient is not",
       "recent_samples": [
         "The core concept \u2014 read the back panel, not the front \u2014 is saveable and useful, but it fails the 8.0 threshold on shareability, emotion, and hook strength because the opening line is a calm statement rather than a betrayal or accusation that forces a stop. 'Your coffee jar's second ingredient is not"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "llm_viral",
-      "count": 1,
-      "feedback": "viral: score 7.86 < 9.0 (weakest: relatability, comment_trigger, format_fit). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. Strong, honest hook and a genuinely usable back-panel test \u2014 that is the engine of this post, keep it. Three fixes",
-      "first_seen": "2026-12-08",
-      "fix": "Lift relatability, comment_trigger, format_fit: Strong, honest hook and a genuinely usable back-panel test \u2014 that is the engine of this post, keep it. Three fixes. (1) RELATABILITY: the caption is written from a lecture podium, not an Indian kitchen. Ground it in a real scene in the first two lines \u2014 'the jar in your kitchen cabinet, next to the sugar, behind the chai dabba' \u2014 one concrete household image lifts this from an explainer to a morning-ritual moment. (2) COMMENT_TRIGGER: 'Comment LABE",
-      "gate": "tension",
-      "id": "instagram_post|tension|llm_viral",
-      "label": "instagram_post",
-      "last_seen": "2026-12-08",
-      "platform": "instagram",
-      "reason": "viral: score 7.86 < 9.0 (weakest: relatability, comment_trigger, format_fit). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. Strong, honest",
-      "recent_samples": [
-        "viral: score 7.86 < 9.0 (weakest: relatability, comment_trigger, format_fit). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 9 [KEEP], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. Strong, honest"
       ],
       "stage": "generation",
       "status": "gate_holding"
