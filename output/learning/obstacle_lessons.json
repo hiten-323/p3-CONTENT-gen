@@ -510,7 +510,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 440,
+      "count": 442,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -1058,6 +1058,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 78,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
+      "gate": "static_fallback_visual_gate",
+      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
+      "label": "facebook_post",
+      "last_seen": "2026-12-20",
+      "platform": "facebook",
+      "reason": "aesthetic_below_8.0:4.0; Background is a flat, muddy brown gradient lacking rich color depth or texture, looking amateur rather than D2C premium.; The product jar is floating unconvincingly without a properly grounded surface shadow, making the composite feel cheap.; Typography feels dated with a se",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 77,
       "feedback": "The content fails the core engagement test due to monotony and lack of narrative tension. The headline 'ONE INGREDIENT' is clinically dry and fails to trigger the curiosity gap or betrayal emotion required for viral reach. The subtext is redundant, stating the obvious fact about the ingredients without offering a 'why' or a 'how'. The poll question is identical to the subtext, which is a fatal str",
@@ -1076,24 +1094,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "aesthetic",
-      "count": 77,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
-      "gate": "static_fallback_visual_gate",
-      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
-      "label": "facebook_post",
-      "last_seen": "2026-12-20",
-      "platform": "facebook",
-      "reason": "aesthetic_below_8.0:4.0; Background color feels flat and muddy rather than rich and dimensional, lacking appetite appeal.; Lighting on the coffee jar feels amateurish and heavily composited, lacking natural shadow interplay with the surface.; Typography lacks premium D2C character\u2014the headline font",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
-      "status": "gate_holding"
     },
     {
       "code": "product_truth",
