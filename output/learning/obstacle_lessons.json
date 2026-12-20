@@ -411,6 +411,46 @@
       "status": "gate_holding"
     },
     {
+      "code": "brand",
+      "count": 2261,
+      "feedback": "brand: ['Missing brand mention', 'Missing required brand facts', 'Missing website reference']",
+      "first_seen": "2026-11-23",
+      "fix": "",
+      "gate": "brand",
+      "id": "growth_reel_fb|brand|brand",
+      "label": "growth_reel_fb",
+      "last_seen": "2026-12-20",
+      "platform": "growth_reel_fb",
+      "reason": "brand: ['Missing brand mention', 'Missing required brand facts', 'Missing website reference']",
+      "recent_samples": [
+        "brand: ['Missing brand mention', 'Missing website reference']",
+        "brand: ['Missing brand mention']",
+        "brand: ['Missing brand mention', 'Missing required brand facts', 'Missing website reference']"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "generic_hook",
+      "count": 1936,
+      "feedback": "The opening line \"Read the back of your coffee jar right now; you might be surprised by what is actually inside\" is generic and doesn\u2019t create a betrayal or curiosity gap. Replace it with a hook that triggers an instant emotional reaction, e.g., \"You've been drinking chicory your whole life\" or \"What hidden filler is lurking on your coffee label?\". Pair the hook with a shock\u2011plus\u2011calm visual: a pr",
+      "first_seen": "2026-11-23",
+      "fix": "Lift comment_trigger, hook, curiosity_gap: The opening hook is a bit generic ('Read the back of your coffee jar...'). The comment trigger asks to comment 'COFFEE', which violates the engagement rule (use a genuine question or this-or-that instead of keyword comment-bait). Ensure the pacing matches the 1-2 second cut requirement tightly. Stronger hook: Check your coffee jar label right now\u2014does it actually list just coffee,",
+      "gate": "generic_hook",
+      "id": "growth_reel_fb|generic_hook|generic_hook",
+      "label": "growth_reel_fb",
+      "last_seen": "2026-12-20",
+      "platform": "growth_reel_fb",
+      "reason": "The opening line \"Read the back of your coffee jar right now; you might be surprised by what is actually inside\" is generic and doesn\u2019t create a betrayal or curiosity gap. Replace it with a hook that triggers an instant emotional reaction, e.g., \"You've been drinking chicory your whole life\" or \"Wha",
+      "recent_samples": [
+        "The opening line is too generic \u2013 it could be about any coffee jar, so it won\u2019t halt scrolling. Switch to a betrayal or curiosity-gap hook like \"You've been drinking chicory your whole life\" or \"What\u2019s really hidden on your coffee label?\" and pair it with a striking visual (e.g., a pristine Bold jar",
+        "The hook is a generic statement that could apply to any coffee brand, so it fails to stop the scroll. Replace it with a betrayal or curiosity\u2011gap hook such as \"You've been drinking chicory your whole life\" or \"What\u2019s really hidden on your coffee label?\" Pair the hook with a striking visual\u2014e.g., a p",
+        "The opening line \"Read the back of your coffee jar right now; you might be surprised by what is actually inside\" is generic and doesn\u2019t create a betrayal or curiosity gap. Replace it with a hook that triggers an instant emotional reaction, e.g., \"You've been drinking chicory your whole life\" or \"Wha"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:hf_wan",
       "count": 1196,
       "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
@@ -488,7 +528,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 433,
+      "count": 436,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -521,6 +561,26 @@
         "The post opens with a flat instruction that fails to spark curiosity or a challenge. The hook should be a bold statement or question that immediately raises a question in the reader\u2019s mind\u2014e.g., \u2018You\u2019ve been drinking chicory\u2011filled instant coffee all this time \u2013 what\u2019s really inside your jar?\u2019 The U",
         "The opening \"80\u00b0C.\" is a factual detail that doesn\u2019t create an instant curiosity or shock; it could apply to any coffee brand, so the hook fails to stop scrolling. The post reads like a generic temperature tip rather than a compelling story, limiting share and save intent. Add a betrayal or curiosit",
         "viral: score 5.1 < 9.0 (weakest: hook, curiosity_gap, format_fit). Dimension scores: hook: 5 [LIFT TO 9+], curiosity_gap: 4 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening l"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "product_truth",
+      "count": 412,
+      "feedback": "The opening line is a bland \"Read the back of your coffee jar...\" which could be used by any brand and fails to create an instant scroll stop. Replace it with a betrayal or curiosity-gap hook (e.g., \"You've been drinking chicory your whole life\" or \"What hidden filler is lurking on your coffee label?\") and pair it with a shock\u2011plus\u2011calm visual: a pristine Bold jar surrounded by swirling brown fill",
+      "first_seen": "2026-11-23",
+      "fix": "Lift curiosity_gap: The piece hits strong on office relatability and honest labeling transparency, respecting the exact Ultra Blend formulation rule (80% Arabica, 20% chicory). To elevate the curiosity gap, make the opening beat pose a sharper contrast between mystery ingredient lists on generic jars and the instant clarity of the Purity Beans back panel. Stronger hook: Most office coffee jars hide their ingredients in fine print. Watch this.",
+      "gate": "product_truth",
+      "id": "growth_reel_fb|product_truth|product_truth",
+      "label": "growth_reel_fb",
+      "last_seen": "2026-12-20",
+      "platform": "growth_reel_fb",
+      "reason": "The opening line is a bland \"Read the back of your coffee jar...\" which could be used by any brand and fails to create an instant scroll stop. Replace it with a betrayal or curiosity-gap hook (e.g., \"You've been drinking chicory your whole life\" or \"What hidden filler is lurking on your coffee label",
+      "recent_samples": [
+        "brand: ['product truth: Shopify price truth: price \u20b9175 is not a live Shopify price']",
+        "The hook \"Read the back of your coffee jar right now; you might be surprised by what is actually inside\" is vague and could apply to any brand, so it won\u2019t stop the scroll. The frames are a simple read\u2011out of features without a visual hook or emotional trigger, resulting in low share and save intent",
+        "The opening line is a bland \"Read the back of your coffee jar...\" which could be used by any brand and fails to create an instant scroll stop. Replace it with a betrayal or curiosity-gap hook (e.g., \"You've been drinking chicory your whole life\" or \"What hidden filler is lurking on your coffee label"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -603,20 +663,20 @@
     },
     {
       "code": "llm_viral",
-      "count": 190,
-      "feedback": "viral: score 5.14 < 9.0 (weakest: follow_cta, hook, relatability, comment_trigger). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 3 [LIFT TO 9+]. 1. Hook is passive: 'Smell the jar' is an instruction, not a pattern interrupt. It lacks tension",
+      "count": 193,
+      "feedback": "1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep re",
       "first_seen": "2026-12-07",
-      "fix": "Lift follow_cta, hook, relatability: 1. Hook is passive: 'Smell the jar' is an instruction, not a pattern interrupt. It lacks tension. 2. The 'OURS' frame breaks the educational tone by listing all SKUs like a catalog; this feels like an ad and kills the 'smart buyer' vibe. 3. Comment trigger 'When did you last smell...' is too low-effort to answer. 4. No clear reason to follow @purepantryprovisions; the CTA is just a shop link. 5. Relatability is weak because it doesn't tap into the specific In",
+      "fix": "Lift format_fit, shareability, hook: 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep retention high. 2. HOOK: '80/20, on purpose' is a statement, not",
       "gate": "llm_viral",
       "id": "reel_1|llm_viral|llm_viral",
       "label": "reel_1",
       "last_seen": "2026-12-20",
       "platform": "instagram",
-      "reason": "viral: score 5.14 < 9.0 (weakest: follow_cta, hook, relatability, comment_trigger). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 3 [LIFT TO 9",
+      "reason": "viral advisory miss: 6.0/9.0, published anyway; lift the weakest dimensions",
       "recent_samples": [
-        "viral: score 7.0 < 9.0 (weakest: shareability, hook). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The piece clearly and hone",
-        "viral: score 7.29 < 9.0 (weakest: hook, format_fit). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook is clear and hones",
-        "viral: score 5.14 < 9.0 (weakest: follow_cta, hook, relatability, comment_trigger). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 3 [LIFT TO 9"
+        "The content is compliant and clear but lacks the 'betrayal' or 'curiosity' spike needed for viral reach. The hook is factual ('on purpose') rather than emotionally compelling. To improve retention, reframe the hook to address the consumer's confusion or fear of being cheated, e.g., 'Why does your mi",
+        "viral: score 5.86 < 9.0 (weakest: hook, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The concep",
+        "1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; u"
       ],
       "stage": "generation",
       "status": "advisory_published"
@@ -702,6 +762,26 @@
       "status": "advisory_published"
     },
     {
+      "code": "generic_hook",
+      "count": 138,
+      "feedback": "The hook is too factual and does not tap into the emotional triggers (betrayal, curiosity, or identity) that drive Indian coffee lovers to share or save content. It reads like a product description rather than a story or revelation. The frame relies on a split-screen but the messaging around Ultra Blend is generic and could apply to any brand, reducing hook strength. The mention of other products",
+      "first_seen": "2026-10-24",
+      "fix": "Lift hook, follow_cta: The hook is slightly too generic and instructional rather than provocative or pattern-interrupting. To push this past an 8, make the opening line challenge a common assumption about coffee storage or freshness. The follow CTA is missing a direct, explicit reason to hit follow beyond just seeing the video. Cut down frame pacing to fit the 1-2 second beat rule strictly. Stronger hook: Your instant coffee is losing its flavor the second you open it\u2014here is how to test it.",
+      "gate": "generic_hook",
+      "id": "reel_1|generic_hook|generic_hook",
+      "label": "reel_1",
+      "last_seen": "2026-12-20",
+      "platform": "instagram",
+      "reason": "The hook is too factual and does not tap into the emotional triggers (betrayal, curiosity, or identity) that drive Indian coffee lovers to share or save content. It reads like a product description rather than a story or revelation. The frame relies on a split-screen but the messaging around Ultra B",
+      "recent_samples": [
+        "The content centers on Ultra Blend, a product that contains chicory. This violates the brand policy which explicitly forbids positioning chicory blends as a solution or presenting them as a pure coffee alternative. The hook also uses a generic ratio claim that could apply to any coffee brand, weaken",
+        "The hook is generic and does not tap into a strong emotional trigger or unique curiosity about the product. It reads like a plain statement and could be applied to any coffee brand, so it fails to stop the scroll quickly. To improve, replace the opening with a betrayal or curiosity hook\u2014e.g., \"You\u2019v",
+        "The hook is too factual and does not tap into the emotional triggers (betrayal, curiosity, or identity) that drive Indian coffee lovers to share or save content. It reads like a product description rather than a story or revelation. The frame relies on a split-screen but the messaging around Ultra B"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 137,
       "feedback": "viral: score 7.8 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The hook is strong and relates well to Indian households, but the curiosity gap in scene 2 reveals the product too quickly",
@@ -722,21 +802,21 @@
       "status": "advisory_published"
     },
     {
-      "code": "generic_hook",
-      "count": 137,
-      "feedback": "The hook is generic and does not tap into a strong emotional trigger or unique curiosity about the product. It reads like a plain statement and could be applied to any coffee brand, so it fails to stop the scroll quickly. To improve, replace the opening with a betrayal or curiosity hook\u2014e.g., \"You\u2019ve been drinking chicory your whole life\u2014here\u2019s the truth about Ultra Blend\"\u2014and keep the message sho",
-      "first_seen": "2026-10-24",
-      "fix": "Lift hook, follow_cta: The hook is slightly too generic and instructional rather than provocative or pattern-interrupting. To push this past an 8, make the opening line challenge a common assumption about coffee storage or freshness. The follow CTA is missing a direct, explicit reason to hit follow beyond just seeing the video. Cut down frame pacing to fit the 1-2 second beat rule strictly. Stronger hook: Your instant coffee is losing its flavor the second you open it\u2014here is how to test it.",
-      "gate": "generic_hook",
-      "id": "reel_1|generic_hook|generic_hook",
+      "code": "product_truth",
+      "count": 135,
+      "feedback": "The opening hook \"Ultra Blend: 80% Arabica, 20% chicory, on purpose\" is a factual statement rather than a compelling curiosity, betrayal, or identity hook. It fails to create an immediate pause within the first 2 seconds, so scroll\u2011stop potential is low. Reframe the hook to a stronger pattern \u2013 e.g., \"You've been drinking chicory without knowing it\" (betrayal) or \"What\u2019s really inside your instant",
+      "first_seen": "2026-12-07",
+      "fix": "Lift format_fit, shareability, hook: 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep retention high. 2. HOOK: '80/20, on purpose' is a statement, not",
+      "gate": "product_truth",
+      "id": "reel_1|product_truth|product_truth",
       "label": "reel_1",
       "last_seen": "2026-12-20",
       "platform": "instagram",
-      "reason": "The hook is generic and does not tap into a strong emotional trigger or unique curiosity about the product. It reads like a plain statement and could be applied to any coffee brand, so it fails to stop the scroll quickly. To improve, replace the opening with a betrayal or curiosity hook\u2014e.g., \"You\u2019v",
+      "reason": "The opening hook \"Ultra Blend: 80% Arabica, 20% chicory, on purpose\" is a factual statement rather than a compelling curiosity, betrayal, or identity hook. It fails to create an immediate pause within the first 2 seconds, so scroll\u2011stop potential is low. Reframe the hook to a stronger pattern \u2013 e.g.",
       "recent_samples": [
-        "The content centers on Ultra Blend, which contains chicory\u2014a key point of consumer frustration. The hook does not tap into the core emotional triggers (betrayal, pride, curiosity) that drive shareability for Purity Beans. It also reads as a generic product description rather than a compelling story.",
-        "The content centers on Ultra Blend, a product that contains chicory. This violates the brand policy which explicitly forbids positioning chicory blends as a solution or presenting them as a pure coffee alternative. The hook also uses a generic ratio claim that could apply to any coffee brand, weaken",
-        "The hook is generic and does not tap into a strong emotional trigger or unique curiosity about the product. It reads like a plain statement and could be applied to any coffee brand, so it fails to stop the scroll quickly. To improve, replace the opening with a betrayal or curiosity hook\u2014e.g., \"You\u2019v"
+        "The hook centers on Ultra Blend\u2019s 80/20 mix, which is not a unique or surprising proposition for Indian coffee consumers. It doesn\u2019t tap into a strong emotional trigger like betrayal or curiosity about pure coffee. The message also dilutes brand clarity by comparing pure lines with a chicory blend, ",
+        "The hook focuses on Ultra Blend\u2019s 80/20 blend, which is informational but not emotionally compelling for the target audience. It lacks a strong betrayal, curiosity, or identity trigger to stop the scroll instantly. Replace the opening with a betrayal or curiosity hook (e.g., \"You've been drinking co",
+        "The opening hook \"Ultra Blend: 80% Arabica, 20% chicory, on purpose\" is a factual statement rather than a compelling curiosity, betrayal, or identity hook. It fails to create an immediate pause within the first 2 seconds, so scroll\u2011stop potential is low. Reframe the hook to a stronger pattern \u2013 e.g."
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -757,26 +837,6 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 132,
-      "feedback": "The reel centers on Ultra Blend, an 80% Arabica / 20% chicory blend, and presents the chicory ratio as a positive feature. This violates the brand guidelines that prohibit praising chicory or positioning it as a benefit. Additionally, the hook does not use a proven emotional trigger (betrayal, curiosity gap, etc.) and can apply to any coffee brand, reducing scroll\u2011stop power. Rewrite using a betra",
-      "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap, format_fit: Hook is generic betrayal rhetoric without a specific, verifiable brand example \u2014 viewers cannot test the claim instantly. Curiosity gap opens ('chicory first') but pays off only with a self-promo hero shot, not a teachable label-reading skill. Format_fit fails the 1-2s beat rule: 6 frames in ~60s = 10s per beat; needs 30+ hard cuts. Visual direction lists 8 frames but the JSON only contains 6 frames \u2014 mismatch. Spoken lines are long-form narration, not punchy on-s",
-      "gate": "product_truth",
-      "id": "reel_1|product_truth|product_truth",
-      "label": "reel_1",
-      "last_seen": "2026-12-20",
-      "platform": "instagram",
-      "reason": "The reel centers on Ultra Blend, an 80% Arabica / 20% chicory blend, and presents the chicory ratio as a positive feature. This violates the brand guidelines that prohibit praising chicory or positioning it as a benefit. Additionally, the hook does not use a proven emotional trigger (betrayal, curio",
-      "recent_samples": [
-        "The hook \u201cSmell the jar before you make the first cup\u201d is pleasant but not urgent or surprising enough to stop scrolling within 2 seconds. It could apply to any instant\u2011coffee brand, so it fails the hook strength test. The content focuses on a ritual rather than the core consumer pain (chicory fille",
-        "The hook focuses on Ultra Blend\u2019s 80/20 ratio, which is a blend that includes chicory. This dilutes the brand\u2019s core message of pure coffee and undermines the emotional triggers (betrayal, pride, curiosity) that resonate with Indian consumers. The hook does not create a strong stop\u2011scroll moment bec",
-        "The reel centers on Ultra Blend, an 80% Arabica / 20% chicory blend, and presents the chicory ratio as a positive feature. This violates the brand guidelines that prohibit praising chicory or positioning it as a benefit. Additionally, the hook does not use a proven emotional trigger (betrayal, curio"
-      ],
-      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -1018,6 +1078,24 @@
       "status": "advisory_published"
     },
     {
+      "code": "aesthetic",
+      "count": 75,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "static_fallback_visual_gate",
+      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
+      "label": "facebook_post",
+      "last_seen": "2026-12-20",
+      "platform": "facebook",
+      "reason": "vision_score_unavailable; gemini:gemini-flash-latest:HTTPError: HTTP Error 429: Too Many Requests; gemini-flash-lite-latest:HTTPError; groq:qwen/qwen3.8-27b:HTTPError: HTTP Error 429: Too Many Requests; github_models:unavailable:retired endpoint placeholder (plaintext OK); openrouter:google/gemma-4-",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 74,
       "feedback": "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not a sales pitch. End with a soft, value\u2011driven CTA like \"Connect to see why our jars read like a prom",
@@ -1035,24 +1113,6 @@
         "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 74,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "static_fallback_visual_gate",
-      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
-      "label": "facebook_post",
-      "last_seen": "2026-12-20",
-      "platform": "facebook",
-      "reason": "aesthetic_below_8.0:5.0; Background gradient is muddy and lacks rich color depth",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1325,20 +1385,20 @@
     },
     {
       "code": "llm_viral",
-      "count": 32,
-      "feedback": "The content is safe and compliant but lacks the 'viral' tension required for high shareability. The hook 'on purpose' is a statement, not a curiosity gap or emotional trigger. To improve retention: 1) Rewrite the hook to create a specific problem/solution contrast, e.g., 'Why we put 20% chicory in this one jar.' 2) In Frame 4, the listing of the four pure jars is a 'list' which causes attention dr",
+      "count": 33,
+      "feedback": "viral: score 6.0 < 9.0 (weakest: format_fit, shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 4 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually mono",
       "first_seen": "2026-12-07",
-      "fix": "Lift hook, curiosity_gap, format_fit: The opening line 'Smell the jar before you make the first cup' is a bit passive and lacks an immediate pattern interrupt. To increase virality and engagement, the hook needs to create an instant realization or contrast about what coffee *should* smell like versus generic instant coffee. Additionally, the transition between frames needs tighter on-screen text changes to hit the 1-2 second cut rule required for reels. Keep the focus purely on the sensory test",
+      "fix": "Lift format_fit, shareability, hook: 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep retention high. 2. HOOK: '80/20, on purpose' is a statement, not",
       "gate": "generic_hook",
       "id": "reel_1|generic_hook|llm_viral",
       "label": "reel_1",
       "last_seen": "2026-12-20",
       "platform": "instagram",
-      "reason": "The content is safe and compliant but lacks the 'viral' tension required for high shareability. The hook 'on purpose' is a statement, not a curiosity gap or emotional trigger. To improve retention: 1) Rewrite the hook to create a specific problem/solution contrast, e.g., 'Why we put 20% chicory in t",
+      "reason": "viral: score 6.0 < 9.0 (weakest: format_fit, shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 4 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. 1. FORMAT FIT",
       "recent_samples": [
-        "viral: score 6.0 < 9.0 (weakest: hook, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening hook is too poli",
         "viral: score 6.2 < 9.0 (weakest: hook, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The opening l",
-        "The content is safe and compliant but lacks the 'viral' tension required for high shareability. The hook 'on purpose' is a statement, not a curiosity gap or emotional trigger. To improve retention: 1) Rewrite the hook to create a specific problem/solution contrast, e.g., 'Why we put 20% chicory in t"
+        "The content is safe and compliant but lacks the 'viral' tension required for high shareability. The hook 'on purpose' is a statement, not a curiosity gap or emotional trigger. To improve retention: 1) Rewrite the hook to create a specific problem/solution contrast, e.g., 'Why we put 20% chicory in t",
+        "viral: score 6.0 < 9.0 (weakest: format_fit, shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 4 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. 1. FORMAT FIT "
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -2716,26 +2776,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "generic_hook",
-      "count": 1929,
-      "feedback": "The content passes all truth rules for Ultra Blend (honest 80/20 disclosure) and avoids banned anti-chicory language. The hook is strong and specific, leveraging the 'betrayal' angle effectively. However, the emotional pull is dampened in the middle frames. Frame 3 ('zero hidden filler surprises') is redundant and generic; since the audience just learned it contains 20% chicory, calling it 'zero f",
-      "first_seen": "2026-11-23",
-      "fix": "Lift hook, format_fit: The hook relies too heavily on a generic office POV trend rather than an immediate pattern interrupt about coffee mechanics. To maximize 0-2s retention, start directly with the surprising action or physical problem rather than setting the scene. The script rhythm is good, but beats need tighter 1-2 second visual cuts to match the growth-reel rules. Stronger hook: Stop pouring boiling water straight onto your instant coffee.",
-      "gate": "generic_hook",
-      "id": "growth_reel_fb|generic_hook|generic_hook",
-      "label": "growth_reel_fb",
-      "last_seen": "2026-12-19",
-      "platform": "growth_reel_fb",
-      "reason": "The content passes all truth rules for Ultra Blend (honest 80/20 disclosure) and avoids banned anti-chicory language. The hook is strong and specific, leveraging the 'betrayal' angle effectively. However, the emotional pull is dampened in the middle frames. Frame 3 ('zero hidden filler surprises') i",
-      "recent_samples": [
-        "viral: score 7.1 < 9.0 (weakest: hook, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook relies too heavily ",
-        "The hook 'Stop pouring boiling water straight over your coffee' is a generic brewing tip applicable to any instant coffee brand \u2014 zero brand specificity, zero curiosity gap, zero identity trigger. It fails the Subject Test (nobody is curious about water temperature). The script pivots to Ultra Blend",
-        "The content passes all truth rules for Ultra Blend (honest 80/20 disclosure) and avoids banned anti-chicory language. The hook is strong and specific, leveraging the 'betrayal' angle effectively. However, the emotional pull is dampened in the middle frames. Frame 3 ('zero hidden filler surprises') i"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "llm_viral",
       "count": 1924,
       "feedback": "The piece hits strong notes of honesty and perfectly targets the evening milk coffee ritual in Indian households. Transparency about the 80/20 ratio for Ultra Blend is handled correctly without making unapproved medical or absolute claims. To push virality higher, the hook can lean harder into the contrast between what people assume about chicory blends versus seeing it clearly labelled. Ensure th",
@@ -2831,26 +2871,6 @@
         "viral: score 7.0 < 9.0 (weakest: comment_trigger, shareability, follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 6 [LIFT TO 9+]. The hook and vi",
         "viral: score 6.57 < 9.0 (weakest: comment_trigger, relatability, follow_cta). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. Ho",
         "The content is solid but not viral-tier. The hook frames a relatable insight (evening craving = warmth not caffeine) but lacks a Pattern Interrupt \u2014 it feels like a polite explanation, not a scroll-stop. Shareability and saveability sit at 7 because the value is 'nice to know' not 'must send/save'. "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "product_truth",
-      "count": 410,
-      "feedback": "brand: ['product truth: Shopify price truth: price \u20b9175 is not a live Shopify price']",
-      "first_seen": "2026-11-23",
-      "fix": "Lift curiosity_gap: The piece hits strong on office relatability and honest labeling transparency, respecting the exact Ultra Blend formulation rule (80% Arabica, 20% chicory). To elevate the curiosity gap, make the opening beat pose a sharper contrast between mystery ingredient lists on generic jars and the instant clarity of the Purity Beans back panel. Stronger hook: Most office coffee jars hide their ingredients in fine print. Watch this.",
-      "gate": "product_truth",
-      "id": "growth_reel_fb|product_truth|product_truth",
-      "label": "growth_reel_fb",
-      "last_seen": "2026-12-19",
-      "platform": "growth_reel_fb",
-      "reason": "brand: ['product truth: Shopify price truth: price \u20b9175 is not a live Shopify price']",
-      "recent_samples": [
-        "brand: ['product truth: competitor knock (every other jar hides ...); state our own verified facts only', 'product truth: competitor knock (other jars and roasted chicory root); state our own verified facts only']",
-        "brand: ['product truth: competitor knock (every other jar hides ...); state our own verified facts only', 'product truth: competitor knock (other jars hide ...); state our own verified facts only']",
-        "brand: ['product truth: Shopify price truth: price \u20b9175 is not a live Shopify price']"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -8027,26 +8047,6 @@
       "reason": "viral: score 3.57 < 9.0 (weakest: shareability, follow_cta, curiosity_gap, hook). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 3 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 2 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]",
       "recent_samples": [
         "viral: score 3.57 < 9.0 (weakest: shareability, follow_cta, curiosity_gap, hook). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 3 [LIFT TO 9+], relatability: 5 [LIFT TO 9+], shareability: 2 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "brand",
-      "count": 2259,
-      "feedback": "brand: ['Missing required brand facts']",
-      "first_seen": "2026-11-23",
-      "fix": "",
-      "gate": "brand",
-      "id": "growth_reel_fb|brand|brand",
-      "label": "growth_reel_fb",
-      "last_seen": "2026-12-10",
-      "platform": "growth_reel_fb",
-      "reason": "brand: ['Missing required brand facts']",
-      "recent_samples": [
-        "brand: ['Missing required brand facts']",
-        "brand: ['Missing brand mention', 'Missing website reference']",
-        "brand: ['Missing brand mention']"
       ],
       "stage": "generation",
       "status": "gate_holding"
