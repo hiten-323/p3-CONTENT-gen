@@ -57,6 +57,16 @@ ANECDOTE_PATTERNS: tuple[tuple[re.Pattern, str], ...] = (
 _QUOTE_VERB = r"(?:told|said\s+to|asked|warned|assured)"
 _SCENE_VERB = r"(?:picked\s+up|asked|tried|read|opened|tasted)"
 _CONJ = r"(?:and|but|so|or|then|please|also|now|just)"
+# 18 Dec 2026: a generated reel invented a first-person shopping story
+# ("I paid ₹559 for a 'Pure Arabica' jar"). Brand copy must not impersonate
+# a customer or claim an undocumented purchase / inspection experience.
+ANECDOTE_PATTERNS_1218: tuple[tuple[re.Pattern, str], ...] = (
+    (re.compile(r"\bI\s+(?:paid|spent)\s+(?:₹|Rs\.?|INR)?\s*[\d,]+(?:\.\d+)?\s+for\s+(?:a|an|the|this|that)\s+[^.!?\n]{0,80}\b(?:jar|tin|pack|coffee)\b"
+                r"|\bI\s+(?:bought|purchased|picked up)\s+(?:a|an|the|this|that|another)\s+[^.!?\n]{0,80}\b(?:jar|tin|pack|coffee)\b"
+                r"|\bI\s+(?:turned|flipped)\s+(?:the|this|that|my|our)\s+(?:jar|label|tin|pack)\s+over\b", re.I),
+     "unverifiable first-person purchase anecdote; use only documented customer/founder experiences"),
+)
+
 ANECDOTE_PATTERNS_1214: tuple[tuple[re.Pattern, str], ...] = (
     (re.compile(r"\b(?:\w+\s+){0,2}(?!" + _CONJ + r"\s)" + r"\w+\s+" + _QUOTE_VERB + r"\s+(?:us|me)\b", re.I),
 
@@ -106,7 +116,7 @@ def findings(text: str) -> list[dict]:
         s = sentence.strip()
         if not s:
             continue
-        for pattern, reason in ANECDOTE_PATTERNS + ANECDOTE_PATTERNS_1214 + KNOCK_PATTERNS:
+        for pattern, reason in ANECDOTE_PATTERNS + ANECDOTE_PATTERNS_1214 + ANECDOTE_PATTERNS_1218 + KNOCK_PATTERNS:
             m = pattern.search(s)
             if not m:
                 continue
