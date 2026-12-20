@@ -99,6 +99,56 @@ def main():
     check("generate does not expect instagram",
           "instagram" not in expected_platforms("generate"))
 
+    # 6b. Autonomous mode (owner, 19 Dec 2026): one piece/platform/day, the
+    #     evening slot skipped, Instagram/Facebook held by the generate run
+    #     for their timed slot, Threads/YouTube auth-held by owner decision.
+    #     None of those intentional holds may turn a run red -- and none may
+    #     be reported as published. Real failures still fail.
+    print("\nAutonomous intentional holds are green, real failures are not:")
+    check("autonomous evening expects nothing",
+          expected_platforms("evening", autonomous=True) == [])
+    check("autonomous morning still expects instagram + facebook",
+          set(expected_platforms("morning", autonomous=True)) == {"instagram", "facebook"})
+    evening_skip = build("evening", 1, expected={}, results={},
+                         status="skipped", reason="autonomous_one_idea_per_day")
+    v = evaluate(evening_skip)
+    check("autonomous evening skip is green", v["ok"] and v["status"] == "skipped", str(v))
+    timed = build("evening", 1,
+                  expected={"instagram": ["growth_reel"], "facebook": ["facebook_post"]},
+                  results={"instagram": {"status": "failed", "error": "held_for_timed_slot"},
+                           "facebook":  {"status": "failed", "error": "held_for_timed_slot"}})
+    v = evaluate(timed)
+    check("timed-slot hold is legit, labelled held not published/partial",
+          v["ok"] and v["status"] == "held" and not v["missing"], str(v))
+    check("timed-slot hold is reported as a warning",
+          len(v["warnings"]) == 2 and "held_for_timed_slot" in v["detail"], str(v))
+    check("timed-slot report warns, never FAILs",
+          "WARN" in format_report(timed) and "FAIL" not in format_report(timed),
+          format_report(timed))
+    capped = build("morning", 1, expected={"instagram": ["growth_reel"]},
+                   results={"instagram": {"status": "failed", "error": "daily_post_cap"}})
+    check("daily-cap hold is legit", evaluate(capped)["ok"], str(evaluate(capped)))
+    auth_held = build("generate", 1,
+                      expected={"linkedin": ["linkedin_post"], "threads": ["threads_post"],
+                                "youtube": ["yt_short"]},
+                      results={"linkedin": {"status": "published", "remote_id": "li1"},
+                               "threads": {"status": "failed", "error": "platform_unhealthy:auth_failed"},
+                               "youtube": {"status": "failed", "error": "platform_unhealthy:auth_failed"}})
+    v = evaluate(auth_held)
+    check("owner auth-held threads/youtube warn, run stays green",
+          v["ok"] and v["status"] == "published" and len(v["warnings"]) == 2, str(v))
+    ig_auth = build("morning", 1, expected={"instagram": ["growth_reel"]},
+                    results={"instagram": {"status": "failed",
+                                           "error": "platform_unhealthy:auth_failed"}})
+    check("instagram auth failure still fails (exemption is threads/youtube only)",
+          not evaluate(ig_auth)["ok"] and evaluate(ig_auth)["status"] == "partial")
+    yt_real = build("generate", 1, expected={"youtube": ["yt_short"]},
+                    results={"youtube": {"status": "failed", "error": "upload quota exceeded"}})
+    check("youtube non-auth failure still fails", not evaluate(yt_real)["ok"])
+    gen_fail = build("generate", 1, expected={"linkedin": ["linkedin_post"]},
+                     results={"linkedin": {"status": "failed", "error": "generation_failed"}})
+    check("generation failure still fails", not evaluate(gen_fail)["ok"])
+
     # 7. The report names every platform, including ones not expected — so a
     #    reader can tell "not due this slot" from "failed".
     print("\nReport distinguishes not-expected from failed:")

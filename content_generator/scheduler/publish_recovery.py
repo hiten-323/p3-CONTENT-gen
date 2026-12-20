@@ -55,12 +55,21 @@ def normalize_handle(obj):
 def outcome_fails_recovery(platform: str, outcome: dict) -> bool:
     """True when this platform result should fail the recovery job.
 
-    A Threads credential/auth failure is already alerted and ledgered. It must
-    not turn a run that published the other platforms into a failed job.
+    Intentional holds must not fail recovery: Instagram/Facebook held for
+    their timed slot, the autonomous one-idea-per-day / daily-cap holds, and
+    the owner-held Threads/YouTube credential/auth blocks (already alerted
+    and ledgered; held and reported, never forced). A real failure -- a
+    generation error, an unexpected platform error, an Instagram auth
+    failure -- still fails, so recovery stays fail-closed where it matters.
     """
     if not isinstance(outcome, dict):
         return False
     if outcome.get("success") or outcome.get("skipped") or outcome.get("held"):
+        return False
+    from content_generator.core.publish_contract import platform_hold_is_non_failing
+    if platform_hold_is_non_failing(platform, outcome):
+        log.warning("%s intentional/auth hold stays reported, not failed: %s",
+                    platform, outcome.get("error"))
         return False
     from content_generator.publisher.publishing_ledger import threads_auth_block
     if threads_auth_block({"platform": platform, "status": "FAILED", "error": outcome.get("error") or ""}):
@@ -88,6 +97,20 @@ def main() -> int:
     for item in groups:
         slot = item["slot"]
         date = item["content_date"]
+        if slot == "evening":
+            # Autonomous mode owes nothing in the evening (one piece per
+            # platform per day, published generate+morning). A stale evening
+            # ledger row is reported here, not retried and not failed.
+            try:
+                from content_generator.core.autonomous_gate import autonomous_enabled
+                if autonomous_enabled():
+                    log.warning("Evening slot %s held in autonomous mode "
+                                "(autonomous_one_idea_per_day); nothing due, "
+                                "not a recovery failure", date)
+                    continue
+            except Exception as exc:
+                log.error("Autonomous check failed (%s); treating evening "
+                          "retry as due (fail closed)", type(exc).__name__)
         content, why = _load_content(date)
         if content is None:
             log.error("Refusing retry for %s %s: %s", date, slot, why)

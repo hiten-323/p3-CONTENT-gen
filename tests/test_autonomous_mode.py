@@ -95,6 +95,28 @@ def test_evening_slot_skipped_in_autonomous(monkeypatch):
     result = run_publish_slot("evening")
     assert result.get("reason") == "autonomous_one_idea_per_day" or \
         result.get("_skipped") is True
+    # The verifier must agree: an intentional evening skip is green, not a
+    # partial failure (the 20 Dec 2026 overnight false-red).
+    from content_generator.core.publish_contract import evaluate
+    verdict = evaluate(result)
+    assert verdict["ok"] is True, verdict
+
+
+def test_recovery_intentional_holds_do_not_fail():
+    from content_generator.scheduler.publish_recovery import outcome_fails_recovery
+    # Timed-slot / daily-cap holds and owner auth-held Threads/YouTube are
+    # reported, not failed -- even if the held flag was lost in transit.
+    assert outcome_fails_recovery("instagram", {"error": "held_for_timed_slot"}) is False
+    assert outcome_fails_recovery("facebook", {"error": "held_for_timed_slot"}) is False
+    assert outcome_fails_recovery("instagram", {"error": "daily_post_cap"}) is False
+    assert outcome_fails_recovery("threads", {"error": "platform_unhealthy:auth_failed"}) is False
+    assert outcome_fails_recovery("youtube", {"error": "platform_unhealthy:auth_failed"}) is False
+    assert outcome_fails_recovery("youtube", {"error": "HTTP 403 forbidden"}) is False
+    # Real failures still fail recovery (fail closed).
+    assert outcome_fails_recovery("instagram", {"error": "container error"}) is True
+    assert outcome_fails_recovery("instagram", {"error": "platform_unhealthy:auth_failed"}) is True
+    assert outcome_fails_recovery("youtube", {"error": "upload quota exceeded"}) is True
+    assert outcome_fails_recovery("linkedin", {"error": "generation_failed"}) is True
 
 
 def test_platform_health_missing_env_holds(monkeypatch):

@@ -76,7 +76,19 @@ def slot_for_cron(cron: str) -> str | None:
     return None
 
 
-def expected_platforms(slot_id: str) -> list[str]:
+# Autonomous mode (owner, 19 Dec 2026) is exactly one piece per platform per
+# day, published in the generate+morning flow. The evening cron still fires
+# (the schedule above is unchanged), but that run owes nothing: it is a
+# deliberate skip, not a second publish obligation. Declaring evening as
+# expecting instagram/facebook in autonomous mode made the verifier mark the
+# intentional skip/hold as a partial failure.
+AUTONOMOUS_SKIPPED_SLOTS = ("evening",)
+
+
+def expected_platforms(slot_id: str, autonomous: bool = False) -> list[str]:
+    """Platforms a slot owes. In autonomous mode the evening slot owes none."""
+    if autonomous and slot_id in AUTONOMOUS_SKIPPED_SLOTS:
+        return []
     return list(SLOTS_BY_ID.get(slot_id, {}).get("expects", []))
 
 

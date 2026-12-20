@@ -70,6 +70,38 @@ LEGIT_HOLDS = (
     "reel_retired",
     "daily_reel_cap",
     "reel_gap",
+    # Autonomous mode (owner, 19 Dec 2026): one piece per platform per day.
+    # The evening slot is a deliberate skip, Instagram/Facebook are held by
+    # the generate run for their timed morning slot, and a platform that has
+    # already used its one daily piece is capped. All three are the safety
+    # system working, not a silent failure -- but they are still reported
+    # (as warnings / a held status), never as published.
+    "autonomous_one_idea_per_day",
+    "one_idea_per_day",
+    "held_for_timed_slot",
+    "daily_cap",
+    "daily_post_cap",
+    "max_daily_posts",
+)
+
+# Threads/YouTube are auth-held by owner decision (expired Threads token,
+# YouTube auth failure, 19 Dec 2026): held and reported, not forced and not
+# a reason to turn an otherwise-good run red. This exemption is deliberately
+# narrow -- it applies only to these platforms and only to credential/auth
+# errors. An auth failure on Instagram/Facebook/LinkedIn, or any non-auth
+# error anywhere, still fails the run.
+AUTH_HELD_PLATFORMS = ("threads", "youtube")
+AUTH_HOLD_MARKERS = (
+    "platform_unhealthy:auth_failed",
+    "platform_unhealthy:not_configured",
+    "credential_block",
+    "auth_failed",
+    "not_configured",
+    "expired_access_token",
+    "http 401",
+    "http 403",
+    "401 unauthorized",
+    "403 forbidden",
 )
 
 
@@ -92,6 +124,30 @@ def hold_is_expected(reason: str) -> bool:
     """True when a hold/skip is an intentional non-publish, not a silent failure."""
     text = (reason or "").strip().lower()
     return any(token in text for token in LEGIT_HOLDS)
+
+
+def platform_hold_is_non_failing(platform: str, result: dict) -> bool:
+    """True when one expected platform's non-publish is intentional.
+
+    Covers the deliberate holds in LEGIT_HOLDS (timed-slot hold, autonomous
+    one-idea-per-day, daily cap) on any platform, plus credential/auth
+    holds on the owner-held Threads/YouTube only. Everything else -- a
+    container error, a generation failure, an Instagram auth failure --
+    remains a real, run-failing miss.
+    """
+    result = result or {}
+    error = str(result.get("error") or result.get("reason") or "")
+    if hold_is_expected(error):
+        return True
+    if str(platform or "").strip().lower() in AUTH_HELD_PLATFORMS:
+        text = error.strip().lower()
+        return any(token in text for token in AUTH_HOLD_MARKERS)
+    return False
+
+
+def autonomous_slot_expectations() -> dict[str, list[str]]:
+    """Slot obligations under autonomous mode: the evening slot owes nothing."""
+    return {sid: expected_platforms(sid, autonomous=True) for sid in SLOTS_BY_ID}
 
 
 def build(slot: str, day: int, expected: dict, results: dict,
@@ -132,7 +188,14 @@ def evaluate(contract: dict) -> dict:
         return {"status": "missing", "ok": False, "missing": [],
                 "detail": "no publish contract in the run result"}
 
-    if contract.get("_skipped") or contract.get("skipped") or contract.get("status") in ("skipped", "held"):
+    # A contract that names expected platforms is judged per platform below,
+    # even when build() already stamped it "held": re-evaluating that stamp
+    # against the (empty) top-level reason would turn an intentional
+    # per-platform hold back into a failure. The shortcut is only for
+    # whole-slot skips/holds, which expect nothing.
+    if not contract.get("expected") and (
+            contract.get("_skipped") or contract.get("skipped")
+            or contract.get("status") in ("skipped", "held")):
         status = contract.get("status") if contract.get("status") in ("skipped", "held") else "skipped"
         reason = contract.get("reason") or status
         if hold_is_gate_retry(reason):
@@ -151,12 +214,19 @@ def evaluate(contract: dict) -> dict:
     missing  = []
     warnings = []
     instagram_ok = _instagram_published(expected, results)
+    published = []
     for platform in expected:
         r = results.get(platform) or {}
         if str(r.get("status")) == "published":
+            published.append(platform)
             continue
         line = _platform_line(platform, r)
-        if platform == "facebook" and instagram_ok:
+        if platform_hold_is_non_failing(platform, r):
+            # Intentional hold (timed slot / daily cap / owner auth-held
+            # Threads-YouTube): reported as a warning, never as published,
+            # and it does not turn the run red.
+            warnings.append(line)
+        elif platform == "facebook" and instagram_ok:
             warnings.append(line)
         else:
             missing.append(line)
@@ -168,10 +238,18 @@ def evaluate(contract: dict) -> dict:
         return {"status": "partial", "ok": False, "missing": missing,
                 "warnings": warnings,
                 "detail": "expected but not published: " + "; ".join(missing)}
+    if warnings and not published:
+        # Nothing published, but every expected platform was intentionally
+        # held (e.g. a delayed evening run holding Instagram/Facebook for
+        # their timed slot). Green, and honestly labelled held -- not
+        # "published", and not a partial failure.
+        return {"status": "held", "ok": True, "missing": [],
+                "warnings": warnings,
+                "detail": "intentional hold, nothing due this slot: " + "; ".join(warnings)}
     if warnings:
         return {"status": "published", "ok": True, "missing": [],
                 "warnings": warnings,
-                "detail": "instagram published; facebook mirror warning: " + "; ".join(warnings)}
+                "detail": "published with held/warning platform(s): " + "; ".join(warnings)}
     return {"status": "published", "ok": True, "missing": [], "warnings": [],
             "detail": f"all {len(expected)} expected platform(s) published"}
 
@@ -194,7 +272,7 @@ def format_report(contract: dict) -> str:
     ev = evaluate(contract)
     lines = [f"slot={contract.get('slot')} day={contract.get('day')} "
              f"run_id={contract.get('run_id')} -> {ev['status'].upper()}"]
-    if ev["status"] in ("skipped", "held"):
+    if ev["status"] in ("skipped", "held") and not contract.get("expected"):
         mark = "OK  " if ev["ok"] else "FAIL"
         lines.append(f"  {mark} REASON: {ev['detail']}")
         return "\n".join(lines)
@@ -209,7 +287,7 @@ def format_report(contract: dict) -> str:
         published = str(r.get("status")) == "published"
         if published:
             mark = "OK  "
-        elif platform == "facebook" and instagram_ok:
+        elif platform_hold_is_non_failing(platform, r) or (platform == "facebook" and instagram_ok):
             mark = "WARN"
         else:
             mark = "FAIL"
