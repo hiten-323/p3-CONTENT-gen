@@ -33,64 +33,6 @@
         "truth_issues": [
           "posted_snapshot yt_short: hashtag knocks chicory or the category (#NoChicory); Ultra Blend is 80% Arabica and 20% chicory and we never attack chicory"
         ],
-        "duration_ms": 3035
-      },
-      "threads": {
-        "success": false,
-        "attempted": true,
-        "skipped": false,
-        "post_id": "",
-        "url": "",
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 13-Dec-26 05:14:10 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A_NLOpQl8QPr5uRVd7xVyis\"}}",
-        "ledger_status": "FAILED",
-        "ledger_attempt_count": 13,
-        "duration_ms": 3752
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Held for slot: Instagram, Facebook, Youtube | Skipped: Linkedin, Blog | Failed: Threads",
-      "published_platforms": [],
-      "timestamp": "2026-12-13T13:14:11"
-    }
-  },
-  {
-    "date": "2026-12-13",
-    "day_number": 346,
-    "results": {
-      "linkedin": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "not_attempted",
-        "piece": "linkedin_post",
-        "gate": "rejected",
-        "post_id": "",
-        "video_id": "",
-        "url": ""
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "held": true,
-        "error": "prepublish_gate:posted_text_truth_failed",
-        "truth_issues": [
-          "posted_snapshot yt_short: hashtag knocks chicory or the category (#NoChicory); Ultra Blend is 80% Arabica and 20% chicory and we never attack chicory"
-        ],
         "duration_ms": 3088
       },
       "threads": {
@@ -5982,6 +5924,72 @@
         "linkedin"
       ],
       "timestamp": "2026-12-20T11:35:31"
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "day_number": 353,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7540308167050661888",
+        "media_id": "urn:li:share:7540308167050661888",
+        "video_id": "urn:li:share:7540308167050661888",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "duration_ms": 9
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "youtube",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 403 (token expired/invalid?)"
+        }
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "threads",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 400 (token expired/invalid?)"
+        }
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube, Threads | Skipped: Blog",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-20T12:11:35"
     }
   }
 ]
