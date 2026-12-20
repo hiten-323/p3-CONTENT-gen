@@ -63,7 +63,8 @@ def test_publishers_never_call_meta_when_paused(pause_file, monkeypatch):
         assert res["attempted"] is False and res["skipped"] is True
 
 
-def test_retry_unposted_drops_instagram_targets(pause_file):
+def test_retry_unposted_drops_instagram_targets(pause_file, monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     from content_generator.scheduler import retry_unposted as ru
     pause_file.write_text(json.dumps({"paused": True}))
     t = ru.active_targets()

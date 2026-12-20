@@ -17,7 +17,8 @@ def test_missing_pack_keeps_chain_alive():
     assert ru.pending_targets(T(10, 25), records=[], pack_exists=False) == [ru.NO_PACK]
 
 
-def test_dropped_morning_slot_with_no_rows_is_pending():
+def test_dropped_morning_slot_with_no_rows_is_pending(monkeypatch):
+    monkeypatch.setenv("THREADS_PUBLISH_PAUSED", "false")
     # Oct 17: only a generate|threads SKIPPED row, morning never ran.
     rec = [{"slot": "generate", "platform": "threads", "status": "SKIPPED"}]
     todo = ru.pending_targets(T(11, 37), records=rec, pack_exists=True)
