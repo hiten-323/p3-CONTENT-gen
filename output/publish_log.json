@@ -2,68 +2,6 @@
   {
     "date": "2026-12-14",
     "day_number": 347,
-    "results": {
-      "linkedin": {
-        "success": true,
-        "attempted": false,
-        "skipped": true,
-        "error": "",
-        "ledger_status": "VERIFIED_LIVE",
-        "post_id": "urn:li:share:7538280728510316544",
-        "media_id": "urn:li:share:7538280728510316544",
-        "video_id": "urn:li:share:7538280728510316544",
-        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538280728510316544/",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7538280728510316544/",
-        "duration_ms": 7
-      },
-      "instagram": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "facebook": {
-        "success": false,
-        "error": "held_for_timed_slot",
-        "held": true
-      },
-      "youtube": {
-        "success": false,
-        "video_id": "",
-        "url": "",
-        "attempted": false,
-        "error": "visual_gate_hold_or_vision_unavailable",
-        "held": true,
-        "ledger_status": "SKIPPED",
-        "ledger_attempt_count": 2,
-        "duration_ms": 53242
-      },
-      "threads": {
-        "success": false,
-        "attempted": true,
-        "skipped": false,
-        "post_id": "",
-        "url": "",
-        "error": "HTTP 401: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Monday, 14-Dec-26 08:46:54 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AH5CKqZ3KfUBK_bfxFgBvty\"}}",
-        "ledger_status": "FAILED",
-        "ledger_attempt_count": 2,
-        "duration_ms": 3706
-      },
-      "blog": {
-        "success": false,
-        "attempted": false,
-        "skipped": true,
-        "error": "blog_disabled"
-      },
-      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube | Skipped: Blog | Failed: Threads",
-      "published_platforms": [
-        "linkedin"
-      ],
-      "timestamp": "2026-12-14T16:46:55"
-    }
-  },
-  {
-    "date": "2026-12-14",
-    "day_number": 347,
     "slot": "morning",
     "platform": "facebook",
     "asset": "",
@@ -5970,6 +5908,72 @@
         "linkedin"
       ],
       "timestamp": "2026-12-20T17:39:39"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "day_number": 353,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7540308167050661888",
+        "media_id": "urn:li:share:7540308167050661888",
+        "video_id": "urn:li:share:7540308167050661888",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "duration_ms": 8
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "youtube",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 403 (token expired/invalid?)"
+        }
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "threads",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 400 (token expired/invalid?)"
+        }
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube, Threads | Skipped: Blog",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-20T18:31:17"
     }
   }
 ]
