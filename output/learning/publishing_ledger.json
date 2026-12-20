@@ -43694,7 +43694,7 @@
       "content_id": "credential_block",
       "credential_block": true,
       "day_number": 0,
-      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 20-Dec-26 04:45:02 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ApAU-m0cqatpArneiDrIDA1\"}}",
+      "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 20-Dec-26 05:20:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AqE5oB6cd0rMeIYuGett8Rd\"}}",
       "history": [
         {
           "at": "2026-12-19T18:50:04+00:00",
@@ -43775,25 +43775,30 @@
           "at": "2026-12-20T12:45:02+00:00",
           "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 20-Dec-26 04:45:02 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ApAU-m0cqatpArneiDrIDA1\"}}",
           "event": "credential_block"
+        },
+        {
+          "at": "2026-12-20T13:20:41+00:00",
+          "error": "credential_block: Threads token check (HTTP 401): {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 07-Dec-26 03:05:28 PST. The current time is Sunday, 20-Dec-26 05:20:41 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AqE5oB6cd0rMeIYuGett8Rd\"}}",
+          "event": "credential_block"
         }
       ],
-      "last_attempt_at": "2026-12-20T12:45:02+00:00",
-      "next_retry_at": "2026-12-20T12:45:02+00:00",
+      "last_attempt_at": "2026-12-20T13:20:41+00:00",
+      "next_retry_at": "2026-12-20T13:20:41+00:00",
       "platform": "threads",
       "published": false,
       "remote_id": "",
       "slot": "generate",
       "status": "FAILED",
-      "updated_at": "2026-12-20T12:45:02+00:00",
+      "updated_at": "2026-12-20T13:20:41+00:00",
       "url": ""
     },
     "2026-12-20|morning|facebook|pb_ba731a738f": {
       "asset": "",
-      "attempt_count": 8,
+      "attempt_count": 9,
       "content_date": "2026-12-20",
       "content_id": "pb_ba731a738f",
       "day_number": 353,
-      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to provide the large focal point required for a high thumb-stop score.; The layout is overly sparse with excessive negative space, making the product feel lost rather than presented with premium weig",
+      "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Background is a flat, muddy brown gradient lacking rich color depth or texture, looking amateur rather than premium D2C.; The product render lacks realism, sitting awkwardly with a harsh drop shadow rather than interacting naturally with a surface.; Typography feels dated (g",
       "history": [
         {
           "at": "2026-12-20T07:33:07+00:00",
@@ -43914,20 +43919,35 @@
           "status": "FAILED",
           "url": "",
           "verification_method": ""
+        },
+        {
+          "at": "2026-12-20T13:21:53+00:00",
+          "attempt": 9,
+          "event": "attempt_started"
+        },
+        {
+          "at": "2026-12-20T13:21:58+00:00",
+          "attempt": 9,
+          "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Background is a flat, muddy brown gradient lacking rich color depth or texture, looking amateur rather than premium D2C.; The product render lacks realism, sitting awkwardly with a harsh drop shadow rather than interacting naturally with a surface.; Typography feels dated (g",
+          "event": "attempt_finished",
+          "remote_id": "",
+          "status": "FAILED",
+          "url": "",
+          "verification_method": ""
         }
       ],
-      "last_attempt_at": "2026-12-20T12:46:05+00:00",
+      "last_attempt_at": "2026-12-20T13:21:53+00:00",
       "last_result": {
-        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:6.0; thumb_stop:6.0; The product jar is too small relative to the frame, failing to provide the large focal point required for a high thumb-stop score.; The layout is overly sparse with excessive negative space, making the product feel lost rather than presented with premium weig",
+        "error": "prepublish_gate:visual_gate:aesthetic_below_8.0:4.0; Background is a flat, muddy brown gradient lacking rich color depth or texture, looking amateur rather than premium D2C.; The product render lacks realism, sitting awkwardly with a harsh drop shadow rather than interacting naturally with a surface.; Typography feels dated (g",
         "success": false
       },
-      "next_retry_at": "2026-12-20T12:46:10+00:00",
+      "next_retry_at": "2026-12-20T13:21:58+00:00",
       "platform": "facebook",
       "published": false,
       "remote_id": "",
       "slot": "morning",
       "status": "FAILED",
-      "updated_at": "2026-12-20T12:46:10+00:00",
+      "updated_at": "2026-12-20T13:21:58+00:00",
       "url": "",
       "verification_method": "",
       "verified_at": null
