@@ -2,23 +2,6 @@
   {
     "date": "2026-12-14",
     "day_number": 347,
-    "slot": "generate",
-    "platform": "linkedin",
-    "asset": "",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-14T16:36:21+00:00",
-    "results": {
-      "linkedin": {
-        "success": true,
-        "media_id": "urn:li:share:7538280728510316544",
-        "url": "https://www.linkedin.com/feed/update/urn:li:share:7538280728510316544/",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
-    "date": "2026-12-14",
-    "day_number": 347,
     "results": {
       "linkedin": {
         "success": true,
@@ -6112,6 +6095,72 @@
         "linkedin"
       ],
       "timestamp": "2026-12-20T16:28:06"
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "day_number": 353,
+    "results": {
+      "linkedin": {
+        "success": true,
+        "attempted": false,
+        "skipped": true,
+        "error": "",
+        "ledger_status": "VERIFIED_LIVE",
+        "post_id": "urn:li:share:7540308167050661888",
+        "media_id": "urn:li:share:7540308167050661888",
+        "video_id": "urn:li:share:7540308167050661888",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7540308167050661888/",
+        "duration_ms": 9
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "youtube",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 403 (token expired/invalid?)"
+        }
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "threads",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 400 (token expired/invalid?)"
+        }
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Published: Linkedin | Held for slot: Instagram, Facebook, Youtube, Threads | Skipped: Blog",
+      "published_platforms": [
+        "linkedin"
+      ],
+      "timestamp": "2026-12-20T17:03:02"
     }
   }
 ]
