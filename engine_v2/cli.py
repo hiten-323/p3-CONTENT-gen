@@ -17,6 +17,7 @@ from pathlib import Path
 
 from .core import ShadowEngine
 from .ideas import fallback_idea
+from .media import resolve_media_url
 from .publishers import AUTH_HELD, Publisher
 from .report import build_daily_report
 from .weekly import build_week_packs, plan_week, weekly_report
@@ -38,6 +39,8 @@ def main(argv=None) -> int:
     d = sub.add_parser("daily"); d.add_argument("--date", required=True)
     d.add_argument("--live", action="store_true")
     d.add_argument("--media-url", default="")
+    d.add_argument("--media-sha", default="",
+                   help="commit SHA pinning approved media JPEGs")
     w = sub.add_parser("weekly"); w.add_argument("--start", required=True)
     args = ap.parse_args(argv)
     pause, env = _pause_config(), dict(os.environ)
@@ -59,10 +62,16 @@ def main(argv=None) -> int:
     health = {p: "auth_held" for p in AUTH_HELD}
     pack = engine.build_pack(day, idea, pause_config=pause, env=env,
                              platform_health=health)
+    # Approved-media wiring: explicit --media-url wins; otherwise select
+    # deterministically from config/media.json, pinned to --media-sha or
+    # GITHUB_SHA, HEAD-checked. No valid media -> IG/FB hold, never fake.
+    media_url = args.media_url or resolve_media_url(
+        day, args.media_sha or env.get("GITHUB_SHA", ""),
+        check=bool(args.live))
     publisher = Publisher(env=env)
     for piece in pack.pieces.values():
         publisher.publish(piece, mode="live" if args.live else "dry_run",
-                          media_url=args.media_url)
+                          media_url=media_url)
     print(build_daily_report(pack))
     return 0
 
