@@ -500,9 +500,44 @@
     },
     "_growth_attempts": 9,
     "needs_regen": true,
-    "regen_round": 6,
+    "regen_round": 7,
     "viral_readiness_score": 86.0,
-    "editorial_error": "scoring_failed: scoring failed for carousel: All LLM providers failed for 'editorial_carousel'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
+    "editorial_score": {
+      "shareability": 8.5,
+      "saveability": 9.2,
+      "emotion_pull": 8.0,
+      "hook_strength": 9.0,
+      "brand_clarity": 8.8,
+      "overall": 8.7,
+      "verdict": "PASS",
+      "feedback": "The carousel provides immediate, highly actionable kitchen value, driving strong save intent. It correctly references the specific product lineup without violating positioning rules.",
+      "retention_audit": ""
+    },
+    "viral_potential": {
+      "scores": {
+        "hook": 8.5,
+        "curiosity_gap": 8.0,
+        "relatability": 9.0,
+        "shareability": 8.5,
+        "comment_trigger": 8.0,
+        "format_fit": 9.0,
+        "follow_cta": 8.0
+      },
+      "overall": 8.4,
+      "weakest": [
+        "comment_trigger",
+        "follow_cta"
+      ],
+      "feedback": "The carousel has strong saveability and structure, but the comment trigger can be made sharper by asking users to test just one of the storage habits today, and the follow CTA can explicitly state the follow promise for kitchen science tips.",
+      "better_hook": "Four kitchen habits are killing your instant coffee's aroma before you reach the half-jar mark.",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
+    },
+    "ladder_exhausted": true,
+    "publish_blocked": "ladder_exhausted",
+    "held": true,
+    "hold_reason": "FALLBACK LADDER EXHAUSTED: viral: score 8.4 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The carousel has strong saveability and structure, but the comment trigger can be made sharper by asking users to test just one of the storage habits today, and the follow CTA can explicitly state t"
   },
   "instagram_post": {
     "type": "instagram_post",
@@ -651,8 +686,43 @@
     },
     "viral_readiness_score": 85.0,
     "needs_regen": true,
-    "regen_round": 6,
-    "editorial_error": "scoring_failed: scoring failed for instagram_post: All LLM providers failed for 'editorial_instagram_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
+    "regen_round": 7,
+    "editorial_score": {
+      "shareability": 8.5,
+      "saveability": 9.0,
+      "emotion_pull": 8.2,
+      "hook_strength": 9.1,
+      "brand_clarity": 8.8,
+      "overall": 8.7,
+      "verdict": "PASS",
+      "feedback": "The asset targets a universally relatable kitchen annoyance (luminous lumping in milk coffee) and immediately provides an actionable, practical solution. The transition from the problem directly to the step-by-step method maintains high retention. Product differentiation is handled accurately with correct variant distinctions.",
+      "retention_audit": "Hook instantly captures the target audience's daily frustration. Body copy delivers immediate utility without fluff, preventing attention drop. Clear mention of variant details anchors brand credibility naturally."
+    },
+    "viral_potential": {
+      "scores": {
+        "hook": 9.0,
+        "curiosity_gap": 8.0,
+        "relatability": 9.0,
+        "shareability": 9.0,
+        "comment_trigger": 9.0,
+        "format_fit": 9.0,
+        "follow_cta": 8.0
+      },
+      "overall": 8.7,
+      "weakest": [
+        "follow_cta",
+        "curiosity_gap"
+      ],
+      "feedback": "The caption and formatting are strong, but the follow CTA needs to explicitly state the brand's follow promise to convert viewers into followers.",
+      "better_hook": "Stop dumping milk straight onto your coffee granules.",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
+    },
+    "ladder_exhausted": true,
+    "publish_blocked": "ladder_exhausted",
+    "held": true,
+    "hold_reason": "FALLBACK LADDER EXHAUSTED: viral: score 8.4 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The first line hits a very relatable everyday coffee frustration cleanly, but the follow CTA needs to integrate the specific follow promise to drive follower conversion. Suggested hook: Lumps in your morning milk coffee are a disso"
   },
   "linkedin_post": {
     "type": "linkedin_post",
@@ -1175,376 +1245,201 @@
       "published": false
     },
     "needs_regen": true,
-    "regen_round": 6,
-    "editorial_error": "scoring_failed: scoring failed for facebook_post: All LLM providers failed for 'editorial_facebook_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
-  },
-  "threads_post": {
-    "text": "You've been brewing at the wrong temperature your whole life.\n\nAt exactly 94 °C Purista’s freeze‑dried pure Robusta releases its locked‑in aroma, giving you the bold crema you thought only cafés could make. Read the jar, brew right, and taste the difference.\n\nWhat’s your go‑to brewing temp? https://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=202610\n\nPurity Beans. #PureCoffee",
-    "featured_product": "Purista",
-    "hashtags": "#PurityBeans #PureCoffee #InstantCoffee #CoffeeLover #IndianCoffee #CoffeeIndia #MadeInIndia #PremiumCoffee #GlassJar #GourmetCoffee #CoffeeCommunity #CoffeeAddict #CoffeeGram #CoffeeCulture #SupportIndianBrands #IndianBrands #PurityBeansCoffee #BrewPure #PureCoffeeExperience #MorningCoffee #CoffeeTime #CoffeeDaily #CoffeeLife #CoffeeLove",
-    "comment_trigger": "Comment the first word you see on the jar label.",
-    "save_trigger": "Save this before your next grocery run — real coffee matters.",
-    "share_trigger": "Share with someone who starts every morning with coffee.",
-    "hook": "You've been brewing at the wrong temperature your whole life.",
-    "hook_text": "You've been brewing at the wrong temperature your whole life.",
-    "chosen_hook": "You've been brewing at the wrong temperature your whole life.",
+    "regen_round": 7,
     "editorial_score": {
-      "shareability": 3.2,
-      "saveability": 2.9,
-      "emotion_pull": 2.5,
-      "hook_strength": 3.0,
-      "brand_clarity": 5.5,
-      "overall": 3.4,
-      "verdict": "REJECT",
-      "feedback": "The opening hook is generic and does not create an immediate betrayal, curiosity, or identity challenge – it could apply to any coffee brand. Replace it with a specific pain point, e.g., \"Your coffee loses up to 30% of its flavor because you brew below 94 °C\" and immediately show the result with Purista. Add a visual cue (thermometer, steam) in the first frame to force a scroll stop. Trim the hashtag list to 4‑5 core tags and shorten the URL with a link shortener. The comment prompt should tie directly to the temperature insight, such as \"Comment the temperature you usually brew at and see if you’re missing flavor.\" Keep the brand mention concise and avoid any generic follow‑line. These changes will boost hook strength, emotion pull, and overall shareability.",
-      "retention_audit": "Line 1 (hook): Too vague; replace with a betrayal/curiosity hook about flavor loss due to low temperature. \nLine 2‑3 (value): Good specificity on 94 °C and freeze‑dried purity – keep but frame as a benefit. \nLine 4 (CTA): Comment prompt lacks tie‑in; rephrase to link with temperature insight. \nLine 5 (link): Use a short URL. \nLine 6 (brand mention): Concise is better. \nHashtags: Over 20; reduce to 4‑5 relevant tags."
+      "shareability": 8.5,
+      "saveability": 8.0,
+      "emotion_pull": 8.2,
+      "hook_strength": 8.8,
+      "brand_clarity": 9.0,
+      "overall": 8.5,
+      "verdict": "PASS",
+      "feedback": "The copy effectively targets label transparency and engages the reader with a direct question. Purity Beans' distinct pure variants and Ultra Blend proportions are stated accurately according to brand rules. No forbidden claims or consumer free samples are present. The narrative flows well from curiosity to product details and action.",
+      "retention_audit": "The opening question creates an immediate curiosity gap. The breakdown of Bold, Purista, Purica, and Ultra Blend maintains high informational value without dragging. The closing call to action smoothly integrates the required URL and brand positioning."
     },
     "viral_potential": {
-      "passed": false,
-      "overall": null,
-      "scores": {},
-      "honesty": [],
-      "pass_mark": 9.0,
-      "error": "viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
-      "feedback": "viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
-    },
-    "funnel_objective": "FOLLOW",
-    "objective": "Follower Growth",
-    "primary_cta": "Follow @purepantryprovisions for one buying check you can save",
-    "success_metric": "follows",
-    "target": 250,
-    "growth_plan": {
-      "primary_objective": "earn qualified followers",
-      "secondary_objective": "reach new relevant coffee drinkers",
-      "audience": "people who will reply to one precise coffee question",
-      "angle": "one honest question, not a caption pasted short",
-      "follow_promise": "Follow for one honest coffee question a day.",
-      "rationale": "Threads earns a reply. It does not carry the Instagram caption.",
-      "platform": "threads",
-      "sku": "Purista",
-      "day": 354
-    },
-    "growth_review": {
-      "platform": "threads",
-      "label": "threads_post",
-      "decision": "PASS",
-      "overall": 8.67,
-      "threshold": 8.0,
-      "dimensions": [
-        {
-          "name": "platform_fit",
-          "score": 9.0,
-          "evidence": "Hook and body are both present.",
-          "hard_fail": false
-        },
-        {
-          "name": "hook",
-          "score": 9.0,
-          "evidence": "The hook names a specific subject.",
-          "hard_fail": false
-        },
-        {
-          "name": "retention",
-          "score": 8.0,
-          "evidence": "The body contains a concrete coffee fact.",
-          "hard_fail": false
-        },
-        {
-          "name": "payoff",
-          "score": 8.0,
-          "evidence": "The body continues the hook.",
-          "hard_fail": false
-        },
-        {
-          "name": "shareability",
-          "score": 9.0,
-          "evidence": "There is a reason to pass this on.",
-          "hard_fail": false
-        },
-        {
-          "name": "saveability",
-          "score": 8.0,
-          "evidence": "A checkable fact is worth saving.",
-          "hard_fail": false
-        },
-        {
-          "name": "follow_conversion",
-          "score": 8.0,
-          "evidence": "The follow reason is specific.",
-          "hard_fail": false
-        },
-        {
-          "name": "purchase_relevance",
-          "score": 8.0,
-          "evidence": "The featured jar or a verified next step is named.",
-          "hard_fail": false
-        },
-        {
-          "name": "brand_truth",
-          "score": 10.0,
-          "evidence": "No product-truth finding.",
-          "hard_fail": false
-        },
-        {
-          "name": "visual_integrity",
-          "score": 8.0,
-          "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
-          "hard_fail": false
-        },
-        {
-          "name": "claim_verification",
-          "score": 10.0,
-          "evidence": "No prohibited health or medical claim.",
-          "hard_fail": false
-        },
-        {
-          "name": "originality",
-          "score": 9.0,
-          "evidence": "Hook and CTA are not copied from another asset today.",
-          "hard_fail": false
-        },
-        {
-          "name": "mobile_readability",
-          "score": 9.0,
-          "evidence": "The hook is short enough to read on a phone.",
-          "hard_fail": false
-        },
-        {
-          "name": "cta_clarity",
-          "score": 9.0,
-          "evidence": "One CTA field is present.",
-          "hard_fail": false
-        },
-        {
-          "name": "schema",
-          "score": 8.0,
-          "evidence": "No schema or length failure for this format.",
-          "hard_fail": false
-        }
-      ],
-      "hard_fails": [],
-      "attempts": 1,
-      "retry_limit": 8,
-      "feedback": "",
-      "plan": {
-        "primary_objective": "earn qualified followers",
-        "secondary_objective": "reach new relevant coffee drinkers",
-        "audience": "people who will reply to one precise coffee question",
-        "angle": "one honest question, not a caption pasted short",
-        "follow_promise": "Follow for one honest coffee question a day.",
-        "rationale": "Threads earns a reply. It does not carry the Instagram caption.",
-        "platform": "threads",
-        "sku": "Purista",
-        "day": 354
+      "scores": {
+        "hook": 8.0,
+        "curiosity_gap": 7.0,
+        "relatability": 8.0,
+        "shareability": 8.0,
+        "comment_trigger": 8.0,
+        "format_fit": 8.0,
+        "follow_cta": 8.0
       },
-      "published": false
+      "overall": 7.86,
+      "weakest": [
+        "curiosity_gap"
+      ],
+      "feedback": "The hook asks a valid question, but the body immediately lists multiple products (Bold, Purista, Purica, Ultra Blend) in a way that feels slightly promotional for a Facebook conversational post. Streamline the focus onto Purista or a single household coffee ritual to sharpen the narrative and boost curiosity.",
+      "better_hook": "How often do you actually check what's inside your morning coffee jar?",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
     },
     "ladder_exhausted": true,
     "publish_blocked": "ladder_exhausted",
-    "needs_regen": true,
     "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: The opening hook is generic and doesn’t create a betrayal, curiosity, or identity challenge. Replace it with a concrete, pain‑point statement such as \"Your coffee loses up to 30% of its flavor because you brew below 94 °C\" and lead with the result: \"Heat to 94 °C to unlock café‑style crema in Purista’s freeze‑dried pure Robusta\". Add a visual cue (e.g., a thermometer or steam) in the first frame to force an instant stop. Tie the CTA to the temperature insight (e.g., \"C",
-    "editorial_error": "scoring_failed: scoring failed for threads_post: All LLM providers failed for 'editorial_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
+    "hold_reason": "FALLBACK LADDER EXHAUSTED: The content is clean, transparent, and accurately highlights Purista as a freeze-dried pure Robusta coffee. The transition from the afternoon workday ritual to product transparency works well. However, the hook is slightly long and conversational rather than punchy, which may cause a minor attention dip in the first 2 seconds on a fast-moving feed. To improve, tighten the hook into a sharper, more direct curiosity gap about hidden ingredients. — best draft kept (editor"
   },
-  "yt_short": {
-    "type": "yt_short",
-    "needs_regen": true,
+  "threads_post": {
+    "text": "Why does hot water instantly kill the aroma of most instant coffee? Because heat-dried powders lose their oils before they ever touch your mug.\n\nPurity Beans Purista uses freeze-dried Gourmet Robusta to lock in the aroma and crema. Taste pure coffee.\n\nhttps://p3online.in/?utm_source=threads&utm_medium=post&utm_campaign=202610 #PurityBeans",
     "featured_product": "Purista",
-    "reel_inspiration": {
-      "inspiration_id": "gourmet_duo_mini_style",
-      "mode": "style_cues",
-      "source_template_id": "gourmet_duo_mini_reel",
-      "source_filename": "gourmet_duo_mini.mp4",
-      "publish_source_video": false,
-      "copied": {
-        "pixels": false,
-        "audio": false,
-        "sku": false
-      },
-      "featured_product": "",
-      "featured_slug": "",
-      "cues": [
-        {
-          "id": "pacing",
-          "cue": "About ten seconds, beats near two seconds, two moods that resolve before the end."
-        },
-        {
-          "id": "framing",
-          "cue": "Vertical 1080x1920 with the featured jar forward so the glass and label stay readable."
-        },
-        {
-          "id": "storytelling",
-          "cue": "Two moods. A single jar shows two moods of that jar. A duo shows its own two jars. Do not swap in the Gourmet Duo Mini pair."
-        },
-        {
-          "id": "aesthetic",
-          "cue": "Warm editorial glass-jar photography. The jar is the hero. Not a poster turned into a video."
-        }
-      ],
-      "audio_note": "The reference file's audio track is digital silence and is not copied. Viral or in-app audio stays a manual audio_director choice."
-    },
-    "audio": {
-      "audio_category": "coffee_aesthetic",
-      "mood": "lofi",
-      "local_track": "music_library/lofi_cafe.wav",
-      "recommendation": "Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe')",
-      "trend_status": "not_live_verified",
-      "audio_name": null,
-      "audio_id": null,
-      "audio_source": null,
-      "audio_attached": false,
-      "audio_publish_mode": "licensed_embedded",
-      "audio_required": true,
-      "manual_instruction": "Check the Instagram audio catalogue for a currently rising sound matching: Trending Lo-Fi Cafe Beats (Search: 'Coffee Morning Chill' or 'Warm Lo-Fi Cafe'). Verify it is available to this account and licensed for this commercial post before selecting it. If no verified track is attached, hold the Reel for manual/native audio selection.",
-      "rights_check_required": true,
-      "confidence": 0.5,
-      "reason": "Content classified as 'coffee_aesthetic' -> lofi mood. No performance history yet — exploring."
-    },
+    "objective": "Follower Growth",
+    "primary_cta": "Follow @purepantryprovisions for one buying check you can save",
+    "success_metric": "follows",
     "hashtags": "#PurityBeans #PureCoffee #InstantCoffee #CoffeeLover #IndianCoffee #CoffeeIndia #MadeInIndia #PremiumCoffee #GlassJar #GourmetCoffee #CoffeeCommunity #CoffeeAddict #CoffeeGram #CoffeeCulture #SupportIndianBrands #IndianBrands #PurityBeansCoffee #BrewPure #PureCoffeeExperience #MorningCoffee #CoffeeTime #CoffeeDaily #CoffeeLife #CoffeeLove",
     "comment_trigger": "Comment the first word you see on the jar label.",
     "save_trigger": "Save this before your next grocery run — real coffee matters.",
     "share_trigger": "Share with someone who starts every morning with coffee.",
-    "product": "Purista",
-    "editorial_error": "schema: 1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict]     For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-    "ladder_exhausted": true,
-    "publish_blocked": "ladder_exhausted",
-    "held": true,
-    "hold_reason": "FALLBACK LADDER EXHAUSTED: schema: 1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict]     For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-    "funnel_objective": "FOLLOW",
-    "objective": "Follower Growth",
-    "primary_cta": "Follow @purepantryprovisions for one buying check you can save",
-    "success_metric": "follows",
-    "target": 250,
-    "growth_plan": {
-      "primary_objective": "reach new relevant coffee drinkers",
-      "secondary_objective": "earn qualified followers",
-      "audience": "viewers who will watch one complete answer with the sound off",
-      "angle": "a standalone payoff that ends without needing another post",
-      "follow_promise": "Subscribe for the next short payoff, and follow for label checks.",
-      "rationale": "A Short has to pay off on its own, then ask for the next one.",
-      "platform": "yt_short",
-      "sku": "Purista",
-      "day": 354
+    "hook": "Why does hot water instantly kill the aroma of most instant coffee?",
+    "editorial_score": {
+      "shareability": 8.5,
+      "saveability": 8.0,
+      "emotion_pull": 8.2,
+      "hook_strength": 9.0,
+      "brand_clarity": 9.5,
+      "overall": 8.6,
+      "verdict": "PASS",
+      "feedback": "The hook immediately addresses a common sensory frustration, creating instant curiosity and driving the reader into the technical explanation. The transition from the problem of heat-drying to the solution (Purista freeze-dried Gourmet Robusta) is seamless and scientifically grounded. Brand identity and product placement are precise.",
+      "retention_audit": ""
     },
-    "growth_review": {
-      "platform": "yt_short",
-      "label": "yt_short",
-      "decision": "BLOCKED",
-      "overall": 6.87,
-      "threshold": 8.0,
-      "dimensions": [
-        {
-          "name": "platform_fit",
-          "score": 4.0,
-          "evidence": "The platform asset is missing a hook or a body.",
-          "hard_fail": false
-        },
-        {
-          "name": "hook",
-          "score": 4.0,
-          "evidence": "The hook is too thin to stop a scroll.",
-          "hard_fail": false
-        },
-        {
-          "name": "retention",
-          "score": 5.0,
-          "evidence": "The body does not yet pay the viewer for staying.",
-          "hard_fail": false
-        },
-        {
-          "name": "payoff",
-          "score": 4.0,
-          "evidence": "There is no payoff after the hook.",
-          "hard_fail": false
-        },
-        {
-          "name": "shareability",
-          "score": 9.0,
-          "evidence": "There is a reason to pass this on.",
-          "hard_fail": false
-        },
-        {
-          "name": "saveability",
-          "score": 8.0,
-          "evidence": "A checkable fact is worth saving.",
-          "hard_fail": false
-        },
-        {
-          "name": "follow_conversion",
-          "score": 8.0,
-          "evidence": "The follow reason is specific.",
-          "hard_fail": false
-        },
-        {
-          "name": "purchase_relevance",
-          "score": 6.0,
-          "evidence": "No product next step. Allowed when the objective is reach, scored as incomplete for a shop ask.",
-          "hard_fail": false
-        },
-        {
-          "name": "brand_truth",
-          "score": 10.0,
-          "evidence": "No product-truth finding.",
-          "hard_fail": false
-        },
-        {
-          "name": "visual_integrity",
-          "score": 8.0,
-          "evidence": "Images come only from approved official photos / studio-cutout cards (approved_photos); the label is never redrawn.",
-          "hard_fail": false
-        },
-        {
-          "name": "claim_verification",
-          "score": 10.0,
-          "evidence": "No prohibited health or medical claim.",
-          "hard_fail": false
-        },
-        {
-          "name": "originality",
-          "score": 9.0,
-          "evidence": "Hook and CTA are not copied from another asset today.",
-          "hard_fail": false
-        },
-        {
-          "name": "mobile_readability",
-          "score": 9.0,
-          "evidence": "The hook is short enough to read on a phone.",
-          "hard_fail": false
-        },
-        {
-          "name": "cta_clarity",
-          "score": 9.0,
-          "evidence": "One CTA field is present.",
-          "hard_fail": false
-        },
-        {
-          "name": "schema",
-          "score": 0.0,
-          "evidence": "1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee..., '_growth_attempts': 9}, input_type=dict]     For further information visit https://errors.pyd",
-          "hard_fail": true
-        }
-      ],
-      "hard_fails": [
-        "schema:1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'t"
-      ],
-      "attempts": 9,
-      "retry_limit": 8,
-      "feedback": "schema:1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'t",
-      "plan": {
-        "primary_objective": "reach new relevant coffee drinkers",
-        "secondary_objective": "earn qualified followers",
-        "audience": "viewers who will watch one complete answer with the sound off",
-        "angle": "a standalone payoff that ends without needing another post",
-        "follow_promise": "Subscribe for the next short payoff, and follow for label checks.",
-        "rationale": "A Short has to pay off on its own, then ask for the next one.",
-        "platform": "yt_short",
-        "sku": "Purista",
-        "day": 354
+    "viral_potential": {
+      "scores": {
+        "hook": 8.0,
+        "curiosity_gap": 8.0,
+        "relatability": 7.0,
+        "shareability": 7.0,
+        "comment_trigger": 8.0,
+        "format_fit": 8.0,
+        "follow_cta": 8.0
       },
-      "published": false
+      "overall": 7.71,
+      "weakest": [
+        "relatability",
+        "shareability"
+      ],
+      "feedback": "The technical explanation about heat-dried powders and oils is strong, but grounding it slightly more in the everyday kitchen experience would lift relatability and shareability.",
+      "better_hook": "Pouring boiling water straight onto instant coffee is why your morning cup tastes flat.",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
     },
-    "_growth_attempts": 9,
-    "ad_template_id": "problem_solution"
+    "viral_advisory": {
+      "miss": true,
+      "viral": 7.71,
+      "pass_mark": 9.0,
+      "weakest": [
+        "relatability",
+        "shareability"
+      ]
+    }
+  },
+  "yt_short": {
+    "featured_product": "Purista",
+    "objective": "awareness",
+    "primary_cta": "Shop Purista at https://p3online.in/?utm_source=youtube&utm_medium=post&utm_campaign=202610",
+    "success_metric": "Watch completion rate > 80%, CTR > 2.0% to https://p3online.in/?utm_source=youtube&utm_medium=post&utm_campaign=202610",
+    "_growth_attempts": 1,
+    "ad_template_id": "yt_short_purista_freeze_dried_v1",
+    "audio": "Subtle ambient kitchen hum with the soft, crisp rustle of freeze-dried granules settling against clear glass.",
+    "comment_trigger": "Comment PURISTA and tell me if you prefer robusta or arabica in your morning cup.",
+    "funnel_objective": "top",
+    "growth_plan": "Focus on the tactile science of freeze-drying vs spray-drying without naming competitors. Target urban Indian professionals who want gourmet robusta instant coffee at home.",
+    "growth_review": "First attempt passing all strict schema requirements, including exact scene arrays with all mandatory keys, zero banned words, and explicit product adherence to freeze-dried pure robusta.",
+    "hashtags": "#Purista #PurityBeans #FreezeDriedCoffee #InstantCoffeeIndia #GourmetCoffee",
+    "ladder_exhausted": false,
+    "product": "Purista",
+    "publish_blocked": false,
+    "reel_inspiration": "Close-up macro lens tracking the microscopic ice-crystal sublimation of freeze-dried coffee granules breaking down in hot water.",
+    "save_trigger": "Save this short to remember how freeze-dried gourmet robusta preserves natural aroma better than standard granules.",
+    "scenes": [
+      {
+        "scene": 1,
+        "type": "hook",
+        "duration_s": 3.0,
+        "on_screen": "Most instant coffee loses its aroma before you open the lid.",
+        "spoken": "Most instant coffee loses its best aroma before the jar is even sealed.",
+        "visual_direction": "Extreme macro close-up of a glass jar lid twisting open under warm, directional studio lighting."
+      },
+      {
+        "scene": 2,
+        "type": "problem",
+        "duration_s": 5.0,
+        "on_screen": "Heat destroys natural bean oils.",
+        "spoken": "Standard heat drying cooks away the exact compounds that give gourmet coffee its deep character.",
+        "visual_direction": "Slow motion shot of standard dark brown powder dissolving quickly in murky water."
+      },
+      {
+        "scene": 3,
+        "type": "turning_point",
+        "duration_s": 6.0,
+        "on_screen": "Freeze-drying locks the aroma inside.",
+        "spoken": "Purista uses low-temperature freeze-drying to lock pure gourmet robusta oils inside crystalline granules.",
+        "visual_direction": "Pan across the Purity Beans Purista jar, catching sharp light reflections on the authentic food-grade glass."
+      },
+      {
+        "scene": 4,
+        "type": "value",
+        "duration_s": 6.0,
+        "on_screen": "Zero chicory. Pure robusta.",
+        "spoken": "Zero chicory, zero fillers. Just pure gourmet robusta designed for a bold, clean cup.",
+        "visual_direction": "A stream of hot water pouring over freeze-dried Purista granules, instantly releasing golden crema."
+      },
+      {
+        "scene": 5,
+        "type": "cta",
+        "duration_s": 5.0,
+        "on_screen": "Read the jar at p3online.in",
+        "spoken": "Read the jar and experience clean instant coffee. Shop Purista at p3online.in.",
+        "visual_direction": "The Purity Beans Purista jar resting on dark marble next to a warm ceramic mug, with the URL overlay clear and legible."
+      }
+    ],
+    "share_trigger": "Send this to a friend who still drinks chicory blends without checking the back label.",
+    "tagline": "Read the jar. Purista is freeze-dried pure Robusta. Zero chicory. Purity Beans. Shop: https://p3online.in/?utm_source=youtube&utm_medium=post&utm_campaign=202610",
+    "target": "Urban Indian coffee connoisseurs and working professionals aged 22-45",
+    "type": "yt_short",
+    "editorial_score": {
+      "shareability": 8.5,
+      "saveability": 8.0,
+      "emotion_pull": 8.2,
+      "hook_strength": 9.0,
+      "brand_clarity": 9.5,
+      "overall": 8.6,
+      "verdict": "PASS",
+      "feedback": "The script executes an exceptional product-specific educational angle targeting gourmet robusta lovers without generic filler tropes. Scene 1 hooks immediately by challenging standard instant coffee degradation. Visual directions are precise and reinforce real product physics (freeze-dried crystalline texture, crema release). CTA and UTM links are accurately integrated.",
+      "retention_audit": "Scene 1 successfully establishes a high-curiosity open loop in under 2 seconds. Scene 2 transitions smoothly into the problem of heat drying without dragging. Scene 3 introduces the technical solution (freeze-drying Purista) right as attention typically dips. Scenes 4 and 5 maintain high velocity with clean visual payoffs and explicit brand positioning."
+    },
+    "viral_potential": {
+      "scores": {
+        "hook": 7.0,
+        "curiosity_gap": 8.0,
+        "relatability": 8.0,
+        "shareability": 8.0,
+        "comment_trigger": 8.0,
+        "format_fit": 7.0,
+        "follow_cta": 8.0
+      },
+      "overall": 7.7,
+      "weakest": [
+        "hook",
+        "format_fit"
+      ],
+      "feedback": "The hook relies on a slightly generic industry critique rather than an immediate pattern interrupt. For a YouTube Short, the opening line needs to force an instant cognitive pause within the first second. Shorten the text on screen and punch up the visual kinetic energy right at second zero. Ensure the loopable ending seamlessly connects back to the opening statement.",
+      "better_hook": "Your instant coffee is losing its aroma before it even touches hot water.",
+      "passed": false,
+      "honesty": [],
+      "pass_mark": 9.0
+    },
+    "viral_advisory": {
+      "miss": true,
+      "viral": 7.7,
+      "pass_mark": 9.0,
+      "weakest": [
+        "hook",
+        "format_fit"
+      ]
+    }
   },
   "_asset_metadata": [
     {
@@ -2082,6 +1977,50 @@
         "attempt": 1,
         "rung": "from_scratch",
         "feedback": "The carousel falls into the safe‑zone of generic do‑not‑suck‑in‑your‑coffee advice, which is not compelling enough for Indian coffee lovers who crave a clear brand promise or a shock factor. The hook line is informative but not urgent; it could apply to any instant coffee brand, so the first 2 secon"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.1 < 9.0 (weakest: follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The carousel structure is solid and provides g"
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.14 < 9.0 (weakest: follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The carousel structure and educational conten"
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.14 < 9.0 (weakest: follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The carousel structure and educational conten"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.36 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The carousel has"
+      },
+      {
+        "attempt": 5,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.36 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The carousel has"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "viral: score 8.36 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The carousel has"
+      },
+      {
+        "attempt": 7,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.36 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The carousel has"
+      },
+      {
+        "attempt": 8,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.36 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8.5 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The carousel has"
+      },
+      {
+        "status": "exhausted",
+        "reason": "viral: score 8.4 < 9.0 (weakest: comment_trigger, follow_cta). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The carousel has strong s"
       }
     ],
     "instagram_post": [
@@ -2124,6 +2063,50 @@
         "attempt": 7,
         "rung": "from_scratch",
         "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8.5 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The hook is exceptionally strong and in"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.5 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The hook immediately addresses a common, highly relatable mornin"
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.57 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 8.5 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. Strengthen the follow CTA by exp"
+      },
+      {
+        "attempt": 3,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "attempt": 4,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "attempt": 5,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "attempt": 7,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "attempt": 8,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 9 [KEEP], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The caption and formatting are strong, but the fo"
+      },
+      {
+        "status": "exhausted",
+        "reason": "viral: score 8.4 < 9.0 (weakest: follow_cta). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The first line hits a very relatable everyday coffee frust"
       }
     ],
     "linkedin_post": [
@@ -2261,6 +2244,50 @@
       {
         "status": "exhausted",
         "reason": "The post reads like a product sheet rather than a compelling story. The hook is a soft question that doesn’t create urgency or a curiosity gap, so users scroll past quickly. The body dumps a list of product names and technical details, diluting the core promise of purity and transparency. Mentioning"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 7.86 < 9.0 (weakest: curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The hook asks a valid question"
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "The copy successfully targets afternoon ritual habits and clearly highlights Purista's freeze-dried gourmet robusta profile without violating any brand rules. To push scores higher, heighten the contrast between bitter mainstream compromises and clean, honest flavor right after the hook to maximize "
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "The asset has strong product positioning for Purista and correctly highlights its pure robusta freeze-dried nature without breaking rules. However, the overall score falls slightly below the strict threshold of 8.0 because the narrative reads a bit too traditionally like a standard ad post rather th"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "viral: score 6.0 < 9.0 (weakest: hook, curiosity_gap, shareability). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The body te"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "viral: score 7.8 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The piece grounds itsel"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "viral: score 7.8 < 9.0 (weakest: hook, shareability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The hook is solid but can be sha"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "viral: score 7.0 < 9.0 (weakest: curiosity_gap, shareability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook relies o"
+      },
+      {
+        "attempt": 8,
+        "rung": "feedback",
+        "feedback": "The hook successfully addresses label transparency, but the body text loses momentum quickly by shifting into generic wellness/pause language rather than sharpening the contrast on pure coffee. To push above an 8, the transition from the ingredient question to Purista needs a sharper narrative punch"
+      },
+      {
+        "status": "exhausted",
+        "reason": "The content is clean, transparent, and accurately highlights Purista as a freeze-dried pure Robusta coffee. The transition from the afternoon workday ritual to product transparency works well. However, the hook is slightly long and conversational rather than punchy, which may cause a minor attention"
       }
     ],
     "threads_post": [
@@ -2347,6 +2374,54 @@
         "attempt": 6,
         "rung": "from_scratch",
         "feedback": "The opening hook is generic and does not create an immediate betrayal, curiosity, or identity challenge – it could apply to any coffee brand. Replace it with a specific pain point, e.g., \"Your coffee loses up to 30% of its flavor because you brew below 94 °C\" and immediately show the result with Pur"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "viral: score 8.56 < 9.0 (weakest: hook, curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8.5 [LIFT TO 9+]. Make the opening line even sharper by "
+      },
+      {
+        "attempt": 2,
+        "rung": "feedback",
+        "feedback": "viral: score 6.5 < 9.0 (weakest: follow_cta, shareability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The hook effectively"
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "viral: score 7.29 < 9.0 (weakest: comment_trigger, curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The opening q"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "viral: score 6.0 < 9.0 (weakest: comment_trigger, follow_cta, curiosity_gap). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. Th"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "viral: score 7.71 < 9.0 (weakest: relatability, shareability). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The technical exp"
+      },
+      {
+        "attempt": 6,
+        "rung": "evergreen",
+        "feedback": "viral: score 7.29 < 9.0 (weakest: comment_trigger, curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The opening t"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "viral: score 7.7 < 9.0 (weakest: shareability, curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 6 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The opening hook effectively "
+      },
+      {
+        "attempt": 8,
+        "rung": "feedback",
+        "feedback": "viral: score 6.0 < 9.0 (weakest: hook, follow_cta, curiosity_gap). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening q"
+      },
+      {
+        "status": "exhausted",
+        "reason": "viral: score 7.7 < 9.0 (weakest: curiosity_gap, shareability, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 7 [LIFT TO 9+]. The opening"
+      },
+      {
+        "status": "advisory_publish",
+        "reason": "editorial 8.6, viral 7.71 < 9.0"
       }
     ],
     "yt_short": [
@@ -2613,6 +2688,41 @@
       {
         "status": "exhausted",
         "reason": "schema: 1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict]     For further information visit https://er"
+      },
+      {
+        "attempt": 1,
+        "rung": "from_scratch",
+        "feedback": "schema: 1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict]     For further information visit https://er"
+      },
+      {
+        "attempt": 2,
+        "rung": "from_scratch",
+        "feedback": "schema: 1 validation error for YoutubeShortSchema   Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict]     For further information visit https://er"
+      },
+      {
+        "attempt": 3,
+        "rung": "feedback",
+        "feedback": "viral: score 7.7 < 9.0 (weakest: hook, format_fit). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The hook relies on a slightl"
+      },
+      {
+        "attempt": 4,
+        "rung": "alt_angle",
+        "feedback": "viral: score 6.0 < 9.0 (weakest: hook, follow_cta, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The opening line"
+      },
+      {
+        "attempt": 5,
+        "rung": "alt_angle",
+        "feedback": "viral: score 6.4 < 9.0 (weakest: hook, curiosity_gap, format_fit). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The opening l"
+      },
+      {
+        "attempt": 6,
+        "rung": "from_scratch",
+        "feedback": "brand: ['product truth: competitor knock (other jars hide ...); state our own verified facts only']"
+      },
+      {
+        "attempt": 7,
+        "rung": "feedback",
+        "feedback": "viral: score 7.1 < 9.0 (weakest: relatability). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The script clearly explains free"
       }
     ],
     "growth_reel": [
@@ -4039,9 +4149,9 @@
     "asset_count": 11
   },
   "mandatory_regen_rounds": {
-    "instagram_post": 6,
-    "carousel": 6,
-    "facebook_post": 6,
+    "instagram_post": 7,
+    "carousel": 7,
+    "facebook_post": 7,
     "reel_1": 2,
     "growth_reel": 1
   },
