@@ -20,6 +20,8 @@ from .ideas import fallback_idea
 from .media import resolve_media_url
 from .publishers import AUTH_HELD, Publisher
 from .report import build_daily_report
+from .research import build_research_brief
+from .video import build_reel_plan, render_reel
 from .weekly import build_week_packs, plan_week, weekly_report
 
 
@@ -42,15 +44,44 @@ def main(argv=None) -> int:
     d.add_argument("--media-sha", default="",
                    help="commit SHA pinning approved media JPEGs")
     w = sub.add_parser("weekly"); w.add_argument("--start", required=True)
+    r = sub.add_parser("research"); r.add_argument("--start", required=True)
+    v = sub.add_parser("video"); v.add_argument("--date", required=True)
+    v.add_argument("--render", action="store_true",
+                   help="actually render with ffmpeg (default dry-run plan)")
+    v.add_argument("--out", default="output/reel.mp4")
     args = ap.parse_args(argv)
     pause, env = _pause_config(), dict(os.environ)
 
+    if args.cmd == "research":
+        start = date.fromisoformat(args.start)
+        brief = build_research_brief(start)
+        for idea in brief["ideas"]:
+            prov = brief["provenance"][idea.idea_id]
+            print(idea.idea_id, "|", idea.hook, "| source:", prov["source"],
+                  "| observed:", prov["observed_at"])
+        for rej in brief["rejected"]:
+            print("rejected |", rej.topic, "|", rej.reason)
+        if not brief["ideas"]:
+            print("no research ideas; fallback bank fills the week")
+        return 0
+
+    if args.cmd == "video":
+        day = date.fromisoformat(args.date)
+        idea = fallback_idea(day)
+        plan = build_reel_plan(day, idea) if idea else None
+        result = render_reel(plan, Path(args.out), dry_run=not args.render)
+        print(result["state"], result["reason"] if "reason" in result
+              else result.get("path", ""))
+        return 0
+
     if args.cmd == "weekly":
         start = date.fromisoformat(args.start)
-        for plan in plan_week(start):
+        brief = build_research_brief(start)
+        for plan in plan_week(start, ideas=brief["ideas"]):
             print(plan.day, plan.pillar,
                   plan.idea.hook if plan.idea else "HELD:no_safe_idea")
-        packs = build_week_packs(start, pause_config=pause, env=env)
+        packs = build_week_packs(start, ideas=brief["ideas"],
+                                 pause_config=pause, env=env)
         print(weekly_report(packs))
         return 0
 
