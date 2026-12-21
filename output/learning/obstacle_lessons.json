@@ -413,7 +413,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 1222,
+      "count": 1235,
       "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
       "first_seen": "2026-12-07",
       "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
@@ -432,7 +432,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 1162,
+      "count": 1175,
       "feedback": "Use the next provider in the configured fallback ladder; do not invent a jar or package.",
       "first_seen": "2026-12-07",
       "fix": "Resolve the named auth/quota/timeout condition, then retry once within the bounded provider policy.",
@@ -451,7 +451,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 452,
+      "count": 455,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -470,7 +470,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 444,
+      "count": 447,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -488,8 +488,8 @@
     },
     {
       "code": "generic_hook",
-      "count": 426,
-      "feedback": "The opening hook is too generic and doesn\u2019t trigger a betrayal, curiosity, or identity challenge. Replace it with a concrete, pain\u2011point statement such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\". Pair the hook with a visual cue (thermometer, steam) in the first frame to create an instant stop. Keep the 94 \u00b0C benefit but lead with the result: \"Heat to 94 \u00b0C to unloc",
+      "count": 427,
+      "feedback": "The opening hook is too generic and does not create a clear betrayal, curiosity, or identity challenge. Replace it with a specific pain\u2011point such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\" and immediately lead with the result: \"Heat to 94 \u00b0C to unlock caf\u00e9\u2011style crema in Purista\u2019s freeze\u2011dried pure Robusta.\" Add a visual cue in the first frame (e.g., a thermometer",
       "first_seen": "2026-12-07",
       "fix": "Judge: viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
       "gate": "generic_hook",
@@ -497,18 +497,18 @@
       "label": "threads_post",
       "last_seen": "2026-12-21",
       "platform": "threads",
-      "reason": "The opening hook is too generic and doesn\u2019t trigger a betrayal, curiosity, or identity challenge. Replace it with a concrete, pain\u2011point statement such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\". Pair the hook with a visual cue (thermometer, steam) in the first frame",
+      "reason": "The opening hook is too generic and does not create a clear betrayal, curiosity, or identity challenge. Replace it with a specific pain\u2011point such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\" and immediately lead with the result: \"Heat to 94 \u00b0C to unlock caf\u00e9\u2011style cre",
       "recent_samples": [
-        "The opening hook is too generic and does not create a strong betrayal or curiosity trigger. Replace it with a concrete pain point, e.g., \"Your coffee loses 30% of its flavor because you brew below 94 \u00b0C\". Use a visual temperature cue (thermometer, steam) in the first frame to reinforce the hook. Kee",
         "The opening hook is generic and does not create a strong betrayal or curiosity trigger. Replace it with a concrete pain point, e.g., \"Your coffee loses 30% of its flavor because you brew below 94 \u00b0C\". Use a visual temperature cue (thermometer, steam) in the first frame to reinforce the hook. Keep th",
-        "The opening hook is too generic and doesn\u2019t trigger a betrayal, curiosity, or identity challenge. Replace it with a concrete, pain\u2011point statement such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\". Pair the hook with a visual cue (thermometer, steam) in the first frame"
+        "The opening hook is too generic and doesn\u2019t trigger a betrayal, curiosity, or identity challenge. Replace it with a concrete, pain\u2011point statement such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\". Pair the hook with a visual cue (thermometer, steam) in the first frame",
+        "The opening hook is too generic and does not create a clear betrayal, curiosity, or identity challenge. Replace it with a specific pain\u2011point such as \"Your coffee loses up to 30% of its flavor because you brew below 94 \u00b0C\" and immediately lead with the result: \"Heat to 94 \u00b0C to unlock caf\u00e9\u2011style cre"
       ],
       "stage": "generation",
       "status": "gate_holding"
     },
     {
       "code": "provider:pixazo",
-      "count": 369,
+      "count": 372,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -526,7 +526,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 369,
+      "count": 372,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -544,7 +544,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 223,
+      "count": 224,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Stand the jar on a visible surface with a soft contact shadow.",
@@ -583,6 +583,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "llm_viral",
+      "count": 195,
+      "feedback": "viral: score 8.0 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook hits a universal, highly relatable pain point (lumpy coffee), and the micro-steps provide genuine utility. To push this sc",
+      "first_seen": "2026-12-07",
+      "fix": "Lift curiosity_gap, follow_cta: The hook hits a universal, highly relatable pain point (lumpy coffee), and the micro-steps provide genuine utility. To push this score higher, strengthen the loop transition so the visual bridge from the last frame to the first frame is seamless, and weave a more explicit reason to follow @purepantryprovisions into the CTA. Stronger hook: Stop pouring milk directly into your instant coffee.",
+      "gate": "llm_viral",
+      "id": "reel_1|llm_viral|llm_viral",
+      "label": "reel_1",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "viral: score 8.0 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook hits a universal, high",
+      "recent_samples": [
+        "1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; u",
+        "viral: score 7.14 < 9.0 (weakest: shareability, follow_cta). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 8 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 9 [KEEP], follow_cta: 6 [LIFT TO 9+]. 1. The hook is good but c",
+        "viral: score 8.0 < 9.0 (weakest: curiosity_gap, follow_cta). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 8 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. The hook hits a universal, high"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
+    },
+    {
       "code": "generic_hook",
       "count": 163,
       "feedback": "The opening question is generic and lacks the shock or betrayal element needed to halt scrolling in under 2 seconds. Replace it with a stronger curiosity\u2011gap or betrayal hook, e.g., \"You've been drinking chicory your whole life \u2013 what\u2019s really inside your instant coffee jar?\" Trim the body to 2\u20113 punchy sentences that focus solely on the zero\u2011chicory variants (Bold, Purista, Purica, Prima) and the",
@@ -604,7 +624,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 156,
+      "count": 158,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-09",
       "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
@@ -624,23 +644,43 @@
     },
     {
       "code": "generic_hook",
-      "count": 144,
-      "feedback": "The opening hook is too generic \u2013 \u201cMost instant coffee goes stale in the jar, not in the shop\u201d could be about any brand, so it won\u2019t stop the scroll instantly. Strengthen the hook by inserting a bold, brand\u2011specific betrayal or curiosity gap, e.g., \u201cYou\u2019ve been drinking stale coffee for weeks \u2013 Purity Beans shows why.\u201d Add a visual shock element (e.g., a jar with visible moisture droplets and a co",
+      "count": 148,
+      "feedback": "viral: score 6.2 < 9.0 (weakest: shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The opening line is decent but still feels generic; sharpen it to hit a visceral pain point instantly. The share value is low",
       "first_seen": "2026-10-24",
-      "fix": "Lift hook, follow_cta: The hook is slightly too generic and instructional rather than provocative or pattern-interrupting. To push this past an 8, make the opening line challenge a common assumption about coffee storage or freshness. The follow CTA is missing a direct, explicit reason to hit follow beyond just seeing the video. Cut down frame pacing to fit the 1-2 second beat rule strictly. Stronger hook: Your instant coffee is losing its flavor the second you open it\u2014here is how to test it.",
+      "fix": "Lift shareability, hook: The opening line is decent but still feels generic; sharpen it to hit a visceral pain point instantly. The share value is low because the tip (store jar right) is already well\u2011known; add a surprising, actionable fact (e.g., \"A loose lid loses 30% aroma in 24h\") that people will want to forward. Keep the visual loop tight and ensure the final frame mirrors the first frame exactly for a seamless replay. Use a stronger question in the caption to boost comments, and embed a",
       "gate": "generic_hook",
       "id": "reel_1|generic_hook|generic_hook",
       "label": "reel_1",
       "last_seen": "2026-12-21",
       "platform": "instagram",
-      "reason": "The opening hook is too generic \u2013 \u201cMost instant coffee goes stale in the jar, not in the shop\u201d could be about any brand, so it won\u2019t stop the scroll instantly. Strengthen the hook by inserting a bold, brand\u2011specific betrayal or curiosity gap, e.g., \u201cYou\u2019ve been drinking stale coffee for weeks \u2013 Puri",
+      "reason": "viral: score 6.2 < 9.0 (weakest: shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The opening line is decent",
       "recent_samples": [
-        "The hook is too generic and doesn\u2019t tie directly to Purity Beans\u2019 unique selling points. It reads as a cautionary statement that could apply to any instant coffee, diluting brand relevance. The line about the coffee 'dying' feels vague and lacks emotional urgency. To lift shareability and hook stren",
-        "The hook focuses on a generic storage problem rather than the brand\u2019s unique anti\u2011chicory, pure\u2011coffee story. To boost scroll\u2011stop, start with a betrayal or curiosity hook that directly challenges the viewer\u2019s current coffee (e.g., \u201cYou\u2019ve been drinking chicory\u2011filled instant coffee all along\u201d). Hig",
-        "The opening hook is too generic \u2013 \u201cMost instant coffee goes stale in the jar, not in the shop\u201d could be about any brand, so it won\u2019t stop the scroll instantly. Strengthen the hook by inserting a bold, brand\u2011specific betrayal or curiosity gap, e.g., \u201cYou\u2019ve been drinking stale coffee for weeks \u2013 Puri"
+        "The hook is generic and does not uniquely tie to Purity Beans. It reads like a generic cautionary tip, so viewers may not feel compelled to engage with a specific brand. To increase hook_strength, start with a betrayal or curiosity line that directly references a Purity Beans label or ingredient tra",
+        "The hook lands quickly and creates curiosity, but the visual script could be tighter. Replace generic frames like \"AIR\" and \"HEAT\" with concrete, relatable moments (e.g., show a coffee jar with a misty kitchen window behind it, then a hand reaching for a dry spoon). This will boost shareability and ",
+        "viral: score 6.2 < 9.0 (weakest: shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 7 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The opening line is decent"
       ],
       "stage": "generation",
       "status": "gate_holding"
+    },
+    {
+      "code": "llm_viral",
+      "count": 139,
+      "feedback": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8.5 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The hook is exceptionally strong and instantly relatable to anyone who drinks milk coffee. To improve, ensure the follow CTA directly lever",
+      "first_seen": "2026-12-07",
+      "fix": "Lift follow_cta, curiosity_gap: The hook is exceptionally strong and instantly relatable to anyone who drinks milk coffee. To improve, ensure the follow CTA directly leverages the engagement by explicitly inviting followers to join the clean coffee movement, and weave the curiosity gap tighter around why milk interferes with coffee dissolution. Stronger hook: Stop adding milk before water unless you like coffee lumps.",
+      "gate": "llm_viral",
+      "id": "instagram_post|llm_viral|llm_viral",
+      "label": "instagram_post",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8.5 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The hook is exceptionally strong and in",
+      "recent_samples": [
+        "viral: score 8.0 < 9.0 (weakest: curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The opening line is very strong and h",
+        "The opening line is very strong and highly relatable for office workers, but the curiosity gap could be sharper by withholding the exact fix in the hook itself. Ensure the caption break between the headline and the body is clear so the headline acts as an immediate standalone stopper.",
+        "viral: score 8.7 < 9.0 (weakest: follow_cta, curiosity_gap). Dimension scores: hook: 9 [KEEP], curiosity_gap: 8.5 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8.5 [LIFT TO 9+], comment_trigger: 9 [KEEP], format_fit: 9 [KEEP], follow_cta: 8 [LIFT TO 9+]. The hook is exceptionally strong and in"
+      ],
+      "stage": "generation",
+      "status": "advisory_published"
     },
     {
       "code": "product_truth",
@@ -724,7 +764,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 110,
+      "count": 112,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -762,7 +802,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 87,
+      "count": 89,
       "feedback": "Use a different layout and the next background provider. Do not repeat a failed plate.",
       "first_seen": "2026-12-07",
       "fix": "Lift hook, curiosity_gap: The piece has strong structural pacing and accurate ingredient references for Ultra Blend. To push virality higher, sharpen the hook to be more direct about daily Indian kitchen habits without sounding generic, and increase the immediate curiosity loop in the first two seconds. Stronger hook: You are making this exact morning coffee mistake before you even boil the water.",
@@ -782,7 +822,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 83,
+      "count": 84,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-10",
       "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
@@ -800,7 +840,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 77,
+      "count": 79,
       "feedback": "Ad-creator render missed; the existing cinematic and real-photo fallbacks still run at the same 8.0 bar.",
       "first_seen": "2026-12-07",
       "fix": "Try a different template/grade; never use an AI jar.",
@@ -838,7 +878,7 @@
     },
     {
       "code": "provider:kaggle_bank",
-      "count": 73,
+      "count": 75,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -856,7 +896,7 @@
     },
     {
       "code": "provider:hf_wan",
-      "count": 63,
+      "count": 65,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -874,7 +914,7 @@
     },
     {
       "code": "provider:pixazo",
-      "count": 63,
+      "count": 65,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -892,7 +932,7 @@
     },
     {
       "code": "provider:runway",
-      "count": 63,
+      "count": 65,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -910,7 +950,7 @@
     },
     {
       "code": "provider:hf_ltx",
-      "count": 51,
+      "count": 53,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
       "first_seen": "2026-12-07",
       "fix": "Check provider availability, quota, credentials and timeout before retrying. Never send a jar image to image-to-video.",
@@ -924,6 +964,26 @@
         "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback."
       ],
       "stage": "background_provider",
+      "status": "gate_holding"
+    },
+    {
+      "code": "schema",
+      "count": 51,
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "first_seen": "2026-12-19",
+      "fix": "",
+      "gate": "schema",
+      "id": "yt_short|schema|schema",
+      "label": "yt_short",
+      "last_seen": "2026-12-21",
+      "platform": "youtube",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "recent_samples": [
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
+      ],
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -962,26 +1022,6 @@
         "The hook is sharp and the betrayal angle works well. However the script drops the brand focus slightly when it starts mentioning Bold as agglomerated pure coffee \u2013 this muddles the clear positioning of Purica as the zero\u2011chicory solution. Tighten the narrative to keep Purity Beans front\u2011and\u2011center, ",
         "brand: ['product truth: competitor knock (roasted chicory root listed first / hidden); state our own verified facts only']",
         "brand: ['product truth: invented product claim']"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "schema",
-      "count": 43,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-      "first_seen": "2026-12-19",
-      "fix": "",
-      "gate": "schema",
-      "id": "yt_short|schema|schema",
-      "label": "yt_short",
-      "last_seen": "2026-12-21",
-      "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
-      "recent_samples": [
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1028,27 +1068,27 @@
     },
     {
       "code": "llm_viral",
-      "count": 34,
-      "feedback": "The content is too 'safe' and educational in a dry way, lacking the viral tension required for high shareability and emotion pull. The hook is a bit long and explanatory rather than shock-driven. To improve: 1) Shorten the hook to a direct accusation or surprising fact (e.g., 'Your instant coffee is stale before you open it.'). 2) Increase the emotional stakes by framing the 'stale coffee' as a wa",
+      "count": 35,
+      "feedback": "The content is strong on utility (saveable tips) and brand accuracy (correctly distinguishing pure vs. chicory blends). However, the hook 'dying on your kitchen counter' is slightly hyperbolic and 'safe' for a premium brand; it lacks the sharp 'betrayal' or 'shock' edge that drives viral shares. The emotional pull is low because it feels like a helpful tutorial rather than a revelation. To improve",
       "first_seen": "2026-12-07",
-      "fix": "Lift format_fit, shareability, hook: 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep retention high. 2. HOOK: '80/20, on purpose' is a statement, not",
+      "fix": "Lift shareability, follow_cta: 1. The hook is good but can be sharper \u2013 drop the long sentence and focus on a single, punchy line that instantly signals a problem. 2. Shareability would increase if you add a quick, actionable tip (e.g., \u2018store it off the stove\u2019) that viewers can immediately try and tag a friend. 3. The follow CTA is buried in the caption; sprinkle a brief \u2018Follow @purepantryprovisions for more coffee hacks\u2019 in the first 2 seconds or as a subtle overlay in the last frame to creat",
       "gate": "generic_hook",
       "id": "reel_1|generic_hook|llm_viral",
       "label": "reel_1",
       "last_seen": "2026-12-21",
       "platform": "instagram",
-      "reason": "The content is too 'safe' and educational in a dry way, lacking the viral tension required for high shareability and emotion pull. The hook is a bit long and explanatory rather than shock-driven. To improve: 1) Shorten the hook to a direct accusation or surprising fact (e.g., 'Your instant coffee is",
+      "reason": "The content is strong on utility (saveable tips) and brand accuracy (correctly distinguishing pure vs. chicory blends). However, the hook 'dying on your kitchen counter' is slightly hyperbolic and 'safe' for a premium brand; it lacks the sharp 'betrayal' or 'shock' edge that drives viral shares. The",
       "recent_samples": [
-        "The content is safe and compliant but lacks the 'viral' tension required for high shareability. The hook 'on purpose' is a statement, not a curiosity gap or emotional trigger. To improve retention: 1) Rewrite the hook to create a specific problem/solution contrast, e.g., 'Why we put 20% chicory in t",
         "viral: score 6.0 < 9.0 (weakest: format_fit, shareability, hook). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 5 [LIFT TO 9+], comment_trigger: 6 [LIFT TO 9+], format_fit: 4 [LIFT TO 9+], follow_cta: 7 [LIFT TO 9+]. 1. FORMAT FIT ",
-        "The content is too 'safe' and educational in a dry way, lacking the viral tension required for high shareability and emotion pull. The hook is a bit long and explanatory rather than shock-driven. To improve: 1) Shorten the hook to a direct accusation or surprising fact (e.g., 'Your instant coffee is"
+        "The content is too 'safe' and educational in a dry way, lacking the viral tension required for high shareability and emotion pull. The hook is a bit long and explanatory rather than shock-driven. To improve: 1) Shorten the hook to a direct accusation or surprising fact (e.g., 'Your instant coffee is",
+        "The content is strong on utility (saveable tips) and brand accuracy (correctly distinguishing pure vs. chicory blends). However, the hook 'dying on your kitchen counter' is slightly hyperbolic and 'safe' for a premium brand; it lacks the sharp 'betrayal' or 'shock' edge that drives viral shares. The"
       ],
       "stage": "generation",
       "status": "gate_holding"
     },
     {
       "code": "aesthetic",
-      "count": 30,
+      "count": 32,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-15",
       "fix": "Real jar as the large hero, a 4-word hook, a rich textured backdrop.",
@@ -1104,7 +1144,7 @@
     },
     {
       "code": "aesthetic",
-      "count": 21,
+      "count": 22,
       "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
       "first_seen": "2026-12-15",
       "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient. Stand the jar on a visible surface with a soft contact shadow.",
@@ -1139,6 +1179,24 @@
         "The post fails the 'Subject Test' and immediate engagement criteria. The opening line is a generic instruction that lacks emotional tension or a curiosity gap; it reads as a command rather than a revelation. Placing the URL in the second line destroys trust and signals spam, causing immediate drop-o"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 17,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-15",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. No platform badges, part counters or metadata strips on the frame.",
+      "gate": "static_fallback_visual_gate",
+      "id": "reel_1_thumb|static_fallback_visual_gate|aesthetic",
+      "label": "reel_1_thumb",
+      "last_seen": "2026-12-21",
+      "platform": "reel_1_thumb",
+      "reason": "vision_score_unavailable; vision_outage:all_providers_down",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1182,21 +1240,23 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 16,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-15",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. No platform badges, part counters or metadata strips on the frame.",
-      "gate": "static_fallback_visual_gate",
-      "id": "reel_1_thumb|static_fallback_visual_gate|aesthetic",
-      "label": "reel_1_thumb",
+      "code": "visual_gate_rejected",
+      "count": 14,
+      "feedback": "low_contrast_text_4:3.7",
+      "first_seen": "2026-12-14",
+      "fix": "High-contrast headline (cream on espresso or espresso on cream).",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|visual_gate_rejected",
+      "label": "ig_story",
       "last_seen": "2026-12-21",
-      "platform": "reel_1_thumb",
-      "reason": "vision_score_unavailable; vision_outage:all_providers_down",
+      "platform": "instagram_story",
+      "reason": "low_contrast_text_4:3.7",
       "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+        "low_contrast_text_5:3.2",
+        "text_overlaps_jar_3",
+        "low_contrast_text_4:3.7"
       ],
-      "stage": "publish",
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1235,26 +1295,6 @@
         "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
       ],
       "stage": "distinctness",
-      "status": "gate_holding"
-    },
-    {
-      "code": "visual_gate_rejected",
-      "count": 13,
-      "feedback": "low_contrast_text_4:3.7",
-      "first_seen": "2026-12-14",
-      "fix": "High-contrast headline (cream on espresso or espresso on cream).",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|visual_gate_rejected",
-      "label": "ig_story",
-      "last_seen": "2026-12-21",
-      "platform": "instagram_story",
-      "reason": "low_contrast_text_4:3.7",
-      "recent_samples": [
-        "low_contrast_text_5:3.2",
-        "text_overlaps_jar_3",
-        "low_contrast_text_4:3.7"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1338,6 +1378,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "editorial",
+      "count": 8,
+      "feedback": "",
+      "first_seen": "2026-12-20",
+      "fix": "",
+      "gate": "editorial_below_8",
+      "id": "carousel|editorial_below_8|editorial",
+      "label": "carousel",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "editorial gate (missing/10 < 8.0)",
+      "recent_samples": [
+        "editorial gate (missing/10 < 8.0)",
+        "editorial gate (5.9/10 < 8.0)",
+        "editorial gate (6.7/10 < 8.0)"
+      ],
+      "stage": "publish",
+      "status": "gate_holding"
+    },
+    {
       "code": "aesthetic",
       "count": 7,
       "feedback": "The opening hook \"You've been brewing at the wrong temperature your whole life\" is a vague pattern\u2011interrupt that doesn\u2019t tap a specific pain (e.g., \"your coffee always tastes flat\"). Replace it with a betrayal or curiosity hook that highlights a concrete loss: \"Your coffee is losing 30% of its flavor because you brew at the wrong temperature.\" Add a visual cue in the first frame \u2013 a thermometer o",
@@ -1378,6 +1438,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "editorial",
+      "count": 7,
+      "feedback": "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5",
+      "first_seen": "2026-12-19",
+      "fix": "",
+      "gate": "local_ffmpeg_visual_gate",
+      "id": "reel_1|local_ffmpeg_visual_gate|editorial",
+      "label": "reel_1_video",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5",
+      "recent_samples": [
+        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=10.1",
+        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.0",
+        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5"
+      ],
+      "stage": "render",
+      "status": "gate_holding"
+    },
+    {
       "code": "payoff",
       "count": 6,
       "feedback": "The opening line is a bland B2B statement that does not create curiosity or an emotional spark for any reader. Replace it with a vivid, data\u2011driven hook that shows a clear benefit for distributors (e.g., \u201cWhy the top 3 grocery chains in Mumbai switched to pure\u2011coffee jars that boost repeat purchases by 27%\u201d). Use a short success story or a striking metric, then mention a single product that illust",
@@ -1398,23 +1478,22 @@
       "status": "gate_holding"
     },
     {
-      "code": "editorial",
+      "code": "schema",
       "count": 6,
-      "feedback": "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5",
-      "first_seen": "2026-12-19",
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "first_seen": "2026-12-20",
       "fix": "",
-      "gate": "local_ffmpeg_visual_gate",
-      "id": "reel_1|local_ffmpeg_visual_gate|editorial",
-      "label": "reel_1_video",
+      "gate": "ladder_exhausted",
+      "id": "yt_short|ladder_exhausted|schema",
+      "label": "yt_short",
       "last_seen": "2026-12-21",
-      "platform": "instagram",
-      "reason": "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5",
+      "platform": "youtube",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
       "recent_samples": [
-        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=10.1",
-        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.0",
-        "vision_score_unavailable; vision_outage:all_providers_down; static_background:motion=8.5"
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
       ],
-      "stage": "render",
+      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -1458,22 +1537,23 @@
       "status": "gate_holding"
     },
     {
-      "code": "schema",
+      "code": "provider",
       "count": 5,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-      "first_seen": "2026-12-20",
+      "feedback": "vision_outage:all_providers_down; low_contrast_text_4:3.7",
+      "first_seen": "2026-12-19",
       "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "yt_short|ladder_exhausted|schema",
-      "label": "yt_short",
+      "gate": "vision_provider_outage",
+      "id": "stories|vision_provider_outage|provider",
+      "label": "ig_story",
       "last_seen": "2026-12-21",
-      "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "platform": "instagram_story",
+      "reason": "vision_outage:all_providers_down; low_contrast_text_4:3.7",
       "recent_samples": [
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
+        "vision_outage:all_providers_down; low_contrast_text_5:3.2",
+        "vision_outage:all_providers_down; text_overlaps_jar_3",
+        "vision_outage:all_providers_down; low_contrast_text_4:3.7"
       ],
-      "stage": "generation",
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1494,46 +1574,6 @@
         "The content fails completely on engagement mechanics. The body is a single, dry factual sentence that provides zero emotional hook, curiosity, or reason to stop scrolling. It reads like a spec sheet, not a social media post. The CTA is a hard sell link which is poor for organic Facebook reach (algor"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "provider",
-      "count": 4,
-      "feedback": "vision_outage:all_providers_down; low_contrast_text_4:3.7",
-      "first_seen": "2026-12-19",
-      "fix": "",
-      "gate": "vision_provider_outage",
-      "id": "stories|vision_provider_outage|provider",
-      "label": "ig_story",
-      "last_seen": "2026-12-21",
-      "platform": "instagram_story",
-      "reason": "vision_outage:all_providers_down; low_contrast_text_4:3.7",
-      "recent_samples": [
-        "vision_outage:all_providers_down; low_contrast_text_5:3.2",
-        "vision_outage:all_providers_down; text_overlaps_jar_3",
-        "vision_outage:all_providers_down; low_contrast_text_4:3.7"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "editorial",
-      "count": 4,
-      "feedback": "",
-      "first_seen": "2026-12-20",
-      "fix": "",
-      "gate": "editorial_below_8",
-      "id": "carousel|editorial_below_8|editorial",
-      "label": "carousel",
-      "last_seen": "2026-12-21",
-      "platform": "instagram",
-      "reason": "editorial gate (5.9/10 < 8.0)",
-      "recent_samples": [
-        "editorial gate (3.5/10 < 8.0)",
-        "editorial gate (missing/10 < 8.0)",
-        "editorial gate (5.9/10 < 8.0)"
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1798,6 +1838,42 @@
       "status": "gate_holding"
     },
     {
+      "code": "provider:gemini",
+      "count": 1,
+      "feedback": "viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_reel_1'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
+      "first_seen": "2026-12-21",
+      "fix": "",
+      "gate": "provider",
+      "id": "reel_1|provider|provider:gemini",
+      "label": "reel_1",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_reel_1'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
+      "recent_samples": [
+        "viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_reel_1'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets."
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "payoff",
+      "count": 1,
+      "feedback": "The saveability is strong because the 'Fix all four tonight' slide provides a genuine, actionable checklist that users will want to reference. However, the emotion_pull is low because the content is purely educational and lacks a strong emotional trigger (betrayal, curiosity gap, or identity challenge). The hook 'Why your instant coffee loses most of its aroma...' is informative but passive; it de",
+      "first_seen": "2026-12-21",
+      "fix": "",
+      "gate": "aesthetic",
+      "id": "carousel|aesthetic|payoff",
+      "label": "carousel",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "The saveability is strong because the 'Fix all four tonight' slide provides a genuine, actionable checklist that users will want to reference. However, the emotion_pull is low because the content is purely educational and lacks a strong emotional trigger (betrayal, curiosity gap, or identity challen",
+      "recent_samples": [
+        "The saveability is strong because the 'Fix all four tonight' slide provides a genuine, actionable checklist that users will want to reference. However, the emotion_pull is low because the content is purely educational and lacks a strong emotional trigger (betrayal, curiosity gap, or identity challen"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "brand",
       "count": 2261,
       "feedback": "brand: ['Missing brand mention', 'Missing required brand facts', 'Missing website reference']",
@@ -1879,26 +1955,6 @@
     },
     {
       "code": "llm_viral",
-      "count": 193,
-      "feedback": "1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep re",
-      "first_seen": "2026-12-07",
-      "fix": "Lift format_fit, shareability, hook: 1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; use a trending audio or a sharp voiceover with sound design (whoosh on cut, pop on reveal) to keep retention high. 2. HOOK: '80/20, on purpose' is a statement, not",
-      "gate": "llm_viral",
-      "id": "reel_1|llm_viral|llm_viral",
-      "label": "reel_1",
-      "last_seen": "2026-12-20",
-      "platform": "instagram",
-      "reason": "viral advisory miss: 6.0/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "The content is compliant and clear but lacks the 'betrayal' or 'curiosity' spike needed for viral reach. The hook is factual ('on purpose') rather than emotionally compelling. To improve retention, reframe the hook to address the consumer's confusion or fear of being cheated, e.g., 'Why does your mi",
-        "viral: score 5.86 < 9.0 (weakest: hook, comment_trigger, follow_cta). Dimension scores: hook: 6 [LIFT TO 9+], curiosity_gap: 6 [LIFT TO 9+], relatability: 7 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 5 [LIFT TO 9+], format_fit: 6 [LIFT TO 9+], follow_cta: 5 [LIFT TO 9+]. The concep",
-        "1. FORMAT FIT (CRITICAL): The frames are text-heavy static cards. For a Reel with 1-2s cuts, this is visually monotonous and likely to cause drop-off. Replace static text overlays with dynamic B-roll: close-up of the label being read, hand stirring milk, steam rising. The audio is generic ambient; u"
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
-    },
-    {
-      "code": "llm_viral",
       "count": 158,
       "feedback": "The hook 'A one month test for your coffee storage' is slightly passive and misses immediate pattern interrupt tension. Increase shareability by framing the storage test around a common kitchen mistake people make with instant coffee.",
       "first_seen": "2026-12-07",
@@ -1913,26 +1969,6 @@
         "viral: score 7.07 < 9.0 (weakest: hook, shareability). Dimension scores: hook: 6.5 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 7.5 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 7.5 [LIFT TO 9+]. The hook 'A one mon",
         "viral: score 4.71 < 9.0 (weakest: hook, comment_trigger, follow_cta). Dimension scores: hook: 4 [LIFT TO 9+], curiosity_gap: 5 [LIFT TO 9+], relatability: 6 [LIFT TO 9+], shareability: 7 [LIFT TO 9+], comment_trigger: 4 [LIFT TO 9+], format_fit: 5 [LIFT TO 9+], follow_cta: 2 [LIFT TO 9+]. 1. The hoo",
         "The hook 'A one month test for your coffee storage' is slightly passive and misses immediate pattern interrupt tension. Increase shareability by framing the storage test around a common kitchen mistake people make with instant coffee."
-      ],
-      "stage": "generation",
-      "status": "advisory_published"
-    },
-    {
-      "code": "llm_viral",
-      "count": 138,
-      "feedback": "The opening line is very strong and highly relatable for office workers, but the curiosity gap could be sharper by withholding the exact fix in the hook itself. Ensure the caption break between the headline and the body is clear so the headline acts as an immediate standalone stopper.",
-      "first_seen": "2026-12-07",
-      "fix": "Lift curiosity_gap: The opening line is very strong and highly relatable for office workers, but the curiosity gap could be sharper by withholding the exact fix in the hook itself. Ensure the caption break between the headline and the body is clear so the headline acts as an immediate standalone stopper. Stronger hook: Your 4 PM office coffee tastes bitter, and it is not because of the coffee beans.",
-      "gate": "llm_viral",
-      "id": "instagram_post|llm_viral|llm_viral",
-      "label": "instagram_post",
-      "last_seen": "2026-12-20",
-      "platform": "instagram",
-      "reason": "viral advisory miss: 8.0/9.0, published anyway; lift the weakest dimensions",
-      "recent_samples": [
-        "viral: score 7.0 < 9.0 (weakest: shareability, follow_cta). Dimension scores: hook: 7 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 8 [LIFT TO 9+], shareability: 6 [LIFT TO 9+], comment_trigger: 7 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 6 [LIFT TO 9+]. The hook establishes",
-        "viral: score 8.0 < 9.0 (weakest: curiosity_gap). Dimension scores: hook: 8 [LIFT TO 9+], curiosity_gap: 7 [LIFT TO 9+], relatability: 9 [KEEP], shareability: 8 [LIFT TO 9+], comment_trigger: 8 [LIFT TO 9+], format_fit: 8 [LIFT TO 9+], follow_cta: 8 [LIFT TO 9+]. The opening line is very strong and h",
-        "The opening line is very strong and highly relatable for office workers, but the curiosity gap could be sharper by withholding the exact fix in the hook itself. Ensure the caption break between the headline and the body is clear so the headline acts as an immediate standalone stopper."
       ],
       "stage": "generation",
       "status": "advisory_published"
@@ -9503,42 +9539,6 @@
       "recent_samples": [
         "Strong hook and a genuinely useful 'flask test' mechanic \u2014 the reverse-qualifier at 0s ('If your cup tastes fine all day, this reel is not for you') is elite and should be kept. But overall falls under 8 for three reasons: (1) EMOTION PULL is capped because the piece never names the betrayal \u2014 it hi",
         "The reel is structurally sound and the water-first technique is genuinely save-worthy, but it falls short of the 8.0 threshold on three fronts. (1) Hook strength: 'POV: it's 9:40 at the office and the cup actually tastes good' is a slow burn \u2014 the POV prefix and the time stamp delay the payoff, and "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "shareability",
-      "count": 1,
-      "feedback": "The educational value is high and the fact-check on Slide 5 (honest 80/20 disclosure for Ultra Blend vs pure coffee for others) is excellent for trust. However, the emotional pull is moderate because the tone is purely 'educational' rather than 'betrayal/revealing.' To boost shareability, slide 1 needs to feel more like a secret being exposed. The transition from Slide 4 to 5 is good, but the CTA",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "carousel|aesthetic|shareability",
-      "label": "carousel",
-      "last_seen": "2026-12-08",
-      "platform": "instagram",
-      "reason": "The educational value is high and the fact-check on Slide 5 (honest 80/20 disclosure for Ultra Blend vs pure coffee for others) is excellent for trust. However, the emotional pull is moderate because the tone is purely 'educational' rather than 'betrayal/revealing.' To boost shareability, slide 1 ne",
-      "recent_samples": [
-        "The educational value is high and the fact-check on Slide 5 (honest 80/20 disclosure for Ultra Blend vs pure coffee for others) is excellent for trust. However, the emotional pull is moderate because the tone is purely 'educational' rather than 'betrayal/revealing.' To boost shareability, slide 1 ne"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "shareability",
-      "count": 1,
-      "feedback": "Hook is excellent \u2014 specific, accusatory, and stops the scroll instantly. However, the body drops tension by jumping straight to product pitch (Bold Pure Coffee + price) without first validating the reader's suspicion. The 'Flip your jar' CTA is strong but arrives too early; the reader hasn't been given a reason to care about Bold specifically. Shareability suffers because the post feels like a di",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "product_truth",
-      "id": "threads_post|product_truth|shareability",
-      "label": "threads_post",
-      "last_seen": "2026-12-08",
-      "platform": "threads",
-      "reason": "Hook is excellent \u2014 specific, accusatory, and stops the scroll instantly. However, the body drops tension by jumping straight to product pitch (Bold Pure Coffee + price) without first validating the reader's suspicion. The 'Flip your jar' CTA is strong but arrives too early; the reader hasn't been g",
-      "recent_samples": [
-        "Hook is excellent \u2014 specific, accusatory, and stops the scroll instantly. However, the body drops tension by jumping straight to product pitch (Bold Pure Coffee + price) without first validating the reader's suspicion. The 'Flip your jar' CTA is strong but arrives too early; the reader hasn't been g"
       ],
       "stage": "generation",
       "status": "gate_holding"
