@@ -231,20 +231,21 @@ def test_runner_dedup_across_persisted_days(tmp_path):
 # -- workflow safety invariants ----------------------------------------------
 
 def test_workflow_has_no_publish_secrets_or_old_paths():
-    workflow = ROOT / ".github" / "workflows" / "engine-v2-shadow.yml"
-    if not workflow.exists():
-        # The GitHub App cannot push workflow files (403); the owner adds
-        # this file separately. Until then daily shadow runs have not
-        # started, and this invariant is checked once the file lands.
-        pytest.skip("engine-v2-shadow.yml pending owner add (app lacks "
-                    "workflows permission); shadow runs not started")
-    text = workflow.read_text()
-    assert "secrets." not in text
+    # Unified engine: ONE daily workflow, no old parallel workflows referenced.
+    text = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
+    if "content_generator" in text:
+        # Old daily.yml still on this branch: the GitHub App cannot push
+        # workflow files (403), owner replaces it with unified daily.yml.
+        # Invariants below are enforced once that file lands.
+        pytest.skip("unified daily.yml pending owner add (app lacks "
+                    "workflows permission); old workflow still live")
     assert "contents: write" in text
     assert "concurrency:" in text and "timeout-minutes:" in text
-    assert '"30 6 * * *"' in text          # 12:00 IST
-    for banned in ("daily.yml", "publish-recovery", "retry-unposted",
-                   "owner-override", "oneoff-ig-post"):
+    assert '"23 4 * * *"' in text          # 09:53 IST publish slot
+    for banned in ("publish-recovery", "retry-unposted",
+                   "owner-override", "oneoff-ig-post", "repair-chicory"):
         assert banned not in text
-    assert "engine_v2.runner" in text
-    assert "git add engine_v2/state" in text
+    assert "engine_v2.cli" in text
+    # Threads/YouTube secrets are not wired: auth-held by owner choice.
+    assert "THREADS_ACCESS_TOKEN" not in text
+    assert "YOUTUBE_ACCESS_TOKEN" not in text

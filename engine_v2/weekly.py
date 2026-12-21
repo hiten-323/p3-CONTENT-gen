@@ -1,0 +1,116 @@
+"""Weekly planning layer for the unified engine.
+
+One core idea per day, seven days planned as one system: pillar rotation,
+platform-native format + IST slot per platform, 30-day dedup across the
+week and history, and honest learning (patterns are only *reported* until
+30 eligible samples with meaningful reach exist; they never auto-steer
+generation before that threshold).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date, timedelta
+
+from .adapters import PLATFORMS
+from .core import Idea, ShadowEngine, hook_similarity, DEDUP_SIMILARITY
+from .ideas import fallback_idea
+
+# IST slots: one publish window per platform per day. Threads/YouTube stay
+# auth-held by owner choice; slots exist so re-enabling is config, not code.
+PLATFORM_SLOTS_IST = {
+    "instagram": "09:53",
+    "facebook": "09:53",
+    "threads": "10:30",
+    "youtube_shorts": "18:30",
+    "linkedin": "12:22",
+}
+PLATFORM_FORMATS = {
+    "instagram": "reel_or_carousel",
+    "facebook": "native_video_or_image",
+    "threads": "short_text",
+    "youtube_shorts": "short_video",
+    "linkedin": "founder_text",
+}
+# Pillar rotation Mon..Sun; Sunday is follow-up/roundup, still 1 idea.
+PILLARS = ("label_transparency", "bean_education", "process_education",
+           "shelf_choice", "trade_invite", "founder_note", "weekly_roundup")
+AUTH_HELD_PLATFORMS = ("threads", "youtube_shorts")
+LEARNING_MIN_SAMPLES = 30
+
+
+@dataclass(frozen=True)
+class DayPlan:
+    day: date
+    pillar: str
+    idea: Idea | None
+    slots: dict[str, str]
+    formats: dict[str, str]
+    held_platforms: tuple[str, ...] = AUTH_HELD_PLATFORMS
+
+
+def plan_week(start: date, history_hooks: list[str] | None = None,
+              ideas: list[Idea] | None = None) -> list[DayPlan]:
+    """Plan 7 days from `start`. Deterministic; dedup-aware.
+
+    Caller-supplied ideas are used first (still safety-gated later at pack
+    build); otherwise the verified-facts fallback bank fills the week.
+    A day with no non-duplicate idea gets idea=None -> held, never invented.
+    """
+    history = list(history_hooks or [])
+    supplied = list(ideas or [])
+    plans: list[DayPlan] = []
+    for offset in range(7):
+        day = start + timedelta(days=offset)
+        idea = None
+        while supplied:
+            cand = supplied.pop(0)
+            if any(hook_similarity(cand.hook, h) >= DEDUP_SIMILARITY
+                   for h in history):
+                continue
+            idea = cand
+            break
+        if idea is None:
+            idea = fallback_idea(day, history)
+        if idea is not None:
+            history.append(idea.hook)
+        plans.append(DayPlan(
+            day=day, pillar=PILLARS[day.weekday()], idea=idea,
+            slots=dict(PLATFORM_SLOTS_IST), formats=dict(PLATFORM_FORMATS)))
+    return plans
+
+
+def build_week_packs(start: date, history=None, ideas=None,
+                     pause_config=None, env=None) -> list:
+    """Dry-run/shadow packs for the whole week (never publishes)."""
+    engine = ShadowEngine(history=list(history or []))
+    hooks = [h for _, h in (history or [])]
+    packs = []
+    for plan in plan_week(start, hooks, ideas):
+        if plan.idea is None:
+            continue
+        health = {p: "auth_held" for p in plan.held_platforms}
+        packs.append(engine.build_pack(plan.day, plan.idea,
+                                       pause_config=pause_config, env=env,
+                                       platform_health=health))
+    return packs
+
+
+def learning_status(samples: list[dict]) -> dict:
+    """Honest learning gate: collect-only below threshold."""
+    eligible = [s for s in samples
+                if s.get("reach", 0) >= 100 and s.get("state") in
+                ("published", "link_verified")]
+    return {"eligible_samples": len(eligible),
+            "min_samples": LEARNING_MIN_SAMPLES,
+            "may_steer_generation": len(eligible) >= LEARNING_MIN_SAMPLES,
+            "mode": "collect_only" if len(eligible) < LEARNING_MIN_SAMPLES
+                    else "eligible"}
+
+
+def weekly_report(packs: list) -> str:
+    lines = ["Pure Pantry weekly content report"]
+    for pack in packs:
+        lines.append(f"{pack.day.isoformat()} | {pack.idea.hook}")
+        for platform in PLATFORMS:
+            lines.append("  - " + pack.line(platform))
+    return "\n".join(lines)

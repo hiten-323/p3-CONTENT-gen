@@ -1,3 +1,11 @@
+# Pure Pantry Content Engine (unified clean rebuild in progress)
+
+Clean-rebuild PR: unified weekly engine in `engine_v2/`, migration/delete
+manifest in `MIGRATION.md`. Old engine below remains live until workflow
+replacement + deletions + IG/FB live proof land; do not run both in parallel.
+
+---
+
 # Purity Beans Growth Operating System
 
 > **Prefer evidence over elegance.**
