@@ -1,22 +1,5 @@
 [
   {
-    "date": "2026-12-14",
-    "day_number": 347,
-    "slot": "morning",
-    "platform": "instagram_story",
-    "asset": "",
-    "source": "publish_with_ledger",
-    "published_at": "2026-12-14T18:03:41+00:00",
-    "results": {
-      "instagram_story": {
-        "success": true,
-        "media_id": "18130704040926262",
-        "url": "https://www.instagram.com/stories/purepantryprovisions/4052128591535976409",
-        "ledger_status": "VERIFIED_LIVE"
-      }
-    }
-  },
-  {
     "date": "2026-12-15",
     "day_number": 347,
     "results": {
@@ -6042,6 +6025,68 @@
       "summary": "Held for slot: Instagram, Facebook, Threads | Skipped: Linkedin, Youtube, Blog",
       "published_platforms": [],
       "timestamp": "2026-12-21T09:12:11"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "day_number": 354,
+    "results": {
+      "linkedin": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "not_attempted",
+        "piece": "linkedin_post",
+        "gate": "rejected",
+        "post_id": "",
+        "video_id": "",
+        "url": ""
+      },
+      "instagram": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "facebook": {
+        "success": false,
+        "error": "held_for_timed_slot",
+        "held": true
+      },
+      "youtube": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "youtube",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 403 (token expired/invalid?)"
+        }
+      },
+      "threads": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "held": true,
+        "error": "platform_unhealthy:auth_failed",
+        "platform_health": {
+          "platform": "threads",
+          "ok": false,
+          "reason": "auth_failed",
+          "detail": "HTTP 400 (token expired/invalid?)"
+        }
+      },
+      "blog": {
+        "success": false,
+        "attempted": false,
+        "skipped": true,
+        "error": "blog_disabled"
+      },
+      "summary": "Held for slot: Instagram, Facebook, Youtube, Threads | Skipped: Linkedin, Blog",
+      "published_platforms": [],
+      "timestamp": "2026-12-21T10:35:46"
     }
   }
 ]
