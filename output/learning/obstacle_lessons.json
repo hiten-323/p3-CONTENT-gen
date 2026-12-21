@@ -412,7 +412,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 446,
+      "count": 447,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -427,6 +427,24 @@
         "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown."
       ],
       "stage": "measurement",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 81,
+      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
+      "first_seen": "2026-12-10",
+      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
+      "gate": "static_fallback_visual_gate",
+      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
+      "label": "facebook_post",
+      "last_seen": "2026-12-21",
+      "platform": "facebook",
+      "reason": "aesthetic_below_8.0:4.0; Background is a very flat, muddy brown gradient lacking rich color depth or lifestyle context.; Headline is slightly too long and small, reading more like a standard text poster than a punchy D2C hook.; The jar looks heavily comped/pasted onto the background with a weak, art",
+      "recent_samples": [
+        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
+      ],
+      "stage": "publish",
       "status": "gate_holding"
     },
     {
@@ -1055,24 +1073,6 @@
         "The opening hook is clear but not shocking enough to stop the scroll instantly; consider framing the math as a direct loss (e.g., \"You're overpaying \u20b9X each morning on coffee\"). The value segment could add a visual comparison of per\u2011cup cost vs a typical cafe cup to boost shareability. Insert a brie"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 80,
-      "feedback": "A static fallback that misses the 8.0 visual gate stays held and is not posted.",
-      "first_seen": "2026-12-10",
-      "fix": "On-screen hook of 4 words or fewer on one or two lines; no subhead stack. Rich, warm, textured backdrop with directional light; never a plain white or flat gradient.",
-      "gate": "static_fallback_visual_gate",
-      "id": "facebook_post|static_fallback_visual_gate|aesthetic",
-      "label": "facebook_post",
-      "last_seen": "2026-12-20",
-      "platform": "facebook",
-      "reason": "aesthetic_below_8.0:4.0; Background is a flat, muddy brown gradient lacking rich color depth or texture, looking amateur rather than premium D2C.; The typography reads very much like a text poster or a poorly formatted template rather than high-end branding.; Excessive dead space in the upper and lo",
-      "recent_samples": [
-        "A static fallback that misses the 8.0 visual gate stays held and is not posted."
-      ],
-      "stage": "publish",
       "status": "gate_holding"
     },
     {
