@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from .adapters import PLATFORMS
 from .core import Idea, ShadowEngine, hook_similarity, DEDUP_SIMILARITY
 from .ideas import fallback_idea
+from .status import board_header, status_board
 
 # IST slots: one publish window per platform per day. Threads/YouTube stay
 # auth-held by owner choice; slots exist so re-enabling is config, not code.
@@ -113,4 +114,9 @@ def weekly_report(packs: list) -> str:
         lines.append(f"{pack.day.isoformat()} | {pack.idea.hook}")
         for platform in PLATFORMS:
             lines.append("  - " + pack.line(platform))
+    if packs:
+        board = status_board(packs).splitlines()
+        lines.append(board[0])
+        lines.append(board_header())
+        lines.extend(board[1:])
     return "\n".join(lines)

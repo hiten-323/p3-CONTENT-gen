@@ -1,0 +1,101 @@
+"""Lean reel plan/renderer from approved media only. Dry-run by default.
+
+Reel-inspired video-editor agent, lean version: no Remotion, no AI
+packaging/faces. A plan is three caption scenes (hook, body, brand line)
+over one owner-approved jar photo from config/media.json, vertical
+1080x1920. Rendering shells out to ffmpeg only when explicitly asked
+(dry_run=False); any failure returns a held reason instead of raising,
+so video can never block the daily image publish.
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import textwrap
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from . import facts
+from .core import Idea
+from .media import MediaItem, select_media
+
+WIDTH, HEIGHT = 1080, 1920
+SCENE_SECONDS = 3
+BRAND_LINE = "Purity Beans by Pure Pantry Provisions — p3online.in"
+
+
+@dataclass(frozen=True)
+class ReelPlan:
+    day: date
+    idea_id: str
+    media: MediaItem
+    scenes: tuple[str, ...]      # caption text per scene, fact-gate passed
+    width: int = WIDTH
+    height: int = HEIGHT
+    scene_seconds: int = SCENE_SECONDS
+
+    @property
+    def duration_seconds(self) -> int:
+        return self.scene_seconds * len(self.scenes)
+
+
+def build_reel_plan(day: date, idea: Idea,
+                    media: MediaItem | None = None) -> ReelPlan | None:
+    """Plan from approved media + verified copy; None = hold, never fake."""
+    item = media if media is not None else select_media(day)
+    if item is None:
+        return None
+    if not item.source_png.startswith("brand_assets/approved_photos/"):
+        return None
+    scenes = (idea.hook.strip(), idea.body.strip(), BRAND_LINE)
+    if any(not s or facts.validate_text(s) for s in scenes):
+        return None
+    return ReelPlan(day=day, idea_id=idea.idea_id, media=item, scenes=scenes)
+
+
+def _drawtext(text: str) -> str:
+    wrapped = "\\n".join(textwrap.wrap(text, width=28))
+    escaped = (wrapped.replace("\\", "\\\\").replace(":", "\\:")
+               .replace("'", "\\'").replace("%", "\\%"))
+    return (f"drawtext=text='{escaped}':fontsize=54:fontcolor=white:"
+            "x=(w-text_w)/2:y=h-520:box=1:boxcolor=black@0.55:boxborderw=24")
+
+
+def ffmpeg_command(plan: ReelPlan, image_path: Path, out_path: Path) -> list[str]:
+    """One still approved photo, caption scenes timed across the reel."""
+    filters = [f"scale={plan.width}:{plan.height}:force_original_aspect_ratio=decrease",
+               f"pad={plan.width}:{plan.height}:(ow-iw)/2:(oh-ih)/2:white"]
+    for idx, scene in enumerate(plan.scenes):
+        start = idx * plan.scene_seconds
+        end = start + plan.scene_seconds
+        filters.append(
+            _drawtext(scene) + f":enable='between(t,{start},{end})'")
+    return ["ffmpeg", "-y", "-loop", "1", "-i", str(image_path),
+            "-t", str(plan.duration_seconds), "-r", "30",
+            "-vf", ",".join(filters),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out_path)]
+
+
+def render_reel(plan: ReelPlan | None, out_path: Path, *,
+                dry_run: bool = True, root: Path = Path(".")) -> dict:
+    """Render or explain the hold. Never raises; video never blocks daily."""
+    if plan is None:
+        return {"state": "held", "reason": "video:no_approved_media_or_copy"}
+    image = root / plan.media.source_png
+    cmd = ffmpeg_command(plan, image, out_path)
+    if dry_run:
+        return {"state": "held", "reason": "video:dry_run", "command": cmd}
+    if shutil.which("ffmpeg") is None:
+        return {"state": "held", "reason": "video:ffmpeg_missing"}
+    if not image.exists():
+        return {"state": "held", "reason": "video:approved_media_missing"}
+    try:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except Exception as exc:  # timeout/OS error -> held, daily unaffected
+        return {"state": "held", "reason": f"video:render_error:{type(exc).__name__}"}
+    if proc.returncode != 0 or not out_path.exists():
+        return {"state": "held", "reason": "video:render_failed"}
+    return {"state": "rendered", "path": str(out_path),
+            "duration_seconds": plan.duration_seconds}

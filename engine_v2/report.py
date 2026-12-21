@@ -4,6 +4,7 @@ from __future__ import annotations
 from .adapters import PLATFORMS
 from .core import Pack
 from .state import State
+from .status import status_board
 
 
 def build_daily_report(pack: Pack) -> str:
@@ -18,6 +19,7 @@ def build_daily_report(pack: Pack) -> str:
         counts[piece.state.value] = counts.get(piece.state.value, 0) + 1
     lines.append("Summary: " + ", ".join(
         f"{k}={counts[k]}" for k in sorted(counts)))
+    lines.append(status_board([pack]).splitlines()[0])
     return "\n".join(lines)
 
 
