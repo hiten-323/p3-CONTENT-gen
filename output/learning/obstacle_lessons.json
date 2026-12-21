@@ -451,7 +451,7 @@
     },
     {
       "code": "metrics_gap",
-      "count": 448,
+      "count": 449,
       "count_rebased": true,
       "feedback": "Learning on this platform uses whatever real metrics are readable; missing ones stay unknown.",
       "first_seen": "2026-11-16",
@@ -488,20 +488,20 @@
     },
     {
       "code": "generic_hook",
-      "count": 422,
-      "feedback": "The hook is generic \u2013 it could apply to any coffee brand, so it won\u2019t stop the scroll instantly. The post reads like a blog with a long explanatory paragraph, which reduces shareability and saveability. To improve, start with a shocking, brand\u2011specific visual hook (e.g., \u201cYour coffee jar is hiding chicory \u2013 see the truth inside Purista\u201d). Use a concise, punchy line that ties directly to Purista\u2019s",
+      "count": 423,
+      "feedback": "The hook is a generic pattern\u2011interrupt about temperature but does not tie to a vivid pain point (e.g., \"your coffee always tastes flat\"). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a thermometer or steam \u2013 to reinforce the temperature mistake. The body copy is solid on the 94 \u00b0C detail, but the CTA should close the loop: ask users to",
       "first_seen": "2026-12-07",
-      "fix": "Lift hook, curiosity_gap, format_fit: The opening line is too generic and resembles an ad rather than a native Threads hot take. To fit Threads, it needs a sharper contrarian observation or industry truth that naturally makes people want to reply, without reading like a standard product listing. Stronger hook: Most people check expiry dates on milk, but never read the ingredient label on their instant coffee.",
+      "fix": "Judge: viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
       "gate": "generic_hook",
       "id": "threads_post|generic_hook|generic_hook",
       "label": "threads_post",
       "last_seen": "2026-12-21",
       "platform": "threads",
-      "reason": "The hook is generic \u2013 it could apply to any coffee brand, so it won\u2019t stop the scroll instantly. The post reads like a blog with a long explanatory paragraph, which reduces shareability and saveability. To improve, start with a shocking, brand\u2011specific visual hook (e.g., \u201cYour coffee jar is hiding c",
+      "reason": "The hook is a generic pattern\u2011interrupt about temperature but does not tie to a vivid pain point (e.g., \"your coffee always tastes flat\"). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a thermometer or steam \u2013 to reinforce the temperature m",
       "recent_samples": [
-        "The hook 'Read the ingredient line on your jar.' is a generic instruction that lacks the emotional tension or curiosity gap required to stop a scroll on Threads. It reads like a passive suggestion rather than a provocation. The immediate placement of the URL in the second line breaks the narrative f",
         "The hook \"94\u00b0C.\" is precise but not inherently shocking or curiosity\u2011driving for most coffee drinkers; it could belong to any brand. Strengthen the opening with a betrayal or curiosity gap (e.g., \"You've been brewing at the wrong temp your whole life.\") to stop the scroll instantly. The body copy re",
-        "The hook is generic \u2013 it could apply to any coffee brand, so it won\u2019t stop the scroll instantly. The post reads like a blog with a long explanatory paragraph, which reduces shareability and saveability. To improve, start with a shocking, brand\u2011specific visual hook (e.g., \u201cYour coffee jar is hiding c"
+        "The hook is generic \u2013 it could apply to any coffee brand, so it won\u2019t stop the scroll instantly. The post reads like a blog with a long explanatory paragraph, which reduces shareability and saveability. To improve, start with a shocking, brand\u2011specific visual hook (e.g., \u201cYour coffee jar is hiding c",
+        "The hook is a generic pattern\u2011interrupt about temperature but does not tie to a vivid pain point (e.g., \"your coffee always tastes flat\"). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a thermometer or steam \u2013 to reinforce the temperature m"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -797,6 +797,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "product_truth",
+      "count": 75,
+      "feedback": "The content is strategically sound for its B2B target but fails the 'realism' and 'engagement' rules for LinkedIn's broader scroll. The hook 'Category education is doing our selling for us' is passive, abstract, and lacks the punch required to stop a busy professional's scroll in under 2 seconds. It reads like an internal memo rather than a public insight. The body, while correctly distinguishing",
+      "first_seen": "2026-12-07",
+      "fix": "Judge: The opening hook creates immediate tension with an industry insider secret. The founder story unfolds naturally, driving strong curiosity about labeling standards. The clear product breakdown maintains complete transparency, and the closing question drives high professional network engagement. Stronger hook: We almost launched with the wrong label because a legacy printer told us 'everyone hides the details on the back.'",
+      "gate": "product_truth",
+      "id": "linkedin_post|product_truth|product_truth",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-21",
+      "platform": "linkedin",
+      "reason": "The content is strategically sound for its B2B target but fails the 'realism' and 'engagement' rules for LinkedIn's broader scroll. The hook 'Category education is doing our selling for us' is passive, abstract, and lacks the punch required to stop a busy professional's scroll in under 2 seconds. It",
+      "recent_samples": [
+        "The post lacks a strong narrative arc and emotional trigger to drive engagement. The hook is passive and procedural rather than provocative or insightful. The body mixes pure coffee products (Bold, Purista, Purica, Prima) with a chicory blend (Ultra Blend) in the same breath, which dilutes the 'pure",
+        "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not",
+        "The content is strategically sound for its B2B target but fails the 'realism' and 'engagement' rules for LinkedIn's broader scroll. The hook 'Category education is doing our selling for us' is passive, abstract, and lacks the punch required to stop a busy professional's scroll in under 2 seconds. It"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "provider:kaggle_bank",
       "count": 71,
       "feedback": "Continue through the configured provider order; if exhausted use a procedural plate, then the gated local FFmpeg real-photo fallback.",
@@ -945,6 +965,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "schema",
+      "count": 27,
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "first_seen": "2026-12-19",
+      "fix": "",
+      "gate": "schema",
+      "id": "yt_short|schema|schema",
+      "label": "yt_short",
+      "last_seen": "2026-12-21",
+      "platform": "youtube",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "recent_samples": [
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "aesthetic",
       "count": 22,
       "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
@@ -979,26 +1019,6 @@
         "The image is missing because it was held below the 8.0 visual gate; fix the visual, not the file path."
       ],
       "stage": "publish",
-      "status": "gate_holding"
-    },
-    {
-      "code": "schema",
-      "count": 19,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-      "first_seen": "2026-12-19",
-      "fix": "",
-      "gate": "schema",
-      "id": "yt_short|schema|schema",
-      "label": "yt_short",
-      "last_seen": "2026-12-21",
-      "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://er",
-      "recent_samples": [
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...', 'product': 'Purista'}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p"
-      ],
-      "stage": "generation",
       "status": "gate_holding"
     },
     {
@@ -1198,6 +1218,46 @@
       "status": "gate_holding"
     },
     {
+      "code": "brand",
+      "count": 8,
+      "feedback": "The opening line \"Category education is doing our selling for us\" is too vague and could fit any product, so it fails to arrest attention within 2 seconds. It offers no immediate emotional hook or curiosity gap, leading readers to scroll past. The body reads like a B2B sales pitch, with heavy jargon and a long URL, diluting the consumer focus and weakening brand clarity. To improve, start with a c",
+      "first_seen": "2026-12-08",
+      "fix": "",
+      "gate": "brand",
+      "id": "linkedin_post|brand|brand",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-21",
+      "platform": "linkedin",
+      "reason": "The opening line \"Category education is doing our selling for us\" is too vague and could fit any product, so it fails to arrest attention within 2 seconds. It offers no immediate emotional hook or curiosity gap, leading readers to scroll past. The body reads like a B2B sales pitch, with heavy jargon",
+      "recent_samples": [
+        "The LinkedIn post effectively targets B2B partners and distributors while maintaining strict brand alignment regarding product profiles (Ultra Blend 80/20 transparency). To push the score higher, sharpen the hook to directly address B2B friction rather than a passive observation, ensuring B2B reader",
+        "The opening line \"Category education is doing our selling for us\" is too abstract and could apply to any product. It fails to create an immediate emotional hook or a clear sense of urgency, causing viewers to scroll past. The body reads like a sales pitch with heavy distributor jargon, diluting the ",
+        "The opening line \"Category education is doing our selling for us\" is too vague and could fit any product, so it fails to arrest attention within 2 seconds. It offers no immediate emotional hook or curiosity gap, leading readers to scroll past. The body reads like a B2B sales pitch, with heavy jargon"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 6,
+      "feedback": "The opening line \u201cYou\u2019ve been brewing at the wrong temperature your whole life.\u201d is a generic pattern\u2011interrupt that doesn\u2019t tie to a vivid pain point (e.g., \u201cyour coffee always tastes flat\u201d). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a thermometer or steam \u2013 to reinforce the temperature mistake. In the body, keep the 94 \u00b0C detail but",
+      "first_seen": "2026-12-12",
+      "fix": "Judge: viral_scoring_failed: RuntimeError: All LLM providers failed for 'viral_threads_post'. Set NVIDIA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or SAMBANOVA_API_KEY in GitHub Secrets.",
+      "gate": "generic_hook",
+      "id": "threads_post|generic_hook|aesthetic",
+      "label": "threads_post",
+      "last_seen": "2026-12-21",
+      "platform": "threads",
+      "reason": "The opening line \u201cYou\u2019ve been brewing at the wrong temperature your whole life.\u201d is a generic pattern\u2011interrupt that doesn\u2019t tie to a vivid pain point (e.g., \u201cyour coffee always tastes flat\u201d). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a",
+      "recent_samples": [
+        "The hook 'Your instant coffee collapses into dust because it is spray-dried filler' is specific and visual \u2014 a strong pattern interrupt for coffee drinkers. However, the body shifts immediately to a product demo ('Tip a pinch of Purica...') without first validating the reader's experience. This crea",
+        "The hook \"You've been brewing at the wrong temperature your whole life.\" is a decent pattern interrupt but it stops short of a clear pain point. Strengthen it by tying the temperature mistake directly to a flavor loss that every coffee lover hates, e.g., \"You've been brewing at the wrong temperature",
+        "The opening line \u201cYou\u2019ve been brewing at the wrong temperature your whole life.\u201d is a generic pattern\u2011interrupt that doesn\u2019t tie to a vivid pain point (e.g., \u201cyour coffee always tastes flat\u201d). Add a concrete flavor loss claim to make the scroll\u2011stop immediate. Use a visual cue in the first frame \u2013 a"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "other",
       "count": 5,
       "feedback": "The hook is functionally correct but emotionally flat; it reads as a technical tip rather than a revelation, failing to stop the scroll in under 2 seconds. The body copy is dry and encyclopedic, listing all five variants in a way that overwhelms the reader rather than highlighting the pure coffee advantage. To approve, reframe the hook around the 'order mistake' as a common but costly error (e.g.,",
@@ -1316,6 +1376,45 @@
       "status": "gate_holding"
     },
     {
+      "code": "schema",
+      "count": 3,
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "first_seen": "2026-12-20",
+      "fix": "",
+      "gate": "ladder_exhausted",
+      "id": "yt_short|ladder_exhausted|schema",
+      "label": "yt_short",
+      "last_seen": "2026-12-21",
+      "platform": "youtube",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "recent_samples": [
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "brand",
+      "count": 3,
+      "feedback": "The hook is abstract and doesn\u2019t create an instant curiosity or conflict; replace it with a punchy, counter\u2011intuitive statement (e.g., \"Why distributors are ditching brand logos for pure\u2011coffee labels\"). Open with a concrete observation that ties directly to the distributor\u2019s pain point within the first two seconds. In the body, weave a short story \u2013 a retailer who saw a 15% shelf\u2011turnover boost a",
+      "first_seen": "2026-12-08",
+      "fix": "Lift relatability, shareability: The post nails the ethical dilemma and engages the network with a clear question, but it misses a touch of everyday coffee culture that would make it instantly relatable to the typical Indian professional. Adding a quick, vivid reference to a common office or home brewing moment (e.g., \u201cthat first cup of office coffee that feels like a betrayal\u201d) would boost relatability and give the share value a stronger hook. For shareability, a concrete, actionable takeaway \u2013",
+      "gate": "product_truth",
+      "id": "linkedin_post|product_truth|brand",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-21",
+      "platform": "linkedin",
+      "reason": "The hook is abstract and doesn\u2019t create an instant curiosity or conflict; replace it with a punchy, counter\u2011intuitive statement (e.g., \"Why distributors are ditching brand logos for pure\u2011coffee labels\"). Open with a concrete observation that ties directly to the distributor\u2019s pain point within the f",
+      "recent_samples": [
+        "The hook is specific and credible but not instantly arresting \u2014 it reads like a founder anecdote opener, not a scroll-stopper; it could apply to many D2C brands and does not land a reason to keep reading in under two seconds. Consider reframing with a betrayal or curiosity-gap angle tied to labels a",
+        "The hook is specific and credible but reads like a founder anecdote opener rather than a scroll-stopper \u2014 it could apply to many D2C brands and does not create an immediate curiosity gap or identity stake in under two seconds. Rewrite the opening to lead with the question itself or the consequence: ",
+        "The hook is abstract and doesn\u2019t create an instant curiosity or conflict; replace it with a punchy, counter\u2011intuitive statement (e.g., \"Why distributors are ditching brand logos for pure\u2011coffee labels\"). Open with a concrete observation that ties directly to the distributor\u2019s pain point within the f"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
       "code": "product_truth",
       "count": 2,
       "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
@@ -1348,24 +1447,6 @@
       "recent_samples": [
         "The hook \u2018Smell the jar before you make the first cup\u2019 is too generic and offers no instant visual shock or curiosity. It fails to leverage the betrayal or curiosity\u2011gap patterns that are proven to stop scrolling within 2 seconds. The frame content is instructional and lacks punch, making the reel f",
         "The content fails the 'Subject Test' because it addresses a universal mixing hack rather than a brand-specific curiosity or pain point. The hook 'Add the water first' is generic utility advice that could apply to Nescafe, Taj Mahal, or any other brand, causing immediate scroll-ability for users look"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "schema",
-      "count": 2,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
-      "first_seen": "2026-12-20",
-      "fix": "",
-      "gate": "ladder_exhausted",
-      "id": "yt_short|ladder_exhausted|schema",
-      "label": "yt_short",
-      "last_seen": "2026-12-21",
-      "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://er",
-      "recent_samples": [
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1404,6 +1485,25 @@
       "recent_samples": [
         "Strong founder narrative with real stakes (lost pipeline, later validation). Hook is specific and curiosity-driving. Brand clarity is excellent \u2014 every SKU correctly labeled with process and chicory status. However, overall falls short of 8 because: (1) CTA conflates distributor conversation with co",
         "The post fails on LinkedIn because it mixes B2B distributor pitching with consumer education, diluting the value proposition. The hook is an internal observation that offers no external benefit or surprising insight, so it does not stop the scroll. The body jumps abruptly from customer behavior to d"
+      ],
+      "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "payoff",
+      "count": 2,
+      "feedback": "Replace the abstract hook with a concrete, distributor\u2011focused pain point that sparks curiosity (e.g., \"Why top grocery chains are swapping every coffee jar for pure\u2011coffee labels\"). Open with a vivid observation in the first two seconds\u2014show a measurable shelf\u2011turnover boost or a retailer\u2019s \"lost sales\" story before they switched. Transform the body into a short narrative: a retailer struggled wi",
+      "first_seen": "2026-12-21",
+      "fix": "",
+      "gate": "product_truth",
+      "id": "linkedin_post|product_truth|payoff",
+      "label": "linkedin_post",
+      "last_seen": "2026-12-21",
+      "platform": "linkedin",
+      "reason": "Replace the abstract hook with a concrete, distributor\u2011focused pain point that sparks curiosity (e.g., \"Why top grocery chains are swapping every coffee jar for pure\u2011coffee labels\"). Open with a vivid observation in the first two seconds\u2014show a measurable shelf\u2011turnover boost or a retailer\u2019s \"lost s",
+      "recent_samples": [
+        "Replace the abstract hook with a punchy, distributor\u2011focused pain point (e.g., \"Why top grocery chains are swapping every coffee jar for pure\u2011coffee labels\"). Open with a concrete observation in the first two seconds that creates curiosity or a sense of loss. Turn the body into a short story: a reta",
+        "Replace the abstract hook with a concrete, distributor\u2011focused pain point that sparks curiosity (e.g., \"Why top grocery chains are swapping every coffee jar for pure\u2011coffee labels\"). Open with a vivid observation in the first two seconds\u2014show a measurable shelf\u2011turnover boost or a retailer\u2019s \"lost s"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1833,26 +1933,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "product_truth",
-      "count": 74,
-      "feedback": "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not a sales pitch. End with a soft, value\u2011driven CTA like \"Connect to see why our jars read like a prom",
-      "first_seen": "2026-12-07",
-      "fix": "Judge: The opening hook creates immediate tension with an industry insider secret. The founder story unfolds naturally, driving strong curiosity about labeling standards. The clear product breakdown maintains complete transparency, and the closing question drives high professional network engagement. Stronger hook: We almost launched with the wrong label because a legacy printer told us 'everyone hides the details on the back.'",
-      "gate": "product_truth",
-      "id": "linkedin_post|product_truth|product_truth",
-      "label": "linkedin_post",
-      "last_seen": "2026-12-20",
-      "platform": "linkedin",
-      "reason": "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not",
-      "recent_samples": [
-        "brand: ['product truth: unverifiable third-party anecdote (someone told / asked us ...); use only facts the founder has confirmed', 'product truth: unverifiable third-party anecdote (someone told / asked us ...); use only facts the founder has confirmed']",
-        "The post lacks a strong narrative arc and emotional trigger to drive engagement. The hook is passive and procedural rather than provocative or insightful. The body mixes pure coffee products (Bold, Purista, Purica, Prima) with a chicory blend (Ultra Blend) in the same breath, which dilutes the 'pure",
-        "Start with a shock or curiosity hook that forces a stop, e.g., \"Did you know 70% of instant coffees hide chicory in the jar?\" Then focus solely on the pure\u2011coffee line (Bold, Purista, Purica, Prima) and omit Ultra Blend entirely. Use a narrative that shows the ingredient panel as a trust signal, not"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
     },
     {
       "code": "product_truth",
@@ -2622,25 +2702,6 @@
       ],
       "stage": "generation",
       "status": "gate_holding"
-    },
-    {
-      "code": "brand",
-      "count": 2,
-      "feedback": "The hook is specific and credible but reads like a founder anecdote opener rather than a scroll-stopper \u2014 it could apply to many D2C brands and does not create an immediate curiosity gap or identity stake in under two seconds. Rewrite the opening to lead with the question itself or the consequence: 'A customer turned our Bold jar twice and asked: \"Why does this jar not tell me what plant I am drin",
-      "first_seen": "2026-12-08",
-      "fix": "Lift relatability, shareability: The post nails the ethical dilemma and engages the network with a clear question, but it misses a touch of everyday coffee culture that would make it instantly relatable to the typical Indian professional. Adding a quick, vivid reference to a common office or home brewing moment (e.g., \u201cthat first cup of office coffee that feels like a betrayal\u201d) would boost relatability and give the share value a stronger hook. For shareability, a concrete, actionable takeaway \u2013",
-      "gate": "product_truth",
-      "id": "linkedin_post|product_truth|brand",
-      "label": "linkedin_post",
-      "last_seen": "2026-12-20",
-      "platform": "linkedin",
-      "reason": "The hook is specific and credible but reads like a founder anecdote opener rather than a scroll-stopper \u2014 it could apply to many D2C brands and does not create an immediate curiosity gap or identity stake in under two seconds. Rewrite the opening to lead with the question itself or the consequence:",
-      "recent_samples": [
-        "The hook is specific and credible but not instantly arresting \u2014 it reads like a founder anecdote opener, not a scroll-stopper; it could apply to many D2C brands and does not land a reason to keep reading in under two seconds. Consider reframing with a betrayal or curiosity-gap angle tied to labels a",
-        "The hook is specific and credible but reads like a founder anecdote opener rather than a scroll-stopper \u2014 it could apply to many D2C brands and does not create an immediate curiosity gap or identity stake in under two seconds. Rewrite the opening to lead with the question itself or the consequence: "
-      ],
-      "stage": "generation",
-      "status": "fixed"
     },
     {
       "code": "payoff",
@@ -4958,26 +5019,6 @@
       "status": "gate_holding"
     },
     {
-      "code": "aesthetic",
-      "count": 4,
-      "feedback": "The hook 'Your instant coffee collapses into dust because it is spray-dried filler' is specific and visual \u2014 a strong pattern interrupt for coffee drinkers. However, the body shifts immediately to a product demo ('Tip a pinch of Purica...') without first validating the reader's experience. This creates a micro attention drop: the reader feels accused, then sold to, without a bridge. Rewrite the se",
-      "first_seen": "2026-12-12",
-      "fix": "",
-      "gate": "generic_hook",
-      "id": "threads_post|generic_hook|aesthetic",
-      "label": "threads_post",
-      "last_seen": "2026-12-18",
-      "platform": "threads",
-      "reason": "The hook 'Your instant coffee collapses into dust because it is spray-dried filler' is specific and visual \u2014 a strong pattern interrupt for coffee drinkers. However, the body shifts immediately to a product demo ('Tip a pinch of Purica...') without first validating the reader's experience. This crea",
-      "recent_samples": [
-        "The hook 'Your instant coffee is mostly dust' is a strong pattern interrupt but creates a credibility gap \u2014 the reader immediately asks 'Prove it' and the post doesn't. 'Tap your jar. Hear dust or granules?' is a clever sensory CTA but arrives too late; by then the scroll has already happened. The b",
-        "Overall 7.2 is below the 8.0 threshold. The asset is educationally accurate and brand-compliant but lacks emotional voltage and share-worthy tension. The 'palm test' hook is strong (visual, tactile, immediate) but the payoff is flat \u2014 it informs without provoking. Shareability suffers because there ",
-        "The hook 'Your instant coffee collapses into dust because it is spray-dried filler' is specific and visual \u2014 a strong pattern interrupt for coffee drinkers. However, the body shifts immediately to a product demo ('Tip a pinch of Purica...') without first validating the reader's experience. This crea"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
       "code": "payoff",
       "count": 3,
       "feedback": "The hook 'Most instant Arabica loses its best aroma before the jar is even sealed' is factually sound but lacks visceral punch \u2014 it reads like a textbook caption, not a scroll-stopper. The body explains the science well but stays in 'lecture mode'; there is no personal stake, no relatable moment, no contrast the reader can feel. Emotion_pull is low because the copy triggers curiosity but not pride",
@@ -6053,26 +6094,6 @@
       ],
       "stage": "generation",
       "status": "advisory_published"
-    },
-    {
-      "code": "brand",
-      "count": 6,
-      "feedback": "The LinkedIn post effectively targets B2B partners and distributors while maintaining strict brand alignment regarding product profiles (Ultra Blend 80/20 transparency). To push the score higher, sharpen the hook to directly address B2B friction rather than a passive observation, ensuring B2B readers immediately recognize the operational advantage.",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "brand",
-      "id": "linkedin_post|brand|brand",
-      "label": "linkedin_post",
-      "last_seen": "2026-12-15",
-      "platform": "linkedin",
-      "reason": "The LinkedIn post effectively targets B2B partners and distributors while maintaining strict brand alignment regarding product profiles (Ultra Blend 80/20 transparency). To push the score higher, sharpen the hook to directly address B2B friction rather than a passive observation, ensuring B2B reader",
-      "recent_samples": [
-        "The hook is too mild and conversational for a high-performing LinkedIn B2B post; it reads like a standard corporate diary entry rather than a compelling industry insight. To push this above 8, strengthen the hook to focus on industry opacity versus transparency (e.g., 'Most beverage brands hide behi",
-        "The content effectively targets a B2B audience with clear pricing economics (\u20b95 a cup) and transparent ingredient disclosure for Ultra Blend. To boost shareability and engagement further, ensure the office pantry narrative connects more directly to the daily worker's frustration with weak coffee bef",
-        "The LinkedIn post effectively targets B2B partners and distributors while maintaining strict brand alignment regarding product profiles (Ultra Blend 80/20 transparency). To push the score higher, sharpen the hook to directly address B2B friction rather than a passive observation, ensuring B2B reader"
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
     },
     {
       "code": "banned_claim:fresh",
@@ -9511,24 +9532,6 @@
       "reason": "The hook is specific and scroll-stopping, and the education is genuinely useful (saveability 8.5). However, overall falls just below the 8.0 threshold because shareability (7.5) and emotion_pull (7.0) are dragged down by a flat middle section. Lines 5\u20138 ('Here is what actually happened... pale ring",
       "recent_samples": [
         "The hook is specific and scroll-stopping, and the education is genuinely useful (saveability 8.5). However, overall falls just below the 8.0 threshold because shareability (7.5) and emotion_pull (7.0) are dragged down by a flat middle section. Lines 5\u20138 ('Here is what actually happened... pale ring "
-      ],
-      "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "payoff",
-      "count": 1,
-      "feedback": "Overall score 7.9 falls below the 8.0 threshold. The hook is excellent (specific, sensory, time-stamped). Saveability is high due to actionable ritual. Shareability is limited because the content is a functional tip rather than an identity statement or myth-bust \u2014 people save 'how to brew better' but share 'why your coffee is lying to you.' Emotion_pull sits at curiosity/relief, not pride or betra",
-      "first_seen": "2026-12-08",
-      "fix": "",
-      "gate": "aesthetic",
-      "id": "instagram_post|aesthetic|payoff",
-      "label": "instagram_post",
-      "last_seen": "2026-12-08",
-      "platform": "instagram",
-      "reason": "Overall score 7.9 falls below the 8.0 threshold. The hook is excellent (specific, sensory, time-stamped). Saveability is high due to actionable ritual. Shareability is limited because the content is a functional tip rather than an identity statement or myth-bust \u2014 people save 'how to brew better' bu",
-      "recent_samples": [
-        "Overall score 7.9 falls below the 8.0 threshold. The hook is excellent (specific, sensory, time-stamped). Saveability is high due to actionable ritual. Shareability is limited because the content is a functional tip rather than an identity statement or myth-bust \u2014 people save 'how to brew better' bu"
       ],
       "stage": "generation",
       "status": "gate_holding"
