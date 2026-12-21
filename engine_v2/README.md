@@ -29,12 +29,32 @@ autonomous engine is untouched and keeps publishing.
 - `report.py` builds the daily report and compares shadow output against
   old-engine records (shadow_mode holds count as would-publish).
 
+## Daily shadow wiring (owner-approved 2026-12-21)
+
+- Workflow `.github/workflows/engine-v2-shadow.yml` runs daily 06:30 UTC
+  (12:00 IST, after old generation/publish slots) plus manual dispatch.
+  Least privilege (`contents: write` only, for state commits), concurrency
+  guard, 10-minute timeout, no platform credentials/secrets, never calls
+  old publish paths, fail-closed with no retry loop.
+- Persistent state: repo-committed `engine_v2/state/shadow_state.json`
+  (schema-versioned, SHA-256 checksummed, atomic replace) plus human
+  reports in `engine_v2/state/reports/YYYY-MM-DD.md`. Same-day reruns are
+  idempotent; corrupted state fails closed and is never overwritten.
+- Idea source: old engine's daily pack read-only when present; otherwise a
+  deterministic verified-facts-only fallback bank (`ideas.py`, no LLM).
+  Caller-supplied hook/body still supported via the runner CLI.
+- Real link checker (`http_checker.py`): opens old-engine URLs over HTTPS,
+  allowlisted platform hosts only (SSRF-safe, redirect-validated, timeout
+  and byte caps, no cookies/credentials). Reports web_verified /
+  invalid_link / unreachable; HTTP cannot prove in-app deep links, so app
+  link is always `app_link_unverified` from this checker. A repo flag
+  alone is never verification.
+
 ## What shadow mode does not do
 
-No publishing, no credentials, no network, no media rendering, no LLM calls,
-no schedule/workflow of its own yet. Idea text is supplied by the caller;
-wiring a generator, a daily shadow workflow, and a real link checker are
-separate reviewed steps.
+No publishing, no platform credentials, no media rendering, no LLM calls.
+Shadow days accumulate only from successful daily workflow runs; cutover
+still requires the criteria below and explicit owner approval.
 
 ## Cutover criteria (owner decision, not automatic)
 
@@ -49,4 +69,4 @@ separate reviewed steps.
 5. Owner explicitly approves cutover; old engine stays as fallback for the
    first live week.
 
-Tests: `tests/test_engine_v2_shadow.py` (stdlib + pytest only).
+Tests: `tests/test_engine_v2_shadow.py`, `tests/test_engine_v2_wiring.py` (stdlib + pytest only; link-checker tests mock the opener, no live network).

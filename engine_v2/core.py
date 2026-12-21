@@ -76,15 +76,17 @@ class Pack:
 class ShadowEngine:
     """mode='shadow' is the only mode that exists until cutover is approved."""
 
-    def __init__(self, mode: str = "shadow", publisher=None):
+    def __init__(self, mode: str = "shadow", publisher=None,
+                 history: list[tuple[date, str]] | None = None,
+                 idea_by_day: dict[date, str] | None = None):
         if mode != "shadow":
             raise ValueError("engine_v2 has no live mode before cutover approval")
         if publisher is not None:
             raise ValueError("shadow mode refuses a publisher")
         self.mode = mode
         self._registry: dict[str, Piece] = {}       # idempotency_key -> piece
-        self._idea_by_day: dict[date, str] = {}     # day -> idea_id
-        self._history: list[tuple[date, str]] = []  # (day, hook) for dedup
+        self._idea_by_day = dict(idea_by_day or {})  # day -> idea_id
+        self._history = list(history or [])          # (day, hook) for dedup
 
     # -- pack building -----------------------------------------------------
     def build_pack(self, day: date, idea: Idea, *,
