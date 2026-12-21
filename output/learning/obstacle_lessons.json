@@ -450,6 +450,26 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 542,
+      "feedback": "low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
+      "first_seen": "2026-12-10",
+      "fix": "High-contrast headline (cream on espresso or espresso on cream). Use a layout not seen in the last nine grid tiles.",
+      "gate": "visual_gate_rejected",
+      "id": "stories|visual_gate_rejected|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-21",
+      "platform": "instagram_story",
+      "reason": "low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
+      "recent_samples": [
+        "aesthetic_below_8.0:4.0; Product presentation looks like a cheap digital mockup or cutout rather than a real jar sitting naturally on a surface with realistic shadows and lighting.; Monochromatic purple color scheme feels overly digital, flat, and lacks the rich, warm, tactile depth expected from pr",
+        "same_layout_as_last_tile:hero_mirror; layout_overused_in_last_9:hero_mirror",
+        "low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side"
+      ],
+      "stage": "visual_gate",
+      "status": "gate_holding"
+    },
+    {
       "code": "metrics_gap",
       "count": 455,
       "count_rebased": true,
@@ -969,7 +989,7 @@
     {
       "code": "schema",
       "count": 51,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
       "first_seen": "2026-12-19",
       "fix": "",
       "gate": "schema",
@@ -977,11 +997,11 @@
       "label": "yt_short",
       "last_seen": "2026-12-21",
       "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://er",
       "recent_samples": [
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...', 'product': 'Purista'}, input_type=dict] For further information visit https://errors.p",
         "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...and: ['Empty content']\"}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
-        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
+        "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p"
       ],
       "stage": "generation",
       "status": "gate_holding"
@@ -1105,6 +1125,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 25,
+      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
+      "first_seen": "2026-12-10",
+      "fix": "Regenerated with a different angle from the unused-angle pool.",
+      "gate": "novelty",
+      "id": "stories|novelty|aesthetic",
+      "label": "stories",
+      "last_seen": "2026-12-21",
+      "platform": "instagram_story",
+      "reason": "repeated label_reading concept within 30 days (cross-platform) to stories on 2026-12-20",
+      "recent_samples": [
+        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
+      ],
+      "stage": "distinctness",
+      "status": "gate_holding"
+    },
+    {
       "code": "llm_viral",
       "count": 23,
       "feedback": "The content is a functional 'info-dump' that lacks the viral engine required for high growth. The hook is passive and assumes the user already feels pain with their coffee, rather than creating curiosity or shock. The emotional pull is nearly zero because it reads like a polite kitchen checklist rather than a revelation about why their experience has been poor. The share trigger ('Send this to who",
@@ -1122,24 +1160,6 @@
         "The content is a functional 'info-dump' that lacks the viral engine required for high growth. The hook is passive and assumes the user already feels pain with their coffee, rather than creating curiosity or shock. The emotional pull is nearly zero because it reads like a polite kitchen checklist rat"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 22,
-      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
-      "first_seen": "2026-12-10",
-      "fix": "Regenerated with a different angle from the unused-angle pool.",
-      "gate": "novelty",
-      "id": "stories|novelty|aesthetic",
-      "label": "stories",
-      "last_seen": "2026-12-21",
-      "platform": "instagram_story",
-      "reason": "repeated label_reading concept within 30 days (cross-platform) to stories on 2026-12-20",
-      "recent_samples": [
-        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
-      ],
-      "stage": "distinctness",
       "status": "gate_holding"
     },
     {
@@ -1240,6 +1260,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 16,
+      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
+      "first_seen": "2026-12-08",
+      "fix": "Regenerated with a different angle from the unused-angle pool.",
+      "gate": "novelty",
+      "id": "carousel|novelty|aesthetic",
+      "label": "carousel",
+      "last_seen": "2026-12-21",
+      "platform": "instagram",
+      "reason": "hook 1.00 similar to carousel on 2026-12-15",
+      "recent_samples": [
+        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
+      ],
+      "stage": "distinctness",
+      "status": "gate_holding"
+    },
+    {
       "code": "visual_gate_rejected",
       "count": 14,
       "feedback": "low_contrast_text_4:3.7",
@@ -1277,24 +1315,6 @@
         "The carousel starts with a useful tip, but the hook \"Why your instant coffee loses most of its aroma before you finish the jar\" is vague and could apply to any brand, so it doesn\u2019t create the urgency needed to stop the scroll. Strengthen the hook with a betrayal or curiosity gap, e.g., \"You\u2019re losin"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 13,
-      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
-      "first_seen": "2026-12-08",
-      "fix": "Regenerated with a different angle from the unused-angle pool.",
-      "gate": "novelty",
-      "id": "carousel|novelty|aesthetic",
-      "label": "carousel",
-      "last_seen": "2026-12-21",
-      "platform": "instagram",
-      "reason": "hook 1.00 similar to carousel on 2026-12-15",
-      "recent_samples": [
-        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
-      ],
-      "stage": "distinctness",
       "status": "gate_holding"
     },
     {
@@ -1480,7 +1500,7 @@
     {
       "code": "schema",
       "count": 6,
-      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
+      "feedback": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.pydantic.dev/2.14/v/value_error | brand: ['Empty content']",
       "first_seen": "2026-12-20",
       "fix": "",
       "gate": "ladder_exhausted",
@@ -1488,12 +1508,32 @@
       "label": "yt_short",
       "last_seen": "2026-12-21",
       "platform": "youtube",
-      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://er",
+      "reason": "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://er",
       "recent_samples": [
         "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...d: [\\'Empty content\\']'}, input_type=dict] For further information visit https://errors.p",
         "schema: 1 validation error for YoutubeShortSchema Value error, YouTube Short must contain either (hook, script, cta) or (product, tagline, scenes >= 5) [type=value_error, input_value={'type': 'yt_short', 'nee...id': 'problem_solution'}, input_type=dict] For further information visit https://errors.p"
       ],
       "stage": "generation",
+      "status": "gate_holding"
+    },
+    {
+      "code": "aesthetic",
+      "count": 6,
+      "feedback": "vision_outage:all_providers_down; low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
+      "first_seen": "2026-12-19",
+      "fix": "",
+      "gate": "vision_provider_outage",
+      "id": "stories|vision_provider_outage|aesthetic",
+      "label": "ig_story",
+      "last_seen": "2026-12-21",
+      "platform": "instagram_story",
+      "reason": "vision_outage:all_providers_down; low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
+      "recent_samples": [
+        "vision_outage:all_providers_down; low_contrast_text_5:3.9; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
+        "vision_outage:all_providers_down; text_overlaps_jar_5; layout_overused_in_last_9:hero_side",
+        "vision_outage:all_providers_down; low_contrast_text_4:3.7; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side"
+      ],
+      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -1748,6 +1788,24 @@
       "status": "gate_holding"
     },
     {
+      "code": "aesthetic",
+      "count": 2,
+      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
+      "first_seen": "2026-12-20",
+      "fix": "Regenerated with a different angle from the unused-angle pool.",
+      "gate": "novelty",
+      "id": "threads_post|novelty|aesthetic",
+      "label": "threads_post",
+      "last_seen": "2026-12-21",
+      "platform": "threads",
+      "reason": "repeated label_reading concept within 30 days (cross-platform) to stories on 2026-12-20",
+      "recent_samples": [
+        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
+      ],
+      "stage": "distinctness",
+      "status": "gate_holding"
+    },
+    {
       "code": "banned_claim:100%",
       "count": 1,
       "feedback": "The headline \"TURN THE JAR\" is vague and fails to grab attention in the first two seconds. Replace it with a betrayal or curiosity hook, e.g., \"You've been drinking the wrong instant coffee for months\" or \"What the back label really says about your coffee\". Emphasize Purista\u2019s 100% pure Robusta and zero chicory claim within the first line to create pride/anger. Remove redundant subtext and poll qu",
@@ -1911,26 +1969,6 @@
         "The opening line \"Read the back of your coffee jar right now; you might be surprised by what is actually inside\" is generic and doesn\u2019t create a betrayal or curiosity gap. Replace it with a hook that triggers an instant emotional reaction, e.g., \"You've been drinking chicory your whole life\" or \"Wha"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 541,
-      "feedback": "same_layout_as_last_tile:hero_mirror; layout_overused_in_last_9:hero_mirror",
-      "first_seen": "2026-12-10",
-      "fix": "Use a layout not seen in the last nine grid tiles.",
-      "gate": "visual_gate_rejected",
-      "id": "stories|visual_gate_rejected|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-20",
-      "platform": "instagram_story",
-      "reason": "same_layout_as_last_tile:hero_mirror; layout_overused_in_last_9:hero_mirror",
-      "recent_samples": [
-        "text_overlaps_jar_5; layout_overused_in_last_9:hero_side",
-        "aesthetic_below_8.0:4.0; Product presentation looks like a cheap digital mockup or cutout rather than a real jar sitting naturally on a surface with realistic shadows and lighting.; Monochromatic purple color scheme feels overly digital, flat, and lacks the rich, warm, tactile depth expected from pr",
-        "same_layout_as_last_tile:hero_mirror; layout_overused_in_last_9:hero_mirror"
-      ],
-      "stage": "visual_gate",
       "status": "gate_holding"
     },
     {
@@ -2606,25 +2644,6 @@
     {
       "code": "aesthetic",
       "count": 5,
-      "feedback": "vision_outage:all_providers_down; text_overlaps_jar_5; layout_overused_in_last_9:hero_side",
-      "first_seen": "2026-12-19",
-      "fix": "",
-      "gate": "vision_provider_outage",
-      "id": "stories|vision_provider_outage|aesthetic",
-      "label": "ig_story",
-      "last_seen": "2026-12-20",
-      "platform": "instagram_story",
-      "reason": "vision_outage:all_providers_down; text_overlaps_jar_5; layout_overused_in_last_9:hero_side",
-      "recent_samples": [
-        "vision_outage:all_providers_down; low_contrast_text_5:3.9; same_layout_as_last_tile:hero_side; layout_overused_in_last_9:hero_side",
-        "vision_outage:all_providers_down; text_overlaps_jar_5; layout_overused_in_last_9:hero_side"
-      ],
-      "stage": "visual_gate",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 5,
       "feedback": "The opening line focuses on the 80/20 blend and does not tap into a strong emotional trigger for Indian consumers. It reads like a product description rather than a curiosity\u2011gap or betrayal hook that stops scrolling. The content also fails to highlight Purity Beans\u2019 unique value beyond the Ultra Blend, diluting brand clarity. To improve, start with a shock\u2011oriented visual such as a split screen o",
       "first_seen": "2026-12-07",
       "fix": "Lift hook, follow_cta: The opening line is a bit wordy and leans on technical jargon (\"starch rejecting milk\") that may not instantly click for a scrolling viewer. Trim it to a punchy, visceral statement that shows the problem in plain language. The follow\u2011up CTA at the end feels like a generic shop link; add a clear, benefit\u2011focused reason to follow (e.g., \"Follow for daily coffee hacks that keep your milk coffee rich every morning\"). Keep the visual loop tight and ensure each cut lands on a be",
@@ -3116,24 +3135,6 @@
         "REJECTED AS SALES-LED (The hook and body focus on Ultra Blend\u2019s 80/20 Arabica\u2011chicory ratio, which directly conflicts with Purity Beans\u2019 zero\u2011chicory positioning. The claim of chicory as a feature dilutes the brand\u2019s anti\u2011chicory authority and fails to create a strong betrayal or curiosity moment th"
       ],
       "stage": "generation",
-      "status": "gate_holding"
-    },
-    {
-      "code": "aesthetic",
-      "count": 1,
-      "feedback": "Every piece needs its own opening, angle and visual; do not repeat a recent hook.",
-      "first_seen": "2026-12-20",
-      "fix": "Regenerated with a different angle from the unused-angle pool.",
-      "gate": "novelty",
-      "id": "threads_post|novelty|aesthetic",
-      "label": "threads_post",
-      "last_seen": "2026-12-20",
-      "platform": "threads",
-      "reason": "repeated label_reading concept within 30 days (cross-platform) to linkedin_post on 2026-12-19",
-      "recent_samples": [
-        "Every piece needs its own opening, angle and visual; do not repeat a recent hook."
-      ],
-      "stage": "distinctness",
       "status": "gate_holding"
     },
     {
