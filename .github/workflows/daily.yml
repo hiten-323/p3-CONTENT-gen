@@ -1,545 +1,92 @@
-# Purity Beans — Autonomous Daily Pipeline
-# Canonical slots: 06:13 IST generate, 09:53 IST morning, 21:53 IST evening (off round minutes).
-# Git is authoritative persistent state. Actions cache is intentionally not used for output state.
-# Schedule re-registration touch: 2026-11-15 (re-register crons after the 15 Nov re-enable)
+name: Pure Pantry Daily Content
 
-name: P3 DAILY CONTENT ENGINE
+# ONE workflow for the unified engine. Replaces all old parallel
+# publish/recovery/retry workflows after cutover.
+# Dry-run by default in code; --live is explicit here and still honours
+# kill switch, auth holds (Threads/YouTube owner-held) and missing-env holds.
+# 04:23 UTC = 09:53 IST publish slot; weekly plan Mondays 00:43 UTC = 06:13 IST.
 
 on:
   schedule:
-    - cron: '43 0 * * *'
-    - cron: '23 4 * * *'
-    - cron: '23 16 * * *'
+    - cron: "23 4 * * *"
+    - cron: "43 0 * * 1"
   workflow_dispatch:
     inputs:
-      slot:
-        description: 'Manual slot to execute — never infer from wall-clock time'
-        required: true
-        type: choice
-        options:
-          - generate
-          - morning
-          - evening
-      day_number:
-        description: 'Override day number (leave blank for auto)'
+      date:
+        description: "Date YYYY-MM-DD (default today IST)"
         required: false
-        default: ''
-      force_run:
-        description: 'Force run even if already ran today'
-        required: false
-        default: 'false'
-      dry_run:
-        description: 'Generate and gate all nine pieces; suppresses publishing, nurture, notifications and git commits.'
+        type: string
+      live:
+        description: "Publish live (default dry-run)"
         required: false
         type: boolean
         default: false
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  ENABLE_TIMED_SLOTS: "true"
-  FORCE_SLOT: ${{ github.event.schedule == '43 0 * * *' && 'generate' || (github.event.schedule == '23 4 * * *' && 'morning' || (github.event.schedule == '23 16 * * *' && 'evening' || github.event.inputs.slot || '')) }}
-  PIP_NO_CACHE_DIR: "1"
-  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+permissions:
+  contents: write
 
 concurrency:
-  # Scheduled slots only. Retries/recovery use purity-beans-retry so a retry can
-  # never replace a pending daily run; duplicate posts are prevented by the
-  # ledger plus cross-run publish claims (content_generator/publisher/publish_claim.py).
-  group: purity-beans-daily
+  group: pure-pantry-daily
   cancel-in-progress: false
 
 jobs:
-  run-pipeline:
-    name: P3 DAILY CONTENT ENGINE
+  daily:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    permissions:
-      contents: write
-      models: read
-      actions: write
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .
+      # Secret NAMES only; values stay in GitHub secrets, never in repo/state.
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+      FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS }}
+      LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN }}
     steps:
-      - name: Checkout latest main after concurrency queue
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies (disk-safe)
+          python-version: "3.11"
+      - name: Tests (fail closed before any publish attempt)
         run: |
-          set -euo pipefail
-          # sentence-transformers is deliberately excluded from production requirements.
-          # Its dependency chain installs CUDA-enabled torch and can exhaust the runner.
-          if grep -Eiq '^[[:space:]]*sentence-transformers([<>=!~]|[[:space:]]|$)' requirements.txt; then
-            echo "::error::sentence-transformers must not be installed in CI; use the TF-IDF/ngram fallback instead."
-            exit 1
+          pip install -q pytest Pillow
+          python -m pytest tests -q
+      - name: Weekly plan (Mondays / manual)
+        if: github.event.schedule == '43 0 * * 1'
+        run: python -m engine_v2.cli weekly --start "$(TZ=Asia/Kolkata date +%F)"
+      - name: Approved media JPEGs (convert approved PNGs, commit, pin)
+        if: github.event.schedule == '23 4 * * *' || inputs.live == true
+        run: |
+          python -m engine_v2.media ensure-jpegs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand_assets/media
+          if git diff --cached --quiet; then echo "Media JPEGs already committed."; else
+            git commit -m "approved media JPEGs"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
-          python -m pip install --no-cache-dir -r requirements.txt
-          python - <<'PY'
-          import importlib.util, sys
-          forbidden = ("sentence_transformers", "torch")
-          found = [name for name in forbidden if importlib.util.find_spec(name)]
-          if found:
-              print(f"::error::Forbidden heavyweight ML packages present after dependency install: {', '.join(found)}")
-              sys.exit(1)
-          print("::notice::Dependency install verified — no sentence-transformers/torch CUDA chain present.")
-          PY
-
-      - name: Install rendering dependencies
+          echo "MEDIA_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Daily pack
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_LIVE: ${{ inputs.live }}
         run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation ffmpeg
-          fc-list | grep -ci dejavu || (echo "DejaVu missing after install" && exit 1)
-          ffmpeg -version | head -n 1
-          python - <<'PY'
-          import imageio_ffmpeg
-          print("Bundled FFmpeg:", imageio_ffmpeg.get_ffmpeg_exe())
-          PY
-
-      - name: Ensure output directory
-        run: mkdir -p output
-
-      - name: Contract preflight (blocking, fail-closed)
-        # Fast deterministic contracts that MUST hold before anything publishes:
-        # brand claims + the blanket FSSAI "100%" ban, the 8.0 editorial/visual
-        # and 9.0 viral gates, duplicate-post protection and publishing
-        # contracts (UTM, reel slots). No network, keys or wall clock. If any
-        # fails this run stops. The full suite below stays non-blocking.
-        # Runs before the engine state loads; repo output/ is restored after.
-        id: contract_preflight
-        run: |
-          pytest -q -p no:cacheprovider $(grep -v '^#' tests/contract_preflight.txt | grep .)
-          git checkout -- output/ && git clean -fdqx output/
-          mkdir -p output
-
-      - name: Load engine state branch
-        # main is protected (PR + status checks only), so the engine keeps its
-        # run state on the engine-state branch. Code comes from main; content,
-        # creatives, ledger and learning come from engine-state (main if absent).
-        run: python -m content_generator.ops.engine_state load
-
-      - name: Mark generate start
-        if: ${{ env.FORCE_SLOT == 'generate' }}
-        run: date +%s > .generate_started_epoch
-
-      - name: Clear run lock (if force_run)
-        if: ${{ github.event.inputs.force_run == 'true' && github.event.inputs.dry_run != 'true' }}
-        run: python -m content_generator.scheduler.daily --unlock
-
-      - name: Verify render, measurement, governance and workflow contracts
-        continue-on-error: true
-        id: test_contracts
-        run: |
-          pytest -q tests/
-
-      - name: Alert on test contract failure
-        if: steps.test_contracts.outcome == 'failure'
-        env:
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-        run: |
-          python - <<'PY'
-          import os
-          msg = (
-              "WARNING: Daily pipeline test contracts failed, continuing generation/publishing\n"
-              f"Run: {os.environ.get('GITHUB_RUN_NUMBER', '')}\n"
-              f"Logs: {os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
-          )
-          from content_generator.scheduler.watchdog import alert_failure
-          alert_failure(msg)
-          print("Test contract failure warning alert sent.")
-          PY
-
-      - name: Probe LLM providers
-        if: ${{ (success() || failure()) && github.event.inputs.dry_run == 'true' }}
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # xAI (Grok) is the main writer and scorer (owner, 17 Nov 2026); GROK_API_KEY is an accepted alias.
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_TOKEN }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python -m content_generator.providers.llm_probe
-
-      - name: Probe video background sources
-        if: ${{ success() && (env.FORCE_SLOT == 'generate' || github.event.inputs.dry_run == 'true') }}
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          PIXAZO_API_KEY: ${{ secrets.PIXAZO_API_KEY }}
-          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          KAGGLE_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
-          KAGGLE_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: python -m content_generator.creative.background_probe
-
-      - name: Meta token soft-check (generate)
-        if: ${{ success() && env.FORCE_SLOT == 'generate' && github.event.inputs.dry_run != 'true' }}
-        env:
-          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          META_TOKEN_MODE: soft
-        run: python -m content_generator.ops.meta_token_health
-
-      - name: Verify Meta publishing access
-        id: meta_preflight
-        if: ${{ success() && env.FORCE_SLOT != 'generate' && github.event.inputs.dry_run != 'true' }}
-        env:
-          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          META_TOKEN_MODE: strict
-          META_PUBLISH_PREFLIGHT: "true"
-        run: python -m content_generator.ops.meta_token_health
-
-      - name: Verify failure alert channel
-        if: ${{ success() && env.FORCE_SLOT != 'generate' && github.event.inputs.dry_run != 'true' }}
-        env:
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          NURTURE_ENABLED: ${{ vars.NURTURE_ENABLED }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          NURTURE_FROM_EMAIL: ${{ secrets.NURTURE_FROM_EMAIL }}
-        run: |
-          python - <<'PY'
-          import os, sys
-          from urllib.parse import urlparse
-          webhook_url = os.environ.get("ALERT_WEBHOOK_URL", "").strip()
-          parsed_webhook = urlparse(webhook_url)
-          webhook = parsed_webhook.scheme == "https" and bool(parsed_webhook.netloc)
-          email = all((
-              os.environ.get("ALERT_EMAIL_TO", "").strip(),
-              os.environ.get("SMTP_PASS", "").strip(),
-              (os.environ.get("NURTURE_FROM_EMAIL") or os.environ.get("SMTP_USER") or "").strip(),
-          ))
-          if not (webhook or email):
-              print("::error::Publishing blocked: configure ALERT_WEBHOOK_URL or the SMTP alert credentials before enabling unattended publishing.")
-              sys.exit(1)
-          channels = [name for name, configured in (("webhook", webhook), ("email", email)) if configured]
-          print("::notice::Failure alert channel configuration present: " + ", ".join(channels))
-          PY
-
-      - name: Run autonomous pipeline
-        # A manual dry_run runs generation only (DRY_RUN forces publishing off in Python).
-        # Publishing is on by default (owner, 16 Nov 2026); pause via config/publishing_pause.json.
-        if: ${{ success() }}
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # xAI (Grok) is the main writer and scorer (owner, 17 Nov 2026); GROK_API_KEY is an accepted alias.
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_TOKEN }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          FOUNDER_PHONE: ${{ secrets.FOUNDER_PHONE }}
-          AISENSY_API_KEY: ${{ secrets.AISENSY_API_KEY }}
-          AISENSY_CAMPAIGN_NAME: ${{ secrets.AISENSY_CAMPAIGN_NAME }}
-          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
-          WHATSAPP_PHONE_ID: ${{ secrets.WHATSAPP_PHONE_ID }}
-          LI_API_ACCESS: ${{ secrets.LI_API_ACCESS }}
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS }}
-          LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION }}
-          LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN }}
-          LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID }}
-          LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET }}
-          LI_REFRESH_TOKEN: ${{ secrets.LI_REFRESH_TOKEN }}
-          INSTAGRAM_ACCOUNT_ID: ${{ steps.meta_preflight.outputs.instagram_account_id || secrets.INSTAGRAM_ACCOUNT_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
-          IG_PRODUCT_ID: ${{ secrets.IG_PRODUCT_ID }}
-          IG_CATALOG_ID: ${{ secrets.IG_CATALOG_ID }}
-          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          DRY_RUN: ${{ github.event.inputs.dry_run }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          PIXAZO_API_KEY: ${{ secrets.PIXAZO_API_KEY }}
-          FAL_KEY: ${{ secrets.FLUX_API_KEY }}
-          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          KAGGLE_TOKEN: ${{ secrets.KAGGLE_TOKEN }}
-          KAGGLE_API_KEY: ${{ secrets.KAGGLE_API_KEY }}
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          GH_TOKEN: ${{ github.token }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          NURTURE_FROM_EMAIL: ${{ secrets.NURTURE_FROM_EMAIL }}
-          SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
-          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
-          SHOPIFY_BLOG_ID: ${{ secrets.SHOPIFY_BLOG_ID }}
-          BLOG_ENABLED: "false"
-          # Extended content is founder-policy controlled, never a workflow override.
-          # Source: founder_policies.yaml -> content.enable_extended_content.
-          WEBSITE_URL: https://p3online.in
-          ENABLE_EDITORIAL_REVIEW: "true"
-          ENABLE_WEEKLY_SUMMARY: "true"
-          ENABLE_USAGE_LOG: "false"
-          PYTHONIOENCODING: utf-8
-          OVERRIDE_DAY_NUMBER: ${{ github.event.inputs.day_number }}
-        run: |
-          set -o pipefail
-          if [ "$DRY_RUN" = "true" ]; then
-            if [ -n "$OVERRIDE_DAY_NUMBER" ]; then python -m content_generator.scheduler.daily --now --day "$OVERRIDE_DAY_NUMBER" --dry-run | tee run_result.json; else python -m content_generator.scheduler.daily --now --dry-run | tee run_result.json; fi
-          elif [ -n "$OVERRIDE_DAY_NUMBER" ]; then
-            python -m content_generator.scheduler.daily --now --day "$OVERRIDE_DAY_NUMBER" | tee run_result.json
+          DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ]; then
+            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}"
+          elif [ "$INPUT_LIVE" = "true" ]; then
+            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}"
           else
-            python -m content_generator.scheduler.daily --now | tee run_result.json
+            python -m engine_v2.cli daily --date "$DAY"
           fi
-
-      - name: Verify slot result
-        if: ${{ success() && github.event.inputs.dry_run != 'true' }}
-        env:
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          NURTURE_FROM_EMAIL: ${{ secrets.NURTURE_FROM_EMAIL }}
-          FORCE_SLOT: ${{ env.FORCE_SLOT }}
+      - name: Commit state if changed
         run: |
-          python - <<'PY'
-          import datetime, json, os, re, sys, urllib.request
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          slot=os.environ.get("FORCE_SLOT","").strip()
-          if slot not in {"generate","morning","evening"}: print("::error::No explicit execution slot; refusing wall-clock guessing."); sys.exit(1)
-          def alert(msg):
-              print(f"::error::{msg}")
-              try:
-                  from content_generator.scheduler.watchdog import alert_failure
-                  alert_failure(msg)
-              except Exception as exc:
-                  print(f"::warning::alert dispatch failed: {exc}")
-                  hook=os.environ.get("ALERT_WEBHOOK_URL")
-                  if hook:
-                      try: urllib.request.urlopen(urllib.request.Request(hook,data=json.dumps({"text":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=15)
-                      except Exception: pass
-          if slot=="generate":
-              from content_generator.core.ist_dates import content_date_for_slot
-              ist_today = content_date_for_slot(slot)
-              expected = Path(f"output/content_{ist_today.isoformat()}.json")
-              if not expected.exists():
-                  alert(f"GENERATE completed without today's persisted content file: {expected}")
-                  sys.exit(1)
-              try:
-                  started = int(Path(".generate_started_epoch").read_text().strip())
-              except Exception:
-                  alert("GENERATE verification missing start marker; refusing stale-content success.")
-                  sys.exit(1)
-              already_generated = False
-              try:
-                  _raw = Path("run_result.json").read_text(encoding="utf-8", errors="ignore")
-                  _m = re.search(r"\{.*\}\s*$", _raw, re.S)
-                  _res = json.loads(_m.group(0)) if _m else {}
-                  already_generated = bool(_res.get("_skipped")) and _res.get("reason") == "already_ran_today"
-              except Exception:
-                  already_generated = False
-              if int(expected.stat().st_mtime) < started and not already_generated:
-                  alert(f"GENERATE found today's content file, but it predates this run: {expected}")
-                  sys.exit(1)
-              if already_generated:
-                  # A late/duplicate generate cron (GitHub delivered the 06:13 IST
-                  # schedule hours late) after today's pack was already generated by
-                  # an earlier run. Nothing was regenerated; the existing pack is
-                  # still fully validated below before this counts as success.
-                  print(f"::notice::GENERATE skipped — today's pack was already generated by an earlier run; validating {expected}")
-              try:
-                  payload=json.loads(expected.read_text(encoding="utf-8"))
-              except Exception as exc:
-                  alert(f"GENERATE persisted today's content but it is not valid JSON: {type(exc).__name__}")
-                  sys.exit(1)
-              if not isinstance(payload, dict) or payload.get("day_number") in (None, 0):
-                  alert("GENERATE persisted today's file without a valid day_number.")
-                  sys.exit(1)
-              generation_id = str(payload.get("generation_id") or "").strip()
-              if not generation_id:
-                  alert("GENERATE persisted today's file without generation_id; refusing ambiguous state.")
-                  sys.exit(1)
-              from content_generator.core.editorial_engine import approved_assets
-              approved = approved_assets(payload)
-              feed_ok = "carousel" in approved or "instagram_post" in approved
-              reel_ok = any(k in approved for k in ("growth_reel", "reel_1"))
-              if not feed_ok or not reel_ok:
-                  alert(
-                      "GENERATE saved content the morning and evening slots cannot publish: "
-                      f"approved={sorted(approved)}"
-                  )
-                  sys.exit(1)
-              print(f"::notice::GENERATE verified — {expected} | day={payload.get('day_number')} | generation_id={generation_id}; no publication expected at 06:00 IST.")
-              sys.exit(0)
-          raw=Path("run_result.json").read_text(encoding="utf-8",errors="ignore")
-          m=re.search(r"\{.*\}\s*$",raw,re.S)
-          if not m: alert(f"{slot.upper()} produced no parseable publish result."); sys.exit(1)
-          try: result=json.loads(m.group(0))
-          except json.JSONDecodeError as exc: alert(f"{slot.upper()} returned invalid JSON: {exc}"); sys.exit(1)
-          from content_generator.core.publish_contract import evaluate,format_report
-          verdict=evaluate(result); print(format_report(result))
-          for warning in verdict.get("warnings") or []:
-              print(f"::warning::{warning}")
-          if verdict["status"]=="missing": alert(f"{slot.upper()} publish contract missing."); sys.exit(1)
-          if verdict["ok"]: print(f"::notice::{verdict['status']}: {verdict['detail']}"); sys.exit(0)
-          alert(verdict["detail"]); sys.exit(1)
-          PY
-
-      - name: Upload run diagnostics (best effort)
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v7
-        with:
-          name: purity-beans-run-${{ github.run_number }}
-          path: |
-            run_result.json
-            output/reports/
-          if-no-files-found: ignore
-          retention-days: 3
-          compression-level: 6
-
-      - name: Persist validated state to Git
-        # Never persist when the contract preflight failed: the engine state was not loaded.
-        if: ${{ always() && github.event.inputs.dry_run != 'true' && steps.contract_preflight.outcome == 'success' }}
-        run: |
-          set -euo pipefail
-          git config user.name "Purity Beans Engine"
-          git config user.email "engine@puritybeans.auto"
-          # No pull of main here: state is merged against engine-state inside
-          # engine_state save (ledger, posts, lessons and provenance record by record).
-          echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) run #${{ github.run_number }}" >> .last_run
-          git add .last_run
-          git add -f output/learning/ 2>/dev/null || true
-          # Publish slots run on separate GitHub runners, so keep today's and
-          # yesterday's generated media available for scheduled publishing/recovery.
-          # Prune older dated files before staging to bound repository growth.
-          python - <<'PRUNE'
-          import datetime, glob, os, re
-          from zoneinfo import ZoneInfo
-          cutoff = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).date() - datetime.timedelta(days=1)
-          removed = 0
-          for path in glob.glob("output/creative/*"):
-              m = re.search(r"(\d{4})-(\d{2})-(\d{2})", os.path.basename(path))
-              if not m:
-                  # The provenance registry is durable safety state, not a scratch
-                  # asset. Deleting it makes verified images appear unregistered on
-                  # the next scheduled runner and correctly blocks publication.
-                  if os.path.basename(path) == "jar_provenance.json":
-                      continue
-                  # Other undated files are scratch outputs; publishers only select
-                  # date-stamped assets, so these can be safely pruned.
-                  if os.path.isfile(path):
-                      os.remove(path)
-                      removed += 1
-                  continue
-              try:
-                  stamped = datetime.date(*(int(g) for g in m.groups()))
-              except ValueError:
-                  continue
-              if stamped < cutoff:
-                  os.remove(path)
-                  removed += 1
-          print(f"pruned {removed} creative files older than {cutoff}")
-          PRUNE
-          git add -f output/creative/ 2>/dev/null || true
-          ist_date=$(python -c 'import os; from content_generator.core.ist_dates import content_date_for_slot; print(content_date_for_slot(os.environ.get("FORCE_SLOT") or "generate").isoformat())')
-          git add -f "output/content_${ist_date}.json" 2>/dev/null || true
-          git add -f "output/blog_${ist_date}.json" "output/blog_${ist_date}.md" "output/blog_${ist_date}.html" "output/blog_${ist_date}.llms.txt" 2>/dev/null || true
-          git add -f output/reports/ 2>/dev/null || true
-          git add -f output/.running* 2>/dev/null || true
-          # main is protected; the engine's state commit goes to engine-state.
-          python -m content_generator.ops.engine_state save -m "chore: run ${{ github.run_number }} — validated content + learning data [skip ci]" \
-            || { echo "::error::Could not push validated run state to engine-state; publish slots cannot load persisted content."; exit 1; }
-
-      - name: Start the retry-unposted chain (cron-drop backstop)
-        # GitHub drops/delays schedule events (Oct 17: generate ran 4h late, the
-        # 09:53 morning cron never fired, retry-unposted's :07/:37 cron fired
-        # once). Kick the self-resuming retry after every generate/morning run so
-        # anything not yet live (incl. a dropped morning slot) is picked up.
-        if: ${{ always() && github.event.inputs.dry_run != 'true' && steps.contract_preflight.outcome == 'success' && (env.FORCE_SLOT == 'generate' || env.FORCE_SLOT == 'morning') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          dispatch_with_retry() {
-            local attempt=1
-            local max=4
-            while true; do
-              if "$@"; then
-                return 0
-              fi
-              if [ "$attempt" -ge "$max" ]; then
-                return 1
-              fi
-              echo "::warning::workflow dispatch failed (attempt ${attempt}/${max}); retrying"
-              sleep $((10 * attempt))
-              attempt=$((attempt + 1))
-            done
-          }
-          dispatch_with_retry gh workflow run retry-unposted.yml -R "$GITHUB_REPOSITORY" --ref main || { echo "::error::retry-unposted dispatch failed"; exit 1; }
-
-      - name: Alert on failure
-        if: ${{ failure() && github.event.inputs.dry_run != 'true' }}
-        env:
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          NURTURE_FROM_EMAIL: ${{ secrets.NURTURE_FROM_EMAIL }}
-        run: |
-          python - <<'PY'
-          import os
-          msg = (
-              "PURITY BEANS PIPELINE FAILED\n"
-              f"Run: {os.environ.get('GITHUB_RUN_NUMBER', '')}\n"
-              f"Logs: {os.environ.get('GITHUB_SERVER_URL', '')}/"
-              f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
-              f"{os.environ.get('GITHUB_RUN_ID', '')}"
-          )
-          from content_generator.scheduler.watchdog import alert_failure
-          delivered = alert_failure(msg)
-          if not delivered:
-              raise SystemExit("Failure alert could not be delivered through any configured remote channel.")
-          print("Failure alert delivered through a configured remote channel.")
-          PY
-          echo "Pipeline failed — check logs at: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add engine_v2/state config/publishing_pause.json || true
+          if git diff --cached --quiet; then echo "State unchanged."; exit 0; fi
+          git commit -m "content state $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
