@@ -12,12 +12,13 @@ import argparse
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .core import ShadowEngine
 from .ideas import fallback_idea
 from .media import resolve_media_url
+from .persistence import StateCorrupt, StateStore
 from .publishers import AUTH_HELD, Publisher
 from .report import build_daily_report
 from .research import build_research_brief
@@ -43,6 +44,8 @@ def main(argv=None) -> int:
     d.add_argument("--media-url", default="")
     d.add_argument("--media-sha", default="",
                    help="commit SHA pinning approved media JPEGs")
+    d.add_argument("--state-dir", default="engine_v2/state",
+                   help="repo-committed state directory")
     w = sub.add_parser("weekly"); w.add_argument("--start", required=True)
     r = sub.add_parser("research"); r.add_argument("--start", required=True)
     v = sub.add_parser("video"); v.add_argument("--date", required=True)
@@ -86,10 +89,26 @@ def main(argv=None) -> int:
         return 0
 
     day = date.fromisoformat(args.date)
-    idea = fallback_idea(day)
+    store = StateStore(args.state_dir)
+    try:
+        state = store.load()
+    except StateCorrupt as exc:
+        print(f"{day} failed: state_corrupt:{exc}"); return 2
+    existing = state["days"].get(day.isoformat())
+    if existing and any(p.get("state") in ("published", "link_verified")
+                        for p in existing.get("pieces", {}).values()):
+        print(f"{day} existing published record; not republishing")
+        for platform, piece in existing["pieces"].items():
+            print(platform, "|", piece.get("state"), "|",
+                  piece.get("reason", ""), "|", piece.get("url", ""))
+        return 0
+    history = [h["hook"] for h in state["history"]
+               if day - timedelta(days=30) <= date.fromisoformat(h["day"]) < day]
+    idea = fallback_idea(day, history)
     if idea is None:
         print(f"{day} held: no_safe_idea"); return 2
-    engine = ShadowEngine()
+    engine = ShadowEngine(history=[(date.fromisoformat(h["day"]), h["hook"])
+                                   for h in state["history"]])
     health = {p: "auth_held" for p in AUTH_HELD}
     pack = engine.build_pack(day, idea, pause_config=pause, env=env,
                              platform_health=health)
@@ -103,7 +122,35 @@ def main(argv=None) -> int:
     for piece in pack.pieces.values():
         publisher.publish(piece, mode="live" if args.live else "dry_run",
                           media_url=media_url)
-    print(build_daily_report(pack))
+    report = build_daily_report(pack)
+    print(report)
+    ist = timezone(timedelta(hours=5, minutes=30))
+    record = {
+        "day": day.isoformat(),
+        "idea": {"idea_id": idea.idea_id, "hook": idea.hook, "body": idea.body},
+        "idea_source": "fallback_bank",
+        "mode": "live" if args.live else "dry_run",
+        "pack_hold": pack.pack_hold,
+        "media_url": media_url,
+        "recorded_at": datetime.now(ist).isoformat(),
+        "pieces": {name: {"state": piece.state.value, "reason": piece.reason,
+                          "text": piece.text,
+                          "idempotency_key": piece.idempotency_key,
+                          "url": piece.url, "web_verified": piece.web_verified,
+                          "app_link_ok": piece.app_link_ok,
+                          "history": piece.history}
+                   for name, piece in pack.pieces.items()},
+        "report": f"reports/{day.isoformat()}.md",
+    }
+    state["days"][day.isoformat()] = record
+    if not pack.pack_hold:
+        state["history"] = [h for h in state["history"]
+                            if h["day"] != day.isoformat()]
+        state["history"].append({"day": day.isoformat(), "hook": idea.hook,
+                                 "idea_id": idea.idea_id})
+        state["history"].sort(key=lambda h: h["day"])
+    store.save(state)
+    store.write_report(day.isoformat(), report + "\n")
     return 0
 
 
