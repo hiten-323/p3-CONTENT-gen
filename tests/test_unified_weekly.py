@@ -160,3 +160,23 @@ def test_live_facebook_graph_flow_mock_resolves_page_token():
     assert piece.url == "https://www.facebook.com/111/posts/222"
     assert calls[0][0].endswith("/111/photos")
     assert calls[0][2]["Authorization"] == "Bearer page-token"
+
+
+def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
+    from engine_v2.cli import main
+    from engine_v2.persistence import StateStore
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
+    state_dir = tmp_path / "state"
+    assert main(["daily", "--date", "2026-12-22",
+                 "--state-dir", str(state_dir)]) == 0
+    state = StateStore(state_dir).load()
+    record = state["days"]["2026-12-22"]
+    assert record["idea"]["hook"]
+    assert record["mode"] == "dry_run"
+    assert set(record["pieces"]) == {"instagram", "facebook", "threads",
+                                     "youtube_shorts", "linkedin"}
+    assert record["pieces"]["threads"]["reason"] == "auth_held"
+    assert (state_dir / "reports" / "2026-12-22.md").is_file()
+    assert state["history"][0]["day"] == "2026-12-22"
