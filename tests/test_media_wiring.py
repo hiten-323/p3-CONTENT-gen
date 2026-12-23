@@ -50,3 +50,28 @@ def test_resolve_fails_closed():
     ok = resolve_media_url(day, SHA, items=[ITEM],
                            opener=lambda u: (200, "image/jpeg"))
     assert ok.startswith("https://raw.githubusercontent.com/")
+
+
+def test_manifest_public_urls_official_cdn():
+    items = load_manifest()
+    assert all(i.public_url.startswith(
+        "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/")
+               for i in items)
+    # External route needs no commit SHA and passes HEAD gate.
+    assert media_url(items[0], "") == items[0].public_url
+    assert head_ok(items[0].public_url,
+                   opener=lambda u: (200, "image/jpeg"))
+    assert not head_ok("https://cdn.shopify.com.evil.example/x.jpg",
+                       opener=lambda u: (200, "image/jpeg"))
+
+
+def test_ensure_jpegs_external_route_noop(tmp_path):
+    import shutil
+    from pathlib import Path
+    from engine_v2.media import ensure_jpegs
+    (tmp_path / "config").mkdir()
+    shutil.copy("config/media.json", tmp_path / "config/media.json")
+    out = ensure_jpegs(tmp_path)
+    assert len(out) == 4 and all(u.startswith("https://") for u in out)
+    assert (tmp_path / "brand_assets/media").is_dir()
+    assert not list((tmp_path / "brand_assets/media").glob("*.jpg"))
