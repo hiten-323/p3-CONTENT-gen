@@ -264,6 +264,7 @@ def test_cli_partial_retry_never_double_posts_and_verifies_links(tmp_path, monke
     (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
     state_dir = tmp_path / "state"
     posted = []
+    attempts = {"instagram": 0}
 
     class FakePub:
         def __init__(self, env=None):
@@ -273,10 +274,11 @@ def test_cli_partial_retry_never_double_posts_and_verifies_links(tmp_path, monke
             if piece.state is not State.SCHEDULED:
                 return piece
             posted.append(piece.platform)
+            attempts[piece.platform] = attempts.get(piece.platform, 0) + 1
             if piece.platform == "linkedin":
                 piece.url = "https://www.linkedin.com/feed/update/urn:li:share:1/"
                 piece.transition(State.PUBLISHED, "published_unverified")
-            elif piece.platform == "instagram" and len([p for p in posted if p == "instagram"]) == 1:
+            elif piece.platform == "instagram" and attempts["instagram"] == 1:
                 piece.fail(FailReason.PUBLISH_ERROR, "HTTP500:temp")
             else:
                 piece.url = f"https://www.{piece.platform}.com/p/123/"
