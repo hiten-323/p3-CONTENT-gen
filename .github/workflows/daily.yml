@@ -57,8 +57,12 @@ jobs:
           python -m pytest tests -q
       - name: Load persisted state (engine-state)
         run: |
-          if git fetch origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
-            git checkout refs/remotes/origin/engine-state -- engine_v2/state 2>/dev/null || echo "No engine_v2/state on engine-state yet; using repo state."
+          if git fetch --depth=1 origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
+            if git checkout refs/remotes/origin/engine-state -- engine_v2/state 2>/dev/null; then
+              git reset -q HEAD -- engine_v2/state || true
+            else
+              echo "No engine_v2/state on engine-state yet; using repo state."
+            fi
           else
             echo "No remote engine-state branch yet; using repo state."
           fi
@@ -94,17 +98,18 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -d engine_v2/state ]; then echo "No state directory."; exit 0; fi
-          STAGE="$(mktemp -d)"
-          BRANCH_DIR="$(mktemp -d)"
-          cp -R engine_v2/state "$STAGE/state"
-          if git fetch origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
+          TMP_ROOT="$(mktemp -d)"
+          STAGE="$TMP_ROOT/state"
+          BRANCH_DIR="$TMP_ROOT/tree"
+          cp -R engine_v2/state "$STAGE"
+          if git fetch --depth=1 origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
             git worktree add --detach "$BRANCH_DIR" refs/remotes/origin/engine-state
           else
             git worktree add --orphan -b engine-state "$BRANCH_DIR"
           fi
           mkdir -p "$BRANCH_DIR/engine_v2"
           rm -rf "$BRANCH_DIR/engine_v2/state"
-          cp -R "$STAGE/state" "$BRANCH_DIR/engine_v2/state"
+          cp -R "$STAGE" "$BRANCH_DIR/engine_v2/state"
           pushd "$BRANCH_DIR" >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -114,10 +119,11 @@ jobs:
           else
             git commit -m "content state $(TZ=Asia/Kolkata date +%F) [skip ci]"
             git push origin HEAD:refs/heads/engine-state || {
-              git pull --rebase origin engine-state
+              git fetch --depth=1 origin engine-state
+              git rebase FETCH_HEAD
               git push origin HEAD:refs/heads/engine-state
             }
           fi
           popd >/dev/null
           git worktree remove --force "$BRANCH_DIR" || true
-          rm -rf "$STAGE" "$BRANCH_DIR"
+          rm -rf "$TMP_ROOT"

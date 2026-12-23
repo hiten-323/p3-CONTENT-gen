@@ -95,7 +95,8 @@ def head_ok(url: str, opener=None) -> bool:
             status, ctype = opener(url)
         else:
             req = urllib.request.Request(url, method="HEAD", headers={
-                "User-Agent": "Mozilla/5.0 (PurePantryContentEngine)"})
+                "User-Agent": "Mozilla/5.0 (PurePantryContentEngine)",
+                "Accept": "image/jpeg, */*;q=0.8"})
             with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310
                 status = resp.status
                 ctype = resp.headers.get_content_type()
