@@ -201,6 +201,28 @@ def test_live_http_error_detail_redacts_secrets():
     assert "***" in piece.reason
 
 
+def test_live_error_detail_redacts_secret_sourced_ids_and_urns():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    env = {
+        "LINKEDIN_ACCESS_TOKEN": "super_secret_tok",
+        "LI_AUTHOR_URN": "urn:li:person:1y554Enr4U",
+    }
+
+    def boom(*_a):
+        raise urllib.error.HTTPError(
+            "https://api.linkedin.com/v2/ugcPosts", 422, "Unprocessable Entity", {},
+            io.BytesIO(b'{"message": "author urn:li:person:1y554Enr4U does not match"}'),
+        )
+
+    Publisher(env=env, transport=boom).publish(piece, mode="live")
+    assert piece.state is State.FAILED
+    assert "1y554Enr4U" not in piece.reason
+    assert "super_secret_tok" not in piece.reason
+    assert "***" in piece.reason
+
+
 def test_live_linkedin_refreshes_on_401():
     import io
     import urllib.error

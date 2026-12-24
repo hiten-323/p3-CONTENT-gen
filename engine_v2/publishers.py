@@ -62,9 +62,8 @@ class Publisher:
 
     def _redact(self, text: str) -> str:
         out = str(text or "")
-        for k, v in self.env.items():
-            if any(tok in k.upper() for tok in ("TOKEN", "SECRET", "KEY", "PASS")) \
-                    and isinstance(v, str) and len(v) >= 6:
+        for v in self.env.values():
+            if isinstance(v, str) and len(v) >= 6 and v.strip():
                 out = out.replace(v, "***")
                 quoted = urllib.parse.quote(v, safe="")
                 if quoted and quoted != v:
