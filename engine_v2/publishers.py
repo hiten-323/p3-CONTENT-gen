@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -58,6 +59,34 @@ class Publisher:
         self.form_transport = form_transport or transport or self._https_post_form
         self.sleep = sleep or (lambda _s: None)
 
+    def _redact(self, text: str) -> str:
+        out = str(text or "")
+        for k, v in self.env.items():
+            if any(tok in k.upper() for tok in ("TOKEN", "SECRET", "KEY", "PASS")) \
+                    and isinstance(v, str) and len(v) >= 6:
+                out = out.replace(v, "***")
+                quoted = urllib.parse.quote(v, safe="")
+                if quoted and quoted != v:
+                    out = out.replace(quoted, "***")
+        return " ".join(out.split())[:200]
+
+    def _exc_detail(self, exc: Exception) -> str:
+        if isinstance(exc, urllib.error.HTTPError):
+            msg = ""
+            try:
+                raw = exc.read().decode("utf-8", "replace").strip()
+                parsed = json.loads(raw) if raw.startswith("{") else {}
+                err = parsed.get("error") if isinstance(parsed, dict) else None
+                if isinstance(err, dict):
+                    msg = str(err.get("message") or raw)
+                else:
+                    msg = str(parsed.get("message") or raw)
+            except Exception:
+                msg = str(getattr(exc, "reason", "") or "")
+            cleaned = self._redact(msg)
+            return f"HTTP{exc.code}:{cleaned}" if cleaned else f"HTTP{exc.code}"
+        return self._redact(type(exc).__name__)
+
     @staticmethod
     def _https_post(url: str, payload: dict, headers: dict) -> dict:
         req = urllib.request.Request(
@@ -82,9 +111,36 @@ class Publisher:
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             return json.loads(resp.read(65536) or b"{}")
 
+    def _can_refresh_linkedin(self) -> bool:
+        return all(self.env.get(k) for k in
+                   ("LI_REFRESH_TOKEN", "LI_CLIENT_ID", "LI_CLIENT_SECRET"))
+
+    def _refresh_linkedin_token(self) -> str:
+        if not self._can_refresh_linkedin():
+            return ""
+        data = self.form_transport(
+            "https://www.linkedin.com/oauth/v2/accessToken",
+            {"grant_type": "refresh_token",
+             "refresh_token": self.env["LI_REFRESH_TOKEN"],
+             "client_id": self.env["LI_CLIENT_ID"],
+             "client_secret": self.env["LI_CLIENT_SECRET"]},
+            {},
+        )
+        token = str(data.get("access_token") or "").strip()
+        if token:
+            self.env["LINKEDIN_ACCESS_TOKEN"] = token
+        return token
+
     def missing_env(self, platform: str) -> list[str]:
-        return [k for k in REQUIRED_ENV.get(platform, ())
-                if not self.env.get(k)]
+        missing = [k for k in REQUIRED_ENV.get(platform, ())
+                   if not self.env.get(k)]
+        if platform == "linkedin" and "LINKEDIN_ACCESS_TOKEN" in missing \
+                and self._can_refresh_linkedin():
+            missing = [k for k in missing if k != "LINKEDIN_ACCESS_TOKEN"]
+        if platform == "facebook" and missing == ["FACEBOOK_PAGE_ID"] \
+                and self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN"):
+            return []
+        return missing
 
     def publish(self, piece: Piece, *, mode: str = "dry_run",
                 media_url: str = "") -> Piece:
@@ -111,30 +167,47 @@ class Publisher:
         try:
             result = self._dispatch(piece, media_url)
         except Exception as exc:  # fail closed, one attempt, no retry loop
-            piece.fail(FailReason.PUBLISH_ERROR, type(exc).__name__)
+            piece.fail(FailReason.PUBLISH_ERROR, self._exc_detail(exc))
             return piece
         if result.ok and result.url.startswith("https://"):
             piece.url = result.url
             piece.transition(State.PUBLISHED, "published_unverified")
         else:
-            piece.fail(FailReason.PUBLISH_ERROR, result.detail or "no_url")
+            piece.fail(FailReason.PUBLISH_ERROR, self._redact(result.detail) or "no_url")
         return piece
 
     def _dispatch(self, piece: Piece, media_url: str) -> PublishResult:
-        """Per-platform API calls. Each needs a live test before cutover."""
+        """Per-platform API calls."""
         p, env = piece.platform, self.env
         if p == "linkedin":
-            data = self.transport(
-                "https://api.linkedin.com/v2/ugcPosts",
-                {"author": env["LI_AUTHOR_URN"],
-                 "lifecycleState": "PUBLISHED",
-                 "specificContent": {"com.linkedin.ugc.ShareContent": {
-                     "shareCommentary": {"text": piece.text},
-                     "shareMediaCategory": "NONE"}},
-                 "visibility": {"com.linkedin.ugc.MemberNetworkVisibility":
-                                "PUBLIC"}},
-                {"Authorization": f"Bearer {env['LINKEDIN_ACCESS_TOKEN']}",
-                 "X-Restli-Protocol-Version": "2.0.0"})
+            token = env.get("LINKEDIN_ACCESS_TOKEN", "")
+            if not token:
+                token = self._refresh_linkedin_token()
+            if not token:
+                return PublishResult(False, "", "linkedin_token_missing")
+            payload = {
+                "author": env["LI_AUTHOR_URN"],
+                "lifecycleState": "PUBLISHED",
+                "specificContent": {"com.linkedin.ugc.ShareContent": {
+                    "shareCommentary": {"text": piece.text},
+                    "shareMediaCategory": "NONE"}},
+                "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
+            }
+            headers = lambda tok: {"Authorization": f"Bearer {tok}",
+                                   "X-Restli-Protocol-Version": "2.0.0"}
+            try:
+                data = self.transport("https://api.linkedin.com/v2/ugcPosts",
+                                      payload, headers(token))
+            except urllib.error.HTTPError as exc:
+                if exc.code == 401 and self._can_refresh_linkedin():
+                    fresh = self._refresh_linkedin_token()
+                    if fresh:
+                        data = self.transport("https://api.linkedin.com/v2/ugcPosts",
+                                              payload, headers(fresh))
+                    else:
+                        raise
+                else:
+                    raise
             urn = data.get("id", "")
             return PublishResult(bool(urn),
                                  f"https://www.linkedin.com/feed/update/{urn}/"
@@ -189,24 +262,39 @@ class Publisher:
         if not media_id:
             return PublishResult(False, "", self._err(data, "ig_publish_failed"))
         permalink = ""
-        try:
-            got = self.get_transport(f"{self._GRAPH}/{media_id}",
-                                     {"fields": "permalink"}, auth)
-            permalink = str(got.get("permalink") or "")
-        except Exception:
-            permalink = ""
+        for _ in range(2):
+            try:
+                got = self.get_transport(f"{self._GRAPH}/{media_id}",
+                                         {"fields": "permalink"}, auth)
+                permalink = str(got.get("permalink") or "")
+                if permalink:
+                    break
+            except Exception:
+                permalink = ""
+            self.sleep(2)
         return PublishResult(bool(permalink), permalink,
-                             "" if permalink else "ig_permalink_missing")
+                             "" if permalink else f"ig_permalink_missing:{media_id}")
 
     def _publish_facebook(self, piece: Piece, media_url: str) -> PublishResult:
-        page = self.env["FACEBOOK_PAGE_ID"]
+        page = self.env.get("FACEBOOK_PAGE_ID", "").strip()
         token = self.env["FACEBOOK_PAGE_ACCESS_TOKEN"]
         auth = {"Authorization": f"Bearer {token}"}
-        # Resolve a Page-scoped token exactly as old facebook.py did:
-        # /me id check, then GET /{page}?fields=access_token.
+        # Resolve Page ID and Page-scoped token when missing or user-scoped.
         try:
             me = self.get_transport(f"{self._GRAPH}/me", {"fields": "id"}, auth)
-            if str(me.get("id") or "") != str(page):
+            me_id = str(me.get("id") or "")
+            if not page:
+                accounts = self.get_transport(
+                    f"{self._GRAPH}/me/accounts", {"fields": "id,access_token"}, auth)
+                rows = accounts.get("data") if isinstance(accounts, dict) else None
+                if isinstance(rows, list) and rows:
+                    page = str(rows[0].get("id") or "")
+                    if rows[0].get("access_token"):
+                        token = str(rows[0]["access_token"])
+                        auth = {"Authorization": f"Bearer {token}"}
+                elif me_id:
+                    page = me_id
+            elif me_id != str(page):
                 got = self.get_transport(f"{self._GRAPH}/{page}",
                                          {"fields": "access_token"}, auth)
                 if got.get("access_token"):
@@ -214,6 +302,8 @@ class Publisher:
                     auth = {"Authorization": f"Bearer {token}"}
         except Exception:
             pass  # fall through with configured token; publish call decides
+        if not page:
+            return PublishResult(False, "", "facebook_page_id_unresolved")
         data = self.form_transport(
             f"{self._GRAPH}/{page}/photos",
             {"message": piece.text, "url": media_url}, auth)

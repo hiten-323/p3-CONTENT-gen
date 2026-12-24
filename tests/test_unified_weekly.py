@@ -180,3 +180,159 @@ def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
     assert record["pieces"]["threads"]["reason"] == "auth_held"
     assert (state_dir / "reports" / "2026-12-22.md").is_file()
     assert state["history"][0]["day"] == "2026-12-22"
+
+
+def test_live_http_error_detail_redacts_secrets():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    env = {"LINKEDIN_ACCESS_TOKEN": "super_secret_tok", "LI_AUTHOR_URN": "urn:li:person:x"}
+
+    def boom(*_a):
+        raise urllib.error.HTTPError(
+            "https://api.linkedin.com/v2/ugcPosts", 401, "Unauthorized", {},
+            io.BytesIO(b'{"message": "Invalid token super_secret_tok"}'),
+        )
+
+    Publisher(env=env, transport=boom).publish(piece, mode="live")
+    assert piece.state is State.FAILED
+    assert "HTTP401:" in piece.reason
+    assert "super_secret_tok" not in piece.reason
+    assert "***" in piece.reason
+
+
+def test_live_linkedin_refreshes_on_401():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    env = {
+        "LINKEDIN_ACCESS_TOKEN": "expired_tok",
+        "LI_AUTHOR_URN": "urn:li:person:x",
+        "LI_REFRESH_TOKEN": "ref_tok",
+        "LI_CLIENT_ID": "cid",
+        "LI_CLIENT_SECRET": "csec",
+    }
+    posts = []
+
+    def post(url, payload, headers):
+        posts.append(headers.get("Authorization"))
+        if len(posts) == 1:
+            raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, io.BytesIO(b'{}'))
+        return {"id": "urn:li:share:99"}
+
+    def form(url, payload, headers):
+        assert payload["grant_type"] == "refresh_token"
+        return {"access_token": "fresh_tok"}
+
+    Publisher(env=env, transport=post, form_transport=form).publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert posts == ["Bearer expired_tok", "Bearer fresh_tok"]
+
+
+def test_live_facebook_resolves_missing_page_id_from_me_accounts():
+    piece = _scheduled("facebook")
+    calls = []
+
+    def get(url, params, headers):
+        if url.endswith("/me"):
+            return {"id": "user1"}
+        if url.endswith("/me/accounts"):
+            return {"data": [{"id": "page777", "access_token": "pgtok"}]}
+        return {}
+
+    def form(url, payload, headers):
+        calls.append((url, headers["Authorization"]))
+        return {"post_id": "page777_888"}
+
+    env = {"FACEBOOK_PAGE_ACCESS_TOKEN": "usertok"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    assert pub.missing_env("facebook") == []
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.facebook.com/page777/posts/888"
+    assert calls == [("https://graph.facebook.com/v24.0/page777/photos", "Bearer pgtok")]
+
+
+def test_cli_partial_retry_never_double_posts_and_verifies_links(tmp_path, monkeypatch):
+    from engine_v2 import cli
+    from engine_v2.http_checker import LinkCheck
+    from engine_v2.persistence import StateStore
+    from engine_v2.state import FailReason
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
+    state_dir = tmp_path / "state"
+    posted = []
+    attempts = {"instagram": 0}
+
+    class FakePub:
+        def __init__(self, env=None):
+            self.calls = 0
+
+        def publish(self, piece, *, mode="dry_run", media_url=""):
+            if piece.state is not State.SCHEDULED:
+                return piece
+            posted.append(piece.platform)
+            attempts[piece.platform] = attempts.get(piece.platform, 0) + 1
+            if piece.platform == "linkedin":
+                piece.url = "https://www.linkedin.com/feed/update/urn:li:share:1/"
+                piece.transition(State.PUBLISHED, "published_unverified")
+            elif piece.platform == "instagram" and attempts["instagram"] == 1:
+                piece.fail(FailReason.PUBLISH_ERROR, "HTTP500:temp")
+            else:
+                piece.url = f"https://www.{piece.platform}.com/p/123/"
+                piece.transition(State.PUBLISHED, "published_unverified")
+            return piece
+
+    def fake_check(platform, url):
+        if platform == "linkedin":
+            return LinkCheck("web_verified", url, 200, "http_ok_allowlisted_host")
+        return LinkCheck("unreachable", url, 403, "http_403_cannot_verify")
+
+    monkeypatch.setattr(cli, "Publisher", FakePub)
+    monkeypatch.setattr(cli, "resolve_media_url", lambda *a, **k: "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/pb12.webp?width=1024")
+    monkeypatch.setattr(cli, "check_link", fake_check)
+
+    # First live run: instagram fails -> exit 1; linkedin reaches link_verified; facebook published_unverified (403 wall)
+    rc1 = cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)])
+    assert rc1 == 1
+    st1 = StateStore(state_dir).load()["days"]["2026-12-23"]["pieces"]
+    assert st1["linkedin"]["state"] == "link_verified"
+    assert st1["linkedin"]["web_verified"] is True
+    assert st1["facebook"]["state"] == "published"
+    assert st1["facebook"]["web_verified"] is False
+    assert st1["instagram"]["state"] == "failed"
+
+    # Second live run: only retries instagram; never re-posts linkedin/facebook -> exit 0
+    posted.clear()
+    rc2 = cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)])
+    assert rc2 == 0
+    assert posted == ["instagram"]
+    st2 = StateStore(state_dir).load()["days"]["2026-12-23"]["pieces"]
+    assert st2["instagram"]["state"] == "published"
+
+
+def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
+    import json
+    from engine_v2 import cli
+    from engine_v2.persistence import StateStore
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
+    (tmp_path / "config" / "research_seeds.json").write_text(json.dumps({
+        "version": 1,
+        "seeds": [{
+            "topic": "label check",
+            "angle": "Ultra Blend puts 80% Arabica and 20% chicory right on front.",
+            "body": "Bold is pure instant Robusta and Purica is freeze-dried gourmet Arabica.",
+            "source": "https://p3online.in",
+            "observed_at": "2026-12-22",
+        }],
+    }))
+    state_dir = tmp_path / "state"
+    assert cli.main(["daily", "--date", "2026-12-23", "--state-dir", str(state_dir)]) == 0
+    rec = StateStore(state_dir).load()["days"]["2026-12-23"]
+    assert rec["idea_source"] == "research_seeds"
+    assert "80% Arabica" in rec["idea"]["hook"]

@@ -43,6 +43,9 @@ jobs:
       FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS }}
       LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN }}
+      LI_REFRESH_TOKEN: ${{ secrets.LI_REFRESH_TOKEN }}
+      LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID }}
+      LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -52,41 +55,75 @@ jobs:
         run: |
           pip install -q pytest Pillow
           python -m pytest tests -q
+      - name: Load persisted state (engine-state)
+        run: |
+          if git fetch --depth=1 origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
+            if git checkout refs/remotes/origin/engine-state -- engine_v2/state 2>/dev/null; then
+              git reset -q HEAD -- engine_v2/state || true
+            else
+              echo "No engine_v2/state on engine-state yet; using repo state."
+            fi
+          else
+            echo "No remote engine-state branch yet; using repo state."
+          fi
       - name: Weekly plan (Mondays / manual)
         if: github.event.schedule == '43 0 * * 1'
         run: python -m engine_v2.cli weekly --start "$(TZ=Asia/Kolkata date +%F)"
-      - name: Approved media JPEGs (convert approved PNGs, commit, pin)
+      - name: Approved media JPEGs (verify manifest, never push to main)
         if: github.event.schedule == '23 4 * * *' || inputs.live == true
         run: |
           python -m engine_v2.media ensure-jpegs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add brand_assets/media
-          if git diff --cached --quiet; then echo "Media JPEGs already committed."; else
-            git commit -m "approved media JPEGs"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
           echo "MEDIA_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Daily pack
+        id: daily_pack
         env:
           INPUT_DATE: ${{ inputs.date }}
           INPUT_LIVE: ${{ inputs.live }}
         run: |
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
+          rc=0
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ]; then
-            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}"
+            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
           elif [ "$INPUT_LIVE" = "true" ]; then
-            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}"
+            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
           else
-            python -m engine_v2.cli daily --date "$DAY"
+            python -m engine_v2.cli daily --date "$DAY" || rc=$?
           fi
-      - name: Commit state if changed
+          if [ -f "engine_v2/state/reports/${DAY}.md" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            cat "engine_v2/state/reports/${DAY}.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
+      - name: Persist state to engine-state (if changed)
+        if: always() && (steps.daily_pack.outcome == 'success' || steps.daily_pack.outcome == 'failure')
         run: |
+          set -euo pipefail
+          if [ ! -d engine_v2/state ]; then echo "No state directory."; exit 0; fi
+          TMP_ROOT="$(mktemp -d)"
+          STAGE="$TMP_ROOT/state"
+          BRANCH_DIR="$TMP_ROOT/tree"
+          cp -R engine_v2/state "$STAGE"
+          if git fetch --depth=1 origin engine-state:refs/remotes/origin/engine-state 2>/dev/null; then
+            git worktree add --detach "$BRANCH_DIR" refs/remotes/origin/engine-state
+          else
+            git worktree add --orphan -b engine-state "$BRANCH_DIR"
+          fi
+          mkdir -p "$BRANCH_DIR/engine_v2"
+          rm -rf "$BRANCH_DIR/engine_v2/state"
+          cp -R "$STAGE" "$BRANCH_DIR/engine_v2/state"
+          pushd "$BRANCH_DIR" >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add engine_v2/state config/publishing_pause.json || true
-          if git diff --cached --quiet; then echo "State unchanged."; exit 0; fi
-          git commit -m "content state $(date -u +%F)"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git add engine_v2/state
+          if git diff --cached --quiet; then
+            echo "State unchanged on engine-state."
+          else
+            git commit -m "content state $(TZ=Asia/Kolkata date +%F) [skip ci]"
+            git push origin HEAD:refs/heads/engine-state || {
+              git fetch --depth=1 origin engine-state
+              git rebase FETCH_HEAD
+              git push origin HEAD:refs/heads/engine-state
+            }
+          fi
+          popd >/dev/null
+          git worktree remove --force "$BRANCH_DIR" || true
+          rm -rf "$TMP_ROOT"

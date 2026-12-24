@@ -71,6 +71,20 @@ def test_fallback_skips_recent_hooks():
     assert nxt is not None and nxt.hook != first.hook
 
 
+def test_fallback_bank_survives_31_consecutive_days():
+    history = []
+    seen_hooks = set()
+    for offset in range(31):
+        day = DAY + timedelta(days=offset)
+        recent = [h for d, h in history if day - timedelta(days=30) <= d < day]
+        idea = ideas.fallback_idea(day, recent)
+        assert idea is not None, f"exhausted on offset {offset}"
+        assert idea.hook not in seen_hooks
+        assert facts.validate_text(f"{idea.hook}\n\n{idea.body}") == []
+        seen_hooks.add(idea.hook)
+        history.append((day, idea.hook))
+
+
 # -- HTTP checker (mocked, no live network) ----------------------------------
 
 class _Resp:
@@ -246,6 +260,8 @@ def test_workflow_has_no_publish_secrets_or_old_paths():
                    "owner-override", "oneoff-ig-post", "repair-chicory"):
         assert banned not in text
     assert "engine_v2.cli" in text
+    assert "git push origin HEAD:main" not in text
+    assert "engine-state" in text
     # Threads/YouTube secrets are not wired: auth-held by owner choice.
     assert "THREADS_ACCESS_TOKEN" not in text
     assert "YOUTUBE_ACCESS_TOKEN" not in text

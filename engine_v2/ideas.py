@@ -53,6 +53,60 @@ _BANK: tuple[tuple[str, str], ...] = (
     ("Check the front of the jar first.",
      "Ultra Blend prints 80% Arabica and 20% chicory. "
      "A front-label ratio is a design decision we stand by."),
+    ("Instant coffee does not need guesswork.",
+     "Bold is pure instant Robusta and Purista is freeze-dried gourmet Robusta. "
+     "Both state bean and process in plain language."),
+    ("Why roast and freeze-dry solve different mornings.",
+     "Purica is freeze-dried gourmet Arabica while Bold is pure instant Robusta. "
+     "Different cups deserve clear labels on p3online.in."),
+    ("Two freeze-dried jars, two distinct beans.",
+     "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried gourmet Arabica. "
+     "Choosing starts with knowing which bean is in the jar."),
+    ("Not every drinker wants the same strength.",
+     "Bold delivers pure instant Robusta body, while Ultra Blend balances "
+     "80% Arabica with 20% chicory. Both ratios sit clearly on the jar."),
+    ("Transparency beats clever packaging lines.",
+     "Purity Beans by Pure Pantry Provisions lists exact composition upfront: "
+     "80% Arabica and 20% chicory in Ultra Blend, pure beans in the rest."),
+    ("From office pantries to home counters.",
+     "Distributor and retailer enquiries for Purity Beans jars are invited by DM "
+     "with full SKU details on p3online.in."),
+    ("Pick your coffee by process before price.",
+     "Spray-agglomerated or freeze-dried changes how coffee dissolves and tastes. "
+     "Purista and Purica use freeze-drying for gourmet Robusta and Arabica."),
+    ("Pure Arabica and Robusta never need disguise.",
+     "Purica is freeze-dried gourmet Arabica and Purista is freeze-dried gourmet Robusta. "
+     "Pure Pantry Provisions keeps every jar ingredient list plain."),
+    ("When you want chicory, ask for the split.",
+     "Ultra Blend is 80% Arabica and 20% chicory, printed cleanly on the pack "
+     "instead of hiding the proportion behind generic blend claims."),
+    ("Clean shelves start with five honest SKUs.",
+     "Bold, Purista, Purica, Prima, and Ultra Blend each serve a distinct preference "
+     "through Purity Beans on p3online.in."),
+    ("Share coffee you can actually explain.",
+     "Affiliates earn 10% and friends save 10% with an affiliate code across Purity Beans "
+     "instant and freeze-dried jars at p3online.in."),
+    ("Freeze-dried Robusta for stronger mornings.",
+     "Purista is freeze-dried gourmet Robusta from Purity Beans. "
+     "Clean bean identity with freeze-dried aroma preservation."),
+    ("Freeze-dried Arabica without mystery blends.",
+     "Purica is freeze-dried gourmet Arabica by Pure Pantry Provisions, "
+     "sold direct on p3online.in."),
+    ("A plain ingredient line builds repeat buyers.",
+     "Pure Pantry Provisions states Ultra Blend's 80% Arabica and 20% chicory split "
+     "upfront so households buy the exact cup they expect."),
+    ("Stock honest instant jars for your store.",
+     "Retailers and regional distributors looking for clearly labelled instant coffee "
+     "can reach Purity Beans directly by DM."),
+    ("Know when chicory belongs in your mug.",
+     "Ultra Blend combines 80% Arabica and 20% chicory with the ratio printed "
+     "right on the label for traditional coffee drinkers."),
+    ("Five questions answered on one jar back.",
+     "Bean type, freeze-dried vs agglomerated process, blend ratio, and store link "
+     "at p3online.in are all visible before checkout."),
+    ("Compare Robusta strength against Arabica smoothness.",
+     "Purista pairs freeze-drying with Robusta, while Purica pairs freeze-drying "
+     "with Arabica across Purity Beans jars."),
 )
 
 
