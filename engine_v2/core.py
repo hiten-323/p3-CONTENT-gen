@@ -92,8 +92,10 @@ class ShadowEngine:
     def build_pack(self, day: date, idea: Idea, *,
                    pause_config: dict | None = None,
                    env: dict | None = None,
-                   platform_health: dict[str, str] | None = None) -> Pack:
+                   platform_health: dict[str, str] | None = None,
+                   platform_variants: dict[str, str] | None = None) -> Pack:
         health = platform_health or {}
+        variants = platform_variants or {}
         pack = Pack(day=day, idea=idea)
 
         existing_idea = self._idea_by_day.get(day)
@@ -109,9 +111,12 @@ class ShadowEngine:
             if key in self._registry:            # idempotent rerun
                 pack.pieces[platform] = self._registry[key]
                 continue
-            piece = Piece(platform=platform,
-                          text=adapters.adapt(platform, idea.hook, idea.body),
-                          idempotency_key=key)
+            piece = Piece(
+                platform=platform,
+                text=adapters.adapt(platform, idea.hook, idea.body,
+                                    variant=variants.get(platform, "")),
+                idempotency_key=key,
+            )
             self._registry[key] = piece
             pack.pieces[platform] = piece
             self._gate(piece, pack.pack_hold, health.get(platform, "ok"))
