@@ -495,3 +495,103 @@ def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
     rec = StateStore(state_dir).load()["days"]["2026-12-23"]
     assert rec["idea_source"] == "research_seeds"
     assert "80% Arabica" in rec["idea"]["hook"]
+
+
+def test_live_instagram_extracts_nested_business_account_after_fb_me_id():
+    import io
+    import urllib.error
+    piece = _scheduled("instagram")
+    posted = []
+
+    def get(url, params, headers):
+        if url.endswith("/me"):
+            # FB User token /me returns FB user ID (not IG account ID)
+            return {"id": "999000111"}
+        if url.endswith("/me/accounts"):
+            return {"data": [{"id": "61569670577224",
+                              "instagram_business_account": {"id": "178414888888", "username": "puritybeans"}}]}
+        if url.endswith("/61569670577224"):
+            return {"instagram_business_account": {"id": "178414888888", "username": "puritybeans"}}
+        if url.endswith("/ig_c_ok"):
+            return {"status_code": "FINISHED"}
+        if url.endswith("/ig_m_ok"):
+            return {"permalink": "https://www.instagram.com/p/NESTED123/"}
+        return {}
+
+    def form(url, payload, headers):
+        posted.append(url)
+        if "/61569670577224/media" in url or "/999000111/media" in url:
+            raise urllib.error.HTTPError(
+                url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error": {"message": "Unsupported post request."}}'))
+        if url.endswith("/178414888888/media"):
+            return {"id": "ig_c_ok"}
+        if url.endswith("/178414888888/media_publish"):
+            return {"id": "ig_m_ok"}
+        return {}
+
+    env = {"INSTAGRAM_ACCESS_TOKEN": "igtok",
+           "INSTAGRAM_ACCOUNT_ID": "61569670577224",
+           "FACEBOOK_PAGE_ACCESS_TOKEN": "fbtok",
+           "FACEBOOK_PAGE_ID": "61569670577224"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.instagram.com/p/NESTED123/"
+    assert "https://graph.facebook.com/v24.0/178414888888/media" in posted
+
+
+def test_live_linkedin_posts_via_rest_posts_with_person_urn():
+    piece = _scheduled("linkedin")
+    calls = []
+
+    def post(url, payload, headers):
+        calls.append((url, payload, headers))
+        return {"id": "urn:li:share:777888"}
+
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok", "LI_AUTHOR_URN": "urn:li:person:1y554Enr4U"}
+    pub = Publisher(env=env, transport=post)
+    pub.publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:777888/"
+    assert calls[0][0] == "https://api.linkedin.com/rest/posts"
+    assert calls[0][1]["author"] == "urn:li:person:1y554Enr4U"
+    assert calls[0][1]["commentary"] == piece.text
+    assert calls[0][2]["X-Restli-Protocol-Version"] == "2.0.0"
+    assert calls[0][2]["LinkedIn-Version"].isdigit()
+
+
+def test_live_linkedin_falls_back_to_userinfo_and_ugcposts_on_422():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    calls = []
+
+    def get(url, params, headers):
+        if url.endswith("/v2/me"):
+            raise urllib.error.HTTPError(
+                url, 403, "Forbidden", {},
+                io.BytesIO(b'{"message": "Not enough permissions"}'))
+        if url.endswith("/v2/userinfo"):
+            return {"sub": "oidcSub99"}
+        return {}
+
+    def post(url, payload, headers):
+        calls.append((url, payload["author"]))
+        if url.endswith("/rest/posts"):
+            raise urllib.error.HTTPError(
+                url, 422, "Unprocessable Entity", {},
+                io.BytesIO(b'{"message": "author rejected"}'))
+        return {"id": "urn:li:share:555"}
+
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok", "LI_AUTHOR_URN": "urn:li:person:old"}
+    pub = Publisher(env=env, transport=post, get_transport=get)
+    pub.publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:555/"
+    assert calls == [
+        ("https://api.linkedin.com/rest/posts", "urn:li:person:old"),
+        ("https://api.linkedin.com/rest/posts", "urn:li:person:oidcSub99"),
+        ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:oidcSub99"),
+    ]
+
