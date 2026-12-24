@@ -124,11 +124,14 @@ class Publisher:
                 return f"urn:li:member:{mid}"
             self.diag.append("li_me:non_numeric" if mid else "li_me:no_id")
         except Exception as exc:
-            self.diag.append(f"li_me:{self._exc_detail(exc).split(':')[0]}")
+            self.diag.append(f"li_me:{self._exc_detail(exc)}")
         return ""
 
     def _instagram_account_id(self, ig_auth: dict) -> str:
         """Resolve IG user ID from token, or the linked IG account on the FB Page."""
+        acct = str(self.env.get("INSTAGRAM_ACCOUNT_ID") or "").strip()
+        self.diag.append("ig_acct:" + (
+            "digits" if acct.isdigit() else "other" if acct else "empty"))
         try:
             me = self.get_transport(
                 f"{self._GRAPH}/me", {"fields": "id,username"}, ig_auth)
@@ -138,12 +141,26 @@ class Publisher:
                 return mid
             self.diag.append("ig_me:no_user" if mid.isdigit() else "ig_me:bad_id")
         except Exception as exc:
-            self.diag.append(f"ig_me:{self._exc_detail(exc).split(':')[0]}")
+            self.diag.append(f"ig_me:{self._exc_detail(exc)}")
         fb_token = str(self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN") or "").strip()
         if not fb_token:
             self.diag.append("fb_ig:no_token")
             return ""
         fb_auth = {"Authorization": f"Bearer {fb_token}"}
+        try:
+            accounts = self.get_transport(
+                f"{self._GRAPH}/me/accounts",
+                {"fields": "id,instagram_account_id"}, fb_auth)
+            rows = accounts.get("data") if isinstance(accounts, dict) else None
+            if isinstance(rows, list):
+                for row in rows:
+                    ig_id = str(row.get("instagram_account_id") or "").strip()
+                    if ig_id.isdigit():
+                        self.diag.append("fb_accounts:ok")
+                        return ig_id
+            self.diag.append("fb_accounts:none")
+        except Exception as exc:
+            self.diag.append(f"fb_accounts:{self._exc_detail(exc)}")
         try:
             page = str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()
             if not page:
@@ -162,7 +179,7 @@ class Publisher:
             else:
                 self.diag.append("fb_page:bad_id")
         except Exception as exc:
-            self.diag.append(f"fb_ig:{self._exc_detail(exc).split(':')[0]}")
+            self.diag.append(f"fb_ig:{self._exc_detail(exc)}")
         return ""
 
     def _can_refresh_linkedin(self) -> bool:
@@ -198,6 +215,7 @@ class Publisher:
 
     def publish(self, piece: Piece, *, mode: str = "dry_run",
                 media_url: str = "") -> Piece:
+        self.diag = []
         if piece.state is not State.SCHEDULED:
             return piece
         if mode != "live":
@@ -223,7 +241,7 @@ class Publisher:
         except Exception as exc:  # fail closed, one attempt, no retry loop
             detail = self._exc_detail(exc)
             if self.diag:
-                detail += " [" + ";".join(self.diag[:6]) + "]"
+                detail += " [" + ";".join(self.diag[:8]) + "]"
             piece.fail(FailReason.PUBLISH_ERROR, detail)
             return piece
         if result.ok and result.url.startswith("https://"):
@@ -232,7 +250,7 @@ class Publisher:
         else:
             detail = self._redact(result.detail) or "no_url"
             if self.diag:
-                detail += " [" + ";".join(self.diag[:6]) + "]"
+                detail += " [" + ";".join(self.diag[:8]) + "]"
             piece.fail(FailReason.PUBLISH_ERROR, detail)
         return piece
 
@@ -246,6 +264,8 @@ class Publisher:
             if not token:
                 return PublishResult(False, "", "linkedin_token_missing")
             author = str(env.get("LI_AUTHOR_URN") or "").strip()
+            self.diag.append("li_author:" + (
+                author.split(":")[2] if author.startswith("urn:li:") else "other"))
             payload = {
                 "author": author,
                 "lifecycleState": "PUBLISHED",
