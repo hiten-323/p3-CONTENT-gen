@@ -58,6 +58,7 @@ class Publisher:
         self.get_transport = get_transport or self._https_get
         self.form_transport = form_transport or transport or self._https_post_form
         self.sleep = sleep or (lambda _s: None)
+        self.diag: list[str] = []
 
     def _redact(self, text: str) -> str:
         out = str(text or "")
@@ -119,9 +120,11 @@ class Publisher:
                 {"Authorization": f"Bearer {token}"})
             mid = str(me.get("id") or "").strip()
             if mid.isdigit():
+                self.diag.append("li_me:numeric")
                 return f"urn:li:member:{mid}"
-        except Exception:
-            pass
+            self.diag.append("li_me:non_numeric" if mid else "li_me:no_id")
+        except Exception as exc:
+            self.diag.append(f"li_me:{self._exc_detail(exc).split(':')[0]}")
         return ""
 
     def _instagram_account_id(self, ig_auth: dict) -> str:
@@ -131,11 +134,14 @@ class Publisher:
                 f"{self._GRAPH}/me", {"fields": "id,username"}, ig_auth)
             mid = str(me.get("id") or "").strip()
             if mid.isdigit() and me.get("username"):
+                self.diag.append("ig_me:ok")
                 return mid
-        except Exception:
-            pass
+            self.diag.append("ig_me:no_user" if mid.isdigit() else "ig_me:bad_id")
+        except Exception as exc:
+            self.diag.append(f"ig_me:{self._exc_detail(exc).split(':')[0]}")
         fb_token = str(self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN") or "").strip()
         if not fb_token:
+            self.diag.append("fb_ig:no_token")
             return ""
         fb_auth = {"Authorization": f"Bearer {fb_token}"}
         try:
@@ -150,9 +156,13 @@ class Publisher:
                     {"fields": "instagram_account_id"}, fb_auth)
                 ig_id = str(got.get("instagram_account_id") or "").strip()
                 if ig_id.isdigit():
+                    self.diag.append("fb_ig:ok")
                     return ig_id
-        except Exception:
-            pass
+                self.diag.append("fb_ig:none")
+            else:
+                self.diag.append("fb_page:bad_id")
+        except Exception as exc:
+            self.diag.append(f"fb_ig:{self._exc_detail(exc).split(':')[0]}")
         return ""
 
     def _can_refresh_linkedin(self) -> bool:
@@ -211,13 +221,19 @@ class Publisher:
         try:
             result = self._dispatch(piece, media_url)
         except Exception as exc:  # fail closed, one attempt, no retry loop
-            piece.fail(FailReason.PUBLISH_ERROR, self._exc_detail(exc))
+            detail = self._exc_detail(exc)
+            if self.diag:
+                detail += " [" + ";".join(self.diag[:6]) + "]"
+            piece.fail(FailReason.PUBLISH_ERROR, detail)
             return piece
         if result.ok and result.url.startswith("https://"):
             piece.url = result.url
             piece.transition(State.PUBLISHED, "published_unverified")
         else:
-            piece.fail(FailReason.PUBLISH_ERROR, self._redact(result.detail) or "no_url")
+            detail = self._redact(result.detail) or "no_url"
+            if self.diag:
+                detail += " [" + ";".join(self.diag[:6]) + "]"
+            piece.fail(FailReason.PUBLISH_ERROR, detail)
         return piece
 
     def _dispatch(self, piece: Piece, media_url: str) -> PublishResult:
@@ -249,6 +265,7 @@ class Publisher:
                          "X-Restli-Protocol-Version": "2.0.0"})
                     break
                 except urllib.error.HTTPError as exc:
+                    self.diag.append(f"li_post:HTTP{exc.code}")
                     if exc.code == 401 and not refreshed \
                             and self._can_refresh_linkedin():
                         refreshed = True
@@ -294,10 +311,14 @@ class Publisher:
         auth = {"Authorization": f"Bearer {token}"}
 
         def create_container(account_id: str) -> dict:
-            return self.form_transport(
-                f"{self._GRAPH}/{account_id}/media",
-                {"image_url": media_url, "caption": piece.text,
-                 "access_token": token}, auth)
+            try:
+                return self.form_transport(
+                    f"{self._GRAPH}/{account_id}/media",
+                    {"image_url": media_url, "caption": piece.text,
+                     "access_token": token}, auth)
+            except urllib.error.HTTPError as exc:
+                self.diag.append(f"ig_media_create:HTTP{exc.code}")
+                raise
 
         try:
             data = create_container(acct)
@@ -325,9 +346,13 @@ class Publisher:
             if attempt == 12:
                 return PublishResult(False, "", "ig_container_timeout")
             self.sleep(5)
-        data = self.form_transport(
-            f"{self._GRAPH}/{acct}/media_publish",
-            {"creation_id": container, "access_token": token}, auth)
+        try:
+            data = self.form_transport(
+                f"{self._GRAPH}/{acct}/media_publish",
+                {"creation_id": container, "access_token": token}, auth)
+        except urllib.error.HTTPError as exc:
+            self.diag.append(f"ig_media_publish:HTTP{exc.code}")
+            raise
         media_id = str(data.get("id") or "")
         if not media_id:
             return PublishResult(False, "", self._err(data, "ig_publish_failed"))
