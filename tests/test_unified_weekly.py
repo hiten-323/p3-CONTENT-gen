@@ -595,3 +595,43 @@ def test_live_linkedin_falls_back_to_userinfo_and_ugcposts_on_422():
         ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:oidcSub99"),
     ]
 
+
+def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    calls = []
+
+    def get(url, params, headers):
+        if url.endswith("/v2/me"):
+            raise urllib.error.HTTPError(
+                url, 403, "Forbidden", {},
+                io.BytesIO(b'{"message": "Not enough permissions"}'))
+        if url.endswith("/v2/userinfo"):
+            return {"sub": "resolvedMember42"}
+        return {}
+
+    def post(url, payload, headers):
+        calls.append((url, payload["author"]))
+        if url.endswith("/rest/posts"):
+            raise urllib.error.HTTPError(
+                url, 403, "Forbidden", {},
+                io.BytesIO(b'{"message": "", "status": 403}'))
+        if payload["author"] == "urn:li:person:1y554Enr4U":
+            raise urllib.error.HTTPError(
+                url, 422, "Unprocessable Entity", {},
+                io.BytesIO(b'{"message": "author does not match urn:li:member"}'),
+            )
+        return {"id": "urn:li:share:424242"}
+
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok", "LI_AUTHOR_URN": "urn:li:person:1y554Enr4U"}
+    pub = Publisher(env=env, transport=post, get_transport=get)
+    pub.publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:424242/"
+    assert calls == [
+        ("https://api.linkedin.com/rest/posts", "urn:li:person:1y554Enr4U"),
+        ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:1y554Enr4U"),
+        ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:resolvedMember42"),
+    ]
+
