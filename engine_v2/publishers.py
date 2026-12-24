@@ -398,8 +398,9 @@ class Publisher:
             li_version = self._linkedin_api_version()
             refreshed = False
             author_retried = False
+            ugc_author_retried = False
             use_ugc_fallback = False
-            for _ in range(4):
+            for _ in range(5):
                 if use_ugc_fallback:
                     endpoint = "https://api.linkedin.com/v2/ugcPosts"
                     headers = {
@@ -452,9 +453,16 @@ class Publisher:
                         if derived and derived != author:
                             author = derived
                             continue
-                    if not use_ugc_fallback and exc.code in (404, 422, 426):
+                    if not use_ugc_fallback and exc.code in (403, 404, 422, 426):
                         use_ugc_fallback = True
                         continue
+                    if use_ugc_fallback and exc.code in (403, 422) \
+                            and not ugc_author_retried:
+                        ugc_author_retried = True
+                        derived = self._linkedin_member_urn(token, author)
+                        if derived and derived != author:
+                            author = derived
+                            continue
                     raise
             else:
                 return PublishResult(False, "", "linkedin_no_response")
