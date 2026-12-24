@@ -19,6 +19,7 @@ for a platform stays disabled unless its env is fully configured.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import urllib.error
@@ -59,10 +60,17 @@ class Publisher:
         self.form_transport = form_transport or transport or self._https_post_form
         self.sleep = sleep or (lambda _s: None)
         self.diag: list[str] = []
+        self._extra_secrets: set[str] = set()
+
+    def _mask(self, value: str) -> str:
+        s = str(value or "").strip()
+        if len(s) >= 6:
+            self._extra_secrets.add(s)
+        return s
 
     def _redact(self, text: str) -> str:
         out = str(text or "")
-        for v in self.env.values():
+        for v in list(self.env.values()) + list(self._extra_secrets):
             if isinstance(v, str) and len(v) >= 6 and v.strip():
                 out = out.replace(v, "***")
                 quoted = urllib.parse.quote(v, safe="")
@@ -93,7 +101,12 @@ class Publisher:
             url, data=json.dumps(payload).encode(), method="POST",
             headers={"Content-Type": "application/json", **headers})
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
-            return json.loads(resp.read(65536) or b"{}")
+            data = json.loads(resp.read(65536) or b"{}")
+            if isinstance(data, dict) and not data.get("id"):
+                restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
+                if restli:
+                    data["id"] = str(restli).strip()
+            return data
 
     @staticmethod
     def _https_post_form(url: str, payload: dict, headers: dict) -> dict:
@@ -109,82 +122,194 @@ class Publisher:
         full = url + "?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(full, method="GET", headers=headers)
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
-            return json.loads(resp.read(65536) or b"{}")
+            data = json.loads(resp.read(65536) or b"{}")
+            if isinstance(data, dict) and not data.get("id"):
+                restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
+                if restli:
+                    data["id"] = str(restli).strip()
+            return data
+
+    def _linkedin_api_version(self) -> str:
+        override = str(self.env.get("LI_API_VERSION") or "").strip()
+        if override:
+            return override
+        today = datetime.date.today()
+        prev_month = today.replace(day=1) - datetime.timedelta(days=1)
+        return prev_month.strftime("%Y%m")
 
     def _linkedin_member_urn(self, token: str, author: str = "") -> str:
-        """Resolve a member URN when the configured author URN is rejected."""
+        """Resolve a member/person URN when the configured author URN is rejected."""
         if author.startswith("urn:li:person:"):
             mid = author.split(":", 3)[3].strip()
             if mid.isdigit():
                 self.diag.append("li_urn:converted")
                 return f"urn:li:member:{mid}"
+        auth_header = {"Authorization": f"Bearer {token}"}
         try:
             me = self.get_transport(
-                "https://api.linkedin.com/v2/me", {},
-                {"Authorization": f"Bearer {token}"})
-            mid = str(me.get("id") or "").strip()
+                "https://api.linkedin.com/v2/me", {}, auth_header)
+            mid = self._mask(str(me.get("id") or "").strip())
             if mid.isdigit():
                 self.diag.append("li_me:numeric")
                 return f"urn:li:member:{mid}"
-            self.diag.append("li_me:non_numeric" if mid else "li_me:no_id")
+            if mid:
+                self.diag.append("li_me:non_numeric")
+                return f"urn:li:person:{mid}"
+            self.diag.append("li_me:no_id")
         except Exception as exc:
             self.diag.append(f"li_me:{self._exc_detail(exc)}")
+        try:
+            info = self.get_transport(
+                "https://api.linkedin.com/v2/userinfo", {}, auth_header)
+            sub = self._mask(str(info.get("sub") or "").strip())
+            if sub:
+                self.diag.append("li_userinfo:sub")
+                return f"urn:li:member:{sub}" if sub.isdigit() else f"urn:li:person:{sub}"
+            self.diag.append("li_userinfo:no_sub")
+        except Exception as exc:
+            self.diag.append(f"li_userinfo:{self._exc_detail(exc)}")
         return ""
 
-    def _instagram_account_id(self, ig_auth: dict) -> str:
-        """Resolve IG user ID from token, or the linked IG account on the FB Page."""
+    @staticmethod
+    def _extract_ig_id(val) -> str:
+        if isinstance(val, dict):
+            val = val.get("id")
+        s = str(val or "").strip()
+        return s if s.isdigit() else ""
+
+    def _instagram_account_candidates(self, ig_auth: dict) -> list[tuple[str, str, dict]]:
+        """Collect IG Business/User ID candidates without trusting a FB /me ID blindly."""
         acct = str(self.env.get("INSTAGRAM_ACCOUNT_ID") or "").strip()
+        ig_token = str(self.env.get("INSTAGRAM_ACCESS_TOKEN") or "").strip()
         self.diag.append("ig_acct:" + (
             "digits" if acct.isdigit() else "other" if acct else "empty"))
+        me_id = ""
         try:
             me = self.get_transport(
                 f"{self._GRAPH}/me", {"fields": "id"}, ig_auth)
-            mid = str(me.get("id") or "").strip()
+            mid = self._mask(str(me.get("id") or "").strip())
             if mid.isdigit():
                 self.diag.append("ig_me:ok")
-                return mid
-            self.diag.append("ig_me:bad_id")
+                me_id = mid
+            else:
+                self.diag.append("ig_me:bad_id")
         except Exception as exc:
             self.diag.append(f"ig_me:{self._exc_detail(exc)}")
+
+        linked_ids: list[str] = []
         fb_token = str(self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN") or "").strip()
-        if not fb_token:
+        tokens: list[tuple[str, str, dict]] = [("ig", ig_token, ig_auth)]
+        if fb_token and fb_token != ig_token:
+            tokens.append(("fb", fb_token, {"Authorization": f"Bearer {fb_token}"}))
+        elif not fb_token:
             self.diag.append("fb_ig:no_token")
-            return ""
-        fb_auth = {"Authorization": f"Bearer {fb_token}"}
-        for field in ("instagram_business_account", "instagram_account_id"):
+
+        page_ids: list[str] = []
+        for candidate in (acct, str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()):
+            if candidate.isdigit() and candidate not in page_ids:
+                page_ids.append(candidate)
+
+        field_specs = (
+            "instagram_business_account{id,username},connected_instagram_account{id,username}",
+            "instagram_business_account",
+            "connected_instagram_account",
+            "instagram_account_id",
+        )
+        field_keys = ("instagram_business_account", "connected_instagram_account", "instagram_account_id")
+
+        def add_linked(ig_id: str) -> None:
+            ig_id = self._mask(ig_id)
+            if ig_id and ig_id not in linked_ids:
+                linked_ids.append(ig_id)
+
+        for tlabel, _tok, auth_hdr in tokens:
             try:
-                accounts = self.get_transport(
-                    f"{self._GRAPH}/me/accounts",
-                    {"fields": "id," + field}, fb_auth)
+                acct_spec = "id," + field_specs[0]
+                accounts = None
+                for spec in (acct_spec, "id,instagram_business_account", "id,instagram_account_id"):
+                    try:
+                        accounts = self.get_transport(
+                            f"{self._GRAPH}/me/accounts", {"fields": spec}, auth_hdr)
+                        break
+                    except urllib.error.HTTPError as exc:
+                        if exc.code == 400 and spec != "id,instagram_account_id":
+                            continue
+                        raise
                 rows = accounts.get("data") if isinstance(accounts, dict) else None
                 if isinstance(rows, list):
-                    for row in rows:
-                        ig_id = str(row.get(field) or "").strip()
-                        if ig_id.isdigit():
-                            self.diag.append(f"fb_accounts:{field}")
-                            return ig_id
-                self.diag.append("fb_accounts:none")
+                    ordered = [r for r in rows if isinstance(r, dict) and str(r.get("id") or "") in page_ids]
+                    ordered += [r for r in rows if isinstance(r, dict) and r not in ordered]
+                    found_here = False
+                    for row in ordered:
+                        for fk in field_keys:
+                            ig_id = self._extract_ig_id(row.get(fk))
+                            if ig_id:
+                                add_linked(ig_id)
+                                self.diag.append(f"{tlabel}_accounts:{fk}")
+                                found_here = True
+                    if not found_here:
+                        self.diag.append(f"{tlabel}_accounts:none")
             except Exception as exc:
-                self.diag.append(f"fb_accounts:{field}:{self._exc_detail(exc)}")
-            try:
-                page = str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()
-                if not page:
-                    me = self.get_transport(
-                        f"{self._GRAPH}/me", {"fields": "id"}, fb_auth)
-                    page = str(me.get("id") or "").strip()
-                if page.isdigit():
-                    got = self.get_transport(
-                        f"{self._GRAPH}/{page}", {"fields": field}, fb_auth)
-                    ig_id = str(got.get(field) or "").strip()
-                    if ig_id.isdigit():
-                        self.diag.append(f"fb_ig:{field}")
-                        return ig_id
-                    self.diag.append(f"fb_ig:{field}:none")
-                else:
-                    self.diag.append("fb_page:bad_id")
-            except Exception as exc:
-                self.diag.append(f"fb_ig:{field}:{self._exc_detail(exc)}")
-        return ""
+                self.diag.append(f"{tlabel}_accounts:{self._exc_detail(exc)}")
+
+            lookup_pages = list(page_ids)
+            if tlabel == "fb" and not lookup_pages:
+                try:
+                    fb_me = self.get_transport(f"{self._GRAPH}/me", {"fields": "id"}, auth_hdr)
+                    pid = self._mask(str(fb_me.get("id") or "").strip())
+                    if pid.isdigit():
+                        lookup_pages.append(pid)
+                    else:
+                        self.diag.append("fb_page:bad_id")
+                except Exception as exc:
+                    self.diag.append(f"fb_page:{self._exc_detail(exc)}")
+
+            for pid in lookup_pages:
+                for spec in field_specs:
+                    try:
+                        got = self.get_transport(
+                            f"{self._GRAPH}/{pid}", {"fields": spec}, auth_hdr)
+                        found_here = False
+                        for fk in field_keys:
+                            ig_id = self._extract_ig_id(got.get(fk))
+                            if ig_id:
+                                add_linked(ig_id)
+                                self.diag.append(f"{tlabel}_ig:{fk}")
+                                found_here = True
+                        if found_here:
+                            break
+                        self.diag.append(f"{tlabel}_ig:{spec}:none")
+                        break
+                    except urllib.error.HTTPError as exc:
+                        if exc.code == 400 and spec != field_specs[-1]:
+                            continue
+                        self.diag.append(f"{tlabel}_ig:{self._exc_detail(exc)}")
+                        break
+                    except Exception as exc:
+                        self.diag.append(f"{tlabel}_ig:{self._exc_detail(exc)}")
+                        break
+
+        out: list[tuple[str, str, dict]] = []
+        seen: set[tuple[str, str]] = set()
+        for cid in linked_ids:
+            if (cid, ig_token) not in seen:
+                seen.add((cid, ig_token))
+                out.append((cid, ig_token, ig_auth))
+        if me_id and (me_id, ig_token) not in seen:
+            seen.add((me_id, ig_token))
+            out.append((me_id, ig_token, ig_auth))
+        if fb_token and fb_token != ig_token:
+            fb_auth = {"Authorization": f"Bearer {fb_token}"}
+            for cid in linked_ids:
+                if (cid, fb_token) not in seen:
+                    seen.add((cid, fb_token))
+                    out.append((cid, fb_token, fb_auth))
+        return out
+
+    def _instagram_account_id(self, ig_auth: dict) -> str:
+        """Resolve primary IG user ID from token or linked FB Page."""
+        candidates = self._instagram_account_candidates(ig_auth)
+        return candidates[0][0] if candidates else ""
 
     def _can_refresh_linkedin(self) -> bool:
         return all(self.env.get(k) for k in
@@ -270,26 +395,50 @@ class Publisher:
             author = str(env.get("LI_AUTHOR_URN") or "").strip()
             self.diag.append("li_author:" + (
                 author.split(":")[2] if author.startswith("urn:li:") else "other"))
-            payload = {
-                "author": author,
-                "lifecycleState": "PUBLISHED",
-                "specificContent": {"com.linkedin.ugc.ShareContent": {
-                    "shareCommentary": {"text": piece.text},
-                    "shareMediaCategory": "NONE"}},
-                "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
-            }
+            li_version = self._linkedin_api_version()
             refreshed = False
             author_retried = False
-            for _ in range(3):
-                payload["author"] = author
+            use_ugc_fallback = False
+            for _ in range(4):
+                if use_ugc_fallback:
+                    endpoint = "https://api.linkedin.com/v2/ugcPosts"
+                    headers = {
+                        "Authorization": f"Bearer {token}",
+                        "X-Restli-Protocol-Version": "2.0.0",
+                    }
+                    payload = {
+                        "author": author,
+                        "lifecycleState": "PUBLISHED",
+                        "specificContent": {"com.linkedin.ugc.ShareContent": {
+                            "shareCommentary": {"text": piece.text},
+                            "shareMediaCategory": "NONE"}},
+                        "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
+                    }
+                else:
+                    endpoint = "https://api.linkedin.com/rest/posts"
+                    headers = {
+                        "Authorization": f"Bearer {token}",
+                        "LinkedIn-Version": li_version,
+                        "X-Restli-Protocol-Version": "2.0.0",
+                    }
+                    payload = {
+                        "author": author,
+                        "commentary": piece.text,
+                        "visibility": "PUBLIC",
+                        "distribution": {
+                            "feedDistribution": "MAIN_FEED",
+                            "targetEntities": [],
+                            "thirdPartyDistributionChannels": [],
+                        },
+                        "lifecycleState": "PUBLISHED",
+                        "isReshareDisabledByAuthor": False,
+                    }
                 try:
-                    data = self.transport(
-                        "https://api.linkedin.com/v2/ugcPosts", payload,
-                        {"Authorization": f"Bearer {token}",
-                         "X-Restli-Protocol-Version": "2.0.0"})
+                    data = self.transport(endpoint, payload, headers)
                     break
                 except urllib.error.HTTPError as exc:
-                    self.diag.append(f"li_post:HTTP{exc.code}")
+                    tag = "li_ugc" if use_ugc_fallback else "li_rest"
+                    self.diag.append(f"{tag}:HTTP{exc.code}")
                     if exc.code == 401 and not refreshed \
                             and self._can_refresh_linkedin():
                         refreshed = True
@@ -303,6 +452,9 @@ class Publisher:
                         if derived and derived != author:
                             author = derived
                             continue
+                    if not use_ugc_fallback and exc.code in (404, 422, 426):
+                        use_ugc_fallback = True
+                        continue
                     raise
             else:
                 return PublishResult(False, "", "linkedin_no_response")
@@ -334,26 +486,40 @@ class Publisher:
         token = self.env["INSTAGRAM_ACCESS_TOKEN"]
         auth = {"Authorization": f"Bearer {token}"}
 
-        def create_container(account_id: str) -> dict:
+        def create_container(account_id: str, tok: str, auth_hdr: dict) -> dict:
             try:
                 return self.form_transport(
                     f"{self._GRAPH}/{account_id}/media",
                     {"image_url": media_url, "caption": piece.text,
-                     "access_token": token}, auth)
+                     "access_token": tok}, auth_hdr)
             except urllib.error.HTTPError as exc:
                 self.diag.append(f"ig_media_create:HTTP{exc.code}")
                 raise
 
         try:
-            data = create_container(acct)
+            data = create_container(acct, token, auth)
         except urllib.error.HTTPError as exc:
             if exc.code not in (400, 404):
                 raise
-            resolved = self._instagram_account_id(auth)
-            if not resolved or resolved == acct:
+            candidates = [
+                c for c in self._instagram_account_candidates(auth)
+                if not (c[0] == acct and c[1] == token)
+            ]
+            if not candidates:
                 raise
-            acct = resolved
-            data = create_container(acct)
+            last_exc = exc
+            data = {}
+            for cand_id, cand_tok, cand_auth in candidates:
+                try:
+                    data = create_container(cand_id, cand_tok, cand_auth)
+                    acct, token, auth = cand_id, cand_tok, cand_auth
+                    break
+                except urllib.error.HTTPError as cand_exc:
+                    if cand_exc.code not in (400, 403, 404):
+                        raise
+                    last_exc = cand_exc
+            else:
+                raise last_exc
         container = str(data.get("id") or "")
         if not container:
             return PublishResult(False, "", self._err(data, "ig_container_failed"))
