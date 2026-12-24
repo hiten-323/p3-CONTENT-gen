@@ -111,6 +111,50 @@ class Publisher:
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             return json.loads(resp.read(65536) or b"{}")
 
+    def _linkedin_member_urn(self, token: str) -> str:
+        """Resolve the token owner's member URN when configured author is rejected."""
+        try:
+            me = self.get_transport(
+                "https://api.linkedin.com/v2/me", {},
+                {"Authorization": f"Bearer {token}"})
+            mid = str(me.get("id") or "").strip()
+            if mid.isdigit():
+                return f"urn:li:member:{mid}"
+        except Exception:
+            pass
+        return ""
+
+    def _instagram_account_id(self, ig_auth: dict) -> str:
+        """Resolve IG user ID from token, or the linked IG account on the FB Page."""
+        try:
+            me = self.get_transport(
+                f"{self._GRAPH}/me", {"fields": "id,username"}, ig_auth)
+            mid = str(me.get("id") or "").strip()
+            if mid.isdigit() and me.get("username"):
+                return mid
+        except Exception:
+            pass
+        fb_token = str(self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN") or "").strip()
+        if not fb_token:
+            return ""
+        fb_auth = {"Authorization": f"Bearer {fb_token}"}
+        try:
+            page = str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()
+            if not page:
+                me = self.get_transport(
+                    f"{self._GRAPH}/me", {"fields": "id"}, fb_auth)
+                page = str(me.get("id") or "").strip()
+            if page.isdigit():
+                got = self.get_transport(
+                    f"{self._GRAPH}/{page}",
+                    {"fields": "instagram_account_id"}, fb_auth)
+                ig_id = str(got.get("instagram_account_id") or "").strip()
+                if ig_id.isdigit():
+                    return ig_id
+        except Exception:
+            pass
+        return ""
+
     def _can_refresh_linkedin(self) -> bool:
         return all(self.env.get(k) for k in
                    ("LI_REFRESH_TOKEN", "LI_CLIENT_ID", "LI_CLIENT_SECRET"))
@@ -185,29 +229,42 @@ class Publisher:
                 token = self._refresh_linkedin_token()
             if not token:
                 return PublishResult(False, "", "linkedin_token_missing")
+            author = str(env.get("LI_AUTHOR_URN") or "").strip()
             payload = {
-                "author": env["LI_AUTHOR_URN"],
+                "author": author,
                 "lifecycleState": "PUBLISHED",
                 "specificContent": {"com.linkedin.ugc.ShareContent": {
                     "shareCommentary": {"text": piece.text},
                     "shareMediaCategory": "NONE"}},
                 "visibility": {"com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"},
             }
-            headers = lambda tok: {"Authorization": f"Bearer {tok}",
-                                   "X-Restli-Protocol-Version": "2.0.0"}
-            try:
-                data = self.transport("https://api.linkedin.com/v2/ugcPosts",
-                                      payload, headers(token))
-            except urllib.error.HTTPError as exc:
-                if exc.code == 401 and self._can_refresh_linkedin():
-                    fresh = self._refresh_linkedin_token()
-                    if fresh:
-                        data = self.transport("https://api.linkedin.com/v2/ugcPosts",
-                                              payload, headers(fresh))
-                    else:
-                        raise
-                else:
+            refreshed = False
+            author_retried = False
+            for _ in range(3):
+                payload["author"] = author
+                try:
+                    data = self.transport(
+                        "https://api.linkedin.com/v2/ugcPosts", payload,
+                        {"Authorization": f"Bearer {token}",
+                         "X-Restli-Protocol-Version": "2.0.0"})
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 401 and not refreshed \
+                            and self._can_refresh_linkedin():
+                        refreshed = True
+                        fresh = self._refresh_linkedin_token()
+                        if fresh:
+                            token = fresh
+                            continue
+                    if exc.code == 422 and not author_retried:
+                        author_retried = True
+                        derived = self._linkedin_member_urn(token)
+                        if derived and derived != author:
+                            author = derived
+                            continue
                     raise
+            else:
+                return PublishResult(False, "", "linkedin_no_response")
             urn = data.get("id", "")
             return PublishResult(bool(urn),
                                  f"https://www.linkedin.com/feed/update/{urn}/"
@@ -232,13 +289,26 @@ class Publisher:
         return fallback
 
     def _publish_instagram(self, piece: Piece, media_url: str) -> PublishResult:
-        acct = self.env["INSTAGRAM_ACCOUNT_ID"]
+        acct = str(self.env["INSTAGRAM_ACCOUNT_ID"]).strip()
         token = self.env["INSTAGRAM_ACCESS_TOKEN"]
         auth = {"Authorization": f"Bearer {token}"}
-        data = self.form_transport(
-            f"{self._GRAPH}/{acct}/media",
-            {"image_url": media_url, "caption": piece.text,
-             "access_token": token}, auth)
+
+        def create_container(account_id: str) -> dict:
+            return self.form_transport(
+                f"{self._GRAPH}/{account_id}/media",
+                {"image_url": media_url, "caption": piece.text,
+                 "access_token": token}, auth)
+
+        try:
+            data = create_container(acct)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (400, 404):
+                raise
+            resolved = self._instagram_account_id(auth)
+            if not resolved or resolved == acct:
+                raise
+            acct = resolved
+            data = create_container(acct)
         container = str(data.get("id") or "")
         if not container:
             return PublishResult(False, "", self._err(data, "ig_container_failed"))

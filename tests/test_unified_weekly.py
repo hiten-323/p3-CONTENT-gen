@@ -253,6 +253,70 @@ def test_live_facebook_resolves_missing_page_id_from_me_accounts():
     assert calls == [("https://graph.facebook.com/v24.0/page777/photos", "Bearer pgtok")]
 
 
+def test_live_instagram_resolves_account_id_on_400():
+    import io
+    import urllib.error
+    piece = _scheduled("instagram")
+    calls = []
+
+    def get(url, params, headers):
+        if url.endswith("/me"):
+            return {"id": "17841400000012345", "username": "purepantry"}
+        if url.endswith("/ig_container"):
+            return {"status_code": "FINISHED"}
+        if url.endswith("/ig_media_1"):
+            return {"permalink": "https://www.instagram.com/p/ABC123/"}
+        return {}
+
+    def form(url, payload, headers):
+        calls.append(url)
+        if "/stale_acct/media" in url:
+            raise urllib.error.HTTPError(
+                url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error": {"message": "Unsupported post request."}}'))
+        if url.endswith("/17841400000012345/media"):
+            return {"id": "ig_container"}
+        if url.endswith("/17841400000012345/media_publish"):
+            return {"id": "ig_media_1"}
+        return {}
+
+    env = {"INSTAGRAM_ACCESS_TOKEN": "igtok", "INSTAGRAM_ACCOUNT_ID": "stale_acct"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.instagram.com/p/ABC123/"
+    assert calls[-2:] == [
+        "https://graph.facebook.com/v24.0/17841400000012345/media",
+        "https://graph.facebook.com/v24.0/17841400000012345/media_publish",
+    ]
+
+
+def test_live_linkedin_resolves_member_urn_on_422():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    authors = []
+
+    def post(url, payload, headers):
+        authors.append(payload["author"])
+        if len(authors) == 1:
+            raise urllib.error.HTTPError(
+                url, 422, "Unprocessable Entity", {},
+                io.BytesIO(b'{"message": "author does not match urn:li:member"}'),
+            )
+        return {"id": "urn:li:share:4242"}
+
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok", "LI_AUTHOR_URN": "urn:li:person:old"}
+    pub = Publisher(
+        env=env, transport=post,
+        get_transport=lambda url, params, headers: {"id": "98765"},
+    )
+    pub.publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:4242/"
+    assert authors == ["urn:li:person:old", "urn:li:member:98765"]
+
+
 def test_cli_partial_retry_never_double_posts_and_verifies_links(tmp_path, monkeypatch):
     from engine_v2 import cli
     from engine_v2.http_checker import LinkCheck
