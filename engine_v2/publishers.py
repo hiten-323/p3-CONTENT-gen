@@ -112,8 +112,13 @@ class Publisher:
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             return json.loads(resp.read(65536) or b"{}")
 
-    def _linkedin_member_urn(self, token: str) -> str:
-        """Resolve the token owner's member URN when configured author is rejected."""
+    def _linkedin_member_urn(self, token: str, author: str = "") -> str:
+        """Resolve a member URN when the configured author URN is rejected."""
+        if author.startswith("urn:li:person:"):
+            mid = author.split(":", 3)[3].strip()
+            if mid.isdigit():
+                self.diag.append("li_urn:converted")
+                return f"urn:li:member:{mid}"
         try:
             me = self.get_transport(
                 "https://api.linkedin.com/v2/me", {},
@@ -134,12 +139,12 @@ class Publisher:
             "digits" if acct.isdigit() else "other" if acct else "empty"))
         try:
             me = self.get_transport(
-                f"{self._GRAPH}/me", {"fields": "id,username"}, ig_auth)
+                f"{self._GRAPH}/me", {"fields": "id"}, ig_auth)
             mid = str(me.get("id") or "").strip()
-            if mid.isdigit() and me.get("username"):
+            if mid.isdigit():
                 self.diag.append("ig_me:ok")
                 return mid
-            self.diag.append("ig_me:no_user" if mid.isdigit() else "ig_me:bad_id")
+            self.diag.append("ig_me:bad_id")
         except Exception as exc:
             self.diag.append(f"ig_me:{self._exc_detail(exc)}")
         fb_token = str(self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN") or "").strip()
@@ -147,39 +152,39 @@ class Publisher:
             self.diag.append("fb_ig:no_token")
             return ""
         fb_auth = {"Authorization": f"Bearer {fb_token}"}
-        try:
-            accounts = self.get_transport(
-                f"{self._GRAPH}/me/accounts",
-                {"fields": "id,instagram_account_id"}, fb_auth)
-            rows = accounts.get("data") if isinstance(accounts, dict) else None
-            if isinstance(rows, list):
-                for row in rows:
-                    ig_id = str(row.get("instagram_account_id") or "").strip()
+        for field in ("instagram_business_account", "instagram_account_id"):
+            try:
+                accounts = self.get_transport(
+                    f"{self._GRAPH}/me/accounts",
+                    {"fields": "id," + field}, fb_auth)
+                rows = accounts.get("data") if isinstance(accounts, dict) else None
+                if isinstance(rows, list):
+                    for row in rows:
+                        ig_id = str(row.get(field) or "").strip()
+                        if ig_id.isdigit():
+                            self.diag.append(f"fb_accounts:{field}")
+                            return ig_id
+                self.diag.append("fb_accounts:none")
+            except Exception as exc:
+                self.diag.append(f"fb_accounts:{field}:{self._exc_detail(exc)}")
+            try:
+                page = str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()
+                if not page:
+                    me = self.get_transport(
+                        f"{self._GRAPH}/me", {"fields": "id"}, fb_auth)
+                    page = str(me.get("id") or "").strip()
+                if page.isdigit():
+                    got = self.get_transport(
+                        f"{self._GRAPH}/{page}", {"fields": field}, fb_auth)
+                    ig_id = str(got.get(field) or "").strip()
                     if ig_id.isdigit():
-                        self.diag.append("fb_accounts:ok")
+                        self.diag.append(f"fb_ig:{field}")
                         return ig_id
-            self.diag.append("fb_accounts:none")
-        except Exception as exc:
-            self.diag.append(f"fb_accounts:{self._exc_detail(exc)}")
-        try:
-            page = str(self.env.get("FACEBOOK_PAGE_ID") or "").strip()
-            if not page:
-                me = self.get_transport(
-                    f"{self._GRAPH}/me", {"fields": "id"}, fb_auth)
-                page = str(me.get("id") or "").strip()
-            if page.isdigit():
-                got = self.get_transport(
-                    f"{self._GRAPH}/{page}",
-                    {"fields": "instagram_account_id"}, fb_auth)
-                ig_id = str(got.get("instagram_account_id") or "").strip()
-                if ig_id.isdigit():
-                    self.diag.append("fb_ig:ok")
-                    return ig_id
-                self.diag.append("fb_ig:none")
-            else:
-                self.diag.append("fb_page:bad_id")
-        except Exception as exc:
-            self.diag.append(f"fb_ig:{self._exc_detail(exc)}")
+                    self.diag.append(f"fb_ig:{field}:none")
+                else:
+                    self.diag.append("fb_page:bad_id")
+            except Exception as exc:
+                self.diag.append(f"fb_ig:{field}:{self._exc_detail(exc)}")
         return ""
 
     def _can_refresh_linkedin(self) -> bool:
@@ -241,7 +246,7 @@ class Publisher:
         except Exception as exc:  # fail closed, one attempt, no retry loop
             detail = self._exc_detail(exc)
             if self.diag:
-                detail += " [" + ";".join(self.diag[:8]) + "]"
+                detail += " [" + ";".join(self.diag[-8:]) + "]"
             piece.fail(FailReason.PUBLISH_ERROR, detail)
             return piece
         if result.ok and result.url.startswith("https://"):
@@ -250,7 +255,7 @@ class Publisher:
         else:
             detail = self._redact(result.detail) or "no_url"
             if self.diag:
-                detail += " [" + ";".join(self.diag[:8]) + "]"
+                detail += " [" + ";".join(self.diag[-8:]) + "]"
             piece.fail(FailReason.PUBLISH_ERROR, detail)
         return piece
 
@@ -295,7 +300,7 @@ class Publisher:
                             continue
                     if exc.code == 422 and not author_retried:
                         author_retried = True
-                        derived = self._linkedin_member_urn(token)
+                        derived = self._linkedin_member_urn(token, author)
                         if derived and derived != author:
                             author = derived
                             continue

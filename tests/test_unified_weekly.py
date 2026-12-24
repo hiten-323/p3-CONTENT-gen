@@ -259,9 +259,12 @@ def test_live_instagram_resolves_account_id_on_400():
     piece = _scheduled("instagram")
     calls = []
 
+    seen_params = []
+
     def get(url, params, headers):
+        seen_params.append(params)
         if url.endswith("/me"):
-            return {"id": "17841400000012345", "username": "purepantry"}
+            return {"id": "17841400000012345"}
         if url.endswith("/ig_container"):
             return {"status_code": "FINISHED"}
         if url.endswith("/ig_media_1"):
@@ -289,6 +292,76 @@ def test_live_instagram_resolves_account_id_on_400():
         "https://graph.facebook.com/v24.0/17841400000012345/media",
         "https://graph.facebook.com/v24.0/17841400000012345/media_publish",
     ]
+    assert seen_params[0] == {"fields": "id"}
+
+
+def test_live_instagram_resolves_ig_business_account_from_page():
+    import io
+    import urllib.error
+    piece = _scheduled("instagram")
+
+    def get(url, params, headers):
+        if url.endswith("/me") and headers["Authorization"] == "Bearer igtok":
+            raise urllib.error.HTTPError(
+                url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error": {"message": "cannot_access_user_username_field"}}'))
+        if url.endswith("/me/accounts"):
+            raise urllib.error.HTTPError(
+                url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error": {"message": "Tried accessing nonexisting field"}}'))
+        if url.endswith("/61569670577224"):
+            return {"instagram_business_account": "178414999999"}
+        if url.endswith("/ig_container2"):
+            return {"status_code": "FINISHED"}
+        if url.endswith("/ig_media_2"):
+            return {"permalink": "https://www.instagram.com/p/XYZ789/"}
+        return {}
+
+    def form(url, payload, headers):
+        if "/stale_acct/media" in url:
+            raise urllib.error.HTTPError(
+                url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error": {"message": "Unsupported post request."}}'))
+        if url.endswith("/178414999999/media"):
+            return {"id": "ig_container2"}
+        if url.endswith("/178414999999/media_publish"):
+            return {"id": "ig_media_2"}
+        return {}
+
+    env = {"INSTAGRAM_ACCESS_TOKEN": "igtok",
+           "INSTAGRAM_ACCOUNT_ID": "stale_acct",
+           "FACEBOOK_PAGE_ACCESS_TOKEN": "fbtok",
+           "FACEBOOK_PAGE_ID": "61569670577224"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.instagram.com/p/XYZ789/"
+
+
+def test_live_linkedin_converts_numeric_person_urn_on_422():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    authors = []
+
+    def post(url, payload, headers):
+        authors.append(payload["author"])
+        if len(authors) == 1:
+            raise urllib.error.HTTPError(
+                url, 422, "Unprocessable Entity", {},
+                io.BytesIO(b'{"message": "author does not match urn:li:member"}'),
+            )
+        return {"id": "urn:li:share:9999"}
+
+    def forbidden_get(*_a, **_kw):
+        raise AssertionError("/v2/me should not be needed for numeric person URN")
+
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok", "LI_AUTHOR_URN": "urn:li:person:1234567"}
+    pub = Publisher(env=env, transport=post, get_transport=forbidden_get)
+    pub.publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:9999/"
+    assert authors == ["urn:li:person:1234567", "urn:li:member:1234567"]
 
 
 def test_live_linkedin_resolves_member_urn_on_422():
