@@ -15,9 +15,19 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from .adapters import PLATFORMS
 from .core import Idea, ShadowEngine
 from .http_checker import as_check_result, check_link
-from .ideas import fallback_idea
+from .ideas import all_fallback_ideas, fallback_idea
+from .learning import (
+    choose_platform_variant,
+    classify_pattern,
+    collect_live_metrics,
+    ensure_learning_state,
+    format_learning_summary,
+    rebuild_platform_profiles,
+    select_next_idea,
+)
 from .media import resolve_media_url
 from .persistence import StateCorrupt, StateStore
 from .publishers import AUTH_HELD, Publisher
@@ -39,12 +49,16 @@ def _pause_config() -> dict:
         return {"paused": True}
 
 
-def _select_idea(day: date, history: list[str]) -> tuple[Idea | None, str]:
+def _select_idea(day: date, history: list[str],
+                 learning_state: dict | None = None) -> tuple[Idea | None, str, dict]:
     """Use verified, non-duplicate research seeds first, then fallback bank."""
     brief = build_research_brief(day, history_hooks=history)
     if brief["ideas"]:
-        return brief["ideas"][0], "research_seeds"
-    return fallback_idea(day, history), "fallback_bank"
+        chosen, meta = select_next_idea(day, brief["ideas"], history, learning_state)
+        if chosen is not None:
+            return chosen, "research_seeds", meta
+    chosen, meta = select_next_idea(day, all_fallback_ideas(day), history, learning_state)
+    return chosen, "fallback_bank", meta
 
 
 def _verify_live_piece(piece, checker=None) -> None:
@@ -92,6 +106,10 @@ def main(argv=None) -> int:
                    help="repo-committed state directory")
     w = sub.add_parser("weekly"); w.add_argument("--start", required=True)
     r = sub.add_parser("research"); r.add_argument("--start", required=True)
+    l = sub.add_parser("learn"); l.add_argument("--date", default="")
+    l.add_argument("--state-dir", default="engine_v2/state")
+    l.add_argument("--collect", action="store_true",
+                   help="fetch live platform metrics before summarizing")
     v = sub.add_parser("video"); v.add_argument("--date", required=True)
     v.add_argument("--render", action="store_true",
                    help="actually render with ffmpeg (default dry-run plan)")
@@ -121,6 +139,22 @@ def main(argv=None) -> int:
               else result.get("path", ""))
         return 0
 
+    if args.cmd == "learn":
+        store = StateStore(args.state_dir)
+        try:
+            state = store.load()
+        except StateCorrupt as exc:
+            print(f"learn failed: state_corrupt:{exc}"); return 2
+        as_of = date.fromisoformat(args.date) if args.date else None
+        if args.collect:
+            collect_live_metrics(state, env=env, as_of=as_of)
+            store.save(state)
+        else:
+            ensure_learning_state(state)
+            rebuild_platform_profiles(state)
+        print("\n".join(format_learning_summary(state)))
+        return 0
+
     if args.cmd == "weekly":
         start = date.fromisoformat(args.start)
         brief = build_research_brief(start)
@@ -138,6 +172,14 @@ def main(argv=None) -> int:
         state = store.load()
     except StateCorrupt as exc:
         print(f"{day} failed: state_corrupt:{exc}"); return 2
+    ensure_learning_state(state)
+    if args.live:
+        try:
+            collect_live_metrics(state, env=env, as_of=day)
+        except Exception:
+            pass  # never block daily publish on metrics collection
+    else:
+        rebuild_platform_profiles(state)
     existing = state["days"].get(day.isoformat())
     existing_live = bool(
         existing and any(p.get("state") in ("published", "link_verified")
@@ -151,15 +193,25 @@ def main(argv=None) -> int:
                     hook=str(raw_idea.get("hook") or ""),
                     body=str(raw_idea.get("body") or ""))
         idea_source = str(existing.get("idea_source") or "existing_record")
+        selection_meta = {
+            "selected_pattern": str(raw_idea.get("pattern") or classify_pattern(idea.hook, idea.body)),
+            "steered": False,
+        }
     else:
-        idea, idea_source = _select_idea(day, history)
+        idea, idea_source, selection_meta = _select_idea(day, history, state.get("learning"))
     if idea is None or not idea.hook:
         print(f"{day} held: no_safe_idea"); return 2
+    selected_pattern = classify_pattern(idea.hook, idea.body)
+    platform_variants = {
+        p: choose_platform_variant(p, selected_pattern, state.get("learning"))
+        for p in PLATFORMS
+    }
     engine = ShadowEngine(history=[(date.fromisoformat(h["day"]), h["hook"])
                                    for h in state["history"]])
     health = {p: "auth_held" for p in AUTH_HELD}
     pack = engine.build_pack(day, idea, pause_config=pause, env=env,
-                             platform_health=health)
+                             platform_health=health,
+                             platform_variants=platform_variants)
     if existing_live and not args.live:
         print(f"{day} existing published record; not republishing")
         for platform, piece in existing["pieces"].items():
@@ -180,19 +232,20 @@ def main(argv=None) -> int:
                           media_url=media_url)
         if args.live:
             _verify_live_piece(piece)
-    report = build_daily_report(pack)
-    print(report)
     ist = timezone(timedelta(hours=5, minutes=30))
     record = {
         "day": day.isoformat(),
-        "idea": {"idea_id": idea.idea_id, "hook": idea.hook, "body": idea.body},
+        "idea": {"idea_id": idea.idea_id, "hook": idea.hook, "body": idea.body,
+                 "pattern": selected_pattern},
         "idea_source": idea_source,
+        "learning_meta": selection_meta,
         "mode": "live" if args.live else "dry_run",
         "pack_hold": pack.pack_hold,
         "media_url": media_url,
         "recorded_at": datetime.now(ist).isoformat(),
         "pieces": {name: {"state": piece.state.value, "reason": piece.reason,
                           "text": piece.text,
+                          "variant": platform_variants.get(name, ""),
                           "idempotency_key": piece.idempotency_key,
                           "url": piece.url, "web_verified": piece.web_verified,
                           "app_link_ok": piece.app_link_ok,
@@ -201,6 +254,14 @@ def main(argv=None) -> int:
         "report": f"reports/{day.isoformat()}.md",
     }
     state["days"][day.isoformat()] = record
+    if args.live:
+        try:
+            collect_live_metrics(state, env=env, as_of=day)
+        except Exception:
+            pass
+    learning_lines = format_learning_summary(state, selection_meta)
+    report = build_daily_report(pack, learning_lines=learning_lines)
+    print(report)
     if not pack.pack_hold:
         state["history"] = [h for h in state["history"]
                             if h["day"] != day.isoformat()]

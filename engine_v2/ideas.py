@@ -110,14 +110,22 @@ _BANK: tuple[tuple[str, str], ...] = (
 )
 
 
-def fallback_idea(day: date, history_hooks: list[str] | None = None) -> Idea | None:
-    """Deterministic by date; skips hooks too similar to recent history."""
-    history = history_hooks or []
+def all_fallback_ideas(day: date) -> list[Idea]:
+    """Deterministic rotated fallback idea list starting at day offset."""
     start = day.toordinal() % len(_BANK)
+    out: list[Idea] = []
     for offset in range(len(_BANK)):
         idx = (start + offset) % len(_BANK)
         hook, body = _BANK[idx]
-        if any(hook_similarity(hook, past) >= DEDUP_SIMILARITY for past in history):
+        out.append(Idea(idea_id=f"fallback-{idx:02d}", hook=hook, body=body))
+    return out
+
+
+def fallback_idea(day: date, history_hooks: list[str] | None = None) -> Idea | None:
+    """Deterministic by date; skips hooks too similar to recent history."""
+    history = history_hooks or []
+    for idea in all_fallback_ideas(day):
+        if any(hook_similarity(idea.hook, past) >= DEDUP_SIMILARITY for past in history):
             continue
-        return Idea(idea_id=f"fallback-{idx:02d}", hook=hook, body=body)
+        return idea
     return None

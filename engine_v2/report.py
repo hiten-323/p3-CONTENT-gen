@@ -7,7 +7,8 @@ from .state import State
 from .status import status_board
 
 
-def build_daily_report(pack: Pack) -> str:
+def build_daily_report(pack: Pack, *,
+                       learning_lines: list[str] | None = None) -> str:
     lines = [f"Pure Pantry content — {pack.day.isoformat()}",
              f"Idea: {pack.idea.hook}"]
     if pack.pack_hold:
@@ -20,6 +21,8 @@ def build_daily_report(pack: Pack) -> str:
     lines.append("Summary: " + ", ".join(
         f"{k}={counts[k]}" for k in sorted(counts)))
     lines.append(status_board([pack]).splitlines()[0])
+    if learning_lines:
+        lines.extend(learning_lines)
     return "\n".join(lines)
 
 

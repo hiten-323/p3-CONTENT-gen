@@ -44,6 +44,8 @@ def validate_state(state: object) -> dict:
     for entry in state["history"]:
         if not isinstance(entry, dict) or "day" not in entry or "hook" not in entry:
             raise StateCorrupt("history entry is malformed")
+    if "learning" in state and not isinstance(state["learning"], dict):
+        raise StateCorrupt("state.learning must be an object")
     return state
 
 
