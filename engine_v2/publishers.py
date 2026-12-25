@@ -31,13 +31,21 @@ from .state import FailReason, HoldReason, Piece, State
 
 AUTH_HELD = ("threads", "youtube_shorts")
 
+
+def active_auth_held(env: dict | None = None) -> tuple[str, ...]:
+    """Return owner-held platforms unless explicitly enabled in ENABLE_PLATFORMS."""
+    raw = str((env or {}).get("ENABLE_PLATFORMS") or "")
+    enabled = {x.strip().lower() for x in raw.split(",") if x.strip()}
+    return tuple(p for p in AUTH_HELD if p not in enabled)
+
+
 # Env var NAMES each platform needs. Values live only in GitHub secrets.
 REQUIRED_ENV = {
     # Names matched 2026-12-21 to old daily.yml secret references (names only).
     "instagram": ("INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_ACCOUNT_ID"),
     "facebook": ("FACEBOOK_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID"),
     "linkedin": ("LINKEDIN_ACCESS_TOKEN", "LI_AUTHOR_URN"),
-    "threads": ("THREADS_ACCESS_TOKEN", "THREADS_USER_ID"),
+    "threads": ("THREADS_ACCESS_TOKEN",),
     "youtube_shorts": ("YOUTUBE_ACCESS_TOKEN", "YOUTUBE_CHANNEL_ID"),
 }
 
@@ -351,7 +359,7 @@ class Publisher:
             piece.hold(HoldReason.SHADOW_MODE)
             piece.reason = "shadow_mode:dry_run"
             return piece
-        if piece.platform in AUTH_HELD:
+        if piece.platform in active_auth_held(self.env):
             piece.hold(HoldReason.AUTH_HELD)
             piece.reason = "auth_held:owner_choice"
             return piece
@@ -400,7 +408,7 @@ class Publisher:
             author_retried = False
             ugc_author_retried = False
             use_ugc_fallback = False
-            for _ in range(5):
+            for _ in range(6):
                 if use_ugc_fallback:
                     endpoint = "https://api.linkedin.com/v2/ugcPosts"
                     headers = {
@@ -453,6 +461,16 @@ class Publisher:
                         if derived and derived != author:
                             author = derived
                             continue
+                    if exc.code in (403, 422) and not refreshed \
+                            and self._can_refresh_linkedin():
+                        refreshed = True
+                        fresh = self._refresh_linkedin_token()
+                        if fresh and fresh != token:
+                            token = fresh
+                            use_ugc_fallback = False
+                            author_retried = False
+                            ugc_author_retried = False
+                            continue
                     if not use_ugc_fallback and exc.code in (403, 404, 422, 426):
                         use_ugc_fallback = True
                         continue
@@ -474,6 +492,8 @@ class Publisher:
             return self._publish_instagram(piece, media_url)
         if p == "facebook":
             return self._publish_facebook(piece, media_url)
+        if p == "threads":
+            return self._publish_threads(piece, media_url)
         return PublishResult(False, "", f"{p}_adapter_not_live_tested")
 
     # Meta Graph flow ported 2026-12-21 from old publisher code read via
@@ -605,3 +625,88 @@ class Publisher:
             return PublishResult(False, "", self._err(data, "fb_publish_failed"))
         url = f"https://www.facebook.com/{post_id.replace('_', '/posts/')}"
         return PublishResult(True, url, "")
+
+    _THREADS = "https://graph.threads.net/v1.0"
+
+    def _publish_threads(self, piece: Piece, media_url: str) -> PublishResult:
+        token = self.env["THREADS_ACCESS_TOKEN"]
+        auth = {"Authorization": f"Bearer {token}"}
+        user_id = self._mask(str(self.env.get("THREADS_USER_ID") or "").strip())
+
+        def resolve_me() -> str:
+            try:
+                me = self.get_transport(f"{self._THREADS}/me", {"fields": "id"}, auth)
+                return self._mask(str(me.get("id") or "").strip())
+            except Exception as exc:
+                self.diag.append(f"th_me:{self._exc_detail(exc)}")
+                return ""
+
+        if not user_id:
+            user_id = resolve_me()
+        if not user_id:
+            return PublishResult(False, "", "threads_user_id_unresolved")
+
+        def create_container(uid: str, *, allow_image: bool) -> dict:
+            payload = {"access_token": token, "text": piece.text[:500]}
+            if allow_image and media_url.startswith("https://"):
+                payload["media_type"] = "IMAGE"
+                payload["image_url"] = media_url
+            else:
+                payload["media_type"] = "TEXT"
+            try:
+                return self.form_transport(
+                    f"{self._THREADS}/{urllib.parse.quote(uid, safe='')}/threads",
+                    payload, auth)
+            except urllib.error.HTTPError as exc:
+                self.diag.append(f"th_create:HTTP{exc.code}")
+                raise
+
+        use_image = media_url.startswith("https://")
+        try:
+            data = create_container(user_id, allow_image=use_image)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (400, 404):
+                raise
+            me_id = resolve_me()
+            if me_id and me_id != user_id:
+                user_id = me_id
+                data = create_container(user_id, allow_image=use_image)
+            elif use_image:
+                data = create_container(user_id, allow_image=False)
+            else:
+                raise
+        container = str(data.get("id") or "")
+        if not container:
+            return PublishResult(False, "", self._err(data, "threads_container_failed"))
+        for attempt in range(13):
+            status_data = self.get_transport(
+                f"{self._THREADS}/{urllib.parse.quote(container, safe='')}",
+                {"fields": "status,error_message"}, auth)
+            status = str(status_data.get("status") or "").upper()
+            if status in ("FINISHED", "PUBLISHED"):
+                break
+            if status in ("ERROR", "EXPIRED"):
+                return PublishResult(False, "", f"threads_container_{status.lower()}")
+            if attempt == 12:
+                return PublishResult(False, "", "threads_container_timeout")
+            self.sleep(3)
+        pub_data = self.form_transport(
+            f"{self._THREADS}/{urllib.parse.quote(user_id, safe='')}/threads_publish",
+            {"creation_id": container, "access_token": token}, auth)
+        post_id = str(pub_data.get("id") or "")
+        if not post_id:
+            return PublishResult(False, "", self._err(pub_data, "threads_publish_failed"))
+        permalink = ""
+        for _ in range(2):
+            try:
+                got = self.get_transport(
+                    f"{self._THREADS}/{urllib.parse.quote(post_id, safe='')}",
+                    {"fields": "permalink"}, auth)
+                permalink = str(got.get("permalink") or "").strip()
+                if permalink:
+                    break
+            except Exception:
+                permalink = ""
+            self.sleep(2)
+        return PublishResult(bool(permalink), permalink,
+                             "" if permalink else f"threads_permalink_missing:{post_id}")

@@ -596,6 +596,75 @@ def test_live_linkedin_falls_back_to_userinfo_and_ugcposts_on_422():
     ]
 
 
+def test_live_linkedin_refreshes_token_on_403_and_publishes():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    seen_auth = []
+
+    def post(url, payload, headers):
+        seen_auth.append((url, headers["Authorization"]))
+        if headers["Authorization"] == "Bearer stale_tok":
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b"{}"))
+        return {"id": "urn:li:share:9001"}
+
+    def form(url, payload, headers):
+        assert payload["grant_type"] == "refresh_token"
+        return {"access_token": "fresh_tok"}
+
+    env = {
+        "LINKEDIN_ACCESS_TOKEN": "stale_tok",
+        "LI_AUTHOR_URN": "urn:li:person:1y554Enr4U",
+        "LI_REFRESH_TOKEN": "ref",
+        "LI_CLIENT_ID": "cid",
+        "LI_CLIENT_SECRET": "sec",
+    }
+    Publisher(env=env, transport=post, form_transport=form).publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:9001/"
+    assert seen_auth == [
+        ("https://api.linkedin.com/rest/posts", "Bearer stale_tok"),
+        ("https://api.linkedin.com/rest/posts", "Bearer fresh_tok"),
+    ]
+
+
+def test_live_threads_publish_flow_when_enabled():
+    piece = _scheduled("threads")
+    # Simulate ENABLE_PLATFORMS=threads unholding threads
+    piece.state = State.GENERATED
+    piece.transition(State.SAFETY_CHECKED)
+    piece.transition(State.SCHEDULED)
+    calls = []
+
+    def form(url, payload, headers):
+        calls.append(("POST", url, payload["media_type"] if "media_type" in payload else "publish"))
+        if url.endswith("/threads"):
+            return {"id": "th_c1"}
+        if url.endswith("/threads_publish"):
+            return {"id": "th_p1"}
+        return {}
+
+    def get(url, params, headers):
+        if url.endswith("/me"):
+            return {"id": "888777"}
+        if url.endswith("/th_c1"):
+            return {"status": "FINISHED"}
+        if url.endswith("/th_p1"):
+            return {"permalink": "https://www.threads.com/@hiten/post/TEST123"}
+        return {}
+
+    env = {"THREADS_ACCESS_TOKEN": "thtok", "ENABLE_PLATFORMS": "threads"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.threads.com/@hiten/post/TEST123"
+    assert calls == [
+        ("POST", "https://graph.threads.net/v1.0/888777/threads", "IMAGE"),
+        ("POST", "https://graph.threads.net/v1.0/888777/threads_publish", "publish"),
+    ]
+
+
+
 def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
     import io
     import urllib.error
