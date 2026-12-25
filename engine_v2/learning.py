@@ -112,6 +112,8 @@ def _upsert_sample(learning: dict, *, day_iso: str, platform: str,
     key = f"{day_iso}|{platform}"
     prev = learning["samples"].get(key)
     idea = day_rec.get("idea") if isinstance(day_rec.get("idea"), dict) else {}
+    has_real_metrics = bool(metrics) and any(
+        k in metrics for k in ("likes", "comments", "reach", "saves", "shares", "views"))
     sample = {
         "day": day_iso,
         "platform": platform,
@@ -129,6 +131,12 @@ def _upsert_sample(learning: dict, *, day_iso: str, platform: str,
         "collected_at": collected_at,
     }
     sample["score"] = engagement_score(sample)
+    if sample["state"] not in ("published", "link_verified"):
+        sample["metrics_status"] = "held"
+    elif has_real_metrics or (prev or {}).get("metrics_status") == "ok":
+        sample["metrics_status"] = "ok"
+    else:
+        sample["metrics_status"] = "pending_metrics"  # never fake missing metrics as zero-signal
     learning["samples"][key] = sample
 
 
@@ -440,6 +448,9 @@ def _summarize_samples(samples: list[dict]) -> dict:
     pattern_agg: dict[str, dict] = {}
     variant_agg: dict[str, dict] = {}
     for s in samples:
+        if s.get("metrics_status") == "pending_metrics":
+            # Registered live post, metrics not collected yet: do not treat as zero-performance evidence.
+            continue
         pat = str(s.get("pattern") or "brand_clarity")
         sc = float(s.get("score") or engagement_score(s))
         rch = float(s.get("reach") or 0)
@@ -586,10 +597,11 @@ def format_learning_summary(state: dict, selection_meta: dict | None = None) -> 
     learning = ensure_learning_state(state)
     profiles = learning.get("platforms") or rebuild_platform_profiles(state)
     overall = profiles.get("overall") or {}
+    pending = int(overall.get("pending_metrics_samples") or 0)
     lines = [
-        f"Learning: mode={overall.get('mode', 'collect_only')} "
-        f"eligible={overall.get('eligible_samples', 0)}/{overall.get('min_samples', LEARNING_MIN_SAMPLES)} "
-        f"samples={overall.get('total_samples', 0)}"
+        f"Learning: mode={overall.get('mode', 'collect_only')} " 
+        f"eligible={overall.get('eligible_samples', 0)}/{overall.get('min_samples', LEARNING_MIN_SAMPLES)} " 
+        f"samples={overall.get('total_samples', 0)} pending_metrics={pending}"
     ]
     if selection_meta:
         lines.append(
@@ -600,8 +612,8 @@ def format_learning_summary(state: dict, selection_meta: dict | None = None) -> 
         p = profiles.get(plat) or {}
         top = ",".join((p.get("top_patterns") or [])[:2]) or "-"
         lines.append(
-            f"  * {plat}: mode={p.get('mode', 'collect_only')} "
-            f"eligible={p.get('eligible_samples', 0)}/{p.get('min_samples', LEARNING_MIN_SAMPLES)} "
-            f"samples={p.get('total_samples', 0)} top_patterns={top}"
+            f"  * {plat}: mode={p.get('mode', 'collect_only')} " 
+            f"eligible={p.get('eligible_samples', 0)}/{p.get('min_samples', LEARNING_MIN_SAMPLES)} " 
+            f"samples={p.get('total_samples', 0)} pending={int(p.get('pending_metrics_samples') or 0)} top_patterns={top}"
         )
     return lines

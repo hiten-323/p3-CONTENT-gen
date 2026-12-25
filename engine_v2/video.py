@@ -22,7 +22,7 @@ from .media import MediaItem, select_media
 
 WIDTH, HEIGHT = 1080, 1920
 SCENE_SECONDS = 3
-BRAND_LINE = "Purity Beans by Pure Pantry Provisions — p3online.in"
+BRAND_LINE = "Purity Beans by Pure Pantry Provisions - p3online.in"
 
 
 @dataclass(frozen=True)
