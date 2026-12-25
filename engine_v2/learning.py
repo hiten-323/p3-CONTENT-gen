@@ -25,7 +25,8 @@ from . import facts
 from .adapters import PLATFORMS
 from .core import DEDUP_SIMILARITY, Idea, hook_similarity
 from .publishers import Publisher
-from .weekly import LEARNING_MIN_SAMPLES, learning_status
+from .weekly import (LEARNING_MIN_SAMPLES, effective_metrics_status,
+                     learning_status)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 _GRAPH = Publisher._GRAPH
@@ -33,7 +34,7 @@ _GRAPH = Publisher._GRAPH
 PATTERN_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ratio_truth", ("chicory", "80%", "20%", "ultra blend", "ratio", "split")),
     ("process_reveal", ("freeze-dried", "freeze-dry", "purista", "purica", "process", "agglomerated")),
-    ("bean_contrast", ("robusta", "arabica", "bold", "prima", "bean")),
+    ("coffee_contrast", ("robusta", "arabica", "bold", "prima", "bean")),
     ("b2b_trade", ("distributor", "retailer", "stock", "store", "office", "pantry", "dm")),
     ("affiliate_math", ("affiliate", "10%")),
 )
@@ -133,7 +134,10 @@ def _upsert_sample(learning: dict, *, day_iso: str, platform: str,
     sample["score"] = engagement_score(sample)
     if sample["state"] not in ("published", "link_verified"):
         sample["metrics_status"] = "held"
-    elif has_real_metrics or (prev or {}).get("metrics_status") == "ok":
+    elif has_real_metrics or (
+            isinstance(prev, dict)
+            and prev.get("state") in ("published", "link_verified")
+            and effective_metrics_status(prev) == "ok"):
         sample["metrics_status"] = "ok"
     else:
         sample["metrics_status"] = "pending_metrics"  # never fake missing metrics as zero-signal
@@ -448,8 +452,9 @@ def _summarize_samples(samples: list[dict]) -> dict:
     pattern_agg: dict[str, dict] = {}
     variant_agg: dict[str, dict] = {}
     for s in samples:
-        if s.get("metrics_status") == "pending_metrics":
-            # Registered live post, metrics not collected yet: do not treat as zero-performance evidence.
+        if effective_metrics_status(s) != "ok":
+            # Metrics not collected (or legacy all-zero with no status):
+            # do not treat as zero-performance evidence.
             continue
         pat = str(s.get("pattern") or "brand_clarity")
         sc = float(s.get("score") or engagement_score(s))

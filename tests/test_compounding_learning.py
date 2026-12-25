@@ -146,7 +146,7 @@ def test_compounding_adaptation_steers_after_30_eligible_samples(tmp_path, monke
     for i in range(35):
         d = (day - timedelta(days=(i % 25) + 1)).isoformat()
         plat = "instagram" if i < 31 else "facebook"
-        pat = "ratio_truth" if i % 3 == 0 else ("bean_contrast" if i % 3 == 1 else "b2b_trade")
+        pat = "ratio_truth" if i % 3 == 0 else ("coffee_contrast" if i % 3 == 1 else "b2b_trade")
         var = "save_ratio" if pat == "ratio_truth" else "question"
         score = 320.0 if pat == "ratio_truth" else 40.0
         samples[f"{d}|{plat}|{i}"] = {

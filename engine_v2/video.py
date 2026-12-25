@@ -43,7 +43,8 @@ class ReelPlan:
 def build_reel_plan(day: date, idea: Idea,
                     media: MediaItem | None = None) -> ReelPlan | None:
     """Plan from approved media + verified copy; None = hold, never fake."""
-    item = media if media is not None else select_media(day)
+    item = media if media is not None else select_media(
+        day, idea_text=f"{idea.hook}\n\n{idea.body}")
     if item is None:
         return None
     if not item.source_png.startswith("brand_assets/approved_photos/"):

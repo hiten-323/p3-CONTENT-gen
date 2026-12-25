@@ -33,7 +33,7 @@ PLATFORM_FORMATS = {
     "linkedin": "founder_text",
 }
 # Pillar rotation Mon..Sun; Sunday is follow-up/roundup, still 1 idea.
-PILLARS = ("label_transparency", "bean_education", "process_education",
+PILLARS = ("label_transparency", "coffee_education", "process_education",
            "shelf_choice", "trade_invite", "founder_note", "weekly_roundup")
 AUTH_HELD_PLATFORMS = ("threads", "youtube_shorts")
 LEARNING_MIN_SAMPLES = 30
@@ -96,6 +96,28 @@ def build_week_packs(start: date, history=None, ideas=None,
     return packs
 
 
+METRIC_FIELDS = ("reach", "likes", "comments", "saves", "shares")
+
+
+def effective_metrics_status(sample: dict) -> str:
+    """Status of one learning sample, including legacy samples saved before
+    #264 added metrics_status.
+
+    Legacy live samples carry no status. If every metric is zero there is no
+    evidence the numbers were ever collected, so they are treated as
+    pending_metrics (never as zero-engagement evidence). A legacy sample with
+    any non-zero metric was clearly collected and counts as ok.
+    """
+    status = sample.get("metrics_status")
+    if status:
+        return str(status)
+    if sample.get("state") not in ("published", "link_verified"):
+        return "held"
+    if any(int(sample.get(k) or 0) > 0 for k in METRIC_FIELDS):
+        return "ok"
+    return "pending_metrics"
+
+
 def learning_status(samples: list[dict]) -> dict:
     """Honest learning gate: collect-only below threshold.
 
@@ -108,12 +130,11 @@ def learning_status(samples: list[dict]) -> dict:
         state = s.get("state")
         if state not in ("published", "link_verified"):
             continue
-        mstatus = s.get("metrics_status")
+        mstatus = effective_metrics_status(s)
         if mstatus == "pending_metrics":
             pending += 1
             continue
-        # Backward compat: legacy samples without metrics_status are treated as ok.
-        if mstatus not in (None, "ok"):
+        if mstatus != "ok":
             continue
         if int(s.get("reach") or 0) >= 100:
             eligible.append(s)
