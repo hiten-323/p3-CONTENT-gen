@@ -31,7 +31,8 @@ VERIFIED_FACTS = (
     "Distributor and retailer enquiries are invited by DM.",
 )
 
-# Formula caps: no mandatory long caption, hashtag wall, or comment trigger.
+# Formula caps: no long caption or hashtag wall. Exactly one owner-approved
+# CTA per caption is added by adapters.PLATFORM_CTAS (2026-12-25).
 MAX_WORDS = 200
 MAX_HASHTAGS = 8
 
