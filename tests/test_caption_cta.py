@@ -18,8 +18,8 @@ def test_every_platform_caption_has_exactly_one_cta_without_variant():
 
 
 def test_cta_wording_is_truthful_and_platform_native():
-    assert "comment CATALOGUE" in adapt("instagram", HOOK, BODY)
-    assert "comment CATALOGUE" in adapt("linkedin", HOOK, BODY)
+    assert "comment LINK" in adapt("instagram", HOOK, BODY)
+    assert "comment LINK" in adapt("linkedin", HOOK, BODY)
     for platform, source in (("facebook", "facebook"), ("threads", "threads"),
                              ("youtube_shorts", "youtube")):
         text = adapt(platform, HOOK, BODY)
@@ -46,8 +46,8 @@ def test_threads_clip_never_cuts_cta():
 
 
 def test_cta_not_duplicated_when_body_already_has_one():
-    body = BODY + " Cafes and retailers: comment CATALOGUE for details."
-    assert adapt("instagram", HOOK, body).count("CATALOGUE") == 1
+    body = BODY + " Cafes and retailers: comment LINK for details."
+    assert adapt("instagram", HOOK, body).count("LINK") == 1
 
 
 def test_all_fallback_ideas_pass_safety_gate_with_cta():
