@@ -173,7 +173,7 @@ def test_compounding_adaptation_steers_after_30_eligible_samples(tmp_path, monke
     rec = saved["days"][day.isoformat()]
     assert rec["learning_meta"]["steered"] is True
     assert rec["pieces"]["instagram"]["variant"] == "save_ratio"
-    assert "Save this label check" in rec["pieces"]["instagram"]["text"]
+    assert "comment CATALOGUE" in rec["pieces"]["instagram"]["text"]  # CTA supersedes save_ratio closer
     assert rec["pieces"]["facebook"]["variant"] == ""
     report_txt = (state_dir / "reports" / f"{day.isoformat()}.md").read_text(encoding="utf-8")
     assert "Learning: mode=eligible" in report_txt

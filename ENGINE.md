@@ -25,6 +25,11 @@ auth-held by owner choice and reported as held, never failed.
 - Exactly 1 gate-passing piece per platform per day; 30-day dedup;
   formula caps; held is not failed; a link is verified only after it is
   actually checked (web-verified vs app-link-failing reported separately).
+- Every caption carries exactly one CTA (`adapters.PLATFORM_CTAS`, restored
+  2026-12-25): Instagram/LinkedIn invite cafes/retailers to comment
+  CATALOGUE; Facebook/Threads/YouTube link the shop with UTM tags. The CTA
+  is independent of the learning variant (empty below 30 samples, which is
+  why 24-25 Dec captions had none) and makes no income/automation promise.
 - Learning is collect-only until 30 eligible samples with meaningful reach.
 - Only two workflows: `.github/workflows/daily.yml` (09:53 IST slot,
   weekly plan Mondays) and `ci.yml`. No parallel engine, no shadow mode.
