@@ -9,7 +9,7 @@ from .status import status_board
 
 def build_daily_report(pack: Pack, *,
                        learning_lines: list[str] | None = None) -> str:
-    lines = [f"Pure Pantry content — {pack.day.isoformat()}",
+    lines = [f"Pure Pantry content - {pack.day.isoformat()}",
              f"Idea: {pack.idea.hook}"]
     if pack.pack_hold:
         lines.append(f"Pack held: {pack.pack_hold}")

@@ -180,3 +180,57 @@ def test_compounding_adaptation_steers_after_30_eligible_samples(tmp_path, monke
 
     # Verify learn CLI subcommand runs cleanly
     assert cli.main(["learn", "--date", day.isoformat(), "--state-dir", str(state_dir)]) == 0
+
+
+def test_pending_metrics_not_treated_as_zero_signal():
+    state = empty_state()
+    # live post exists but metrics could not be fetched (empty metrics) -> pending, not zero evidence
+    state["days"]["2026-12-24"] = {
+        "day": "2026-12-24",
+        "idea": {"idea_id": "fallback-06", "hook": "Chicory is not hidden when the ratio is printed.", "body": "Ultra Blend is 80% Arabica and 20% chicory."},
+        "pieces": {"linkedin": {"state": "published", "url": "https://www.linkedin.com/feed/update/urn:li:share:999/"}},
+    }
+    def fake_get(url, params, headers):
+        raise RuntimeError("boom")
+    env = {"LINKEDIN_ACCESS_TOKEN": "litok"}
+    res = collect_live_metrics(state, env=env, get_transport=fake_get, as_of=date(2026, 12, 24))
+    sample = state["learning"]["samples"]["2026-12-24|linkedin"]
+    assert sample["metrics_status"] == "pending_metrics"
+    assert sample["likes"] == 0 and sample["reach"] == 0
+    profiles = rebuild_platform_profiles(state)
+    # pending metrics must not count as eligible and must not pollute pattern averages
+    li = profiles["linkedin"]
+    assert li["eligible_samples"] == 0
+    assert li["pending_metrics_samples"] == 1
+    assert li["pattern_stats"] == {}  # no fake zero-performance pattern evidence
+    overall = profiles["overall"]
+    assert overall["eligible_samples"] == 0
+    assert overall["pending_metrics_samples"] == 1
+
+
+def test_dashboard_command_reports_state(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
+    state_dir = tmp_path / "state"
+    store = StateStore(state_dir)
+    state = empty_state()
+    state["days"]["2026-12-24"] = {
+        "day": "2026-12-24",
+        "idea": {"idea_id": "fallback-06", "hook": "Chicory is not hidden when the ratio is printed.", "body": "Ultra Blend is 80% Arabica and 20% chicory."},
+        "pieces": {
+            "instagram": {"state": "link_verified", "url": "https://www.instagram.com/p/DhVTOhmDQtP/"},
+            "facebook": {"state": "link_verified", "url": "https://www.facebook.com/61569670577224/posts/122173940516655685/"},
+            "threads": {"state": "held", "reason": "auth_held"},
+            "youtube_shorts": {"state": "held", "reason": "auth_held"},
+            "linkedin": {"state": "failed", "reason": "publish_error:HTTP403"},
+        },
+    }
+    store.save(state)
+    rc = cli.main(["dashboard", "--date", "2026-12-24", "--state-dir", str(state_dir)])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "Pure Pantry dashboard - 2026-12-24" in out
+    assert "instagram: link_verified" in out
+    assert "threads: held" in out
+    assert "Learning: mode=collect_only" in out

@@ -110,6 +110,8 @@ def main(argv=None) -> int:
     l.add_argument("--state-dir", default="engine_v2/state")
     l.add_argument("--collect", action="store_true",
                    help="fetch live platform metrics before summarizing")
+    db = sub.add_parser("dashboard"); db.add_argument("--date", default="")
+    db.add_argument("--state-dir", default="engine_v2/state")
     v = sub.add_parser("video"); v.add_argument("--date", required=True)
     v.add_argument("--render", action="store_true",
                    help="actually render with ffmpeg (default dry-run plan)")
@@ -153,6 +155,35 @@ def main(argv=None) -> int:
             ensure_learning_state(state)
             rebuild_platform_profiles(state)
         print("\n".join(format_learning_summary(state)))
+        return 0
+
+    if args.cmd == "dashboard":
+        store = StateStore(args.state_dir)
+        try:
+            state = store.load()
+        except StateCorrupt as exc:
+            print(f"dashboard failed: state_corrupt:{exc}"); return 2
+        as_of = date.fromisoformat(args.date) if args.date else datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+        ensure_learning_state(state)
+        rebuild_platform_profiles(state)
+        lines = [f"Pure Pantry dashboard - {as_of.isoformat()}"]
+        rec = (state.get("days") or {}).get(as_of.isoformat()) or {}
+        pieces = rec.get("pieces") or {}
+        counts = {}
+        for piece in pieces.values():
+            st = str((piece or {}).get("state") or "missing")
+            counts[st] = counts.get(st, 0) + 1
+        lines.append("Posts: " + (", ".join(f"{k}={counts[k]}" for k in sorted(counts)) or "no_record"))
+        for plat in PLATFORMS:
+            piece = pieces.get(plat) or {}
+            st = str(piece.get("state") or "missing")
+            url = str(piece.get("url") or "")
+            reason = str(piece.get("reason") or "")
+            sample = ((state.get("learning") or {}).get("samples") or {}).get(f"{as_of.isoformat()}|{plat}") or {}
+            m = sample.get("metrics_status") or ("n/a" if st not in ("published","link_verified") else "missing")
+            lines.append(f"- {plat}: {st} metrics={m} reach={int(sample.get('reach') or 0)} likes={int(sample.get('likes') or 0)} comments={int(sample.get('comments') or 0)} saves={int(sample.get('saves') or 0)} shares={int(sample.get('shares') or 0)} url={url or '-'}{' reason='+reason if reason else ''}")
+        lines.extend(format_learning_summary(state))
+        print("\n".join(lines))
         return 0
 
     if args.cmd == "weekly":

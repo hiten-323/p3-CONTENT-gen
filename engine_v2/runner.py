@@ -123,7 +123,7 @@ def run_shadow(day: date, *, repo_root: Path, state_dir: Path,
 
 
 def _render_report(record: dict, pack) -> str:
-    lines = [f"# Engine v2 shadow report — {record['day']}", "",
+    lines = [f"# Engine v2 shadow report - {record['day']}", "",
              f"Idea source: {record['idea_source']} "
              f"({record['old_pack_source']})", "",
              "```", build_daily_report(pack), "```", "",

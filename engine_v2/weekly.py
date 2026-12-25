@@ -97,11 +97,28 @@ def build_week_packs(start: date, history=None, ideas=None,
 
 
 def learning_status(samples: list[dict]) -> dict:
-    """Honest learning gate: collect-only below threshold."""
-    eligible = [s for s in samples
-                if s.get("reach", 0) >= 100 and s.get("state") in
-                ("published", "link_verified")]
+    """Honest learning gate: collect-only below threshold.
+
+    A sample is eligible only when real metrics were collected (or explicitly
+    marked ok). Pending/missing analytics never count as zero engagement.
+    """
+    eligible = []
+    pending = 0
+    for s in samples:
+        state = s.get("state")
+        if state not in ("published", "link_verified"):
+            continue
+        mstatus = s.get("metrics_status")
+        if mstatus == "pending_metrics":
+            pending += 1
+            continue
+        # Backward compat: legacy samples without metrics_status are treated as ok.
+        if mstatus not in (None, "ok"):
+            continue
+        if int(s.get("reach") or 0) >= 100:
+            eligible.append(s)
     return {"eligible_samples": len(eligible),
+            "pending_metrics_samples": pending,
             "min_samples": LEARNING_MIN_SAMPLES,
             "may_steer_generation": len(eligible) >= LEARNING_MIN_SAMPLES,
             "mode": "collect_only" if len(eligible) < LEARNING_MIN_SAMPLES
