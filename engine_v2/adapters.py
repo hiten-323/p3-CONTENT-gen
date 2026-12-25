@@ -25,7 +25,7 @@ NATIVE_CLOSERS: dict[str, dict[str, str]] = {
     "threads": {
         "save_ratio": "Check the label on p3online.in before you buy.",
         "choice_debate": "Bold Robusta or Purica freeze-dried Arabica?",
-        "question": "Do you read the bean line before the brand name?",
+        "question": "Do you read the coffee type before the brand name?",
         "b2b_dm": "Retailers and distributors: DM for Purity Beans jar details.",
     },
     "linkedin": {

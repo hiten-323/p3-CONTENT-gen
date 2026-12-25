@@ -42,10 +42,58 @@ _CONTRADICTIONS = [
     (re.compile(r"\b(zero|no|0%|without any)\s+chicory\b", re.I),
      "chicory-free claim contradicts Ultra Blend 80/20"),
     (re.compile(r"chicory[-\s]free", re.I), "chicory-free claim"),
-    (re.compile(r"ultra blend[^.]{0,60}\b(pure coffee|100%\s*(pure\s*)?coffee)\b", re.I),
+    (re.compile(r"ultra blend[^.,;]{0,60}\b(pure coffee|100%\s*(pure\s*)?coffee)\b", re.I),
      "Ultra Blend called pure coffee"),
     (re.compile(r"\b100%\s*(pure|natural|organic)\b", re.I), "blanket 100% claim"),
 ]
+
+# Owner brand-copy bans (fail closed). "Purity Beans" is the brand name and is
+# removed before the bean check; any other bean/beans wording is rejected.
+_BRAND_NAME = re.compile(r"\bpurity\s+beans\b", re.I)
+_BEAN_WORD = re.compile(r"\bbeans?\b", re.I)
+_BANNED_COPY = [
+    (re.compile(r"\b100\s*%", re.I), "banned 100% wording"),
+    (re.compile(r"\bfresh(?:ness|ly)?\b", re.I), "banned 'fresh' wording"),
+    (re.compile(r"\blab[-\s]?tested\b", re.I), "banned 'lab tested' wording"),
+    (re.compile(r"\bsingle[-\s]?origin\b", re.I), "banned 'single-origin' wording"),
+    (re.compile(r"factory\s+in\s+punjab", re.I), "banned 'factory in Punjab' wording"),
+    (re.compile(r"\bfully\b", re.I), "banned 'fully' wording"),
+]
+
+# "Pure" belongs only to single-ingredient SKUs, never to Ultra Blend.
+# Checked per clause so "Bold is pure Robusta, while Ultra Blend ..." stays valid.
+_CLAUSE = re.compile(r"[,;:.!?\n]|\bwhile\b|\bwhereas\b|\bbut\b", re.I)
+_PURE_WORD = re.compile(r"\bpure\b(?!\s+pantry)", re.I)
+_ULTRA = re.compile(r"ultra\s*blend", re.I)
+
+
+def _ultra_pure_violation(text: str) -> bool:
+    return any(_ULTRA.search(c) and _PURE_WORD.search(c)
+               for c in _CLAUSE.split(text))
+
+
+# Process truth: freeze-dried only Purica/Purista; agglomerated only Bold/Prima.
+_SENTENCE = re.compile(r"[^.!?\n]+")
+_SKUS = ("ultra blend", "bold", "prima", "purista", "purica")
+_FREEZE_OK = {"purista", "purica"}
+_AGGLOM_OK = {"bold", "prima"}
+
+
+def _process_violations(text: str) -> list["Violation"]:
+    out: list[Violation] = []
+    for sentence in _SENTENCE.findall(text):
+        low = sentence.lower()
+        named = {sku for sku in _SKUS if sku in low}
+        if not named:
+            continue
+        if re.search(r"freeze[-\s]?dr(?:ied|y)", low) and not (named & _FREEZE_OK):
+            out.append(Violation("process_mismatch",
+                                 "freeze-dried applies only to Purica and Purista"))
+        if "agglomerat" in low and not (named & _AGGLOM_OK):
+            out.append(Violation("process_mismatch",
+                                 "agglomerated applies only to Bold and Prima"))
+    return out
+
 
 _ANECDOTES = [
     (re.compile(r"\b(my|our)\s+(wife|mother|father|family|friend|co-?packer|supplier)\b", re.I),
@@ -78,6 +126,14 @@ def validate_text(text: str) -> list[Violation]:
     for pattern, detail in _CONTRADICTIONS:
         if pattern.search(text):
             out.append(Violation("fact_contradiction", detail))
+    if _BEAN_WORD.search(_BRAND_NAME.sub(" ", text)):
+        out.append(Violation("banned_copy", "bean wording outside the brand name Purity Beans"))
+    for pattern, detail in _BANNED_COPY:
+        if pattern.search(text):
+            out.append(Violation("banned_copy", detail))
+    if _ultra_pure_violation(text):
+        out.append(Violation("fact_contradiction", "Ultra Blend described as pure"))
+    out.extend(_process_violations(text))
     for pattern, detail in _ANECDOTES:
         if pattern.search(text):
             out.append(Violation("invented_anecdote", detail))

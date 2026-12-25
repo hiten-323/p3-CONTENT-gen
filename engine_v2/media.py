@@ -9,7 +9,12 @@ main (run #863 failed at that step). Items without a public_url fall
 back to the commit-pinned raw.githubusercontent.com JPEG path.
 No AI-invented packaging, no unapproved image, no secret needed.
 
-Selection is deterministic by date (rotation across approved SKUs).
+Selection follows the product named in the day's idea: only a photo that
+shows that product (and no other product) may be used. With several
+matching photos the date rotates among them. If the idea names a product
+with no matching approved photo, no URL is returned and IG/FB hold
+safety_gate:media_url_required rather than post the wrong product. Ideas
+that name no product keep the deterministic date rotation.
 Missing/invalid manifest, missing commit SHA, or a HEAD check that is
 not 200 image/jpeg -> no media URL -> pieces hold
 safety_gate:media_url_required (held, not failed).
@@ -65,10 +70,62 @@ def load_manifest(path: Path = MANIFEST_PATH) -> list[MediaItem]:
         return []
 
 
-def select_media(day: date, items: list[MediaItem] | None = None) -> MediaItem | None:
+# Products each approved photo actually shows (checked visually against the
+# Shopify CDN image). A photo may only accompany an idea naming its product.
+SKU_PRODUCTS: dict[str, frozenset[str]] = {
+    "bold": frozenset({"bold"}),
+    "prima": frozenset({"prima"}),
+    "purista": frozenset({"purista"}),
+    "purica": frozenset({"purica"}),
+    "ultra_blend": frozenset({"ultra_blend"}),
+    "gourmet_duo": frozenset({"purica", "purista"}),
+}
+_PRODUCT_PATTERNS = (
+    ("ultra_blend", re.compile(r"\bultra[\s_-]*blend\b", re.I)),
+    ("bold", re.compile(r"\bbold\b", re.I)),
+    ("prima", re.compile(r"\bprima\b", re.I)),
+    ("purista", re.compile(r"\bpurista\b", re.I)),
+    ("purica", re.compile(r"\bpurica\b", re.I)),
+)
+_DUO = re.compile(r"\bgourmet\s+duo\b", re.I)
+
+
+def products_named(text: str) -> frozenset[str]:
+    """Product SKUs named in *text* (brand name 'Purity Beans' names none)."""
+    found = {sku for sku, pat in _PRODUCT_PATTERNS if pat.search(text or "")}
+    if _DUO.search(text or ""):
+        found |= {"purica", "purista"}
+    return frozenset(found)
+
+
+def matching_media(text: str, pool: list[MediaItem]) -> list[MediaItem]:
+    """Photos whose products are all named in the idea.
+
+    No named product -> whole pool (brand-level idea, date rotation).
+    Named product(s) with no matching photo -> empty (caller holds).
+    """
+    named = products_named(text)
+    if not named:
+        return list(pool)
+    fits = [i for i in pool
+            if SKU_PRODUCTS.get(i.sku) and SKU_PRODUCTS[i.sku] <= named]
+    # Prefer the photo that shows the most of the named products; photos of
+    # fewer named products follow, so a failed HEAD can fall back only to a
+    # photo of a product the idea names.
+    return sorted(fits, key=lambda i: -len(SKU_PRODUCTS[i.sku]))
+
+
+def select_media(day: date, items: list[MediaItem] | None = None,
+                 idea_text: str = "") -> MediaItem | None:
     pool = load_manifest() if items is None else items
     if not pool:
         return None
+    pool = matching_media(idea_text, pool)
+    if not pool:
+        return None
+    if products_named(idea_text):
+        best = len(SKU_PRODUCTS[pool[0].sku])
+        pool = [i for i in pool if len(SKU_PRODUCTS[i.sku]) == best]
     return pool[day.toordinal() % len(pool)]
 
 
@@ -106,17 +163,34 @@ def head_ok(url: str, opener=None) -> bool:
 
 
 def resolve_media_url(day: date, commit_sha: str, *, check: bool = True,
-                      opener=None, items: list[MediaItem] | None = None) -> str:
-    """Selected, pinned, HEAD-checked media URL or '' (hold)."""
-    item = select_media(day, items)
-    if item is None:
+                      opener=None, items: list[MediaItem] | None = None,
+                      idea_text: str = "") -> str:
+    """Selected, pinned, HEAD-checked media URL or '' (hold).
+
+    Only photos matching the product named in *idea_text* are tried; if the
+    date-picked match fails its URL/HEAD check, the next matching photo of
+    the same product is tried. Never falls back to another product.
+    """
+    pool = load_manifest() if items is None else items
+    if not pool:
         return ""
-    url = media_url(item, commit_sha)
-    if not url:
+    pool = matching_media(idea_text, pool)
+    if not pool:
         return ""
-    if check and not head_ok(url, opener=opener):
-        return ""
-    return url
+    top = len(SKU_PRODUCTS.get(pool[0].sku, ())) if products_named(idea_text) else 0
+    tier = ([i for i in pool if len(SKU_PRODUCTS.get(i.sku, ())) == top]
+            if products_named(idea_text) else pool)
+    rest = [i for i in pool if i not in tier]
+    start = day.toordinal() % len(tier)
+    order = [tier[(start + o) % len(tier)] for o in range(len(tier))] + rest
+    for item in order:
+        url = media_url(item, commit_sha)
+        if not url:
+            continue
+        if check and not head_ok(url, opener=opener):
+            continue
+        return url
+    return ""
 
 
 def ensure_jpegs(root: Path = Path(".")) -> list[str]:

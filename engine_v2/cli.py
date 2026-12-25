@@ -36,7 +36,8 @@ from .research import build_research_brief
 from .state import State
 from .verify import verify_link
 from .video import build_reel_plan, render_reel
-from .weekly import build_week_packs, plan_week, weekly_report
+from .weekly import (build_week_packs, effective_metrics_status, plan_week,
+                     weekly_report)
 
 
 def _pause_config() -> dict:
@@ -180,7 +181,12 @@ def main(argv=None) -> int:
             url = str(piece.get("url") or "")
             reason = str(piece.get("reason") or "")
             sample = ((state.get("learning") or {}).get("samples") or {}).get(f"{as_of.isoformat()}|{plat}") or {}
-            m = sample.get("metrics_status") or ("n/a" if st not in ("published","link_verified") else "missing")
+            if st not in ("published", "link_verified"):
+                m = "n/a"
+            elif not sample:
+                m = "pending_metrics"  # live post not yet registered for metrics
+            else:
+                m = effective_metrics_status(sample)
             lines.append(f"- {plat}: {st} metrics={m} reach={int(sample.get('reach') or 0)} likes={int(sample.get('likes') or 0)} comments={int(sample.get('comments') or 0)} saves={int(sample.get('saves') or 0)} shares={int(sample.get('shares') or 0)} url={url or '-'}{' reason='+reason if reason else ''}")
         lines.extend(format_learning_summary(state))
         print("\n".join(lines))
@@ -256,7 +262,8 @@ def main(argv=None) -> int:
     # GITHUB_SHA, HEAD-checked. No valid media -> IG/FB hold, never fake.
     media_url = args.media_url or resolve_media_url(
         day, args.media_sha or env.get("GITHUB_SHA", ""),
-        check=bool(args.live))
+        check=bool(args.live),
+        idea_text=f"{idea.hook}\n\n{idea.body}")
     publisher = Publisher(env=env)
     for piece in pack.pieces.values():
         publisher.publish(piece, mode="live" if args.live else "dry_run",

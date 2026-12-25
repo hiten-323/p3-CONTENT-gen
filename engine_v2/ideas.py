@@ -16,25 +16,25 @@ _BANK: tuple[tuple[str, str], ...] = (
      "A clear ratio helps you choose with open eyes."),
     ("Robusta or Arabica: pick by the cup you want.",
      "Bold is pure instant Robusta. Prima is pure premium Arabica. "
-     "The bean on the label is the first choice to make."),
+     "The coffee type on the label is the first choice to make."),
     ("Freeze-dried is a process, not a promise.",
      "Purista is freeze-dried gourmet Robusta and Purica is freeze-dried "
-     "gourmet Arabica. Process plus bean tells you what is in the jar."),
+     "gourmet Arabica. Process plus coffee type tells you what is in the jar."),
     ("Three jars, three jobs on the shelf.",
      "Bold is pure instant Robusta, Purista is freeze-dried gourmet Robusta, "
-     "and Purica is freeze-dried gourmet Arabica. Bean first, process second."),
+     "and Purica is freeze-dried gourmet Arabica. Coffee type first, process second."),
     ("A label should answer before the first sip.",
      "Ultra Blend says 80% Arabica and 20% chicory on the front. "
      "Transparency belongs where the decision happens."),
-    ("Strong cup or smooth cup is a bean question.",
+    ("Strong cup or smooth cup starts with Robusta or Arabica.",
      "Bold and Purista are Robusta. Prima and Purica are Arabica. "
-     "Start with the bean, then choose the process."),
+     "Start with Robusta or Arabica, then choose the process."),
     ("Chicory is not hidden when the ratio is printed.",
      "Ultra Blend is 80% Arabica and 20% chicory. "
      "Knowing the blend is better than guessing it."),
     ("Gourmet on a jar should still explain itself.",
      "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried "
-     "gourmet Arabica. The useful words are bean and process."),
+     "gourmet Arabica. The useful words are coffee type and process."),
     ("One core idea, five native versions.",
      "Purity Beans by Pure Pantry Provisions is sold via p3online.in. "
      "The same honest label should read clearly on every platform."),
@@ -49,25 +49,25 @@ _BANK: tuple[tuple[str, str], ...] = (
      "Two Arabica jars, separated by process."),
     ("Bold means Robusta, without the fog.",
      "Bold is pure instant Robusta. Purista is freeze-dried gourmet Robusta. "
-     "Same bean family, different process."),
+     "Same Robusta, different process."),
     ("Check the front of the jar first.",
      "Ultra Blend prints 80% Arabica and 20% chicory. "
      "A front-label ratio is a design decision we stand by."),
     ("Instant coffee does not need guesswork.",
      "Bold is pure instant Robusta and Purista is freeze-dried gourmet Robusta. "
-     "Both state bean and process in plain language."),
+     "Both state Robusta and process in plain language."),
     ("Why roast and freeze-dry solve different mornings.",
      "Purica is freeze-dried gourmet Arabica while Bold is pure instant Robusta. "
      "Different cups deserve clear labels on p3online.in."),
-    ("Two freeze-dried jars, two distinct beans.",
+    ("Two freeze-dried jars, two distinct coffees.",
      "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried gourmet Arabica. "
-     "Choosing starts with knowing which bean is in the jar."),
+     "Choosing starts with knowing whether the jar is Robusta or Arabica."),
     ("Not every drinker wants the same strength.",
      "Bold delivers pure instant Robusta body, while Ultra Blend balances "
      "80% Arabica with 20% chicory. Both ratios sit clearly on the jar."),
     ("Transparency beats clever packaging lines.",
      "Purity Beans by Pure Pantry Provisions lists exact composition upfront: "
-     "80% Arabica and 20% chicory in Ultra Blend, pure beans in the rest."),
+     "80% Arabica and 20% chicory in Ultra Blend, pure coffee in the single-ingredient jars."),
     ("From office pantries to home counters.",
      "Distributor and retailer enquiries for Purity Beans jars are invited by DM "
      "with full SKU details on p3online.in."),
@@ -88,7 +88,7 @@ _BANK: tuple[tuple[str, str], ...] = (
      "instant and freeze-dried jars at p3online.in."),
     ("Freeze-dried Robusta for stronger mornings.",
      "Purista is freeze-dried gourmet Robusta from Purity Beans. "
-     "Clean bean identity with freeze-dried aroma preservation."),
+     "Clear Robusta identity with freeze-dried aroma preservation."),
     ("Freeze-dried Arabica without mystery blends.",
      "Purica is freeze-dried gourmet Arabica by Pure Pantry Provisions, "
      "sold direct on p3online.in."),
@@ -102,7 +102,7 @@ _BANK: tuple[tuple[str, str], ...] = (
      "Ultra Blend combines 80% Arabica and 20% chicory with the ratio printed "
      "right on the label for traditional coffee drinkers."),
     ("Five questions answered on one jar back.",
-     "Bean type, freeze-dried vs agglomerated process, blend ratio, and store link "
+     "Coffee type, freeze-dried vs agglomerated process, blend ratio, and store link "
      "at p3online.in are all visible before checkout."),
     ("Compare Robusta strength against Arabica smoothness.",
      "Purista pairs freeze-drying with Robusta, while Purica pairs freeze-drying "
