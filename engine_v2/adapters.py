@@ -13,16 +13,16 @@ _LIMITS = {"threads": 500, "youtube_shorts_title": 100}
 # appended regardless of the learning variant, which stays empty until a
 # platform clears 30 eligible samples -- that empty variant is why the
 # 24-25 Dec captions carried no CTA. Wording is truthful only: it invites a
-# catalogue comment from cafes/retailers or links the real shop; it promises
+# link comment from cafes/retailers or links the real shop; it promises
 # no income, discount, or automated reply.
 SHOP_URL = "https://www.p3online.in/"
 PLATFORM_CTAS: dict[str, str] = {
-    "instagram": "Cafes and retailers: comment CATALOGUE for Purity Beans jar details.",
+    "instagram": "Cafes and retailers: comment LINK for Purity Beans jar details.",
     "facebook": ("Shop Purity Beans jars: " + SHOP_URL +
                  "?utm_source=facebook&utm_medium=organic_social&utm_campaign=daily_content"),
     "threads": ("Shop Purity Beans jars: " + SHOP_URL +
                 "?utm_source=threads&utm_medium=organic_social&utm_campaign=daily_content"),
-    "linkedin": "Cafes, retailers and distributors: comment CATALOGUE for Purity Beans jar details.",
+    "linkedin": "Cafes, retailers and distributors: comment LINK for Purity Beans jar details.",
     "youtube_shorts": ("Shop Purity Beans jars: " + SHOP_URL +
                        "?utm_source=youtube&utm_medium=organic_social&utm_campaign=daily_content"),
 }
@@ -83,7 +83,7 @@ def adapt(platform: str, hook: str, body: str, *, variant: str = "") -> str:
     parts = [body]
     if closer and closer not in body:
         parts.append(closer)
-    if cta not in body and "CATALOGUE" not in body and "utm_campaign=daily_content" not in body:
+    if cta not in body and "comment LINK" not in body and "utm_campaign=daily_content" not in body:
         parts.append(cta)
     body_full = "\n\n".join(parts)
     if platform == "instagram":
