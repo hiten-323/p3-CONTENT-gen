@@ -150,6 +150,7 @@ def test_bold_copy_names_agglomerated_process():
         assert "pure instant robusta" not in low, text
         assert "bold robusta" not in low, text
         assert "bold (robusta)" not in low, text
+        assert "bold means robusta" not in low, text
         if "bold" in low:
             assert "freeze-dried bold" not in low and "bold is freeze-dried" not in low, text
     assert facts.validate_text(

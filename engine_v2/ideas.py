@@ -50,7 +50,7 @@ _BANK: tuple[tuple[str, str], ...] = (
     ("Prima is the premium Arabica jar.",
      "Prima is pure premium Arabica. Purica is freeze-dried gourmet Arabica. "
      "Two Arabica jars, separated by process."),
-    ("Bold means Robusta, without the fog.",
+    ("Bold is agglomerated coffee, without the fog.",
      "Bold is pure instant agglomerated coffee. Its ingredient is Robusta. "
      "Purista is freeze-dried gourmet Robusta. "
      "Same Robusta, different process."),
