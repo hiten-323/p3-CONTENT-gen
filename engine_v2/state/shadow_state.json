@@ -1,5 +1,5 @@
 {
-  "checksum": "f7aa1092f9664a24cb8efc5b621c791fc12eb096018a823db1feb3941fc8a73a",
+  "checksum": "ea509b792d8f458413752571721c0a5edaf7115654226e4d5cf607e8ff283a77",
   "payload": {
     "days": {
       "2026-12-24": {
@@ -200,35 +200,22 @@
         },
         "idea_source": "fallback_bank",
         "intent": {
-          "facebook": {
-            "claimed_at": "2026-12-26T16:38:25.441204+05:30",
-            "idempotency_key": "4bc7d1f6daad9f0a26e1edad21231816",
-            "outcome_at": "2026-12-26T16:38:45.675828+05:30",
-            "status": "published"
+          "threads": {
+            "claimed_at": "2026-12-26T18:22:31.226012+05:30",
+            "idempotency_key": "1ec0fdde121b2aad923f67c2024dc708",
+            "outcome_at": "2026-12-26T18:22:33.895623+05:30",
+            "status": "failed_recorded"
           },
-          "instagram": {
-            "claimed_at": "2026-12-26T16:38:25.441201+05:30",
-            "idempotency_key": "ca6a37388397d894c41593a49715ade6",
-            "outcome_at": "2026-12-26T16:38:39.907811+05:30",
-            "status": "published"
-          },
-          "linkedin": {
-            "claimed_at": "2026-12-26T16:38:25.441206+05:30",
-            "idempotency_key": "e99ee70ebdea24a606d1ee0c6d2341d7",
-            "outcome_at": "2026-12-26T16:38:47.073467+05:30",
+          "youtube_shorts": {
+            "claimed_at": "2026-12-26T18:22:31.226014+05:30",
+            "idempotency_key": "49d09acd11e411ccb3162b9029c82416",
+            "outcome_at": "2026-12-26T18:22:35.765774+05:30",
             "status": "published"
           }
         },
         "learning_meta": {
-          "eligible_samples": 0,
-          "min_samples": 30,
-          "mode": "collect_only",
           "selected_pattern": "coffee_contrast",
-          "steered": false,
-          "top_patterns": [
-            "process_reveal",
-            "ratio_truth"
-          ]
+          "steered": false
         },
         "media_url": "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/pb23.webp?v=1774250681&width=1200",
         "mode": "live",
@@ -286,11 +273,12 @@
             "app_link_ok": null,
             "history": [
               "generated->safety_checked:",
-              "safety_checked->held:auth_held"
+              "safety_checked->scheduled:",
+              "scheduled->failed:publish_error:HTTP401:Invalid OAuth access token - Cannot parse access token [th_create:HTTP401]"
             ],
             "idempotency_key": "1ec0fdde121b2aad923f67c2024dc708",
-            "reason": "auth_held",
-            "state": "held",
+            "reason": "publish_error:HTTP401:Invalid OAuth access token - Cannot parse access token [th_create:HTTP401]",
+            "state": "failed",
             "text": "One core idea, five native versions. Purity Beans by Pure Pantry Provisions is sold via p3online.in. The same honest label should read clearly on every platform. Shop Purity Beans jars: https://www.p3online.in/?utm_source=threads&utm_medium=organic_social&utm_campaign=daily_content",
             "url": "",
             "variant": "",
@@ -300,18 +288,20 @@
             "app_link_ok": null,
             "history": [
               "generated->safety_checked:",
-              "safety_checked->held:auth_held"
+              "safety_checked->scheduled:",
+              "scheduled->published:published_unverified",
+              "published->link_verified:web_verified"
             ],
             "idempotency_key": "49d09acd11e411ccb3162b9029c82416",
-            "reason": "auth_held",
-            "state": "held",
+            "reason": "web_verified",
+            "state": "link_verified",
             "text": "One core idea, five native versions.\n\nPurity Beans by Pure Pantry Provisions is sold via p3online.in. The same honest label should read clearly on every platform.\n\nShop Purity Beans jars: https://www.p3online.in/?utm_source=youtube&utm_medium=organic_social&utm_campaign=daily_content",
-            "url": "",
+            "url": "https://www.youtube.com/watch?v=sdKXuUbFlDk",
             "variant": "",
-            "web_verified": false
+            "web_verified": true
           }
         },
-        "recorded_at": "2026-12-26T16:38:47.073483+05:30",
+        "recorded_at": "2026-12-26T18:22:35.766970+05:30",
         "report": "reports/2026-12-26.md"
       }
     },
@@ -333,7 +323,7 @@
       }
     ],
     "learning": {
-      "last_collected_at": "2026-12-26T16:38:47.075747+05:30",
+      "last_collected_at": "2026-12-26T18:22:35.768009+05:30",
       "notes": [
         "li_metrics_unavailable"
       ],
@@ -383,8 +373,8 @@
           "mode": "collect_only",
           "pattern_stats": {
             "coffee_contrast": {
-              "avg_reach": 0.0,
-              "avg_score": 0.0,
+              "avg_reach": 1.0,
+              "avg_score": 0.05,
               "count": 1
             },
             "process_reveal": {
@@ -407,7 +397,7 @@
           "total_samples": 3,
           "variant_stats": {
             "": {
-              "avg_score": 0.18,
+              "avg_score": 0.2,
               "count": 3
             }
           }
@@ -432,8 +422,8 @@
           "mode": "collect_only",
           "pattern_stats": {
             "coffee_contrast": {
-              "avg_reach": 0.0,
-              "avg_score": 0.0,
+              "avg_reach": 0.5,
+              "avg_score": 0.03,
               "count": 2
             },
             "process_reveal": {
@@ -447,16 +437,16 @@
               "count": 2
             }
           },
-          "pending_metrics_samples": 1,
+          "pending_metrics_samples": 2,
           "top_patterns": [
             "process_reveal",
             "ratio_truth",
             "coffee_contrast"
           ],
-          "total_samples": 7,
+          "total_samples": 8,
           "variant_stats": {
             "": {
-              "avg_score": 0.09,
+              "avg_score": 0.1,
               "count": 6
             }
           }
@@ -480,15 +470,15 @@
           "min_samples": 30,
           "mode": "collect_only",
           "pattern_stats": {},
-          "pending_metrics_samples": 0,
+          "pending_metrics_samples": 1,
           "top_patterns": [],
-          "total_samples": 0,
+          "total_samples": 1,
           "variant_stats": {}
         }
       },
       "samples": {
         "2026-12-24|facebook": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -506,7 +496,7 @@
           "variant": ""
         },
         "2026-12-24|instagram": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -524,7 +514,7 @@
           "variant": ""
         },
         "2026-12-25|facebook": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -542,7 +532,7 @@
           "variant": ""
         },
         "2026-12-25|instagram": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -560,7 +550,7 @@
           "variant": ""
         },
         "2026-12-26|facebook": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -578,7 +568,7 @@
           "variant": ""
         },
         "2026-12-26|instagram": {
-          "collected_at": "2026-12-26T16:38:47.075747+05:30",
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -587,9 +577,9 @@
           "metrics_status": "ok",
           "pattern": "coffee_contrast",
           "platform": "instagram",
-          "reach": 0,
+          "reach": 1,
           "saves": 0,
-          "score": 0.0,
+          "score": 0.05,
           "shares": 0,
           "state": "link_verified",
           "url": "https://www.instagram.com/p/DhaNcqepSs6/",
@@ -612,12 +602,30 @@
           "state": "link_verified",
           "url": "https://www.linkedin.com/feed/update/urn:li:share:7542546949548261376/",
           "variant": ""
+        },
+        "2026-12-26|youtube_shorts": {
+          "collected_at": "2026-12-26T18:22:35.768009+05:30",
+          "comments": 0,
+          "day": "2026-12-26",
+          "hook": "One core idea, five native versions.",
+          "idea_id": "fallback-08",
+          "likes": 0,
+          "metrics_status": "pending_metrics",
+          "pattern": "coffee_contrast",
+          "platform": "youtube_shorts",
+          "reach": 0,
+          "saves": 0,
+          "score": 0.0,
+          "shares": 0,
+          "state": "link_verified",
+          "url": "https://www.youtube.com/watch?v=sdKXuUbFlDk",
+          "variant": ""
         }
       }
     },
     "meta": {
-      "generation": 8,
-      "saved_at": "2026-12-26T11:08:53.473378+00:00"
+      "generation": 15,
+      "saved_at": "2026-12-26T12:52:40.326910+00:00"
     },
     "schema_version": 1
   }
