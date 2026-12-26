@@ -17,7 +17,7 @@ def test_week_plan_seven_days_all_platforms():
     for plan in plans:
         assert set(plan.slots) == {"instagram", "facebook", "threads",
                                    "youtube_shorts", "linkedin"}
-        assert "threads" in plan.held_platforms
+        assert "threads" not in plan.held_platforms
         assert "youtube_shorts" in plan.held_platforms
     hooks = [p.idea.hook for p in plans if p.idea]
     assert len(hooks) == len(set(hooks))  # no repeat inside the week
@@ -29,7 +29,7 @@ def test_week_packs_dry_run_never_publishes():
     for pack in packs:
         for piece in pack.pieces.values():
             assert piece.state in (State.SCHEDULED, State.HELD)
-        assert pack.pieces["threads"].state is State.HELD
+        assert pack.pieces["threads"].state is State.SCHEDULED
         assert pack.pieces["youtube_shorts"].state is State.HELD
     assert "weekly" in weekly_report(packs)
 
@@ -44,8 +44,7 @@ def _scheduled(platform="linkedin"):
     engine = ShadowEngine()
     pack = engine.build_pack(START, fallback_idea(START),
                              pause_config={"paused": False}, env={},
-                             platform_health={"threads": "auth_held",
-                                              "youtube_shorts": "auth_held"})
+                             platform_health={"youtube_shorts": "auth_held"})
     return pack.pieces[platform]
 
 
@@ -63,18 +62,68 @@ def test_live_missing_env_holds_auth_not_failed():
 
 
 def test_live_auth_held_platforms_refuse_before_network():
+    # YouTube stays auth-held by owner choice; Threads unheld 2026-12-26.
     calls = []
-    pub = Publisher(env={"THREADS_ACCESS_TOKEN": "x", "THREADS_USER_ID": "y"},
+    pub = Publisher(env={"YOUTUBE_ACCESS_TOKEN": "x", "YOUTUBE_CHANNEL_ID": "y"},
                     transport=lambda *a: calls.append(a) or {})
     engine = ShadowEngine()
     pack = engine.build_pack(START, fallback_idea(START),
                              pause_config={"paused": False}, env={})
-    piece = pack.pieces["threads"]
-    if piece.state is State.SCHEDULED:
-        pub.publish(piece, mode="live")
-        assert piece.state is State.HELD
-        assert "owner_choice" in piece.reason
+    piece = pack.pieces["youtube_shorts"]
+    piece.state = State.SCHEDULED  # bypass health hold to prove publisher refuses
+    pub.publish(piece, mode="live", media_url="https://example.com/v.mp4")
+    assert piece.state is State.HELD
+    assert "owner_choice" in piece.reason
     assert calls == []
+
+
+def test_live_threads_graph_flow_mock_publishes_with_link_cta():
+    piece = _scheduled("threads")
+    assert "comment LINK" in piece.text
+    calls = []
+    def form(url, payload, headers):
+        calls.append(("POST", url, payload))
+        if url.endswith("/threads"):
+            return {"id": "th_container"}
+        if url.endswith("/threads_publish"):
+            return {"id": "th_post"}
+        return {}
+    def get(url, params, headers):
+        calls.append(("GET", url, params))
+        if params.get("fields") == "permalink":
+            return {"permalink": "https://www.threads.com/@purepantryprovisions/post/ABC"}
+        return {"status": "FINISHED"}
+    env = {"THREADS_ACCESS_TOKEN": "thtok", "THREADS_USER_ID": "12345"}
+    Publisher(env=env, form_transport=form, get_transport=get).publish(
+        piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.threads.com/@purepantryprovisions/post/ABC"
+    assert piece.web_verified is False
+    assert calls[0][1] == "https://graph.threads.net/v1.0/12345/threads"
+    assert calls[0][2]["media_type"] == "IMAGE"
+    assert calls[0][2]["image_url"] == "https://example.com/jar.jpg"
+    assert "comment LINK" in calls[0][2]["text"]
+    assert [c[1].rsplit("/", 1)[-1] for c in calls] == [
+        "threads", "th_container", "threads_publish", "th_post"]
+
+
+def test_live_threads_missing_env_holds_not_failed():
+    piece = _scheduled("threads")
+    Publisher(env={}).publish(piece, mode="live",
+                              media_url="https://example.com/jar.jpg")
+    assert piece.state is State.HELD
+    assert "missing_env" in piece.reason
+
+
+def test_live_threads_container_error_never_publishes():
+    piece = _scheduled("threads")
+    env = {"THREADS_ACCESS_TOKEN": "thtok", "THREADS_USER_ID": "12345"}
+    pub = Publisher(env=env,
+                    form_transport=lambda *a: {"id": "c1"},
+                    get_transport=lambda *a: {"status": "ERROR"})
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.FAILED
+    assert "threads_container_error" in piece.reason
 
 
 def test_live_linkedin_mock_publishes_unverified_then_no_fake_verify():
@@ -177,7 +226,7 @@ def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
     assert record["mode"] == "dry_run"
     assert set(record["pieces"]) == {"instagram", "facebook", "threads",
                                      "youtube_shorts", "linkedin"}
-    assert record["pieces"]["threads"]["reason"] == "auth_held"
+    assert record["pieces"]["threads"]["reason"] == "shadow_mode"
     assert (state_dir / "reports" / "2026-12-22.md").is_file()
     assert state["history"][0]["day"] == "2026-12-22"
 

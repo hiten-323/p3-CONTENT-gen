@@ -3,8 +3,9 @@
 Rules:
 - Dry-run is the default everywhere; live publishing requires explicit
   mode="live" AND a configured adapter AND credentials present in env.
-- Threads/YouTube are auth-held by owner choice: adapters refuse before
-  any network call, pieces hold as auth_held (never failed).
+- YouTube is auth-held by owner choice: adapter refuses before any
+  network call, piece holds as auth_held (never failed). Threads was
+  unheld by owner 2026-12-26 (brand-account token renewed).
 - Missing credentials/media/config -> held auth_held, never a crash loop,
   never a fake published state.
 - A piece becomes published only with a real URL returned by the platform;
@@ -29,7 +30,7 @@ from dataclasses import dataclass
 
 from .state import FailReason, HoldReason, Piece, State
 
-AUTH_HELD = ("threads", "youtube_shorts")
+AUTH_HELD = ("youtube_shorts",)
 
 # Env var NAMES each platform needs. Values live only in GitHub secrets.
 REQUIRED_ENV = {
@@ -474,6 +475,8 @@ class Publisher:
             return self._publish_instagram(piece, media_url)
         if p == "facebook":
             return self._publish_facebook(piece, media_url)
+        if p == "threads":
+            return self._publish_threads(piece, media_url)
         return PublishResult(False, "", f"{p}_adapter_not_live_tested")
 
     # Meta Graph flow ported 2026-12-21 from old publisher code read via
@@ -605,3 +608,66 @@ class Publisher:
             return PublishResult(False, "", self._err(data, "fb_publish_failed"))
         url = f"https://www.facebook.com/{post_id.replace('_', '/posts/')}"
         return PublishResult(True, url, "")
+
+    # Threads API (official): create container -> poll status -> publish
+    # -> permalink. Fail-closed: any missing id/permalink is a failure,
+    # never a fake published state. Token travels as form field per API;
+    # values are redacted from every error detail by _redact.
+    _THREADS = "https://graph.threads.net/v1.0"
+
+    def _publish_threads(self, piece: Piece, media_url: str) -> PublishResult:
+        uid = str(self.env["THREADS_USER_ID"]).strip()
+        token = self.env["THREADS_ACCESS_TOKEN"]
+        auth = {"Authorization": f"Bearer {token}"}
+        payload = {"text": piece.text, "access_token": token}
+        if media_url.startswith("https://"):
+            payload["media_type"] = "IMAGE"
+            payload["image_url"] = media_url
+        else:
+            payload["media_type"] = "TEXT"
+        try:
+            data = self.form_transport(
+                f"{self._THREADS}/{uid}/threads", payload, auth)
+        except urllib.error.HTTPError as exc:
+            self.diag.append(f"threads_container_create:HTTP{exc.code}")
+            raise
+        container = str(data.get("id") or "")
+        if not container:
+            return PublishResult(False, "", self._err(data, "threads_container_failed"))
+        # Poll until FINISHED; ERROR/EXPIRED/timeout must not publish.
+        for attempt in range(13):
+            status_data = self.get_transport(
+                f"{self._THREADS}/{container}",
+                {"fields": "status,error_message"}, auth)
+            status = str(status_data.get("status") or "")
+            if status == "FINISHED":
+                break
+            if status in ("ERROR", "EXPIRED"):
+                return PublishResult(False, "", f"threads_container_{status.lower()}")
+            if attempt == 12:
+                return PublishResult(False, "", "threads_container_timeout")
+            self.sleep(5)
+        try:
+            data = self.form_transport(
+                f"{self._THREADS}/{uid}/threads_publish",
+                {"creation_id": container, "access_token": token}, auth)
+        except urllib.error.HTTPError as exc:
+            self.diag.append(f"threads_publish:HTTP{exc.code}")
+            raise
+        post_id = str(data.get("id") or "")
+        if not post_id:
+            return PublishResult(False, "", self._err(data, "threads_publish_failed"))
+        permalink = ""
+        for _ in range(2):
+            try:
+                got = self.get_transport(
+                    f"{self._THREADS}/{post_id}",
+                    {"fields": "permalink"}, auth)
+                permalink = str(got.get("permalink") or "")
+                if permalink:
+                    break
+            except Exception:
+                permalink = ""
+            self.sleep(2)
+        return PublishResult(bool(permalink), permalink,
+                             "" if permalink else f"threads_permalink_missing:{post_id}")

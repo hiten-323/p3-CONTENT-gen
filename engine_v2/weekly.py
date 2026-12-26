@@ -16,8 +16,8 @@ from .core import Idea, ShadowEngine, hook_similarity, DEDUP_SIMILARITY
 from .ideas import fallback_idea
 from .status import board_header, status_board
 
-# IST slots: one publish window per platform per day. Threads/YouTube stay
-# auth-held by owner choice; slots exist so re-enabling is config, not code.
+# IST slots: one publish window per platform per day. YouTube stays
+# auth-held by owner choice; Threads unheld by owner 2026-12-26.
 PLATFORM_SLOTS_IST = {
     "instagram": "09:53",
     "facebook": "09:53",
@@ -35,7 +35,7 @@ PLATFORM_FORMATS = {
 # Pillar rotation Mon..Sun; Sunday is follow-up/roundup, still 1 idea.
 PILLARS = ("label_transparency", "coffee_education", "process_education",
            "shelf_choice", "trade_invite", "founder_note", "weekly_roundup")
-AUTH_HELD_PLATFORMS = ("threads", "youtube_shorts")
+AUTH_HELD_PLATFORMS = ("youtube_shorts",)
 LEARNING_MIN_SAMPLES = 30
 
 

@@ -20,7 +20,8 @@ def test_every_platform_caption_has_exactly_one_cta_without_variant():
 def test_cta_wording_is_truthful_and_platform_native():
     assert "comment LINK" in adapt("instagram", HOOK, BODY)
     assert "comment LINK" in adapt("linkedin", HOOK, BODY)
-    for platform, source in (("facebook", "facebook"), ("threads", "threads"),
+    assert "comment LINK" in adapt("threads", HOOK, BODY)
+    for platform, source in (("facebook", "facebook"),
                              ("youtube_shorts", "youtube")):
         text = adapt(platform, HOOK, BODY)
         assert f"https://www.p3online.in/?utm_source={source}" in text
@@ -63,10 +64,10 @@ def test_daily_pack_one_piece_per_platform_with_cta_and_holds_unchanged():
     idea = ideas.all_fallback_ideas(date(2026, 12, 26))[0]
     pack = ShadowEngine().build_pack(
         date(2026, 12, 26), idea, pause_config={"paused": False}, env={},
-        platform_health={"threads": "auth_held", "youtube_shorts": "auth_held"})
+        platform_health={"youtube_shorts": "auth_held"})
     assert set(pack.pieces) == set(PLATFORMS)
     for platform, piece in pack.pieces.items():
         assert PLATFORM_CTAS[platform] in piece.text, platform
-    assert pack.pieces["threads"].state.value == "held"
+    assert pack.pieces["threads"].state.value == "scheduled"
     assert pack.pieces["youtube_shorts"].state.value == "held"
     assert pack.pieces["instagram"].state.value == "scheduled"
