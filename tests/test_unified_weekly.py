@@ -665,6 +665,7 @@ def test_live_threads_publish_flow_when_enabled():
     ]
 
 
+
 def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
     import io
     import urllib.error
@@ -703,3 +704,42 @@ def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
         ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:1y554Enr4U"),
         ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:resolvedMember42"),
     ]
+
+
+def test_live_youtube_shorts_refreshes_oauth_and_uploads(tmp_path):
+    piece = _scheduled("youtube_shorts")
+    piece.state = State.GENERATED
+    piece.transition(State.SAFETY_CHECKED)
+    piece.transition(State.SCHEDULED)
+
+    vid = tmp_path / "short.mp4"
+    vid.write_bytes(b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 128)
+    calls = []
+
+    def form(url, payload, headers):
+        calls.append(("TOKEN", url, payload["grant_type"]))
+        return {"access_token": "yt_fresh_tok"}
+
+    def post(url, payload, headers):
+        calls.append(("INIT", url, headers["Authorization"], payload["snippet"]["title"]))
+        return {"location": "https://upload.googleapis.com/resumable/abc123"}
+
+    def put_bytes(url, raw, headers):
+        calls.append(("PUT", url, len(raw), headers["Content-Type"]))
+        return {"id": "SHORTS_ID_99"}
+
+    env = {
+        "YOUTUBE_CLIENT_ID": "yt_cid",
+        "YOUTUBE_CLIENT_SECRET": "yt_sec",
+        "YOUTUBE_REFRESH_TOKEN": "1//yt_ref",
+        "ENABLE_PLATFORMS": "youtube_shorts",
+    }
+    pub = Publisher(env=env, transport=post, form_transport=form, bytes_transport=put_bytes)
+    assert pub.missing_env("youtube_shorts") == []
+    pub.publish(piece, mode="live", video_path=str(vid))
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.youtube.com/shorts/SHORTS_ID_99"
+    assert calls[0] == ("TOKEN", "https://oauth2.googleapis.com/token", "refresh_token")
+    assert calls[1][0] == "INIT" and calls[1][2] == "Bearer yt_fresh_tok"
+    assert calls[2] == ("PUT", "https://upload.googleapis.com/resumable/abc123", len(vid.read_bytes()), "video/mp4")
+

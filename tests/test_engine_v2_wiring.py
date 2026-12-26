@@ -262,5 +262,6 @@ def test_workflow_has_no_publish_secrets_or_old_paths():
     assert "engine_v2.cli" in text
     assert "git push origin HEAD:main" not in text
     assert "engine-state" in text
-    # YouTube secrets are still not wired: auth-held until video upload is enabled.
+    # Static YOUTUBE_ACCESS_TOKEN is never stored in workflow; refresh token is used.
     assert "YOUTUBE_ACCESS_TOKEN" not in text
+    assert "YOUTUBE_REFRESH_TOKEN" in text

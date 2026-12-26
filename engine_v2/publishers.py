@@ -46,7 +46,7 @@ REQUIRED_ENV = {
     "facebook": ("FACEBOOK_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID"),
     "linkedin": ("LINKEDIN_ACCESS_TOKEN", "LI_AUTHOR_URN"),
     "threads": ("THREADS_ACCESS_TOKEN",),
-    "youtube_shorts": ("YOUTUBE_ACCESS_TOKEN", "YOUTUBE_CHANNEL_ID"),
+    "youtube_shorts": ("YOUTUBE_ACCESS_TOKEN",),
 }
 
 
@@ -61,11 +61,13 @@ class Publisher:
     """Injectable transport for tests; default does real HTTPS POST JSON."""
 
     def __init__(self, env: dict | None = None, transport=None,
-                 get_transport=None, form_transport=None, sleep=None):
+                 get_transport=None, form_transport=None, sleep=None,
+                 bytes_transport=None):
         self.env = dict(os.environ if env is None else env)
         self.transport = transport or self._https_post
         self.get_transport = get_transport or self._https_get
         self.form_transport = form_transport or transport or self._https_post_form
+        self.bytes_transport = bytes_transport or self._https_put_bytes
         self.sleep = sleep or (lambda _s: None)
         self.diag: list[str] = []
         self._extra_secrets: set[str] = set()
@@ -110,11 +112,21 @@ class Publisher:
             headers={"Content-Type": "application/json", **headers})
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             data = json.loads(resp.read(65536) or b"{}")
-            if isinstance(data, dict) and not data.get("id"):
-                restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
-                if restli:
-                    data["id"] = str(restli).strip()
+            if isinstance(data, dict):
+                if not data.get("id"):
+                    restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
+                    if restli:
+                        data["id"] = str(restli).strip()
+                loc = resp.headers.get("location") or resp.headers.get("Location") or ""
+                if loc and not data.get("location"):
+                    data["location"] = str(loc).strip()
             return data
+
+    @staticmethod
+    def _https_put_bytes(url: str, raw: bytes, headers: dict) -> dict:
+        req = urllib.request.Request(url, data=raw, method="PUT", headers=headers)
+        with urllib.request.urlopen(req, timeout=180) as resp:  # noqa: S310
+            return json.loads(resp.read(65536) or b"{}")
 
     @staticmethod
     def _https_post_form(url: str, payload: dict, headers: dict) -> dict:
@@ -131,11 +143,21 @@ class Publisher:
         req = urllib.request.Request(full, method="GET", headers=headers)
         with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
             data = json.loads(resp.read(65536) or b"{}")
-            if isinstance(data, dict) and not data.get("id"):
-                restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
-                if restli:
-                    data["id"] = str(restli).strip()
+            if isinstance(data, dict):
+                if not data.get("id"):
+                    restli = resp.headers.get("x-restli-id") or resp.headers.get("X-RestLi-Id") or ""
+                    if restli:
+                        data["id"] = str(restli).strip()
+                loc = resp.headers.get("location") or resp.headers.get("Location") or ""
+                if loc and not data.get("location"):
+                    data["location"] = str(loc).strip()
             return data
+
+    @staticmethod
+    def _https_put_bytes(url: str, raw: bytes, headers: dict) -> dict:
+        req = urllib.request.Request(url, data=raw, method="PUT", headers=headers)
+        with urllib.request.urlopen(req, timeout=180) as resp:  # noqa: S310
+            return json.loads(resp.read(65536) or b"{}")
 
     def _linkedin_api_version(self) -> str:
         override = str(self.env.get("LI_API_VERSION") or "").strip()
@@ -339,19 +361,42 @@ class Publisher:
             self.env["LINKEDIN_ACCESS_TOKEN"] = token
         return token
 
+    def _can_refresh_youtube(self) -> bool:
+        return all(self.env.get(k) for k in
+                   ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET"))
+
+    def _refresh_youtube_token(self) -> str:
+        if not self._can_refresh_youtube():
+            return ""
+        data = self.form_transport(
+            "https://oauth2.googleapis.com/token",
+            {"grant_type": "refresh_token",
+             "refresh_token": self.env["YOUTUBE_REFRESH_TOKEN"],
+             "client_id": self.env["YOUTUBE_CLIENT_ID"],
+             "client_secret": self.env["YOUTUBE_CLIENT_SECRET"]},
+            {},
+        )
+        token = self._mask(str(data.get("access_token") or "").strip())
+        if token:
+            self.env["YOUTUBE_ACCESS_TOKEN"] = token
+        return token
+
     def missing_env(self, platform: str) -> list[str]:
         missing = [k for k in REQUIRED_ENV.get(platform, ())
                    if not self.env.get(k)]
         if platform == "linkedin" and "LINKEDIN_ACCESS_TOKEN" in missing \
                 and self._can_refresh_linkedin():
             missing = [k for k in missing if k != "LINKEDIN_ACCESS_TOKEN"]
+        if platform == "youtube_shorts" and "YOUTUBE_ACCESS_TOKEN" in missing \
+                and self._can_refresh_youtube():
+            missing = [k for k in missing if k != "YOUTUBE_ACCESS_TOKEN"]
         if platform == "facebook" and missing == ["FACEBOOK_PAGE_ID"] \
                 and self.env.get("FACEBOOK_PAGE_ACCESS_TOKEN"):
             return []
         return missing
 
     def publish(self, piece: Piece, *, mode: str = "dry_run",
-                media_url: str = "") -> Piece:
+                media_url: str = "", video_path: str = "") -> Piece:
         self.diag = []
         if piece.state is not State.SCHEDULED:
             return piece
@@ -368,13 +413,13 @@ class Publisher:
             piece.hold(HoldReason.AUTH_HELD)
             piece.reason = "auth_held:missing_env=" + ",".join(missing)
             return piece
-        if piece.platform in ("instagram", "facebook", "youtube_shorts") \
+        if piece.platform in ("instagram", "facebook") \
                 and not media_url.startswith("https://"):
             piece.hold(HoldReason.SAFETY)
             piece.reason = "safety_gate:media_url_required"
             return piece
         try:
-            result = self._dispatch(piece, media_url)
+            result = self._dispatch(piece, media_url, video_path=video_path)
         except Exception as exc:  # fail closed, one attempt, no retry loop
             detail = self._exc_detail(exc)
             if self.diag:
@@ -391,7 +436,8 @@ class Publisher:
             piece.fail(FailReason.PUBLISH_ERROR, detail)
         return piece
 
-    def _dispatch(self, piece: Piece, media_url: str) -> PublishResult:
+    def _dispatch(self, piece: Piece, media_url: str, *,
+                  video_path: str = "") -> PublishResult:
         """Per-platform API calls."""
         p, env = piece.platform, self.env
         if p == "linkedin":
@@ -494,6 +540,8 @@ class Publisher:
             return self._publish_facebook(piece, media_url)
         if p == "threads":
             return self._publish_threads(piece, media_url)
+        if p == "youtube_shorts":
+            return self._publish_youtube_shorts(piece, video_path)
         return PublishResult(False, "", f"{p}_adapter_not_live_tested")
 
     # Meta Graph flow ported 2026-12-21 from old publisher code read via
@@ -710,3 +758,69 @@ class Publisher:
             self.sleep(2)
         return PublishResult(bool(permalink), permalink,
                              "" if permalink else f"threads_permalink_missing:{post_id}")
+
+    _YT_UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+
+    def _publish_youtube_shorts(self, piece: Piece, video_path: str = "") -> PublishResult:
+        from pathlib import Path
+        vp = Path(video_path or str(self.env.get("YOUTUBE_VIDEO_PATH") or ""))
+        if not vp.is_file() or vp.stat().st_size <= 0:
+            return PublishResult(False, "", "youtube_video_missing")
+        raw = vp.read_bytes()
+        token = self._mask(str(self.env.get("YOUTUBE_ACCESS_TOKEN") or "").strip())
+        if not token:
+            token = self._refresh_youtube_token()
+        if not token:
+            return PublishResult(False, "", "youtube_token_missing")
+
+        lines = [ln.strip() for ln in piece.text.splitlines() if ln.strip()]
+        title = (lines[0] if lines else "Purity Beans")[:100]
+        desc = piece.text.strip()
+        if "#shorts" not in desc.lower():
+            desc = f"{desc}\n\n#Shorts"
+        metadata = {
+            "snippet": {
+                "title": title,
+                "description": desc[:5000],
+                "tags": ["PurityBeans", "PureCoffee", "InstantCoffee", "Shorts"],
+                "categoryId": "22",
+            },
+            "status": {
+                "privacyStatus": "public",
+                "selfDeclaredMadeForKids": False,
+            },
+        }
+        refreshed = False
+        init_data: dict = {}
+        for _ in range(2):
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "X-Upload-Content-Type": "video/mp4",
+                "X-Upload-Content-Length": str(len(raw)),
+            }
+            try:
+                init_data = self.transport(self._YT_UPLOAD, metadata, headers)
+                break
+            except urllib.error.HTTPError as exc:
+                self.diag.append(f"yt_init:HTTP{exc.code}")
+                if exc.code == 401 and not refreshed and self._can_refresh_youtube():
+                    refreshed = True
+                    fresh = self._refresh_youtube_token()
+                    if fresh:
+                        token = fresh
+                        continue
+                raise
+        upload_url = str(init_data.get("location") or init_data.get("upload_url") or "").strip()
+        if not upload_url:
+            return PublishResult(False, "", self._err(init_data, "youtube_upload_url_missing"))
+        up_data = self.bytes_transport(
+            upload_url,
+            raw,
+            {"Authorization": f"Bearer {token}",
+             "Content-Type": "video/mp4",
+             "Content-Length": str(len(raw))},
+        )
+        video_id = str((up_data or {}).get("id") or "").strip()
+        if not video_id:
+            return PublishResult(False, "", self._err(up_data or {}, "youtube_upload_no_id"))
+        return PublishResult(True, f"https://www.youtube.com/shorts/{video_id}", "")

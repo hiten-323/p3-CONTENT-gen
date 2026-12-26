@@ -353,10 +353,21 @@ def main(argv=None) -> int:
         }
         state["days"][day.isoformat()] = record
         store.save(state)
+    video_path = ""
+    yt_piece = pack.pieces.get("youtube_shorts")
+    if args.live and yt_piece is not None and yt_piece.state is State.SCHEDULED:
+        plan = build_reel_plan(day, idea)
+        vid = render_reel(plan, Path("output") / f"short_{day.isoformat()}.mp4", dry_run=False)
+        if vid.get("state") == "rendered":
+            video_path = str(vid.get("path") or "")
+        else:
+            yt_piece.transition(State.HELD, str(vid.get("reason") or "video:unavailable"))
+    if video_path:
+        env["YOUTUBE_VIDEO_PATH"] = video_path
+
     publisher = Publisher(env=env)
     for name, piece in pack.pieces.items():
-        publisher.publish(piece, mode="live" if args.live else "dry_run",
-                          media_url=media_url)
+        publisher.publish(piece, mode="live" if args.live else "dry_run", media_url=media_url)
         if args.live:
             _verify_live_piece(piece)
             record["pieces"][name] = _piece_dict(

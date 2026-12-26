@@ -351,6 +351,14 @@ def _collect_yt(targets: list[tuple[str, dict, dict]], env: dict, get_fn,
                 notes: list[str]) -> dict[str, dict]:
     token = str(env.get("YOUTUBE_ACCESS_TOKEN") or "").strip()
     if not token:
+        pub = Publisher(env=env)
+        if pub._can_refresh_youtube():
+            try:
+                token = pub._refresh_youtube_token()
+            except Exception:
+                notes.append("yt_token_refresh_failed")
+                return {}
+    if not token:
         return {}
     auth = {"Authorization": f"Bearer {token}"}
     out: dict[str, dict] = {}
