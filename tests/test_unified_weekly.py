@@ -202,6 +202,29 @@ def test_live_http_error_detail_redacts_secrets():
     assert "***" in piece.reason
 
 
+def test_live_threads_invalid_token_holds_auth_not_failed():
+    import io
+    import urllib.error
+    piece = _scheduled("threads")
+    piece.state = State.GENERATED
+    piece.transition(State.SAFETY_CHECKED)
+    piece.transition(State.SCHEDULED)
+    env = {"THREADS_ACCESS_TOKEN": " bad_tok ", "THREADS_USER_ID": "123",
+           "ENABLE_PLATFORMS": "threads"}
+
+    def boom(*_a):
+        raise urllib.error.HTTPError(
+            "https://graph.threads.net/v1.0/123/threads", 401, "Unauthorized", {},
+            io.BytesIO(b'{"error": {"message": "Invalid OAuth access token"}}'),
+        )
+
+    Publisher(env=env, form_transport=boom).publish(
+        piece, mode="live", media_url="https://example.com/x.jpg")
+    assert piece.state is State.HELD
+    assert piece.reason.startswith("auth_held:invalid_token:HTTP401")
+    assert "bad_tok" not in piece.reason
+
+
 def test_live_error_detail_redacts_secret_sourced_ids_and_urns():
     import io
     import urllib.error

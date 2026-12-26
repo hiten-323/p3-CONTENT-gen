@@ -424,6 +424,13 @@ class Publisher:
             detail = self._exc_detail(exc)
             if self.diag:
                 detail += " [" + ";".join(self.diag[-8:]) + "]"
+            if piece.platform == "threads" and "HTTP401" in detail:
+                # Invalid/expired credential is an auth hold, like a missing
+                # one: it must not fail the whole daily run when the other
+                # platforms publish. Report/watchdog still surface the hold.
+                piece.hold(HoldReason.AUTH_HELD)
+                piece.reason = "auth_held:invalid_token:" + detail
+                return piece
             piece.fail(FailReason.PUBLISH_ERROR, detail)
             return piece
         if result.ok and result.url.startswith("https://"):
@@ -677,7 +684,7 @@ class Publisher:
     _THREADS = "https://graph.threads.net/v1.0"
 
     def _publish_threads(self, piece: Piece, media_url: str) -> PublishResult:
-        token = self.env["THREADS_ACCESS_TOKEN"]
+        token = str(self.env["THREADS_ACCESS_TOKEN"]).strip().strip('"').strip("'")
         auth = {"Authorization": f"Bearer {token}"}
         user_id = self._mask(str(self.env.get("THREADS_USER_ID") or "").strip())
 
