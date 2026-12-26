@@ -597,6 +597,75 @@ def test_live_linkedin_falls_back_to_userinfo_and_ugcposts_on_422():
     ]
 
 
+def test_live_linkedin_refreshes_token_on_403_and_publishes():
+    import io
+    import urllib.error
+    piece = _scheduled("linkedin")
+    seen_auth = []
+
+    def post(url, payload, headers):
+        seen_auth.append((url, headers["Authorization"]))
+        if headers["Authorization"] == "Bearer stale_tok":
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b"{}"))
+        return {"id": "urn:li:share:9001"}
+
+    def form(url, payload, headers):
+        assert payload["grant_type"] == "refresh_token"
+        return {"access_token": "fresh_tok"}
+
+    env = {
+        "LINKEDIN_ACCESS_TOKEN": "stale_tok",
+        "LI_AUTHOR_URN": "urn:li:person:1y554Enr4U",
+        "LI_REFRESH_TOKEN": "ref",
+        "LI_CLIENT_ID": "cid",
+        "LI_CLIENT_SECRET": "sec",
+    }
+    Publisher(env=env, transport=post, form_transport=form).publish(piece, mode="live")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.linkedin.com/feed/update/urn:li:share:9001/"
+    assert seen_auth == [
+        ("https://api.linkedin.com/rest/posts", "Bearer stale_tok"),
+        ("https://api.linkedin.com/rest/posts", "Bearer fresh_tok"),
+    ]
+
+
+def test_live_threads_publish_flow_when_enabled():
+    piece = _scheduled("threads")
+    # Simulate ENABLE_PLATFORMS=threads unholding threads
+    piece.state = State.GENERATED
+    piece.transition(State.SAFETY_CHECKED)
+    piece.transition(State.SCHEDULED)
+    calls = []
+
+    def form(url, payload, headers):
+        calls.append(("POST", url, payload["media_type"] if "media_type" in payload else "publish"))
+        if url.endswith("/threads"):
+            return {"id": "th_c1"}
+        if url.endswith("/threads_publish"):
+            return {"id": "th_p1"}
+        return {}
+
+    def get(url, params, headers):
+        if url.endswith("/me"):
+            return {"id": "888777"}
+        if url.endswith("/th_c1"):
+            return {"status": "FINISHED"}
+        if url.endswith("/th_p1"):
+            return {"permalink": "https://www.threads.com/@hiten/post/TEST123"}
+        return {}
+
+    env = {"THREADS_ACCESS_TOKEN": "thtok", "ENABLE_PLATFORMS": "threads"}
+    pub = Publisher(env=env, form_transport=form, get_transport=get)
+    pub.publish(piece, mode="live", media_url="https://example.com/jar.jpg")
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.threads.com/@hiten/post/TEST123"
+    assert calls == [
+        ("POST", "https://graph.threads.net/v1.0/888777/threads", "IMAGE"),
+        ("POST", "https://graph.threads.net/v1.0/888777/threads_publish", "publish"),
+    ]
+
+
+
 def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
     import io
     import urllib.error
@@ -635,4 +704,42 @@ def test_live_linkedin_rest_403_falls_back_to_ugc_with_userinfo_author():
         ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:1y554Enr4U"),
         ("https://api.linkedin.com/v2/ugcPosts", "urn:li:person:resolvedMember42"),
     ]
+
+
+def test_live_youtube_shorts_refreshes_oauth_and_uploads(tmp_path):
+    piece = _scheduled("youtube_shorts")
+    piece.state = State.GENERATED
+    piece.transition(State.SAFETY_CHECKED)
+    piece.transition(State.SCHEDULED)
+
+    vid = tmp_path / "short.mp4"
+    vid.write_bytes(b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 128)
+    calls = []
+
+    def form(url, payload, headers):
+        calls.append(("TOKEN", url, payload["grant_type"]))
+        return {"access_token": "yt_fresh_tok"}
+
+    def post(url, payload, headers):
+        calls.append(("INIT", url, headers["Authorization"], payload["snippet"]["title"]))
+        return {"location": "https://upload.googleapis.com/resumable/abc123"}
+
+    def put_bytes(url, raw, headers):
+        calls.append(("PUT", url, len(raw), headers["Content-Type"]))
+        return {"id": "SHORTS_ID_99"}
+
+    env = {
+        "YOUTUBE_CLIENT_ID": "yt_cid",
+        "YOUTUBE_CLIENT_SECRET": "yt_sec",
+        "YOUTUBE_REFRESH_TOKEN": "1//yt_ref",
+        "ENABLE_PLATFORMS": "youtube_shorts",
+    }
+    pub = Publisher(env=env, transport=post, form_transport=form, bytes_transport=put_bytes)
+    assert pub.missing_env("youtube_shorts") == []
+    pub.publish(piece, mode="live", video_path=str(vid))
+    assert piece.state is State.PUBLISHED
+    assert piece.url == "https://www.youtube.com/shorts/SHORTS_ID_99"
+    assert calls[0] == ("TOKEN", "https://oauth2.googleapis.com/token", "refresh_token")
+    assert calls[1][0] == "INIT" and calls[1][2] == "Bearer yt_fresh_tok"
+    assert calls[2] == ("PUT", "https://upload.googleapis.com/resumable/abc123", len(vid.read_bytes()), "video/mp4")
 
