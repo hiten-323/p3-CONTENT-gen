@@ -34,19 +34,19 @@ _CTA_VARIANTS = {"save_ratio", "b2b_dm"}
 NATIVE_CLOSERS: dict[str, dict[str, str]] = {
     "instagram": {
         "save_ratio": "Save this label check before ordering on p3online.in.",
-        "choice_debate": "Bold (Robusta) or Purica (freeze-dried Arabica) first?",
+        "choice_debate": "Bold (agglomerated coffee, ingredient Robusta) or Purica (freeze-dried Arabica) first?",
         "question": "What do you read first on a coffee jar label?",
         "b2b_dm": "Retailers and distributors: DM for Purity Beans jar details.",
     },
     "facebook": {
         "save_ratio": "Save this label check before your next jar on p3online.in.",
-        "choice_debate": "Which fits your shelf better: Ultra Blend 80/20 or Bold Robusta?",
+        "choice_debate": "Which fits your shelf better: Ultra Blend 80/20 or Bold agglomerated coffee?",
         "question": "Do you prefer pure Robusta body or freeze-dried Arabica smoothness?",
         "b2b_dm": "Retailers and distributors: DM to discuss Purity Beans jars.",
     },
     "threads": {
         "save_ratio": "Check the label on p3online.in before you buy.",
-        "choice_debate": "Bold Robusta or Purica freeze-dried Arabica?",
+        "choice_debate": "Bold agglomerated coffee or Purica freeze-dried Arabica?",
         "question": "Do you read the coffee type before the brand name?",
         "b2b_dm": "Retailers and distributors: DM for Purity Beans jar details.",
     },
@@ -58,7 +58,7 @@ NATIVE_CLOSERS: dict[str, dict[str, str]] = {
     },
     "youtube_shorts": {
         "save_ratio": "Save this label check and compare all five jars on p3online.in.",
-        "choice_debate": "Comment whether you pick Bold Robusta or Purica Arabica.",
+        "choice_debate": "Comment whether you pick Bold agglomerated coffee or Purica Arabica.",
         "question": "Comment what you check first on an instant coffee jar.",
         "b2b_dm": "Retailers and distributors can reach Purity Beans directly by DM.",
     },

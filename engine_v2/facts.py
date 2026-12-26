@@ -13,7 +13,7 @@ from dataclasses import dataclass
 # product -> (composition, {pack_g: mrp_inr})
 SKU_MRP: dict[str, dict[int, int]] = {
     "Ultra Blend": {50: 229, 100: 319},   # 80% Arabica / 20% chicory
-    "Bold": {50: 249, 100: 349},          # pure instant Robusta
+    "Bold": {50: 249, 100: 349},          # pure instant agglomerated coffee; ingredient Robusta
     "Prima": {50: 269, 100: 379},         # pure premium Arabica
     "Purista": {50: 329, 100: 519},       # freeze-dried gourmet Robusta
     "Purica": {50: 349, 100: 599},        # freeze-dried gourmet Arabica
@@ -24,7 +24,8 @@ VERIFIED_FACTS = (
     "Brand: Purity Beans by Pure Pantry Provisions, sold via p3online.in.",
     "Ultra Blend is 80% Arabica and 20% chicory. Never call it pure coffee "
     "or chicory-free, and do not name a process for it.",
-    "Bold is pure instant Robusta. Prima is pure premium Arabica.",
+    "Bold is pure instant agglomerated coffee. Its ingredient is Robusta. "
+    "Prima is pure premium Arabica.",
     "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried "
     "gourmet Arabica.",
     "Affiliates earn 10% and friends save 10% with an affiliate code.",

@@ -72,7 +72,7 @@ def test_idempotent_rerun_returns_same_pieces():
 def test_one_idea_per_day_cap():
     engine, _ = scheduled_pack()
     other = Idea("idea-2", "A completely different hook about mornings",
-                 "Bold is pure instant Robusta.")
+                 "Bold is pure instant agglomerated coffee.")
     pack = engine.build_pack(DAY, other)
     assert pack.pack_hold == "daily_cap"
     assert all(p.state is State.HELD for p in pack.pieces.values())

@@ -41,9 +41,10 @@ def test_other_banned_copy_blocked():
 
 def test_pure_and_process_truth():
     assert "fact_contradiction" in _rules("Ultra Blend is pure Arabica.")
-    assert facts.validate_text("Bold is pure instant Robusta.") == []
+    assert facts.validate_text("Bold is pure instant agglomerated coffee. "
+                               "Its ingredient is Robusta.") == []
     assert facts.validate_text(
-        "Bold delivers pure instant Robusta body, while Ultra Blend balances "
+        "Bold is pure instant agglomerated coffee, while Ultra Blend balances "
         "80% Arabica with 20% chicory.") == []
     assert "process_mismatch" in _rules("Bold is freeze-dried.")
     assert "process_mismatch" in _rules("Ultra Blend is agglomerated.")
@@ -52,7 +53,7 @@ def test_pure_and_process_truth():
 
 
 def test_banned_bean_piece_is_held_by_safety_gate():
-    idea = Idea("x", "Bean first, process second.", "Bold is pure instant Robusta.")
+    idea = Idea("x", "Bean first, process second.", "Bold is pure instant agglomerated coffee.")
     pack = ShadowEngine().build_pack(date(2026, 12, 26), idea,
                                      pause_config={"paused": False}, env={})
     for piece in pack.pieces.values():
@@ -138,3 +139,20 @@ def test_dashboard_legacy_sample_matches_learning(tmp_path, monkeypatch, capsys)
     out = capsys.readouterr().out
     assert "facebook: link_verified metrics=pending_metrics" in out
     assert "pending_metrics=1" in out
+
+
+def test_bold_copy_names_agglomerated_process():
+    """Owner, 26 Dec 2026: Bold is pure instant agglomerated coffee; ingredient Robusta."""
+    texts = [part for pair in ideas._BANK for part in pair]
+    texts += [closer for closers in NATIVE_CLOSERS.values() for closer in closers.values()]
+    for text in texts:
+        low = text.lower()
+        assert "pure instant robusta" not in low, text
+        assert "bold robusta" not in low, text
+        assert "bold (robusta)" not in low, text
+        if "bold" in low:
+            assert "freeze-dried bold" not in low and "bold is freeze-dried" not in low, text
+    assert facts.validate_text(
+        "Bold is pure instant agglomerated coffee. Its ingredient is Robusta.") == []
+    for text in texts:
+        assert facts.validate_text(text) == [], (text, facts.validate_text(text))
