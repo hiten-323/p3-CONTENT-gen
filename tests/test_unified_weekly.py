@@ -419,6 +419,7 @@ def test_cli_partial_retry_never_double_posts_and_verifies_links(tmp_path, monke
     from engine_v2.state import FailReason
 
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1")  # genuine first run
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
     state_dir = tmp_path / "state"

@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import tempfile
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
@@ -46,7 +47,53 @@ def validate_state(state: object) -> dict:
             raise StateCorrupt("history entry is malformed")
     if "learning" in state and not isinstance(state["learning"], dict):
         raise StateCorrupt("state.learning must be an object")
+    if "meta" in state:
+        meta = state["meta"]
+        if not isinstance(meta, dict):
+            raise StateCorrupt("state.meta must be an object")
+        if "generation" in meta and not isinstance(meta["generation"], int):
+            raise StateCorrupt("state.meta.generation must be an int")
     return state
+
+
+# Live publishing must never run on state that looks unfetched. The repo
+# copy of state on main is an empty seed; real state lives on the
+# engine-state branch and is checked out over it by the workflow. If that
+# fetch/checkout fails, the seed silently wins (fail-open): dedup history
+# resets and already-published days look unpublished, so a rerun can
+# duplicate posts. These guards fail closed instead.
+STALE_STATE_DAYS = 3
+
+
+def live_state_problem(state: dict, day: date, *,
+                       allow_fresh: bool = False) -> str:
+    """Return a fail-closed reason for live mode, or '' if state is usable.
+
+    allow_fresh is the explicit escape hatch for a genuine first run or a
+    manual recovery after a long pause (env ENGINE_ALLOW_FRESH_STATE=1);
+    it is never set by the scheduled workflow.
+    """
+    if allow_fresh:
+        return ""
+    if not state.get("days") and not state.get("history"):
+        return ("state_empty_or_unfetched: live state has no days/history; "
+                "engine-state fetch may have failed and the empty repo seed "
+                "won. Refusing to publish (duplicate risk). Set "
+                "ENGINE_ALLOW_FRESH_STATE=1 only for a genuine first run.")
+    meta = state.get("meta") or {}
+    saved_at = str(meta.get("saved_at") or "")
+    if saved_at:
+        try:
+            saved_day = datetime.fromisoformat(saved_at).date()
+        except ValueError:
+            return f"state_meta_unreadable: saved_at={saved_at!r}"
+        if (day - saved_day).days > STALE_STATE_DAYS:
+            return (f"state_stale: last saved {saved_day.isoformat()}, "
+                    f"live day {day.isoformat()} is more than "
+                    f"{STALE_STATE_DAYS} days later; engine-state fetch may "
+                    "have failed. Refusing to publish. Set "
+                    "ENGINE_ALLOW_FRESH_STATE=1 to recover manually.")
+    return ""
 
 
 class StateStore:
@@ -69,6 +116,10 @@ class StateStore:
 
     def save(self, state: dict) -> None:
         validate_state(state)
+        meta = dict(state.get("meta") or {})
+        meta["generation"] = int(meta.get("generation") or 0) + 1
+        meta["saved_at"] = datetime.now(timezone.utc).isoformat()
+        state["meta"] = meta
         self.dir.mkdir(parents=True, exist_ok=True)
         wrapper = {"checksum": _checksum(state), "payload": state}
         text = json.dumps(wrapper, indent=2, sort_keys=True, ensure_ascii=False) + "\n"

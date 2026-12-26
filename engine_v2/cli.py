@@ -29,7 +29,7 @@ from .learning import (
     select_next_idea,
 )
 from .media import resolve_media_url
-from .persistence import StateCorrupt, StateStore
+from .persistence import StateCorrupt, StateStore, live_state_problem
 from .publishers import AUTH_HELD, Publisher
 from .report import build_daily_report
 from .research import build_research_brief
@@ -93,6 +93,44 @@ def _restore_existing_live(pack, existing: dict) -> bool:
         elif name not in AUTH_HELD and piece.state is State.SCHEDULED:
             all_done = False
     return all_done
+
+
+def _ambiguous_intent_platforms(existing: dict | None) -> set[str]:
+    """Platforms claimed by a previous live run with no recorded outcome.
+
+    The intent claim is persisted BEFORE publishing. If a run dies after
+    the platform accepted the post but before the outcome was recorded,
+    the piece is still 'scheduled' with intent status 'claimed': the post
+    may already be live, so a rerun must hold that platform for a manual
+    check instead of posting a duplicate. A recorded 'failed' outcome is
+    not ambiguous and may retry, as before.
+    """
+    if not isinstance(existing, dict):
+        return set()
+    intent = existing.get("intent")
+    pieces = existing.get("pieces")
+    if not isinstance(intent, dict) or not isinstance(pieces, dict):
+        return set()
+    out = set()
+    for platform, claim in intent.items():
+        if not isinstance(claim, dict) or claim.get("status") != "claimed":
+            continue
+        piece = pieces.get(platform) or {}
+        piece_state = str(piece.get("state") or "")
+        if piece_state in ("generated", "safety_checked", "scheduled"):
+            out.add(platform)
+        elif piece_state == "held" and str(
+                piece.get("reason") or "").startswith("intent_ambiguous"):
+            out.add(platform)
+    return out
+
+
+def _piece_dict(piece, variant: str = "") -> dict:
+    return {"state": piece.state.value, "reason": piece.reason,
+            "text": piece.text, "variant": variant,
+            "idempotency_key": piece.idempotency_key,
+            "url": piece.url, "web_verified": piece.web_verified,
+            "app_link_ok": piece.app_link_ok, "history": piece.history}
 
 
 def main(argv=None) -> int:
@@ -209,6 +247,13 @@ def main(argv=None) -> int:
         state = store.load()
     except StateCorrupt as exc:
         print(f"{day} failed: state_corrupt:{exc}"); return 2
+    if args.live:
+        problem = live_state_problem(
+            state, day,
+            allow_fresh=env.get("ENGINE_ALLOW_FRESH_STATE") == "1")
+        if problem:
+            print(f"{day} held: fail_closed:{problem}")
+            return 2
     ensure_learning_state(state)
     if args.live:
         try:
@@ -224,7 +269,8 @@ def main(argv=None) -> int:
     )
     history = [h["hook"] for h in state["history"]
                if day - timedelta(days=30) <= date.fromisoformat(h["day"]) < day]
-    if existing_live:
+    ambiguous = _ambiguous_intent_platforms(existing) if args.live else set()
+    if existing_live or ambiguous:
         raw_idea = existing.get("idea") or {}
         idea = Idea(idea_id=str(raw_idea.get("idea_id") or f"existing-{day.isoformat()}"),
                     hook=str(raw_idea.get("hook") or ""),
@@ -264,13 +310,16 @@ def main(argv=None) -> int:
         day, args.media_sha or env.get("GITHUB_SHA", ""),
         check=bool(args.live),
         idea_text=f"{idea.hook}\n\n{idea.body}")
-    publisher = Publisher(env=env)
-    for piece in pack.pieces.values():
-        publisher.publish(piece, mode="live" if args.live else "dry_run",
-                          media_url=media_url)
-        if args.live:
-            _verify_live_piece(piece)
     ist = timezone(timedelta(hours=5, minutes=30))
+    # Ambiguous intent from a previous run: hold, never repost. The post
+    # may already be live with no recorded outcome (duplicate window).
+    for name in ambiguous:
+        piece = pack.pieces.get(name)
+        if piece is not None and piece.state is State.SCHEDULED:
+            piece.transition(
+                State.HELD,
+                "intent_ambiguous:previous run claimed publish with no "
+                "recorded outcome; check platform manually before repost")
     record = {
         "day": day.isoformat(),
         "idea": {"idea_id": idea.idea_id, "hook": idea.hook, "body": idea.body,
@@ -281,16 +330,55 @@ def main(argv=None) -> int:
         "pack_hold": pack.pack_hold,
         "media_url": media_url,
         "recorded_at": datetime.now(ist).isoformat(),
-        "pieces": {name: {"state": piece.state.value, "reason": piece.reason,
-                          "text": piece.text,
-                          "variant": platform_variants.get(name, ""),
-                          "idempotency_key": piece.idempotency_key,
-                          "url": piece.url, "web_verified": piece.web_verified,
-                          "app_link_ok": piece.app_link_ok,
-                          "history": piece.history}
+        "pieces": {name: _piece_dict(piece, platform_variants.get(name, ""))
                    for name, piece in pack.pieces.items()},
         "report": f"reports/{day.isoformat()}.md",
     }
+    if args.live:
+        # Claim intent and persist BEFORE any publish call, then persist
+        # after EACH platform outcome. A crash after a post goes live now
+        # leaves a claimed intent (rerun holds, see above) instead of an
+        # empty ledger that invites a duplicate.
+        prior_intent = (existing or {}).get("intent") or {}
+        record["intent"] = {
+            name: (dict(prior_intent[name])
+                   if name in ambiguous and isinstance(prior_intent.get(name), dict)
+                   else {"status": "claimed",
+                         "idempotency_key": piece.idempotency_key,
+                         "claimed_at": datetime.now(ist).isoformat()})
+            for name, piece in pack.pieces.items()
+            if piece.state is State.SCHEDULED or name in ambiguous
+        }
+        state["days"][day.isoformat()] = record
+        store.save(state)
+    publisher = Publisher(env=env)
+    for name, piece in pack.pieces.items():
+        publisher.publish(piece, mode="live" if args.live else "dry_run",
+                          media_url=media_url)
+        if args.live:
+            _verify_live_piece(piece)
+            record["pieces"][name] = _piece_dict(
+                piece, platform_variants.get(name, ""))
+            claim = record.get("intent", {}).get(name)
+            if isinstance(claim, dict) and name not in ambiguous:
+                claim["status"] = (
+                    "published" if piece.state in (State.PUBLISHED,
+                                                   State.LINK_VERIFIED)
+                    else "failed_recorded" if piece.state is State.FAILED
+                    else "held")
+                claim["outcome_at"] = datetime.now(ist).isoformat()
+            record["recorded_at"] = datetime.now(ist).isoformat()
+            state["days"][day.isoformat()] = record
+            store.save(state)
+    if not args.live:
+        # A dry-run must never erase a live intent claim: that would reopen
+        # the duplicate window on the next live rerun.
+        prior_intent = (existing or {}).get("intent")
+        if isinstance(prior_intent, dict) and prior_intent:
+            record["intent"] = prior_intent
+        record["pieces"] = {
+            name: _piece_dict(piece, platform_variants.get(name, ""))
+            for name, piece in pack.pieces.items()}
     state["days"][day.isoformat()] = record
     if args.live:
         try:
