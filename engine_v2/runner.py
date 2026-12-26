@@ -20,8 +20,8 @@ from .persistence import StateCorrupt, StateStore
 from .report import build_daily_report, compare_shadow
 
 IST = timezone(timedelta(hours=5, minutes=30))
-# Threads/YouTube auth-held by owner choice until cutover decision.
-PLATFORM_HEALTH = {"threads": "auth_held", "youtube_shorts": "auth_held"}
+# YouTube auth-held by owner choice; Threads unheld 2026-12-26.
+PLATFORM_HEALTH = {"youtube_shorts": "auth_held"}
 
 
 def _piece_record(piece) -> dict:

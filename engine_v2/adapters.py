@@ -20,8 +20,7 @@ PLATFORM_CTAS: dict[str, str] = {
     "instagram": "Cafes and retailers: comment LINK for Purity Beans jar details.",
     "facebook": ("Shop Purity Beans jars: " + SHOP_URL +
                  "?utm_source=facebook&utm_medium=organic_social&utm_campaign=daily_content"),
-    "threads": ("Shop Purity Beans jars: " + SHOP_URL +
-                "?utm_source=threads&utm_medium=organic_social&utm_campaign=daily_content"),
+    "threads": "Cafes and retailers: comment LINK for Purity Beans jar details.",
     "linkedin": "Cafes, retailers and distributors: comment LINK for Purity Beans jar details.",
     "youtube_shorts": ("Shop Purity Beans jars: " + SHOP_URL +
                        "?utm_source=youtube&utm_medium=organic_social&utm_campaign=daily_content"),

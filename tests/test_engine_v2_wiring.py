@@ -180,7 +180,7 @@ def test_runner_fallback_day_idempotent_and_report(tmp_path):
     assert record["idea_source"] == "fallback_bank"
     assert record["old_pack_source"] == "old_pack_absent"
     assert record["pieces"]["instagram"]["reason"] == "shadow_mode"
-    assert record["pieces"]["threads"]["reason"] == "auth_held"
+    assert record["pieces"]["threads"]["reason"] == "shadow_mode"
     assert record["pieces"]["youtube_shorts"]["reason"] == "auth_held"
     assert (state_dir / "reports" / f"{DAY.isoformat()}.md").is_file()
     again = run_shadow(DAY, repo_root=repo, state_dir=state_dir,
@@ -262,6 +262,7 @@ def test_workflow_has_no_publish_secrets_or_old_paths():
     assert "engine_v2.cli" in text
     assert "git push origin HEAD:main" not in text
     assert "engine-state" in text
-    # Threads/YouTube secrets are not wired: auth-held by owner choice.
-    assert "THREADS_ACCESS_TOKEN" not in text
+    # Threads secrets wired (unheld 2026-12-26); YouTube still auth-held.
+    assert "THREADS_ACCESS_TOKEN" in text
+    assert "THREADS_USER_ID" in text
     assert "YOUTUBE_ACCESS_TOKEN" not in text
