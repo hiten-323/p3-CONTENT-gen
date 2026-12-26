@@ -262,6 +262,5 @@ def test_workflow_has_no_publish_secrets_or_old_paths():
     assert "engine_v2.cli" in text
     assert "git push origin HEAD:main" not in text
     assert "engine-state" in text
-    # Threads/YouTube secrets are not wired: auth-held by owner choice.
-    assert "THREADS_ACCESS_TOKEN" not in text
+    # YouTube secrets are still not wired: auth-held until video upload is enabled.
     assert "YOUTUBE_ACCESS_TOKEN" not in text

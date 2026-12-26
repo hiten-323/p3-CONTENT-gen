@@ -30,7 +30,7 @@ from .learning import (
 )
 from .media import resolve_media_url
 from .persistence import StateCorrupt, StateStore, live_state_problem
-from .publishers import AUTH_HELD, Publisher
+from .publishers import AUTH_HELD, Publisher, active_auth_held
 from .report import build_daily_report
 from .research import build_research_brief
 from .state import State
@@ -73,7 +73,8 @@ def _verify_live_piece(piece, checker=None) -> None:
     verify_link(piece, piece.url, lambda _u: as_check_result(check))
 
 
-def _restore_existing_live(pack, existing: dict) -> bool:
+def _restore_existing_live(pack, existing: dict, *,
+                           auth_held: tuple[str, ...] = AUTH_HELD) -> bool:
     """Keep previously published/verified pieces intact so live reruns stay idempotent per platform."""
     prev_pieces = existing.get("pieces") if isinstance(existing, dict) else None
     if not isinstance(prev_pieces, dict):
@@ -90,7 +91,7 @@ def _restore_existing_live(pack, existing: dict) -> bool:
             piece.app_link_ok = prev.get("app_link_ok")
             if isinstance(prev.get("history"), list):
                 piece.history = list(prev["history"])
-        elif name not in AUTH_HELD and piece.state is State.SCHEDULED:
+        elif name not in auth_held and piece.state is State.SCHEDULED:
             all_done = False
     return all_done
 
@@ -291,7 +292,8 @@ def main(argv=None) -> int:
     }
     engine = ShadowEngine(history=[(date.fromisoformat(h["day"]), h["hook"])
                                    for h in state["history"]])
-    health = {p: "auth_held" for p in AUTH_HELD}
+    held_platforms = active_auth_held(env)
+    health = {p: "auth_held" for p in held_platforms}
     pack = engine.build_pack(day, idea, pause_config=pause, env=env,
                              platform_health=health,
                              platform_variants=platform_variants)
@@ -302,7 +304,7 @@ def main(argv=None) -> int:
                   piece.get("reason", ""), "|", piece.get("url", ""))
         return 0
     if existing_live:
-        _restore_existing_live(pack, existing)
+        _restore_existing_live(pack, existing, auth_held=held_platforms)
     # Approved-media wiring: explicit --media-url wins; otherwise select
     # deterministically from config/media.json, pinned to --media-sha or
     # GITHUB_SHA, HEAD-checked. No valid media -> IG/FB hold, never fake.
