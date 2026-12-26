@@ -486,7 +486,7 @@ def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
         "seeds": [{
             "topic": "label check",
             "angle": "Ultra Blend puts 80% Arabica and 20% chicory right on front.",
-            "body": "Bold is pure instant Robusta and Purica is freeze-dried gourmet Arabica.",
+            "body": "Bold is pure instant agglomerated coffee and Purica is freeze-dried gourmet Arabica.",
             "source": "https://p3online.in",
             "observed_at": "2026-12-22",
         }],
