@@ -166,6 +166,7 @@ def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
     from engine_v2.cli import main
     from engine_v2.persistence import StateStore
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("ENABLE_PLATFORMS", raising=False)
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
     state_dir = tmp_path / "state"
@@ -742,4 +743,3 @@ def test_live_youtube_shorts_refreshes_oauth_and_uploads(tmp_path):
     assert calls[0] == ("TOKEN", "https://oauth2.googleapis.com/token", "refresh_token")
     assert calls[1][0] == "INIT" and calls[1][2] == "Bearer yt_fresh_tok"
     assert calls[2] == ("PUT", "https://upload.googleapis.com/resumable/abc123", len(vid.read_bytes()), "video/mp4")
-
