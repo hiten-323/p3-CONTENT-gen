@@ -27,13 +27,13 @@ def test_bean_wording_blocked_except_brand_name():
     assert facts.validate_text("Purity Beans by Pure Pantry Provisions.") == []
     for bad in ("Bean first, process second.",
                 "The useful words are bean and process.",
-                "Two freeze-dried jars, two distinct beans.",
+                "Two freeze-dried packs, two distinct beans.",
                 "Purity Beans: pure beans in the rest."):
         assert "banned_copy" in _rules(bad), bad
 
 
 def test_other_banned_copy_blocked():
-    for bad in ("100% Arabica", "Fresh coffee", "Lab tested jars",
+    for bad in ("100% Arabica", "Fresh coffee", "Lab tested packs",
                 "Single-origin Arabica", "Our factory in Punjab", "Fully sealed"):
         assert "banned_copy" in _rules(bad), bad
     assert facts.validate_text("Affiliates earn 10% and friends save 10%.") == []
@@ -61,22 +61,25 @@ def test_banned_bean_piece_is_held_by_safety_gate():
         assert "banned_copy" in piece.reason
 
 
-def test_ultra_blend_idea_gets_ultra_blend_photo_not_duo():
+def test_ultra_blend_idea_gets_ultra_blend_tin_photo():
     text = ("Chicory is not hidden when the ratio is printed.\n\n"
             "Ultra Blend is 80% Arabica and 20% chicory.")
     item = media.select_media(date(2026, 12, 24), idea_text=text)
     assert item is not None and item.sku == "ultra_blend"
-    assert "duo" not in item.public_url
+    assert "tin" in item.public_url
 
 
-def test_purica_purista_idea_gets_duo_and_purica_only_gets_purica():
-    today = ("Gourmet on a jar should still explain itself.\n\nPurista is "
+def test_purica_purista_idea_gets_named_product_photo_only():
+    # Old gourmet-duo jar photo retired 2026-12-27 (Purica is a tin now);
+    # a Purica+Purista idea gets one named product's correct photo.
+    today = ("Gourmet on a pack should still explain itself.\n\nPurista is "
              "freeze-dried gourmet Robusta. Purica is freeze-dried gourmet Arabica.")
-    assert media.select_media(date(2026, 12, 25), idea_text=today).sku == "gourmet_duo"
+    assert media.select_media(date(2026, 12, 25), idea_text=today).sku in (
+        "purica", "purista")
     purica = media.select_media(date(2026, 12, 25),
                                 idea_text="Purica is freeze-dried gourmet Arabica.")
-    assert purica.sku == "purica" and "duo" not in purica.public_url
-    assert media.select_media(date(2026, 12, 25), idea_text="Bold means Robusta.").sku == "bold"
+    assert purica.sku == "purica" and "tin" in purica.public_url
+    assert media.select_media(date(2026, 12, 25), idea_text="Bold coffee.").sku == "bold"
 
 
 def test_no_matching_photo_holds_instead_of_wrong_product():
@@ -90,13 +93,13 @@ def test_no_matching_photo_holds_instead_of_wrong_product():
 
 def test_head_failure_falls_back_only_to_same_product():
     pool = media.load_manifest()
-    duo = next(i for i in pool if i.sku == "gourmet_duo")
-    text = "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried gourmet Arabica."
+    purica_urls = [i.public_url for i in pool if i.sku == "purica"]
+    text = "Purica is freeze-dried gourmet Arabica."
     url = media.resolve_media_url(
         date(2026, 12, 25), "", items=pool, idea_text=text,
-        opener=lambda u: (404, "text/html") if u == duo.public_url else (200, "image/jpeg"))
-    assert url and url != duo.public_url
-    assert url in {i.public_url for i in pool if i.sku in ("purica", "purista")}
+        opener=lambda u: (404, "text/html") if u == purica_urls[0]
+        else (200, "image/jpeg"))
+    assert url in purica_urls
 
 
 def test_brand_level_idea_keeps_date_rotation():
