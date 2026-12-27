@@ -8,6 +8,7 @@ name: Pure Pantry Daily Content
 
 on:
   schedule:
+    - cron: "23 7 * * *"
     - cron: "23 4 * * *"
     - cron: "43 0 * * 1"
   workflow_dispatch:
@@ -77,7 +78,7 @@ jobs:
         if: github.event.schedule == '43 0 * * 1'
         run: python -m engine_v2.cli weekly --start "$(TZ=Asia/Kolkata date +%F)"
       - name: Approved media JPEGs (verify manifest, never push to main)
-        if: github.event.schedule == '23 4 * * *' || inputs.live == true
+        if: github.event.schedule == '23 4 * * *' || inputs.live == true || github.event.schedule == '23 7 * * *'
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
@@ -92,7 +93,7 @@ jobs:
         run: |
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
           rc=0
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event.schedule }}" = "23 7 * * *" ]; then
             python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
           elif [ "$INPUT_LIVE" = "true" ]; then
             python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
