@@ -36,7 +36,9 @@ VERIFIED_FACTS = (
     "jars. Never call Ultra Blend, Prima or Purica a glass jar, never "
     "call Bold or Purista a tin, and make no blanket all-jars or "
     "all-tins claim for the range.",
-    "Affiliates earn 10% and friends save 10% with an affiliate code.",
+    "Creator/affiliate terms (2026-12-27): customers get 15% off with a "
+    "creator code; creators earn 10% commission on net delivered orders, "
+    "with a 30-day cookie and ₹300 minimum payout.",
     "Distributor and retailer enquiries are invited by DM.",
 )
 

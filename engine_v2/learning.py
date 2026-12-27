@@ -36,7 +36,7 @@ PATTERN_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("process_reveal", ("freeze-dried", "freeze-dry", "purista", "purica", "process", "agglomerated")),
     ("coffee_contrast", ("robusta", "arabica", "bold", "prima", "bean")),
     ("b2b_trade", ("distributor", "retailer", "stock", "store", "office", "pantry", "dm")),
-    ("affiliate_math", ("affiliate", "10%")),
+    ("affiliate_math", ("affiliate", "creator code", "15%", "10%")),
 )
 
 
@@ -49,10 +49,10 @@ _NAME_NOISE = re.compile(r"\bpurity\s+beans\b|\bpure\s+pantry\s+provisions\b", r
 def classify_pattern(hook: str, body: str = "") -> str:
     """Deterministically group an idea into a reusable messaging pattern."""
     blob = _NAME_NOISE.sub(" ", f"{hook} {body}").lower()
-    # An explicit affiliate or trade invitation wins over incidental process
+    # An explicit affiliate/creator-code or trade invitation wins over incidental process
     # words ("freeze-dried") or a "store link" mention. Broad words such as
     # "store", "stock" and "pantry" stay in the later b2b rule only.
-    if "affiliate" in blob:
+    if "affiliate" in blob or "creator code" in blob:
         return "affiliate_math"
     if any(kw in blob for kw in ("distributor", "retailer", "dm")):
         return "b2b_trade"

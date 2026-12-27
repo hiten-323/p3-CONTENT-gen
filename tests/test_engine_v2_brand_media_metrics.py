@@ -36,7 +36,9 @@ def test_other_banned_copy_blocked():
     for bad in ("100% Arabica", "Fresh coffee", "Lab tested packs",
                 "Single-origin Arabica", "Our factory in Punjab", "Fully sealed"):
         assert "banned_copy" in _rules(bad), bad
-    assert facts.validate_text("Affiliates earn 10% and friends save 10%.") == []
+    assert facts.validate_text(
+        "Customers save 15% with a creator code and creators earn 10% "
+        "commission on net delivered orders.") == []
 
 
 def test_pure_and_process_truth():
