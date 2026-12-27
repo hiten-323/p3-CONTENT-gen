@@ -40,10 +40,25 @@ PATTERN_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 
+# Brand and company names are not topic signals. "Purity Beans" contains
+# "bean", and "Pure Pantry Provisions" contains "pantry"; matching those
+# labelled engine/B2B copy as coffee_contrast or trade copy.
+_NAME_NOISE = re.compile(r"\bpurity\s+beans\b|\bpure\s+pantry\s+provisions\b", re.I)
+
+
 def classify_pattern(hook: str, body: str = "") -> str:
     """Deterministically group an idea into a reusable messaging pattern."""
-    blob = f"{hook} {body}".lower()
+    blob = _NAME_NOISE.sub(" ", f"{hook} {body}").lower()
+    # An explicit affiliate or trade invitation wins over incidental process
+    # words ("freeze-dried") or a "store link" mention. Broad words such as
+    # "store", "stock" and "pantry" stay in the later b2b rule only.
+    if "affiliate" in blob:
+        return "affiliate_math"
+    if any(kw in blob for kw in ("distributor", "retailer", "dm")):
+        return "b2b_trade"
     for pattern, keywords in PATTERN_RULES:
+        if pattern in ("affiliate_math", "b2b_trade"):
+            continue
         if any(kw in blob for kw in keywords):
             return pattern
     return "brand_clarity"
