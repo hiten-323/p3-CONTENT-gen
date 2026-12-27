@@ -38,9 +38,10 @@ _BANK: tuple[tuple[str, str], ...] = (
     ("Gourmet on a jar should still explain itself.",
      "Purista is freeze-dried gourmet Robusta. Purica is freeze-dried "
      "gourmet Arabica. The useful words are coffee type and process."),
-    ("One core idea, five native versions.",
-     "Purity Beans by Pure Pantry Provisions is sold via p3online.in. "
-     "The same honest label should read clearly on every platform."),
+    ("The label should name the coffee and the process.",
+     "Bold is pure instant agglomerated coffee. Its ingredient is Robusta. "
+     "Purica is freeze-dried gourmet Arabica. "
+     "Coffee type and process are the details to read."),
     ("Distributors and retailers, the door is open.",
      "Distributor and retailer enquiries are invited by DM. "
      "Ask about the five Purity Beans jars and their labels."),
