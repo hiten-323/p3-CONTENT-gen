@@ -13,7 +13,7 @@ from engine_v2.verify import CheckResult, verify_link
 
 DAY = date(2026, 12, 21)
 IDEA = Idea("idea-1", "Chicory is not the villain. Hiding the ratio is.",
-            "Ultra Blend is 80% Arabica and 20% chicory, printed on the jar.")
+            "Ultra Blend is 80% Arabica and 20% chicory, printed on the tin.")
 
 
 def scheduled_pack(engine=None, **kw):

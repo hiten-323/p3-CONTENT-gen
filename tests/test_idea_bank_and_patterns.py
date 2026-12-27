@@ -33,7 +33,7 @@ def test_trade_invite_stays_in_the_bank():
     assert "Distributor and retailer enquiries are invited by DM." in body
 
 
-def test_27_dec_selection_is_still_the_trade_invite():
+def test_27_dec_selection_after_tin_packaging_bank_update():
     history = [
         "Chicory is not hidden when the ratio is printed.",
         "Gourmet on a jar should still explain itself.",
@@ -41,8 +41,8 @@ def test_27_dec_selection_is_still_the_trade_invite():
     ]
     idea, source, meta = _select_idea(date(2026, 12, 27), history, {"samples": {}})
     assert source == "fallback_bank"
-    assert idea.idea_id == "fallback-09"
-    assert idea.hook == "Distributors and retailers, the door is open."
+    assert idea.idea_id == "fallback-33"
+    assert idea.hook == "Purica in a premium tin, process on the label."
     assert meta["steered"] is False
 
 

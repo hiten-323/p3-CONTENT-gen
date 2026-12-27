@@ -66,7 +66,7 @@ def test_ultra_blend_idea_gets_ultra_blend_tin_photo():
             "Ultra Blend is 80% Arabica and 20% chicory.")
     item = media.select_media(date(2026, 12, 24), idea_text=text)
     assert item is not None and item.sku == "ultra_blend"
-    assert "tin" in item.public_url
+    assert "tin" in item.jpeg_path and "tin" in item.alt.lower()
 
 
 def test_purica_purista_idea_gets_named_product_photo_only():

@@ -105,7 +105,12 @@ def select_media(day: date, items: list[MediaItem] | None = None,
     if products_named(idea_text):
         best = len(SKU_PRODUCTS[pool[0].sku])
         pool = [i for i in pool if len(SKU_PRODUCTS[i.sku]) == best]
-    return pool[day.toordinal() % len(pool)]
+    # Rotate by SKU first (adjacent days never repeat a product), then by
+    # variant (e.g. tall 100g / short 50g tin) on later cycles.
+    skus = list(dict.fromkeys(i.sku for i in pool))
+    sku = skus[day.toordinal() % len(skus)]
+    variants = [i for i in pool if i.sku == sku]
+    return variants[(day.toordinal() // len(skus)) % len(variants)]
 
 
 def media_url(item: MediaItem, commit_sha: str) -> str:
