@@ -59,6 +59,10 @@ _CONTRADICTIONS = [
      "Ultra Blend wording is Coffee Blend, not Arabica Blend"),
     (re.compile(r"\b(all|every|five|5)\b[^.!?\n]{0,40}\b(jars?|tins?)\b", re.I),
      "blanket packaging claim: range is mixed tins and glass jars"),
+    (re.compile(r"\bpurity\s+beans\s+(?:glass\s+)?(?:jars?|tins?)\b", re.I),
+     "blanket packaging claim: range is mixed tins and glass jars"),
+    (re.compile(r"\b(?:jar|tin)\s+details\b", re.I),
+     "generic jar/tin details: range is mixed, say pack details"),
 ]
 
 _BRAND_NAME = re.compile(r"\bpurity\s+beans\b", re.I)
@@ -181,6 +185,26 @@ def validate_text(text: str) -> list[Violation]:
             out.append(Violation(
                 "unverified_price",
                 f"price {match.group(0)!r} is not an owner-confirmed MRP"))
+    # A price must belong to the SKU (and size, when stated) in its
+    # sentence, not merely be some other SKU's MRP.
+    for sentence in _SENTENCE.findall(text):
+        low = sentence.lower()
+        named = [sku for sku in _SKUS if sku in low]
+        prices = [int(float(m.group(1).replace(",", "")))
+                  for m in _PRICE.finditer(sentence)
+                  if float(m.group(1).replace(",", "")) == int(float(m.group(1).replace(",", "")))]
+        if len(named) != 1 or not prices:
+            continue
+        sku_title = named[0].title()
+        sizes = [int(x) for x in re.findall(r"\b(50|100)\s*g\b", low)]
+        allowed = ({SKU_MRP[sku_title][sizes[0]]} if len(sizes) == 1
+                   else set(SKU_MRP[sku_title].values()))
+        for amount in prices:
+            if amount in ALLOWED_PRICES and amount not in allowed:
+                out.append(Violation(
+                    "unverified_price",
+                    f"price ₹{amount} is not the {sku_title} MRP"
+                    + (f" for {sizes[0]}g" if len(sizes) == 1 else "")))
     words = len(text.split())
     if words > MAX_WORDS:
         out.append(Violation("formula_cap", f"{words} words > cap {MAX_WORDS}"))
