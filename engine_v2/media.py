@@ -1,23 +1,16 @@
 """Approved-media selection for IG/FB publishing. Fail-closed.
 
-Only owner-approved real jar photos listed in config/media.json may be
+Only owner-approved product photos listed in config/media.json may be
 used. Each item carries a public_url on the official Shopify CDN
-(p3online.in store files), which serves JPEG; the approved PNG sources remain in
-brand_assets/approved_photos/ as provenance. External URLs are used
-because the workflow bot cannot push generated JPEGs to protected
-main (run #863 failed at that step). Items without a public_url fall
-back to the commit-pinned raw.githubusercontent.com JPEG path.
-No AI-invented packaging, no unapproved image, no secret needed.
-
+(p3online.in store files), which serves JPEG. Packaging (2026-12-27):
+Ultra Blend, Prima and Purica photos show the premium tin can with gold
+lid (tall 100g / short 50g, exact PSD label artwork); Bold and Purista
+photos show the lead-free glass jar. Old jar photos of tin SKUs are not
+in the manifest, so they can never be selected again.
 Selection follows the product named in the day's idea: only a photo that
-shows that product (and no other product) may be used. With several
-matching photos the date rotates among them. If the idea names a product
-with no matching approved photo, no URL is returned and IG/FB hold
-safety_gate:media_url_required rather than post the wrong product. Ideas
-that name no product keep the deterministic date rotation.
-Missing/invalid manifest, missing commit SHA, or a HEAD check that is
-not 200 image/jpeg -> no media URL -> pieces hold
-safety_gate:media_url_required (held, not failed).
+shows that product (and no other product) may be used. If the idea names
+a product with no matching approved photo, no URL is returned and IG/FB
+hold safety_gate:media_url_required rather than post the wrong product.
 """
 from __future__ import annotations
 
@@ -31,18 +24,16 @@ from pathlib import Path
 MANIFEST_PATH = Path("config/media.json")
 RAW_BASE = "https://raw.githubusercontent.com/hiten-323/p3-CONTENT-gen"
 _SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-
-
 PUBLIC_URL_PREFIX = "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/"
 
 
 @dataclass(frozen=True)
 class MediaItem:
     sku: str
-    source_png: str   # approved source already in repo
-    jpeg_path: str    # converted JPEG path (fallback route)
+    source_png: str
+    jpeg_path: str
     alt: str
-    public_url: str = ""  # official Shopify CDN JPEG, preferred
+    public_url: str = ""
 
 
 def load_manifest(path: Path = MANIFEST_PATH) -> list[MediaItem]:
@@ -59,7 +50,10 @@ def load_manifest(path: Path = MANIFEST_PATH) -> list[MediaItem]:
             if item.public_url and not item.public_url.startswith(
                     PUBLIC_URL_PREFIX):
                 return []
-            if not item.source_png.startswith("brand_assets/approved_photos/"):
+            # Provenance: an approved PNG already in the repo, or the
+            # official store CDN itself for the 2026-12-27 tin photos.
+            if not (item.source_png.startswith("brand_assets/approved_photos/")
+                    or (item.source_png == "store-cdn" and item.public_url)):
                 return []
             if not item.jpeg_path.startswith("brand_assets/media/") \
                     or not item.jpeg_path.endswith(".jpg"):
@@ -70,15 +64,12 @@ def load_manifest(path: Path = MANIFEST_PATH) -> list[MediaItem]:
         return []
 
 
-# Products each approved photo actually shows (checked visually against the
-# Shopify CDN image). A photo may only accompany an idea naming its product.
 SKU_PRODUCTS: dict[str, frozenset[str]] = {
     "bold": frozenset({"bold"}),
     "prima": frozenset({"prima"}),
     "purista": frozenset({"purista"}),
     "purica": frozenset({"purica"}),
     "ultra_blend": frozenset({"ultra_blend"}),
-    "gourmet_duo": frozenset({"purica", "purista"}),
 }
 _PRODUCT_PATTERNS = (
     ("ultra_blend", re.compile(r"\bultra[\s_-]*blend\b", re.I)),
@@ -87,31 +78,19 @@ _PRODUCT_PATTERNS = (
     ("purista", re.compile(r"\bpurista\b", re.I)),
     ("purica", re.compile(r"\bpurica\b", re.I)),
 )
-_DUO = re.compile(r"\bgourmet\s+duo\b", re.I)
 
 
 def products_named(text: str) -> frozenset[str]:
-    """Product SKUs named in *text* (brand name 'Purity Beans' names none)."""
     found = {sku for sku, pat in _PRODUCT_PATTERNS if pat.search(text or "")}
-    if _DUO.search(text or ""):
-        found |= {"purica", "purista"}
     return frozenset(found)
 
 
 def matching_media(text: str, pool: list[MediaItem]) -> list[MediaItem]:
-    """Photos whose products are all named in the idea.
-
-    No named product -> whole pool (brand-level idea, date rotation).
-    Named product(s) with no matching photo -> empty (caller holds).
-    """
     named = products_named(text)
     if not named:
         return list(pool)
     fits = [i for i in pool
             if SKU_PRODUCTS.get(i.sku) and SKU_PRODUCTS[i.sku] <= named]
-    # Prefer the photo that shows the most of the named products; photos of
-    # fewer named products follow, so a failed HEAD can fall back only to a
-    # photo of a product the idea names.
     return sorted(fits, key=lambda i: -len(SKU_PRODUCTS[i.sku]))
 
 
@@ -126,14 +105,15 @@ def select_media(day: date, items: list[MediaItem] | None = None,
     if products_named(idea_text):
         best = len(SKU_PRODUCTS[pool[0].sku])
         pool = [i for i in pool if len(SKU_PRODUCTS[i.sku]) == best]
-    return pool[day.toordinal() % len(pool)]
+    # Rotate by SKU first (adjacent days never repeat a product), then by
+    # variant (e.g. tall 100g / short 50g tin) on later cycles.
+    skus = list(dict.fromkeys(i.sku for i in pool))
+    sku = skus[day.toordinal() % len(skus)]
+    variants = [i for i in pool if i.sku == sku]
+    return variants[(day.toordinal() // len(skus)) % len(variants)]
 
 
 def media_url(item: MediaItem, commit_sha: str) -> str:
-    """Public JPEG URL; external CDN preferred, else commit-pinned raw.
-
-    Invalid external prefix or invalid SHA -> empty (fail closed).
-    """
     if item.public_url:
         return item.public_url if item.public_url.startswith(
             PUBLIC_URL_PREFIX) else ""
@@ -143,7 +123,6 @@ def media_url(item: MediaItem, commit_sha: str) -> str:
 
 
 def head_ok(url: str, opener=None) -> bool:
-    """True only for HTTP 200 with an image/jpeg content type."""
     if not (url.startswith("https://raw.githubusercontent.com/")
             or url.startswith(PUBLIC_URL_PREFIX)):
         return False
@@ -154,7 +133,7 @@ def head_ok(url: str, opener=None) -> bool:
             req = urllib.request.Request(url, method="HEAD", headers={
                 "User-Agent": "Mozilla/5.0 (PurePantryContentEngine)",
                 "Accept": "image/jpeg, */*;q=0.8"})
-            with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310
+            with urllib.request.urlopen(req, timeout=15) as resp:
                 status = resp.status
                 ctype = resp.headers.get_content_type()
         return status == 200 and ctype == "image/jpeg"
@@ -165,12 +144,6 @@ def head_ok(url: str, opener=None) -> bool:
 def resolve_media_url(day: date, commit_sha: str, *, check: bool = True,
                       opener=None, items: list[MediaItem] | None = None,
                       idea_text: str = "") -> str:
-    """Selected, pinned, HEAD-checked media URL or '' (hold).
-
-    Only photos matching the product named in *idea_text* are tried; if the
-    date-picked match fails its URL/HEAD check, the next matching photo of
-    the same product is tried. Never falls back to another product.
-    """
     pool = load_manifest() if items is None else items
     if not pool:
         return ""
@@ -194,20 +167,11 @@ def resolve_media_url(day: date, commit_sha: str, *, check: bool = True,
 
 
 def ensure_jpegs(root: Path = Path(".")) -> list[str]:
-    """Convert approved PNG sources to JPEGs (workflow step, needs Pillow).
-
-    Resize only, white background, quality 90, max 1440px. Returns the
-    jpeg paths written/present. Raises on missing source so the
-    workflow fails closed before any publish attempt.
-    """
     items = load_manifest(root / MANIFEST_PATH)
     if items and all(i.public_url for i in items):
-        # External CDN route: nothing to convert or commit. Keep the
-        # directory present (committed .gitkeep) so the workflow's
-        # `git add brand_assets/media` is a clean no-op.
         (root / "brand_assets/media").mkdir(parents=True, exist_ok=True)
         return [i.public_url for i in items]
-    from PIL import Image  # workflow installs Pillow; not a runtime dep
+    from PIL import Image
 
     written = []
     for item in items:
@@ -231,7 +195,7 @@ def ensure_jpegs(root: Path = Path(".")) -> list[str]:
     return written
 
 
-if __name__ == "__main__":  # workflow: python -m engine_v2.media ensure-jpegs
+if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "ensure-jpegs":
         for p in ensure_jpegs():

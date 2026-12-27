@@ -12,9 +12,9 @@ ITEM = MediaItem("bold",
 
 def test_manifest_loads_only_approved_paths():
     items = load_manifest()
-    assert len(items) == 5
+    assert len(items) == 8
     assert all(i.source_png.startswith("brand_assets/approved_photos/")
-               for i in items)
+               or i.source_png == "store-cdn" for i in items)
     assert all(i.jpeg_path.endswith(".jpg") for i in items)
 
 
@@ -72,6 +72,6 @@ def test_ensure_jpegs_external_route_noop(tmp_path):
     (tmp_path / "config").mkdir()
     shutil.copy("config/media.json", tmp_path / "config/media.json")
     out = ensure_jpegs(tmp_path)
-    assert len(out) == 5 and all(u.startswith("https://") for u in out)
+    assert len(out) == 8 and all(u.startswith("https://") for u in out)
     assert (tmp_path / "brand_assets/media").is_dir()
     assert not list((tmp_path / "brand_assets/media").glob("*.jpg"))
