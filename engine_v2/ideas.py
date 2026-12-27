@@ -49,8 +49,8 @@ _BANK: tuple[tuple[str, str], ...] = (
      "Distributor and retailer enquiries are invited by DM. "
      "Ask about the five Purity Beans packs and their labels."),
     ("Affiliate maths, stated simply.",
-     "Affiliates earn 10% and friends save 10% with an affiliate code. "
-     "Simple terms, stated up front."),
+     "Customers save 15% with a creator code and creators earn 10% "
+     "commission on net delivered orders. Simple terms, stated up front."),
     ("Prima is the premium Arabica tin.",
      "Prima is pure premium Arabica in a premium tin with a gold lid. "
      "Purica is freeze-dried gourmet Arabica, also in a premium tin. "
@@ -97,8 +97,9 @@ _BANK: tuple[tuple[str, str], ...] = (
      "Bold, Purista, Purica, Prima, and Ultra Blend each serve a distinct preference "
      "through Purity Beans on p3online.in."),
     ("Share coffee you can actually explain.",
-     "Affiliates earn 10% and friends save 10% with an affiliate code across "
-     "Purity Beans instant and freeze-dried packs at p3online.in."),
+     "Customers save 15% with a creator code and creators earn 10% "
+     "commission on net delivered orders across Purity Beans instant and "
+     "freeze-dried packs at p3online.in."),
     ("Freeze-dried Robusta for stronger mornings.",
      "Purista is freeze-dried gourmet Robusta from Purity Beans. "
      "Clear Robusta identity with freeze-dried aroma preservation."),

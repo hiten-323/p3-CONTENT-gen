@@ -62,8 +62,9 @@ def test_brand_name_does_not_classify_as_coffee_contrast():
 def test_affiliate_copy_is_not_labelled_process_reveal():
     assert classify_pattern(
         "Share coffee you can actually explain.",
-        "Affiliates earn 10% and friends save 10% with an affiliate code "
-        "across Purity Beans instant and freeze-dried jars at p3online.in.",
+        "Customers save 15% with a creator code and creators earn 10% "
+        "commission on net delivered orders across Purity Beans instant and "
+        "freeze-dried packs at p3online.in.",
     ) == "affiliate_math"
 
 
