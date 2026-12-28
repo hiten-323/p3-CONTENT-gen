@@ -170,12 +170,12 @@ def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
     state_dir = tmp_path / "state"
-    assert main(["daily", "--date", "2026-12-22",
+    assert main(["daily", "--date", "2026-12-22", "--live",
                  "--state-dir", str(state_dir)]) == 0
     state = StateStore(state_dir).load()
     record = state["days"]["2026-12-22"]
     assert record["idea"]["hook"]
-    assert record["mode"] == "dry_run"
+    assert record["mode"] == "live"
     assert set(record["pieces"]) == {"instagram", "facebook", "threads",
                                      "youtube_shorts", "linkedin"}
     assert record["pieces"]["threads"]["reason"] == "auth_held"
