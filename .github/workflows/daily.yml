@@ -39,13 +39,13 @@ jobs:
       PYTHONPATH: .
       ENABLE_PLATFORMS: threads,youtube_shor
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c98c8f7d5c193 # v7.1.0
         with:
           python-version: "3.11"
       - name: Tests (fail closed before any publish attempt)
         run: |
-          pip install -q pytest Pillow
+          pip install -q pytest==8.3.5 Pillow==11.1.0
           python -m pytest tests -q
       - name: Load persisted state (engine-state)
         run: |
@@ -73,25 +73,22 @@ jobs:
         id: daily_pack
         env:
           INPUT_DATE: ${{ inputs.date }}
-          INPUT_LIVE: ${{ inputs.live 
-         }}
-        
-  
-          INSTAGRAM_ACCESS_TOKEN:${{secrets.INSTAGRAM_ACCESS_TOKEN}}
-          INSTAGRAM_ACCOUNT_ID:${{secrets.INSTAGRAM_ACCOUNT_ID}}
-          FACEBOOK_PAGE_ACCESS_TOKEN:${{secrets.FACEBOOK_PAGE_ACCESS_TOKEN}}
-          FACEBOOK_PAGE_ID:${{secrets.FACEBOOK_PAGE_ID}}
-          LINKEDIN_ACCESS_TOKEN:${{secrets.LI_API_ACCESS_TOKEN}}
-          LINKEDIN_AUTHOR_URN:${{secrets.LI_AUTHOR_URN}}
-          LI_REFRESH_TOKEN:${{secrets.LI_REFRESH_TOKEN}}
-          LI_CLIENT_ID:${{secrets.LI_CLIENT_ID}}
-          LI_CLIENT_SECRET:${{secrets.LI_CLIENT_SECRET}}
-          THREADS_ACCESS_TOKEN:${{secrets.THREADS_ACCESS_TOKEN}}
-          THREADS_USER_ID:${{secrets.THREADS_USER_ID}}
-          YOUTUBE_CLIENT_ID:${{secrets.YOUTUBE_CLIENT_ID}}
-          YOUTUBE_CLIENT_SECRET:${{secrets.YOUTUBE_CLIENT_SECRET}}
-          YOUTUBE_REFRESH_TOKEN:${{secrets.YOUTUBE_REFRESH_TOKEN}}
-          YOUTUBE_CHANNEL_ID:${{secrets.YOUTUBE_CHANNEL_ID}}
+          INPUT_LIVE: ${{ inputs.live }} 
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID}}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN}}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID}}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LI_API_ACCESS}}
+          LI_AUTHOR_URN: ${{ secrets.LI_AUTHOR_URN}}
+          LI_REFRESH_TOKEN: ${{ secrets.LI_REFRESH_TOKEN}}
+          LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID}}
+          LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET}}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN}}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID}}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID}}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET}}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN}}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID}}
           run: |
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
           rc=0
