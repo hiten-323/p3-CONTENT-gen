@@ -71,7 +71,10 @@ jobs:
           echo "MEDIA_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Daily pack
         id: daily_pack
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 4 * * *' || github.event.schedule == '23 7 * * *'
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_DATE: ${{ inputs.date }}
           INPUT_LIVE: ${{ inputs.live }} 
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -92,9 +95,7 @@ jobs:
         run: | 
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
           rc=0
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event.schedule }}" = "23 7 * * *" ]; then
-            python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
-          elif [ "$INPUT_LIVE" = "true" ]; then
+          if { [ "$EVENT_NAME" = "schedule" ] && { [ "$EVENT_SCHEDULE" = "23 4 * * *" ] || [ "$EVENT_SCHEDULE" = "23 7 * * *" ]; }; } || [ "$INPUT_LIVE" = "true" ]; then
             python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
           else
             python -m engine_v2.cli daily --date "$DAY" || rc=$?
