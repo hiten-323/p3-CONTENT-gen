@@ -392,8 +392,8 @@ def main(argv=None) -> int:
         record["pieces"] = {
             name: _piece_dict(piece, platform_variants.get(name, ""))
             for name, piece in pack.pieces.items()}
-    state["days"][day.isoformat()] = record
     if args.live:
+        state["days"][day.isoformat()] = record
         try:
             collect_live_metrics(state, env=env, as_of=day)
         except Exception:
@@ -401,13 +401,16 @@ def main(argv=None) -> int:
     learning_lines = format_learning_summary(state, selection_meta)
     report = build_daily_report(pack, learning_lines=learning_lines)
     print(report)
-    if not pack.pack_hold:
-        state["history"] = [h for h in state["history"]
-                            if h["day"] != day.isoformat()]
-        state["history"].append({"day": day.isoformat(), "hook": idea.hook,
-                                 "idea_id": idea.idea_id})
-        state["history"].sort(key=lambda h: h["day"])
-    store.save(state)
+    if args.live:
+        if not pack.pack_hold:
+            state["history"] = [h for h in state["history"]
+                                if h["day"] != day.isoformat()]
+            state["history"].append({"day": day.isoformat(), "hook": idea.hook,
+                                     "idea_id": idea.idea_id})
+            state["history"].sort(key=lambda h: h["day"])
+        store.save(state)
+    # Dry-run writes the report only: no day record, history or counters
+    # are persisted, so a dry-run cannot skew dedup/learning state.
     store.write_report(day.isoformat(), report + "\n")
     if args.live and any(p.state is State.FAILED for p in pack.pieces.values()):
         return 1
