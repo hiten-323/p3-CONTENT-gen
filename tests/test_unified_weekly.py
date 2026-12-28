@@ -170,7 +170,7 @@ def test_daily_cli_saves_state_and_report(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "publishing_pause.json").write_text('{"paused": false}')
     state_dir = tmp_path / "state"
-    assert main(["daily", "--date", "2026-12-22", "--live",
+    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1"); assert main(["daily", "--date", "2026-12-22", "--live",
                  "--state-dir", str(state_dir)]) == 0
     state = StateStore(state_dir).load()
     record = state["days"]["2026-12-22"]
@@ -516,7 +516,7 @@ def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
         }],
     }))
     state_dir = tmp_path / "state"
-    assert cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)]) == 0
+    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1"); assert cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)]) == 0
     rec = StateStore(state_dir).load()["days"]["2026-12-23"]
     assert rec["idea_source"] == "research_seeds"
     assert "80% Arabica" in rec["idea"]["hook"]
