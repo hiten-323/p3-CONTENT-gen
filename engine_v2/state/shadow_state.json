@@ -1,5 +1,5 @@
 {
-  "checksum": "e2a597b49541e0f4afc4b208b680b96d33b4d744e5c7a8b3f5277800cad19993",
+  "checksum": "534983fcd359852ecc71d4fd33b75ccf092427b82a322c06dd6f4c5aa3eedaaf",
   "payload": {
     "days": {
       "2026-12-24": {
@@ -454,49 +454,22 @@
         },
         "idea_source": "fallback_bank",
         "intent": {
-          "facebook": {
-            "claimed_at": "2026-12-28T15:35:34.355831+05:30",
-            "idempotency_key": "b27d30ea6bacb78bcf9a7f774f87ccaa",
-            "outcome_at": "2026-12-28T15:35:51.329963+05:30",
-            "status": "published"
-          },
-          "instagram": {
-            "claimed_at": "2026-12-28T15:35:34.355828+05:30",
-            "idempotency_key": "d7fd1382c80f725623296103d4d06e35",
-            "outcome_at": "2026-12-28T15:35:45.621100+05:30",
-            "status": "published"
-          },
-          "linkedin": {
-            "claimed_at": "2026-12-28T15:35:34.355837+05:30",
-            "idempotency_key": "5d5aee369105e709898560a5851a45f6",
-            "outcome_at": "2026-12-28T15:35:52.740417+05:30",
-            "status": "published"
-          },
           "threads": {
-            "claimed_at": "2026-12-28T15:35:34.355833+05:30",
+            "claimed_at": "2026-12-28T16:31:22.324097+05:30",
             "idempotency_key": "80300b3f068fd0822af96224e33767ac",
-            "outcome_at": "2026-12-28T15:35:51.586605+05:30",
-            "status": "held"
+            "outcome_at": "2026-12-28T16:31:31.914025+05:30",
+            "status": "published"
           },
           "youtube_shorts": {
-            "claimed_at": "2026-12-28T15:35:34.355835+05:30",
+            "claimed_at": "2026-12-28T16:31:22.324100+05:30",
             "idempotency_key": "48e5ef93db0093d6dcbd040dfa572e60",
-            "outcome_at": "2026-12-28T15:35:51.588956+05:30",
+            "outcome_at": "2026-12-28T16:31:31.916286+05:30",
             "status": "held"
           }
         },
         "learning_meta": {
-          "eligible_samples": 0,
-          "min_samples": 30,
-          "mode": "collect_only",
           "selected_pattern": "ratio_truth",
-          "steered": false,
-          "top_patterns": [
-            "b2b_trade",
-            "process_reveal",
-            "coffee_contrast",
-            "ratio_truth"
-          ]
+          "steered": false
         },
         "media_url": "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/ultra-blend-tall-100g-coffee-blend.webp?v=1798377253&width=1024",
         "mode": "live",
@@ -555,15 +528,16 @@
             "history": [
               "generated->safety_checked:",
               "safety_checked->scheduled:",
-              "scheduled->held:auth_held"
+              "scheduled->published:published_unverified",
+              "published->link_verified:web_verified"
             ],
             "idempotency_key": "80300b3f068fd0822af96224e33767ac",
-            "reason": "auth_held:invalid_token:HTTP401:Invalid OAuth access token - Cannot parse access token [th_create:HTTP401]",
-            "state": "held",
+            "reason": "web_verified",
+            "state": "link_verified",
             "text": "Ultra Blend, smooth and pocket-friendly. Ultra Blend is a smooth, pocket-friendly Coffee Blend with 80% Arabica and 20% chicory, in a premium tin can with a gold lid and a sealed gold foil pouch inside. Shop Purity Beans coffee: https://www.p3online.in/?utm_source=threads&utm_medium=organic_social&utm_campaign=daily_content",
-            "url": "",
+            "url": "https://www.threads.com/@purepantryprovisions/post/DhfWOn-G1My",
             "variant": "",
-            "web_verified": false
+            "web_verified": true
           },
           "youtube_shorts": {
             "app_link_ok": null,
@@ -581,7 +555,7 @@
             "web_verified": false
           }
         },
-        "recorded_at": "2026-12-28T15:35:52.740431+05:30",
+        "recorded_at": "2026-12-28T16:31:31.968663+05:30",
         "report": "reports/2026-12-28.md"
       }
     },
@@ -613,7 +587,7 @@
       }
     ],
     "learning": {
-      "last_collected_at": "2026-12-28T15:35:52.742951+05:30",
+      "last_collected_at": "2026-12-28T16:31:31.970615+05:30",
       "notes": [
         "li_metrics_unavailable"
       ],
@@ -684,8 +658,8 @@
               "count": 1
             },
             "ratio_truth": {
-              "avg_reach": 2.5,
-              "avg_score": 0.12,
+              "avg_reach": 3.0,
+              "avg_score": 0.15,
               "count": 2
             }
           },
@@ -699,7 +673,7 @@
           "total_samples": 5,
           "variant_stats": {
             "": {
-              "avg_score": 0.45,
+              "avg_score": 0.46,
               "count": 5
             }
           }
@@ -741,7 +715,7 @@
             "ratio_truth": {
               "avg_reach": 1.2,
               "avg_score": 0.06,
-              "count": 4
+              "count": 5
             }
           },
           "pending_metrics_samples": 5,
@@ -751,11 +725,11 @@
             "coffee_contrast",
             "ratio_truth"
           ],
-          "total_samples": 15,
+          "total_samples": 16,
           "variant_stats": {
             "": {
-              "avg_score": 0.23,
-              "count": 10
+              "avg_score": 0.21,
+              "count": 11
             }
           }
         },
@@ -765,11 +739,24 @@
           "may_steer_generation": false,
           "min_samples": 30,
           "mode": "collect_only",
-          "pattern_stats": {},
+          "pattern_stats": {
+            "ratio_truth": {
+              "avg_reach": 0.0,
+              "avg_score": 0.0,
+              "count": 1
+            }
+          },
           "pending_metrics_samples": 0,
-          "top_patterns": [],
-          "total_samples": 0,
-          "variant_stats": {}
+          "top_patterns": [
+            "ratio_truth"
+          ],
+          "total_samples": 1,
+          "variant_stats": {
+            "": {
+              "avg_score": 0.0,
+              "count": 1
+            }
+          }
         },
         "youtube_shorts": {
           "best_variant": "",
@@ -786,7 +773,7 @@
       },
       "samples": {
         "2026-12-24|facebook": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -804,7 +791,7 @@
           "variant": ""
         },
         "2026-12-24|instagram": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -822,7 +809,7 @@
           "variant": ""
         },
         "2026-12-25|facebook": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -840,7 +827,7 @@
           "variant": ""
         },
         "2026-12-25|instagram": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -858,7 +845,7 @@
           "variant": ""
         },
         "2026-12-26|facebook": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -876,7 +863,7 @@
           "variant": ""
         },
         "2026-12-26|instagram": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -930,7 +917,7 @@
           "variant": ""
         },
         "2026-12-27|facebook": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-27",
           "hook": "Distributors and retailers, the door is open.",
@@ -948,7 +935,7 @@
           "variant": ""
         },
         "2026-12-27|instagram": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-27",
           "hook": "Distributors and retailers, the door is open.",
@@ -1002,7 +989,7 @@
           "variant": ""
         },
         "2026-12-28|facebook": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-28",
           "hook": "Ultra Blend, smooth and pocket-friendly.",
@@ -1020,7 +1007,7 @@
           "variant": ""
         },
         "2026-12-28|instagram": {
-          "collected_at": "2026-12-28T15:35:52.742951+05:30",
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
           "comments": 0,
           "day": "2026-12-28",
           "hook": "Ultra Blend, smooth and pocket-friendly.",
@@ -1029,9 +1016,9 @@
           "metrics_status": "ok",
           "pattern": "ratio_truth",
           "platform": "instagram",
-          "reach": 0,
+          "reach": 1,
           "saves": 0,
-          "score": 0.0,
+          "score": 0.05,
           "shares": 0,
           "state": "link_verified",
           "url": "https://www.instagram.com/p/DhfP2J4l2YI/",
@@ -1054,12 +1041,30 @@
           "state": "link_verified",
           "url": "https://www.linkedin.com/feed/update/urn:li:share:7543255894474674176/",
           "variant": ""
+        },
+        "2026-12-28|threads": {
+          "collected_at": "2026-12-28T16:31:31.970615+05:30",
+          "comments": 0,
+          "day": "2026-12-28",
+          "hook": "Ultra Blend, smooth and pocket-friendly.",
+          "idea_id": "fallback-34",
+          "likes": 0,
+          "metrics_status": "ok",
+          "pattern": "ratio_truth",
+          "platform": "threads",
+          "reach": 0,
+          "saves": 0,
+          "score": 0.0,
+          "shares": 0,
+          "state": "link_verified",
+          "url": "https://www.threads.com/@purepantryprovisions/post/DhfWOn-G1My",
+          "variant": ""
         }
       }
     },
     "meta": {
-      "generation": 29,
-      "saved_at": "2026-12-28T10:06:02.580010+00:00"
+      "generation": 36,
+      "saved_at": "2026-12-28T11:01:40.593080+00:00"
     },
     "schema_version": 1
   }
