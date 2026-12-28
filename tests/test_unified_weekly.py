@@ -516,7 +516,7 @@ def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
         }],
     }))
     state_dir = tmp_path / "state"
-    assert cli.main(["daily", "--date", "2026-12-23", "--state-dir", str(state_dir)]) == 0
+    assert cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)]) == 0
     rec = StateStore(state_dir).load()["days"]["2026-12-23"]
     assert rec["idea_source"] == "research_seeds"
     assert "80% Arabica" in rec["idea"]["hook"]
