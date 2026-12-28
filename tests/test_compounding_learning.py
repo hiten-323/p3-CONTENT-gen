@@ -167,7 +167,7 @@ def test_compounding_adaptation_steers_after_30_eligible_samples(tmp_path, monke
     assert choose_platform_variant("facebook", "ratio_truth", state["learning"]) == ""  # <30 on FB
 
     # Verify CLI daily run adapts IG piece with save_ratio closer and writes learning report
-    rc = cli.main(["daily", "--date", day.isoformat(), "--live", "--state-dir", str(state_dir)])
+    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1"); rc = cli.main(["daily", "--date", day.isoformat(), "--live", "--state-dir", str(state_dir)])
     assert rc == 0
     saved = store.load()
     rec = saved["days"][day.isoformat()]
