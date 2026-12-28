@@ -89,7 +89,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET}}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN}}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID}}
-          run: |
+        run: | 
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
           rc=0
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "23 4 * * *" ] || [ "${{ github.event.schedule }}" = "23 7 * * *" ]; then
