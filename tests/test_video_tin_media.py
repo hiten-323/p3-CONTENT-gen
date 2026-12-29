@@ -206,9 +206,18 @@ def test_cdn_download_rejects_arbitrary_urls_and_redirects(store):
 @pytest.mark.parametrize("prepared", [True, False], ids=["verified", "missing"])
 def test_daily_tin_short_renders_and_reaches_youtube(store, monkeypatch, prepared):
     # Exercise the real daily CLI and YouTube publisher with fake transports.
+    # CI and the daily workflow run tests before ffmpeg is installed. Install
+    # the same free renderer here so this test always creates a real video.
+    if prepared and shutil.which("ffmpeg") is None and os.environ.get("GITHUB_ACTIONS") == "true":
+        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"],
+                       check=True, timeout=180)
+        subprocess.run(["sudo", "-n", "apt-get", "install", "-y", "-qq",
+                        "ffmpeg", "fonts-dejavu-core"],
+                       check=True, timeout=240, env={**os.environ, "DEBIAN_FRONTEND": "noninteractive"})
+    path = os.environ.get("PATH", os.defpath)
     for key in list(os.environ):
         monkeypatch.delenv(key, raising=False)
-    monkeypatch.setenv("PATH", os.defpath + os.pathsep + "/usr/bin:/usr/local/bin")
+    monkeypatch.setenv("PATH", path)
     monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1")
     monkeypatch.setenv("ENABLE_PLATFORMS", "youtube_shorts")
     monkeypatch.setenv("YOUTUBE_ACCESS_TOKEN", "test-token")
