@@ -65,13 +65,23 @@ def test_manifest_public_urls_official_cdn():
                        opener=lambda u: (200, "image/jpeg"))
 
 
-def test_ensure_jpegs_external_route_noop(tmp_path):
+def test_ensure_jpegs_external_route_prepares_tin_images(tmp_path, monkeypatch):
+    import io
     import shutil
     from pathlib import Path
-    from engine_v2.media import ensure_jpegs
+    from PIL import Image
+    from engine_v2 import media
     (tmp_path / "config").mkdir()
     shutil.copy("config/media.json", tmp_path / "config/media.json")
-    out = ensure_jpegs(tmp_path)
+    buf = io.BytesIO()
+    Image.new("RGB", (32, 32), "white").save(buf, "JPEG")
+    monkeypatch.setattr(media, "_download_cdn", lambda item: buf.getvalue())
+    out = media.ensure_jpegs(tmp_path)
     assert len(out) == 8 and all(u.startswith("https://") for u in out)
     assert (tmp_path / "brand_assets/media").is_dir()
-    assert not list((tmp_path / "brand_assets/media").glob("*.jpg"))
+    items = media.load_manifest(tmp_path / "config/media.json")
+    tins = [i for i in items if i.source_png == "store-cdn"]
+    assert len(list((tmp_path / "brand_assets/media").glob("*.jpg"))) == len(tins)
+    for item in tins:
+        assert media.verified_cdn_image(item, tmp_path) == (
+            tmp_path / item.jpeg_path, "")
