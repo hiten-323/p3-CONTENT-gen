@@ -2,7 +2,7 @@
 
 Reel-inspired video-editor agent, lean version: no Remotion, no AI
 packaging/faces. A plan is three caption scenes (hook, body, brand line)
-over one owner-approved jar photo from config/media.json, vertical
+over one owner-approved product photo from config/media.json, vertical
 1080x1920. Rendering shells out to ffmpeg only when explicitly asked
 (dry_run=False); any failure returns a held reason instead of raising,
 so video can never block the daily image publish.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from . import facts
 from .core import Idea
-from .media import MediaItem, select_media
+from .media import MediaItem, load_manifest, select_media, verified_cdn_image
 
 WIDTH, HEIGHT = 1080, 1920
 SCENE_SECONDS = 3
@@ -47,7 +47,10 @@ def build_reel_plan(day: date, idea: Idea,
         day, idea_text=f"{idea.hook}\n\n{idea.body}")
     if item is None:
         return None
-    if not item.source_png.startswith("brand_assets/approved_photos/"):
+    if item.source_png == "store-cdn":
+        if item not in load_manifest():
+            return None
+    elif not item.source_png.startswith("brand_assets/approved_photos/"):
         return None
     scenes = (idea.hook.strip(), idea.body.strip(), BRAND_LINE)
     if any(not s or facts.validate_text(s) for s in scenes):
@@ -83,7 +86,15 @@ def render_reel(plan: ReelPlan | None, out_path: Path, *,
     """Render or explain the hold. Never raises; video never blocks daily."""
     if plan is None:
         return {"state": "held", "reason": "video:no_approved_media_or_copy"}
-    image = root / plan.media.source_png
+    if plan.media.source_png == "store-cdn":
+        cdn_image, reason = verified_cdn_image(plan.media, root)
+        if cdn_image is None:
+            return {"state": "held", "reason": reason}
+        image = cdn_image
+    elif plan.media.source_png.startswith("brand_assets/approved_photos/"):
+        image = root / plan.media.source_png
+    else:
+        return {"state": "held", "reason": "video:no_approved_media_or_copy"}
     cmd = ffmpeg_command(plan, image, out_path)
     if dry_run:
         return {"state": "held", "reason": "video:dry_run", "command": cmd}
