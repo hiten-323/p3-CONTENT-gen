@@ -252,9 +252,9 @@ def test_daily_tin_short_renders_and_reaches_youtube(store, monkeypatch, prepare
     rendered_from = []
     original_command = video.ffmpeg_command
 
-    def capture(plan, image_path, out_path):
+    def capture(plan, image_path, out_path, **kwargs):
         rendered_from.append(image_path)
-        return original_command(plan, image_path, out_path)
+        return original_command(plan, image_path, out_path, **kwargs)
 
     monkeypatch.setattr(video, "ffmpeg_command", capture)
     if prepared:
