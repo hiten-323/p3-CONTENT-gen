@@ -10,6 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DAILY = (ROOT / ".github/workflows/daily.yml").read_text()
+# 09:07, 09:53, 11:07, 12:53, 14:07, 16:07 IST
+PUBLISH_SLOTS = ("37 3 * * *", "23 4 * * *", "37 5 * * *", "23 7 * * *", "37 8 * * *", "37 10 * * *")
 
 
 def _step_block(name: str) -> str:
@@ -24,13 +26,13 @@ def test_daily_pack_gated_to_publish_slots_and_dispatch():
     assert cond, "Daily pack step must have an if: condition"
     cond = cond.group(1)
     assert "workflow_dispatch" in cond
-    assert "'23 4 * * *'" in cond  # 09:53 IST publish slot
-    assert "'23 7 * * *'" in cond  # 12:53 IST backup slot
+    for cron in PUBLISH_SLOTS:
+        assert f"'{cron}'" in cond
     assert "43 0" not in cond  # Monday weekly plan must not run daily pack
 
 
-def test_live_condition_covers_both_publish_slots():
+def test_live_condition_covers_all_publish_slots():
     block = _step_block("Daily pack")
-    assert '"23 4 * * *"' in block
-    assert '"23 7 * * *"' in block
+    for cron in PUBLISH_SLOTS:
+        assert f'"{cron}"' in block
     assert "--live" in block

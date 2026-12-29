@@ -4,12 +4,16 @@ name: Pure Pantry Daily Content
 # publish/recovery/retry workflows after cutover.
 # Dry-run by default in code; --live is explicit here and still honours
 # kill switch, auth holds (Threads/YouTube owner-held) and missing-env holds.
-# 04:23 UTC = 09:53 IST publish slot; weekly plan Mondays 00:43 UTC = 06:13 IST.
+# Six daily publish slots IST 09:07, 09:53, 11:07, 12:53, 14:07, 16:07 (UTC 03:37, 04:23, 05:37, 07:23, 08:37, 10:37): later slots retry same-day after a missed/delayed schedule; publishing is idempotent per date/platform, so no duplicates. Weekly plan Mondays 00:43 UTC = 06:13 IST (weekly only; must not run Daily pack).
 
 on:
   schedule:
-    - cron: "23 7 * * *"
+    - cron: "37 3 * * *"
     - cron: "23 4 * * *"
+    - cron: "37 5 * * *"
+    - cron: "23 7 * * *"
+    - cron: "37 8 * * *"
+    - cron: "37 10 * * *"
     - cron: "43 0 * * 1"
   workflow_dispatch:
     inputs:
@@ -62,7 +66,7 @@ jobs:
         if: github.event.schedule == '43 0 * * 1'
         run: python -m engine_v2.cli weekly --start "$(TZ=Asia/Kolkata date +%F)"
       - name: Approved media JPEGs (verify manifest, never push to main)
-        if: github.event.schedule == '23 4 * * *' || inputs.live == true || github.event.schedule == '23 7 * * *'
+        if: github.event.schedule == '37 3 * * *' || github.event.schedule == '23 4 * * *' || github.event.schedule == '37 5 * * *' || github.event.schedule == '23 7 * * *' || github.event.schedule == '37 8 * * *' || github.event.schedule == '37 10 * * *' || inputs.live == true
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
@@ -71,7 +75,7 @@ jobs:
           echo "MEDIA_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Daily pack
         id: daily_pack
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 4 * * *' || github.event.schedule == '23 7 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 3 * * *' || github.event.schedule == '23 4 * * *' || github.event.schedule == '37 5 * * *' || github.event.schedule == '23 7 * * *' || github.event.schedule == '37 8 * * *' || github.event.schedule == '37 10 * * *'
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
@@ -95,7 +99,7 @@ jobs:
         run: | 
           DAY="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
           rc=0
-          if { [ "$EVENT_NAME" = "schedule" ] && { [ "$EVENT_SCHEDULE" = "23 4 * * *" ] || [ "$EVENT_SCHEDULE" = "23 7 * * *" ]; }; } || [ "$INPUT_LIVE" = "true" ]; then
+          if { [ "$EVENT_NAME" = "schedule" ] && { [ "$EVENT_SCHEDULE" = "37 3 * * *" ] || [ "$EVENT_SCHEDULE" = "23 4 * * *" ] || [ "$EVENT_SCHEDULE" = "37 5 * * *" ] || [ "$EVENT_SCHEDULE" = "23 7 * * *" ] || [ "$EVENT_SCHEDULE" = "37 8 * * *" ] || [ "$EVENT_SCHEDULE" = "37 10 * * *" ]; }; } || [ "$INPUT_LIVE" = "true" ]; then
             python -m engine_v2.cli daily --date "$DAY" --live --media-sha "${MEDIA_SHA:-$GITHUB_SHA}" || rc=$?
           else
             python -m engine_v2.cli daily --date "$DAY" || rc=$?
