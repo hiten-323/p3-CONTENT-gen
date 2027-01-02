@@ -516,8 +516,9 @@ def test_cli_uses_research_seeds_before_fallback(tmp_path, monkeypatch):
         }],
     }))
     state_dir = tmp_path / "state"
-    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1"); assert cli.main(["daily", "--date", "2026-12-23", "--live", "--state-dir", str(state_dir)]) == 0
-    rec = StateStore(state_dir).load()["days"]["2026-12-23"]
+    # Thursday: Wednesday is the weekly honest-review format day.
+    monkeypatch.setenv("ENGINE_ALLOW_FRESH_STATE", "1"); assert cli.main(["daily", "--date", "2026-12-24", "--live", "--state-dir", str(state_dir)]) == 0
+    rec = StateStore(state_dir).load()["days"]["2026-12-24"]
     assert rec["idea_source"] == "research_seeds"
     assert "80% Arabica" in rec["idea"]["hook"]
 
