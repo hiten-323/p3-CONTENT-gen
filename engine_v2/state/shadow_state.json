@@ -1,5 +1,5 @@
 {
-  "checksum": "272baf18e7141bc479318e5a049719c789d3d8a76d0baa54eca1cc14f08bd331",
+  "checksum": "7c0620b7ae408d76c75777eca0ba85a29b6664c2a7ff0c0b711d79a4c8824fef",
   "payload": {
     "days": {
       "2026-12-24": {
@@ -970,49 +970,16 @@
         },
         "idea_source": "fallback_bank",
         "intent": {
-          "facebook": {
-            "claimed_at": "2027-01-02T10:31:47.474582+05:30",
-            "idempotency_key": "fe88b1bdc404687ec003ee166daba9ab",
-            "outcome_at": "2027-01-02T10:32:05.384433+05:30",
-            "status": "published"
-          },
-          "instagram": {
-            "claimed_at": "2027-01-02T10:31:47.474580+05:30",
-            "idempotency_key": "45c25c0199169b87acbdf399714c9dde",
-            "outcome_at": "2027-01-02T10:32:00.852201+05:30",
-            "status": "published"
-          },
-          "linkedin": {
-            "claimed_at": "2027-01-02T10:31:47.474587+05:30",
-            "idempotency_key": "2dea552bbf6191ff448964f2899a51e4",
-            "outcome_at": "2027-01-02T10:32:12.985591+05:30",
-            "status": "published"
-          },
           "threads": {
-            "claimed_at": "2027-01-02T10:31:47.474584+05:30",
+            "claimed_at": "2027-01-02T12:39:58.125377+05:30",
             "idempotency_key": "5a4331ecca66a5ecf0956841b1b09445",
-            "outcome_at": "2027-01-02T10:32:09.491093+05:30",
-            "status": "failed_recorded"
-          },
-          "youtube_shorts": {
-            "claimed_at": "2027-01-02T10:31:47.474585+05:30",
-            "idempotency_key": "8f1bb78d1f764a508b8c19e2b52431e4",
-            "outcome_at": "2027-01-02T10:32:11.484624+05:30",
+            "outcome_at": "2027-01-02T12:40:09.858004+05:30",
             "status": "published"
           }
         },
         "learning_meta": {
-          "eligible_samples": 1,
-          "min_samples": 30,
-          "mode": "collect_only",
           "selected_pattern": "process_reveal",
-          "steered": false,
-          "top_patterns": [
-            "process_reveal",
-            "ratio_truth",
-            "b2b_trade",
-            "coffee_contrast"
-          ]
+          "steered": false
         },
         "media_url": "https://cdn.shopify.com/s/files/1/0712/6315/8459/files/purica-short-50g-golden-tin.webp?v=1798378036&width=1024",
         "mode": "live",
@@ -1071,15 +1038,16 @@
             "history": [
               "generated->safety_checked:",
               "safety_checked->scheduled:",
-              "scheduled->failed:publish_error:HTTP400:The requested resource does not exist [th_create:HTTP400]"
+              "scheduled->published:published_unverified",
+              "published->link_verified:web_verified"
             ],
             "idempotency_key": "5a4331ecca66a5ecf0956841b1b09445",
-            "reason": "publish_error:HTTP400:The requested resource does not exist [th_create:HTTP400]",
-            "state": "failed",
+            "reason": "web_verified",
+            "state": "link_verified",
             "text": "Three packs, three jobs on the shelf. Bold is pure instant agglomerated coffee, and its ingredient is Robusta. Purista is freeze-dried gourmet Robusta, and Purica is freeze-dried gourmet Arabica. Coffee type first, process second. Shop Purity Beans coffee: https://www.p3online.in/?utm_source=threads&utm_medium=organic_social&utm_campaign=daily_content",
-            "url": "",
+            "url": "https://www.threads.com/@purepantryprovisions/post/DhrzuDyDj3X",
             "variant": "",
-            "web_verified": false
+            "web_verified": true
           },
           "youtube_shorts": {
             "app_link_ok": null,
@@ -1098,7 +1066,7 @@
             "web_verified": true
           }
         },
-        "recorded_at": "2027-01-02T10:32:12.985609+05:30",
+        "recorded_at": "2027-01-02T12:40:09.868280+05:30",
         "report": "reports/2027-01-02.md"
       }
     },
@@ -1155,7 +1123,7 @@
       }
     ],
     "learning": {
-      "last_collected_at": "2027-01-02T10:32:12.988515+05:30",
+      "last_collected_at": "2027-01-02T12:40:09.870979+05:30",
       "notes": [
         "li_metrics_unavailable"
       ],
@@ -1221,8 +1189,8 @@
               "count": 1
             },
             "process_reveal": {
-              "avg_reach": 4.2,
-              "avg_score": 0.21,
+              "avg_reach": 4.8,
+              "avg_score": 0.24,
               "count": 4
             },
             "ratio_truth": {
@@ -1241,7 +1209,7 @@
           "total_samples": 10,
           "variant_stats": {
             "": {
-              "avg_score": 0.45,
+              "avg_score": 0.46,
               "count": 10
             }
           }
@@ -1276,9 +1244,9 @@
               "count": 2
             },
             "process_reveal": {
-              "avg_reach": 20.4,
-              "avg_score": 1.02,
-              "count": 10
+              "avg_reach": 19.5,
+              "avg_score": 0.97,
+              "count": 11
             },
             "ratio_truth": {
               "avg_reach": 16.6,
@@ -1293,11 +1261,11 @@
             "b2b_trade",
             "coffee_contrast"
           ],
-          "total_samples": 40,
+          "total_samples": 41,
           "variant_stats": {
             "": {
-              "avg_score": 0.88,
-              "count": 25
+              "avg_score": 0.87,
+              "count": 26
             }
           }
         },
@@ -1309,9 +1277,9 @@
           "mode": "collect_only",
           "pattern_stats": {
             "process_reveal": {
-              "avg_reach": 93.5,
-              "avg_score": 4.67,
-              "count": 2
+              "avg_reach": 65.0,
+              "avg_score": 3.25,
+              "count": 3
             },
             "ratio_truth": {
               "avg_reach": 54.0,
@@ -1324,11 +1292,11 @@
             "process_reveal",
             "ratio_truth"
           ],
-          "total_samples": 5,
+          "total_samples": 6,
           "variant_stats": {
             "": {
-              "avg_score": 3.49,
-              "count": 5
+              "avg_score": 2.98,
+              "count": 6
             }
           }
         },
@@ -1347,7 +1315,7 @@
       },
       "samples": {
         "2026-12-24|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -1365,7 +1333,7 @@
           "variant": ""
         },
         "2026-12-24|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-24",
           "hook": "Chicory is not hidden when the ratio is printed.",
@@ -1383,7 +1351,7 @@
           "variant": ""
         },
         "2026-12-25|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -1401,7 +1369,7 @@
           "variant": ""
         },
         "2026-12-25|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-25",
           "hook": "Gourmet on a jar should still explain itself.",
@@ -1419,7 +1387,7 @@
           "variant": ""
         },
         "2026-12-26|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -1437,7 +1405,7 @@
           "variant": ""
         },
         "2026-12-26|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-26",
           "hook": "One core idea, five native versions.",
@@ -1491,7 +1459,7 @@
           "variant": ""
         },
         "2026-12-27|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-27",
           "hook": "Distributors and retailers, the door is open.",
@@ -1509,7 +1477,7 @@
           "variant": ""
         },
         "2026-12-27|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-27",
           "hook": "Distributors and retailers, the door is open.",
@@ -1563,7 +1531,7 @@
           "variant": ""
         },
         "2026-12-28|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-28",
           "hook": "Ultra Blend, smooth and pocket-friendly.",
@@ -1581,7 +1549,7 @@
           "variant": ""
         },
         "2026-12-28|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-28",
           "hook": "Ultra Blend, smooth and pocket-friendly.",
@@ -1617,7 +1585,7 @@
           "variant": ""
         },
         "2026-12-28|threads": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-28",
           "hook": "Ultra Blend, smooth and pocket-friendly.",
@@ -1635,7 +1603,7 @@
           "variant": ""
         },
         "2026-12-29|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-29",
           "hook": "Tins for three, glass jars for two.",
@@ -1653,7 +1621,7 @@
           "variant": ""
         },
         "2026-12-29|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-29",
           "hook": "Tins for three, glass jars for two.",
@@ -1689,7 +1657,7 @@
           "variant": ""
         },
         "2026-12-29|threads": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-29",
           "hook": "Tins for three, glass jars for two.",
@@ -1725,7 +1693,7 @@
           "variant": ""
         },
         "2026-12-30|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-30",
           "hook": "Read the chicory percentage before you judge the tin.",
@@ -1743,7 +1711,7 @@
           "variant": ""
         },
         "2026-12-30|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-30",
           "hook": "Read the chicory percentage before you judge the tin.",
@@ -1779,7 +1747,7 @@
           "variant": ""
         },
         "2026-12-30|threads": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-30",
           "hook": "Read the chicory percentage before you judge the tin.",
@@ -1815,7 +1783,7 @@
           "variant": ""
         },
         "2026-12-31|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-31",
           "hook": "Robusta or Arabica: pick by the cup you want.",
@@ -1833,7 +1801,7 @@
           "variant": ""
         },
         "2026-12-31|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-31",
           "hook": "Robusta or Arabica: pick by the cup you want.",
@@ -1869,7 +1837,7 @@
           "variant": ""
         },
         "2026-12-31|threads": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2026-12-31",
           "hook": "Robusta or Arabica: pick by the cup you want.",
@@ -1905,7 +1873,7 @@
           "variant": ""
         },
         "2027-01-01|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2027-01-01",
           "hook": "Freeze-dried is a process, not a promise.",
@@ -1923,7 +1891,7 @@
           "variant": ""
         },
         "2027-01-01|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2027-01-01",
           "hook": "Freeze-dried is a process, not a promise.",
@@ -1959,7 +1927,7 @@
           "variant": ""
         },
         "2027-01-01|threads": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2027-01-01",
           "hook": "Freeze-dried is a process, not a promise.",
@@ -1968,9 +1936,9 @@
           "metrics_status": "ok",
           "pattern": "process_reveal",
           "platform": "threads",
-          "reach": 163,
+          "reach": 171,
           "saves": 0,
-          "score": 8.15,
+          "score": 8.55,
           "shares": 0,
           "state": "link_verified",
           "url": "https://www.threads.com/@purepantryprovisions/post/DhpUwSgkYJT",
@@ -1995,7 +1963,7 @@
           "variant": ""
         },
         "2027-01-02|facebook": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2027-01-02",
           "hook": "Three packs, three jobs on the shelf.",
@@ -2013,7 +1981,7 @@
           "variant": ""
         },
         "2027-01-02|instagram": {
-          "collected_at": "2027-01-02T10:32:12.988515+05:30",
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
           "comments": 0,
           "day": "2027-01-02",
           "hook": "Three packs, three jobs on the shelf.",
@@ -2022,9 +1990,9 @@
           "metrics_status": "ok",
           "pattern": "process_reveal",
           "platform": "instagram",
-          "reach": 0,
+          "reach": 2,
           "saves": 0,
-          "score": 0.0,
+          "score": 0.1,
           "shares": 0,
           "state": "link_verified",
           "url": "https://www.instagram.com/p/DhrlD5UF-cn/",
@@ -2048,6 +2016,24 @@
           "url": "https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Ffeed%2Fupdate%2Furn%3Ali%3Ashare%3A7544991414158491648",
           "variant": ""
         },
+        "2027-01-02|threads": {
+          "collected_at": "2027-01-02T12:40:09.870979+05:30",
+          "comments": 0,
+          "day": "2027-01-02",
+          "hook": "Three packs, three jobs on the shelf.",
+          "idea_id": "fallback-03",
+          "likes": 0,
+          "metrics_status": "ok",
+          "pattern": "process_reveal",
+          "platform": "threads",
+          "reach": 0,
+          "saves": 0,
+          "score": 0.0,
+          "shares": 0,
+          "state": "link_verified",
+          "url": "https://www.threads.com/@purepantryprovisions/post/DhrzuDyDj3X",
+          "variant": ""
+        },
         "2027-01-02|youtube_shorts": {
           "collected_at": "2027-01-02T10:32:12.988515+05:30",
           "comments": 0,
@@ -2069,8 +2055,8 @@
       }
     },
     "meta": {
-      "generation": 239,
-      "saved_at": "2027-01-02T05:02:23.317881+00:00"
+      "generation": 246,
+      "saved_at": "2027-01-02T07:10:18.549774+00:00"
     },
     "schema_version": 1
   }
