@@ -13,6 +13,7 @@ from datetime import date, timedelta
 
 from .adapters import PLATFORMS
 from .core import Idea, ShadowEngine, hook_similarity, DEDUP_SIMILARITY
+from .honest_review import honest_review_idea
 from .ideas import fallback_idea
 from .status import board_header, status_board
 
@@ -62,8 +63,12 @@ def plan_week(start: date, history_hooks: list[str] | None = None,
     plans: list[DayPlan] = []
     for offset in range(7):
         day = start + timedelta(days=offset)
-        idea = None
-        while supplied:
+        idea = honest_review_idea(day)  # Wednesday weekly format
+        if idea is not None and any(
+                hook_similarity(idea.hook, h) >= DEDUP_SIMILARITY
+                for h in history):
+            idea = None
+        while idea is None and supplied:
             cand = supplied.pop(0)
             if any(hook_similarity(cand.hook, h) >= DEDUP_SIMILARITY
                    for h in history):
@@ -74,8 +79,11 @@ def plan_week(start: date, history_hooks: list[str] | None = None,
             idea = fallback_idea(day, history)
         if idea is not None:
             history.append(idea.hook)
+        pillar = ("honest_review" if idea is not None
+                  and idea.idea_id.startswith("honest-review-")
+                  else PILLARS[day.weekday()])
         plans.append(DayPlan(
-            day=day, pillar=PILLARS[day.weekday()], idea=idea,
+            day=day, pillar=pillar, idea=idea,
             slots=dict(PLATFORM_SLOTS_IST), formats=dict(PLATFORM_FORMATS)))
     return plans
 

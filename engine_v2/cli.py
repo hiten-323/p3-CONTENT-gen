@@ -16,7 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .adapters import PLATFORMS
-from .core import Idea, ShadowEngine
+from .core import DEDUP_SIMILARITY, Idea, ShadowEngine, hook_similarity
+from .honest_review import honest_review_idea
 from .http_checker import as_check_result, check_link
 from .ideas import all_fallback_ideas, fallback_idea
 from .learning import (
@@ -52,7 +53,14 @@ def _pause_config() -> dict:
 
 def _select_idea(day: date, history: list[str],
                  learning_state: dict | None = None) -> tuple[Idea | None, str, dict]:
-    """Use verified, non-duplicate research seeds first, then fallback bank."""
+    """Wednesday: weekly honest-review format. Other days unchanged:
+    verified, non-duplicate research seeds first, then fallback bank."""
+    honest = honest_review_idea(day)
+    if honest is not None and not any(
+            hook_similarity(honest.hook, past) >= DEDUP_SIMILARITY
+            for past in history):
+        return honest, "honest_review_weekly", {
+            "selected_pattern": "honest_review", "steered": False}
     brief = build_research_brief(day, history_hooks=history)
     if brief["ideas"]:
         chosen, meta = select_next_idea(day, brief["ideas"], history, learning_state)

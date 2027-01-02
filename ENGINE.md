@@ -31,6 +31,13 @@ auth-held by owner choice and reported as held, never failed.
   is independent of the learning variant (empty below 30 samples, which is
   why 24-25 Dec captions had none) and makes no income/automation promise.
 - Learning is collect-only until 30 eligible samples with meaningful reach.
+- Weekly honest review (owner-approved 2027-01-02): Wednesday's core
+  idea uses `engine_v2/honest_review.py` — founder voice, one strength
+  plus one honest limitation, SKU rotating weekly, MRP from
+  `facts.SKU_MRP`, AI-visual/voice disclosure, 3-5 hashtags, same one
+  CTA and safety gates. No fake AI customer testimonial: first-person
+  trial/review phrasing is held by `facts.validate_text`. Other days
+  are unchanged.
 - Only two workflows: `.github/workflows/daily.yml` (09:53 IST slot,
   weekly plan Mondays) and `ci.yml`. No parallel engine, no shadow mode.
 

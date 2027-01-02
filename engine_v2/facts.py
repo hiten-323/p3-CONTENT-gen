@@ -147,6 +147,16 @@ _ANECDOTES = [
      "invented business anecdote"),
     (re.compile(r"\b(batch|lot)\s+(was\s+)?rejected\b", re.I),
      "invented batch-rejection anecdote"),
+    # Fake customer testimonial (owner rule 2026-12-26): the weekly
+    # honest review is founder-voice facts only, never an AI customer
+    # claiming a personal trial. Real customer words need permission
+    # on record, which the engine does not hold, so hold the phrasing.
+    (re.compile(r"\bmaine\s+(try|taste)\s+kiya\b", re.I),
+     "fake customer testimonial: first-person trial claim"),
+    (re.compile(r"\bi\s+(tried|tasted|bought|ordered)\s+(it|this|the coffee)\b", re.I),
+     "fake customer testimonial: first-person trial claim"),
+    (re.compile(r"\b(customer|user)\s+(review|testimonial)\b", re.I),
+     "customer review/testimonial claim without permission on record"),
 ]
 
 _PRICE = re.compile(r"(?:₹|Rs\.?|INR)\s*([0-9][0-9,]*(?:\.[0-9]+)?)", re.I)
