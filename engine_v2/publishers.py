@@ -22,6 +22,7 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,7 +69,7 @@ class Publisher:
         self.get_transport = get_transport or self._https_get
         self.form_transport = form_transport or transport or self._https_post_form
         self.bytes_transport = bytes_transport or self._https_put_bytes
-        self.sleep = sleep or (lambda _s: None)
+        self.sleep = sleep or time.sleep
         self.diag: list[str] = []
         self._extra_secrets: set[str] = set()
 
@@ -97,6 +98,10 @@ class Publisher:
                 err = parsed.get("error") if isinstance(parsed, dict) else None
                 if isinstance(err, dict):
                     msg = str(err.get("message") or raw)
+                    codes = [str(err[k]) for k in ("code", "error_subcode")
+                             if err.get(k) not in (None, "")]
+                    if codes:
+                        msg += " [code=" + "/".join(codes) + "]"
                 else:
                     msg = str(parsed.get("message") or raw)
             except Exception:
@@ -686,7 +691,7 @@ class Publisher:
     def _publish_threads(self, piece: Piece, media_url: str) -> PublishResult:
         token = str(self.env["THREADS_ACCESS_TOKEN"]).strip().strip('"').strip("'")
         auth = {"Authorization": f"Bearer {token}"}
-        user_id = self._mask(str(self.env.get("THREADS_USER_ID") or "").strip())
+        env_user_id = self._mask(str(self.env.get("THREADS_USER_ID") or "").strip())
 
         def resolve_me() -> str:
             try:
@@ -696,58 +701,83 @@ class Publisher:
                 self.diag.append(f"th_me:{self._exc_detail(exc)}")
                 return ""
 
-        if not user_id:
-            user_id = resolve_me()
+        # The token's own /me id is authoritative. A stale THREADS_USER_ID
+        # made the first container create fail HTTP400 "The requested
+        # resource does not exist" on 2027-01-01/02, and the retry's
+        # container then raced the status poll (same 400), failing the
+        # piece until a later run. Resolve /me first; env id is fallback.
+        user_id = resolve_me() or env_user_id
         if not user_id:
             return PublishResult(False, "", "threads_user_id_unresolved")
+        if env_user_id and env_user_id != user_id:
+            self.diag.append("th_user_id:env_mismatch_me_used")
 
-        def create_container(uid: str, *, allow_image: bool) -> dict:
+        def create_container(*, allow_image: bool) -> dict:
             payload = {"access_token": token, "text": piece.text[:500]}
             if allow_image and media_url.startswith("https://"):
                 payload["media_type"] = "IMAGE"
                 payload["image_url"] = media_url
             else:
                 payload["media_type"] = "TEXT"
-            try:
-                return self.form_transport(
-                    f"{self._THREADS}/{urllib.parse.quote(uid, safe='')}/threads",
-                    payload, auth)
-            except urllib.error.HTTPError as exc:
-                self.diag.append(f"th_create:HTTP{exc.code}")
-                raise
+            # A 400/404 here created nothing, so retrying is safe; Meta
+            # intermittently answers "resource does not exist" for a
+            # container create that succeeds seconds later.
+            for attempt in range(3):
+                try:
+                    return self.form_transport(
+                        f"{self._THREADS}/{urllib.parse.quote(user_id, safe='')}/threads",
+                        payload, auth)
+                except urllib.error.HTTPError as exc:
+                    self.diag.append(f"th_create:HTTP{exc.code}")
+                    if exc.code not in (400, 404) or attempt == 2:
+                        raise
+                    self.sleep(5 * (attempt + 1))
 
         use_image = media_url.startswith("https://")
         try:
-            data = create_container(user_id, allow_image=use_image)
+            data = create_container(allow_image=use_image)
         except urllib.error.HTTPError as exc:
-            if exc.code not in (400, 404):
+            if exc.code not in (400, 404) or not use_image:
                 raise
-            me_id = resolve_me()
-            if me_id and me_id != user_id:
-                user_id = me_id
-                data = create_container(user_id, allow_image=use_image)
-            elif use_image:
-                data = create_container(user_id, allow_image=False)
-            else:
-                raise
+            # Image container refused repeatedly: fall back to text so
+            # the day still gets its Threads post.
+            self.diag.append("th_create:image_fallback_text")
+            data = create_container(allow_image=False)
         container = str(data.get("id") or "")
         if not container:
             return PublishResult(False, "", self._err(data, "threads_container_failed"))
-        for attempt in range(13):
-            status_data = self.get_transport(
-                f"{self._THREADS}/{urllib.parse.quote(container, safe='')}",
-                {"fields": "status,error_message"}, auth)
+        for attempt in range(20):
+            try:
+                status_data = self.get_transport(
+                    f"{self._THREADS}/{urllib.parse.quote(container, safe='')}",
+                    {"fields": "status,error_message"}, auth)
+            except urllib.error.HTTPError as exc:
+                # Fresh containers are not always readable immediately;
+                # a transient 400/404/5xx is "not ready", not failure.
+                if exc.code not in (400, 404, 500, 502, 503):
+                    raise
+                self.diag.append(f"th_status:HTTP{exc.code}")
+                status_data = {}
             status = str(status_data.get("status") or "").upper()
             if status in ("FINISHED", "PUBLISHED"):
                 break
             if status in ("ERROR", "EXPIRED"):
                 return PublishResult(False, "", f"threads_container_{status.lower()}")
-            if attempt == 12:
+            if attempt == 19:
                 return PublishResult(False, "", "threads_container_timeout")
             self.sleep(3)
-        pub_data = self.form_transport(
-            f"{self._THREADS}/{urllib.parse.quote(user_id, safe='')}/threads_publish",
-            {"creation_id": container, "access_token": token}, auth)
+        pub_data = {}
+        for attempt in range(3):
+            try:
+                pub_data = self.form_transport(
+                    f"{self._THREADS}/{urllib.parse.quote(user_id, safe='')}/threads_publish",
+                    {"creation_id": container, "access_token": token}, auth)
+                break
+            except urllib.error.HTTPError as exc:
+                self.diag.append(f"th_publish:HTTP{exc.code}")
+                if exc.code not in (400, 404) or attempt == 2:
+                    raise
+                self.sleep(5 * (attempt + 1))
         post_id = str(pub_data.get("id") or "")
         if not post_id:
             return PublishResult(False, "", self._err(pub_data, "threads_publish_failed"))
